@@ -90,7 +90,7 @@ main{max-width:720px;margin:0 auto;padding:14px}
 .fl{display:grid;gap:5px;font-size:13px;color:var(--mute);font-weight:600}
 .fl input,.fl select{color:var(--ink);font-weight:400}
 .woh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
-.woh select{grid-column:1/-1}.woh .mini input{width:84px}
+.woh .won{grid-column:1/-1;display:grid;gap:6px}.won input{font-weight:700}.won .gchip{justify-self:start}.gchip.tstr{color:var(--red2)}.gchip.tcar{color:#5b9bf0}.woh .mini input{width:84px}
 .woh b{font-family:Oswald,sans-serif;font-size:18px;white-space:nowrap}
 .mini{display:flex;align-items:center;gap:4px;color:var(--mute);font-size:13px}
 .mini input{padding:10px 6px;text-align:center}
@@ -619,7 +619,7 @@ TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
  <div class="two"><button class="btn" data-a="restPick">⏱ ${t('restTimer')}</button><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button></div><button class="btn red wide" style="margin-top:8px" data-a="addWo">${t('startWo')}</button>
- <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${L([(MET.find(m=>m[0]===x.t)||MET[0])[1],(MET.find(m=>m[0]===x.t)||MET[0])[2]])}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big">${fmt(wk+sk)} <small class="mute">${t('kcal')}</small></div></div>
+ <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${esc(x.name||typeLbl(x))}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big">${fmt(wk+sk)} <small class="mute">${t('kcal')}</small></div></div>
  <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
  <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: ${fmt(sk)}</small>
  <label class="fl" style="margin-top:12px">${t('steps')}<input type="number" inputmode="numeric" data-c="steps" value="${d.steps||''}" placeholder="0"></label>
@@ -630,9 +630,12 @@ function woSplit(x,i){const tot=woMins(x)*60,rs=Math.min(x.rs||0,tot),ws=Math.ma
  if(!x.st&&!x.fin&&cur===today()&&x.t.startsWith('str'))return `<button class="btn wide" style="margin-top:10px" data-a="woStart" data-i="${i}">▶ ${t('woGo')}</button><p class="mute" style="font-size:13px;margin:6px 0 0">${t('woGoNote')}</p>`;
  return `${live?`<div class="wr"><span class="woel" data-st="${x.st}">⏱ ${hms(tot)}</span><button class="restb" data-a="woFin" data-i="${i}">${t('finish')}</button></div>`:''}
  ${tot?`<div class="split"><i style="width:${ws/tot*100}%"></i><em style="width:${rs/tot*100}%"></em></div><div class="splt"><span><i class="cw"></i>${t('workT')}: <b>${minTxt(ws)}</b></span><span><i class="cr"></i>${t('restT')}: <b>${minTxt(rs)}</b></span></div>`:''}`}
+const TYPE_RE=[['run',/бег|біг|пробіж|пробеж|run|jog/],['bike',/вело|bike|cycl|спин/],['ellip',/эллипс|еліпс|ellip|орбітр|орбитр/],['walk',/ходьб|walk|прогул|степпер|кроков/],['swim',/плав|swim|бассейн|басейн/],['box',/бокс|единобор|єдинобор|mma|кікбокс|кикбокс|box/],['yoga',/йог|yoga|растяж|розтяж|stretch|пилат|пілат|мобильн|мобільн/],['hiit',/hiit|табат|tabata|кругов|колов|кросфит|кросфіт|crossfit|интервал|інтервал|кардио|кардіо|cardio|скакал|функционал|функціонал/]];
+const detectT=(name,x)=>{const n=String(name||'').toLowerCase();for(const [k,re] of TYPE_RE)if(re.test(n))return k;return 'str_mid'};
+const typeLbl=x=>{const m=MET.find(a=>a[0]===x.t)||MET[0];return x.t.startsWith('str')?t('tStr'):t('cardioL')+(x.t==='hiit'?' · HIIT':' · '+L([m[1],m[2]]))};
 function woCard(x,i,w){
  const str=x.t.startsWith('str');
- return `<section class="card wo"><div class="woh"><select data-c="woT" data-i="${i}" aria-label="type">${MET.map(m=>`<option value="${m[0]}"${m[0]===x.t?' selected':''}>${L([m[1],m[2]])}</option>`).join('')}</select>
+ return `<section class="card wo"><div class="woh"><div class="won"><input data-c="woName" data-i="${i}" value="${esc(x.name||'')}" placeholder="${t('woNamePh')}" autocomplete="off"><span class="gchip ${x.t.startsWith('str')?'tstr':'tcar'}">${typeLbl(x)}</span></div>
  <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${Math.round(woMins(x))}"${woLive(x)?' disabled':''} aria-label="${t('minutes')}">${t('minutes')}</label><b class="red">${fmt(woK(x,w))} ${t('kcal')}</b></div>
  ${str?`<small class="mute">${t('tonnage')}: <span id="wton-${i}">${fmt(woTon(x))}</span> ${t('kg')}</small>`+x.ex.map((e,j)=>exBlock(e,i,j)).join('')+`<button class="btn ghost wide" style="margin-top:12px" data-a="addEx" data-i="${i}">${t('addEx')}</button>`:''}
  <button class="link" data-a="delWo" data-i="${i}">${t('delWo')}</button></section>`}
@@ -903,6 +906,8 @@ A.libG=ds=>{libG=+ds.g;render()};
 A.calM=ds=>{const x=new Date(cur+'T12:00');cur=ymd(new Date(x.getFullYear(),x.getMonth()+(+ds.d),1));render()};
 A.calDay=ds=>{cur=ds.d;S.tsub=ds.s||'log';save();render();scrollTo(0,0)};
 /* ---------- табата-таймер ---------- */
+Object.assign(T.ru,{tStr:'Силовая'});Object.assign(T.uk,{tStr:'Силове'});Object.assign(T.en,{tStr:'Strength'});
+Object.assign(T.ru,{woNamePh:'Название: Грудь + трицепс, Бег, Табата…'});Object.assign(T.uk,{woNamePh:'Назва: Груди + трицепс, Біг, Табата…'});Object.assign(T.en,{woNamePh:'Name: Chest + triceps, Running, Tabata…'});
 Object.assign(T.ru,{restTimer:'Таймер отдыха',restPickNote:'Когда время выйдет, прозвучит пружинка и телефон завибрирует.'});Object.assign(T.uk,{restTimer:'Таймер відпочинку',restPickNote:'Коли час вийде, пролунає пружинка і телефон завібрує.'});Object.assign(T.en,{restTimer:'Rest timer',restPickNote:'When time is up you\'ll hear the spring sound and feel a vibration.'});
 Object.assign(T.ru,{tWeight:'Желаемый вес, кг',normNote:'Норма калорий: похудеть — 24 ккал на 1 кг желаемого веса; держать вес — 30 ккал на 1 кг текущего; набрать массу — 35 ккал на 1 кг текущего.'});
 Object.assign(T.uk,{tWeight:'Бажана вага, кг',normNote:'Норма калорій: схуднути — 24 ккал на 1 кг бажаної ваги; тримати вагу — 30 ккал на 1 кг поточної; набрати масу — 35 ккал на 1 кг поточної.'});
@@ -944,7 +949,7 @@ A.tbGo=()=>{audioUnlock();
  if(TB.paused){TB.end=Date.now()+TB.rem;TB.paused=false}else{TB.round=0;tbPhase('prep');boing(0)}
  TB.iv=setInterval(tbTick,200);try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{TB.wl=l}).catch(()=>{})}catch(e){}tbDraw()};
 A.tbReset=()=>{tbStop();TB.phase='idle';TB.round=0;tbDraw()};
-A.tbAdd=()=>{day().wo.push({t:'hiit',min:Math.max(1,Math.round(tbTotal()/60)),ex:[],rs:(TB.n-1)*TB.r});save();close();S.tab='train';S.tsub='log';render();toast(t('added'))};
+A.tbAdd=()=>{day().wo.push({name:t('tabata').replace(/-?таймер|-?timer/i,'').trim(),t:'hiit',min:Math.max(1,Math.round(tbTotal()/60)),ex:[],rs:(TB.n-1)*TB.r});save();close();S.tab='train';S.tsub='log';render();toast(t('added'))};
 /* ---------- рецепты и спортпит из файлов Pruzhina (recipes.json, sportpit.json) ---------- */
 const DATA={rec:null,sp:null};
 const num=s=>parseFloat(String(s||'').replace(',','.'))||0;
@@ -1031,6 +1036,7 @@ C.steps=(ds,el)=>{day().steps=Math.max(0,+el.value||0);save();render()};
 C.bf=(ds,el)=>{const v=+el.value;if(v>2&&v<70)S.bf[cur]=v;else delete S.bf[cur];save();render()};
 C.weight=(ds,el)=>{const v=+el.value;if(v>0)S.weights[cur]=v;else delete S.weights[cur];save();render()};
 C.woT=(ds,el)=>{day().wo[+ds.i].t=el.value;save();render()};
+C.woName=(ds,el)=>{const x=day().wo[+ds.i];x.name=el.value.trim();x.t=detectT(x.name,x);save();render()};
 C.woMin=(ds,el)=>{day().wo[+ds.i].min=Math.max(0,+el.value||0);save();render()};
 const upTon=ds=>{const d=day(),w=d.wo[+ds.i],e=w.ex[+ds.j],set=(id,v)=>{const b=document.getElementById(id);if(b)b.textContent=fmt(v)};set('ton-'+ds.i+'-'+ds.j,exTon(e));set('wton-'+ds.i,woTon(w));set('dton',d.wo.reduce((a,x)=>a+woTon(x),0))};
 C.setW=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].w=el.value;save();upTon(ds)};
