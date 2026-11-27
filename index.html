@@ -129,9 +129,37 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(14,14,15,.9
 nav button{background:none;border:0;display:grid;justify-items:center;gap:3px;padding:6px 0;color:var(--mute);font-size:11px;font-weight:700;min-height:52px}
 nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--red2)}
-.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.65);display:flex;align-items:flex-start;justify-content:center}
 .ov[hidden]{display:none}
-.sheet{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:92vh;overflow:auto;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet{position:relative;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px;width:100%;max-width:720px;max-height:100%;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 20px}
+.sheet:has(.res){height:100%;display:flex;flex-direction:column}.sheet:has(.res) .res{flex:1;max-height:none;min-height:120px}
+.x{top:calc(10px + env(safe-area-inset-top))!important}
+textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;resize:vertical}
+.seg.t4 button{font-size:13px;padding:0 2px}
+.body{display:block;width:100%;max-width:360px;margin:0 auto;height:auto}.mh{cursor:pointer}
+.mini-body{width:34px;height:94px;flex:none}
+.exr{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:8px}
+.res .exr{background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.exr div{display:grid;gap:3px}.exr b{font-size:16px}
+.gchip{justify-self:start;font-size:12px;font-weight:700;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.exn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;text-align:left}.exn .mini-body{width:20px;height:56px}
+.exf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.exf .mute{font-size:13px}
+.restb{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:6px 12px;font-weight:800;min-height:36px}
+.hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hs .chip{flex:none}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal small{color:var(--mute);font-size:12px;text-transform:capitalize;padding:4px 0}
+.cd{aspect-ratio:1;border:1px solid transparent;background:var(--card2);border-radius:10px;display:grid;place-items:center;align-content:center;gap:2px;padding:0}
+.cd b{font-weight:700;font-size:15px}.cd i{display:flex;gap:3px;height:6px}.cd em{width:6px;height:6px;border-radius:50%}
+.cd .dw{background:var(--red)}.cd .df{background:#8a8a93}.cd.hw{background:rgba(225,37,27,.14)}
+.cd.td{border-color:var(--mute)}.cd.sel{border-color:var(--red2);box-shadow:0 0 0 1px var(--red2)}
+.hrow{display:grid;gap:2px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0}.hrow:first-of-type{margin-top:8px}.hrow span{font-size:13px}
+.timer{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:7;max-width:704px;margin:0 auto;background:#000;border:1px solid var(--red);border-radius:16px;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 14px;overflow:hidden}
+.timer[hidden]{display:none}
+.timer #tmBar{position:absolute;left:0;top:0;bottom:0;background:rgba(225,37,27,.25);width:0;transition:width .25s linear}
+.timer span{position:relative;flex:1;font-size:14px;white-space:nowrap}.timer b{font:700 22px Oswald,sans-serif;margin-left:4px}
+.timer button{position:relative;border:1px solid var(--line);background:var(--card2);border-radius:10px;min-width:40px;height:40px;font-weight:800;font-size:13px;padding:0 6px}
+.timer button.on{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:380px){.timer span{font-size:0}.timer span b{font-size:20px}}
 .sheet h3{font-size:22px;padding-right:44px;margin-bottom:10px}
 .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:22px}
 .res{display:grid;margin:10px 0;max-height:46vh;overflow:auto}
@@ -177,6 +205,7 @@ nav button.on{color:var(--red2)}
   <button data-a="tab" data-t="stats"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span></span></button>
 </nav>
 <div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true"><button class="x" data-a="close" aria-label="close">×</button><div id="sh"></div></div></div>
+<div class="timer" id="timer" hidden></div>
 <div class="toast" id="toast"></div>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 
@@ -358,14 +387,48 @@ h:['10 г в день, можно вместе с витамином C.','10 г 
 ];
 const SPCAT=[['Белок','Білок'],['Сила и масса','Сила і маса'],['Здоровье','Здоров\'я'],['Энергия','Енергія'],['Похудение','Схуднення']];
 /* ---------- упражнения и виды тренировок ---------- */
-const EX=[
-[['Грудь','Груди'],[['Жим штанги лёжа','Жим штанги лежачи'],['Жим гантелей на наклонной','Жим гантелей на похилій'],['Жим в Хаммере на грудь','Жим у Хаммері на груди'],['Бабочка / пек-дек','Метелик / пек-дек'],['Отжимания на брусьях','Віджимання на брусах'],['Отжимания','Віджимання']]],
-[['Спина','Спина'],[['Подтягивания','Підтягування'],['Тяга верхнего блока','Тяга верхнього блока'],['Тяга штанги к поясу в наклоне','Тяга штанги до поясу в нахилі'],['Т-тяга','Т-тяга'],['Тяга гантели к поясу','Тяга гантелі до поясу'],['Тяга нижнего блока','Тяга нижнього блока'],['Становая тяга','Станова тяга'],['Гиперэкстензия','Гіперекстензія']]],
-[['Ноги и ягодицы','Ноги та сідниці'],[['Приседания со штангой','Присідання зі штангою'],['Жим ногами','Жим ногами'],['Разгибание ног сидя','Розгинання ніг сидячи'],['Сгибание ног лёжа','Згинання ніг лежачи'],['Румынская тяга','Румунська тяга'],['Выпады','Випади'],['Ягодичный мост','Сідничний міст'],['Подъём на носки','Підйом на носки']]],
-[['Плечи','Плечі'],[['Жим гантелей сидя','Жим гантелей сидячи'],['Жим в Хаммере на плечи','Жим у Хаммері на плечі'],['Махи гантелями в стороны','Махи гантелями в сторони'],['Отведение рук на задние дельты (пек-дек)','Відведення рук на задні дельти (пек-дек)'],['Шраги в Хаммере','Шраги в Хаммері']]],
-[['Руки','Руки'],[['Подъём штанги на бицепс','Підйом штанги на біцепс'],['Молотки','Молотки'],['Французский жим','Французький жим'],['Разгибание рук на блоке','Розгинання рук на блоці']]],
-[['Пресс','Прес'],[['Скручивания','Скручування'],['Планка','Планка'],['Подъём ног в висе','Підйом ніг у висі']]]
-];
+/* ---------- библиотека упражнений: id, группа, [ru,uk,en], основные, вспомогательные, техника [ru,uk,en] (шаги через |) ---------- */
+const MUS={chest:['Грудные','Грудні','Chest'],delts:['Дельты','Дельти','Shoulders'],triceps:['Трицепс','Трицепс','Triceps'],biceps:['Бицепс','Біцепс','Biceps'],forearms:['Предплечья','Передпліччя','Forearms'],
+abs:['Пресс','Прес','Abs'],obliques:['Косые мышцы живота','Косі м\'язи живота','Obliques'],lats:['Широчайшие','Найширші','Lats'],midback:['Середина спины','Середина спини','Mid back'],traps:['Трапеции','Трапеції','Traps'],
+lowerback:['Поясница','Поперек','Lower back'],glutes:['Ягодицы','Сідниці','Glutes'],quads:['Квадрицепс','Квадрицепс','Quads'],hamstrings:['Бицепс бедра','Біцепс стегна','Hamstrings'],calves:['Икры','Литки','Calves']};
+const GR=[['Грудь','Груди','Chest'],['Спина','Спина','Back'],['Ноги','Ноги','Legs'],['Ягодицы','Сідниці','Glutes'],['Плечи','Плечі','Shoulders'],['Руки','Руки','Arms'],['Пресс','Прес','Abs']];
+const EXL=[
+['bench',0,['Жим штанги лёжа','Жим штанги лежачи','Barbell bench press'],['chest'],['delts','triceps'],['Лягте, сведите лопатки, стопы упираются в пол | Опустите штангу к низу груди, локти под углом ~45° к корпусу | Выжмите вверх, не отрывая таз от скамьи','Ляжте, зведіть лопатки, стопи впираються в підлогу | Опустіть штангу до низу грудей, лікті під кутом ~45° до корпусу | Вижміть угору, не відриваючи таз від лави','Lie down, pull your shoulder blades together, feet planted | Lower the bar to your lower chest, elbows about 45° from your body | Press up without lifting your hips off the bench']],
+['incdb',0,['Жим гантелей на наклонной','Жим гантелей на похилій','Incline dumbbell press'],['chest'],['delts','triceps'],['Скамья под углом 30–45°, лопатки сведены | Опустите гантели к верху груди, локти чуть ниже плеч | Выжмите вверх, сводя гантели над грудью','Лава під кутом 30–45°, лопатки зведені | Опустіть гантелі до верху грудей, лікті трохи нижче плечей | Вижміть угору, зводячи гантелі над грудьми','Bench at 30–45°, shoulder blades pinned | Lower the dumbbells to your upper chest, elbows slightly below shoulders | Press up, bringing the dumbbells together over your chest']],
+['hamchest',0,['Жим в Хаммере на грудь','Жим у Хаммері на груди','Hammer Strength chest press'],['chest'],['delts','triceps'],['Настройте сиденье: рукояти на уровне середины груди | Прижмите спину и лопатки к спинке | Выжимайте плавно, не выпрямляя локти до щелчка, медленно возвращайте','Налаштуйте сидіння: рукоятки на рівні середини грудей | Притисніть спину й лопатки до спинки | Вижимайте плавно, не випрямляючи лікті до клацання, повільно повертайте','Set the seat so the handles are at mid-chest | Keep your back and shoulder blades against the pad | Press smoothly without locking your elbows, return slowly']],
+['pecdeck',0,['Бабочка / пек-дек','Метелик / пек-дек','Pec deck fly'],['chest'],['delts'],['Сядьте ровно, рукояти на уровне груди, локти слегка согнуты | Сведите руки перед собой, напрягая грудь | Медленно разведите до лёгкого растяжения','Сядьте рівно, рукоятки на рівні грудей, лікті злегка зігнуті | Зведіть руки перед собою, напружуючи груди | Повільно розведіть до легкого розтягнення','Sit upright, handles at chest height, elbows slightly bent | Bring your arms together in front, squeezing your chest | Open slowly to a light stretch']],
+['dips',0,['Отжимания на брусьях','Віджимання на брусах','Dips'],['chest','triceps'],['delts'],['Упор на брусьях, корпус слегка наклонён вперёд | Опускайтесь, пока плечо не станет параллельно полу | Выжмите себя вверх, не раскачиваясь','Упор на брусах, корпус злегка нахилений уперед | Опускайтеся, доки плече не стане паралельним підлозі | Вижміть себе вгору, не розгойдуючись','Support yourself on the bars, torso leaning slightly forward | Lower until your upper arms are parallel to the floor | Push yourself back up without swinging']],
+['pushup',0,['Отжимания','Віджимання','Push-ups'],['chest'],['triceps','delts','abs'],['Ладони чуть шире плеч, тело — прямая линия | Опуститесь грудью почти до пола, локти под 45° | Выжмите себя вверх, держа пресс напряжённым','Долоні трохи ширше плечей, тіло — пряма лінія | Опустіться грудьми майже до підлоги, лікті під 45° | Вижміть себе вгору, тримаючи прес напруженим','Hands slightly wider than shoulders, body in a straight line | Lower your chest almost to the floor, elbows at 45° | Push back up, keeping your core tight']],
+['pullup',1,['Подтягивания','Підтягування','Pull-ups'],['lats'],['biceps','midback'],['Хват чуть шире плеч, повисните на прямых руках | Тянитесь грудью к перекладине, сводя лопатки | Опускайтесь подконтрольно до полного выпрямления рук','Хват трохи ширше плечей, повисніть на прямих руках | Тягніться грудьми до перекладини, зводячи лопатки | Опускайтеся підконтрольно до повного випрямлення рук','Grip slightly wider than shoulders, hang with straight arms | Pull your chest toward the bar, squeezing your shoulder blades | Lower under control to full arm extension']],
+['latpd',1,['Тяга верхнего блока','Тяга верхнього блока','Lat pulldown'],['lats'],['biceps','midback'],['Сядьте, зафиксируйте бёдра под валиками | Тяните рукоять к верху груди, ведя локти вниз | Плавно отпустите вверх до растяжения спины','Сядьте, зафіксуйте стегна під валиками | Тягніть рукоятку до верху грудей, ведучи лікті вниз | Плавно відпустіть угору до розтягнення спини','Sit down and lock your thighs under the pads | Pull the bar to your upper chest, driving your elbows down | Let it rise smoothly until your back stretches']],
+['bbrow',1,['Тяга штанги к поясу в наклоне','Тяга штанги до поясу в нахилі','Bent-over barbell row'],['midback','lats'],['biceps','lowerback','delts'],['Наклонитесь до 30–45° к полу, спина прямая, колени согнуты | Тяните штангу к низу живота, сводя лопатки | Опускайте медленно, не округляя спину','Нахиліться до 30–45° до підлоги, спина пряма, коліна зігнуті | Тягніть штангу до низу живота, зводячи лопатки | Опускайте повільно, не округлюючи спину','Hinge to 30–45° above the floor, back flat, knees bent | Row the bar to your lower stomach, squeezing your shoulder blades | Lower slowly without rounding your back']],
+['tbar',1,['Т-тяга','Т-тяга','T-bar row'],['midback','lats'],['biceps','lowerback'],['Встаньте над грифом, наклон корпуса, спина прямая | Тяните рукоять к животу, локти вдоль корпуса | Опускайте подконтрольно, сохраняя наклон','Станьте над грифом, нахил корпусу, спина пряма | Тягніть рукоятку до живота, лікті вздовж корпусу | Опускайте підконтрольно, зберігаючи нахил','Stand over the bar, hinge forward, back flat | Pull the handle to your stomach, elbows close to your body | Lower under control, keeping the hinge']],
+['dbrow',1,['Тяга гантели к поясу','Тяга гантелі до поясу','Dumbbell row'],['lats','midback'],['biceps'],['Упритесь коленом и рукой в скамью, спина параллельна полу | Тяните гантель к поясу, локоть вдоль корпуса | Опустите до полного растяжения широчайшей','Упріться коліном і рукою в лаву, спина паралельна підлозі | Тягніть гантель до поясу, лікоть уздовж корпусу | Опустіть до повного розтягнення найширшого м\'яза','Brace a knee and hand on the bench, back parallel to the floor | Row the dumbbell to your hip, elbow close to your body | Lower to a full lat stretch']],
+['cablerow',1,['Тяга нижнего блока','Тяга нижнього блока','Seated cable row'],['midback'],['lats','biceps'],['Сядьте, колени слегка согнуты, спина прямая | Тяните рукоять к животу, сводя лопатки | Отпустите вперёд, не заваливаясь корпусом','Сядьте, коліна злегка зігнуті, спина пряма | Тягніть рукоятку до живота, зводячи лопатки | Відпустіть уперед, не завалюючись корпусом','Sit with knees slightly bent and back straight | Pull the handle to your stomach, squeezing your shoulder blades | Let it go forward without rocking your torso']],
+['deadlift',1,['Становая тяга','Станова тяга','Deadlift'],['lowerback','glutes','hamstrings'],['quads','traps'],['Гриф над серединой стопы, хват чуть шире ног, спина прямая | Поднимайте штангу вдоль ног, разгибая колени и таз одновременно | Опускайте тем же путём, не округляя поясницу','Гриф над серединою стопи, хват трохи ширше ніг, спина пряма | Піднімайте штангу вздовж ніг, розгинаючи коліна й таз одночасно | Опускайте тим самим шляхом, не округлюючи поперек','Bar over mid-foot, grip just outside your legs, back flat | Lift the bar along your legs, extending knees and hips together | Lower the same way without rounding your lower back']],
+['hyper',1,['Гиперэкстензия','Гіперекстензія','Back extension'],['lowerback'],['glutes','hamstrings'],['Валик под тазом, руки скрещены на груди | Опуститесь с прямой спиной | Поднимитесь до прямой линии тела, без переразгибания','Валик під тазом, руки схрещені на грудях | Опустіться з прямою спиною | Підніміться до прямої лінії тіла, без перерозгинання','Pad under your hips, arms crossed on your chest | Lower with a flat back | Rise to a straight line, without overarching']],
+['squat',2,['Приседания со штангой','Присідання зі штангою','Barbell squat'],['quads','glutes'],['hamstrings','lowerback'],['Штанга на трапециях, стопы на ширине плеч | Садитесь назад и вниз до параллели бедра с полом, колени по направлению носков | Вставайте, отталкиваясь всей стопой, спина прямая','Штанга на трапеціях, стопи на ширині плечей | Сідайте назад і вниз до паралелі стегна з підлогою, коліна за напрямком носків | Вставайте, відштовхуючись усією стопою, спина пряма','Bar on your traps, feet shoulder-width | Sit back and down until thighs are parallel, knees tracking your toes | Stand up driving through the whole foot, back straight']],
+['legpress',2,['Жим ногами','Жим ногами','Leg press'],['quads','glutes'],['hamstrings'],['Стопы на платформе на ширине плеч, поясница прижата | Опустите платформу до угла в коленях ~90° | Выжмите, не выпрямляя колени до замка','Стопи на платформі на ширині плечей, поперек притиснутий | Опустіть платформу до кута в колінах ~90° | Вижміть, не випрямляючи коліна до замка','Feet shoulder-width on the platform, lower back pressed in | Lower until your knees reach about 90° | Press out without locking your knees']],
+['legext',2,['Разгибание ног сидя','Розгинання ніг сидячи','Leg extension'],['quads'],[],['Валик над голеностопом, колени на оси тренажёра | Разогните ноги до почти прямых, задержитесь на секунду | Опускайте медленно','Валик над гомілковостопом, коліна на осі тренажера | Розігніть ноги майже до прямих, затримайтеся на секунду | Опускайте повільно','Pad above your ankles, knees in line with the machine pivot | Extend your legs almost straight and hold for a second | Lower slowly']],
+['legcurl',2,['Сгибание ног лёжа','Згинання ніг лежачи','Lying leg curl'],['hamstrings'],['calves'],['Лягте, валик над пятками, колени чуть за краем скамьи | Согните ноги, подтягивая пятки к ягодицам | Опускайте медленно, не отрывая таз','Ляжте, валик над п\'ятами, коліна трохи за краєм лави | Зігніть ноги, підтягуючи п\'яти до сідниць | Опускайте повільно, не відриваючи таз','Lie down, pad above your heels, knees just off the bench | Curl your heels toward your glutes | Lower slowly without lifting your hips']],
+['rdl',2,['Румынская тяга','Румунська тяга','Romanian deadlift'],['hamstrings','glutes'],['lowerback'],['Штанга в руках, колени слегка согнуты | Отводите таз назад, скользя штангой по ногам до растяжения задней поверхности бедра | Вернитесь, подавая таз вперёд, спина прямая','Штанга в руках, коліна злегка зігнуті | Відводьте таз назад, ковзаючи штангою по ногах до розтягнення задньої поверхні стегна | Поверніться, подаючи таз уперед, спина пряма','Hold the bar, knees slightly bent | Push your hips back, sliding the bar down your legs until your hamstrings stretch | Return by driving your hips forward, back flat']],
+['lunge',2,['Выпады','Випади','Lunges'],['quads','glutes'],['hamstrings'],['Шагните вперёд, корпус ровный | Опуститесь, пока заднее колено почти не коснётся пола | Оттолкнитесь передней ногой и вернитесь','Ступіть уперед, корпус рівний | Опустіться, доки заднє коліно майже не торкнеться підлоги | Відштовхніться передньою ногою й поверніться','Step forward, torso upright | Lower until your back knee almost touches the floor | Push off the front leg and return']],
+['calf',2,['Подъём на носки','Підйом на носки','Calf raise'],['calves'],[],['Носки на краю платформы, пятки свисают | Поднимитесь на носки как можно выше | Опустите пятки ниже уровня платформы до растяжения','Носки на краю платформи, п\'яти звисають | Підніміться на носки якомога вище | Опустіть п\'яти нижче рівня платформи до розтягнення','Balls of your feet on the edge, heels hanging | Rise up on your toes as high as you can | Drop your heels below the edge to a stretch']],
+['bridge',3,['Ягодичный мост','Сідничний міст','Glute bridge'],['glutes'],['hamstrings'],['Лопатки на скамье, вес на тазу, стопы под коленями | Поднимите таз до прямой линии от колен до плеч | Сожмите ягодицы вверху и медленно опуститесь','Лопатки на лаві, вага на тазу, стопи під колінами | Підніміть таз до прямої лінії від колін до плечей | Стисніть сідниці вгорі й повільно опустіться','Shoulder blades on a bench, weight on your hips, feet under your knees | Raise your hips to a straight line from knees to shoulders | Squeeze your glutes at the top and lower slowly']],
+['abduct',3,['Отведение ног в тренажёре','Відведення ніг у тренажері','Hip abduction machine'],['glutes'],[],['Сядьте, прижмите спину, валики снаружи коленей | Разведите ноги в стороны, напрягая ягодицы | Медленно сведите обратно','Сядьте, притисніть спину, валики ззовні колін | Розведіть ноги в сторони, напружуючи сідниці | Повільно зведіть назад','Sit with your back against the pad, pads outside your knees | Push your legs apart, squeezing your glutes | Bring them back together slowly']],
+['dbpress',4,['Жим гантелей сидя','Жим гантелей сидячи','Seated dumbbell press'],['delts'],['triceps'],['Сядьте со спинкой, гантели у плеч | Выжмите вверх над головой, не прогибаясь в пояснице | Опустите до уровня ушей','Сядьте зі спинкою, гантелі біля плечей | Вижміть угору над головою, не прогинаючись у попереку | Опустіть до рівня вух','Sit with back support, dumbbells at your shoulders | Press overhead without arching your lower back | Lower to ear level']],
+['hamshould',4,['Жим в Хаммере на плечи','Жим у Хаммері на плечі','Hammer Strength shoulder press'],['delts'],['triceps'],['Рукояти на уровне плеч, спина прижата | Выжимайте вверх, не выпрямляя локти до замка | Возвращайте медленно до уровня плеч','Рукоятки на рівні плечей, спина притиснута | Вижимайте вгору, не випрямляючи лікті до замка | Повертайте повільно до рівня плечей','Handles at shoulder height, back against the pad | Press up without locking your elbows | Return slowly to shoulder level']],
+['lateral',4,['Махи гантелями в стороны','Махи гантелями в сторони','Lateral raises'],['delts'],[],['Гантели у бёдер, локти слегка согнуты | Поднимите руки в стороны до уровня плеч | Опускайте медленно, без раскачки корпусом','Гантелі біля стегон, лікті злегка зігнуті | Підніміть руки в сторони до рівня плечей | Опускайте повільно, без розгойдування корпусом','Dumbbells by your thighs, elbows slightly bent | Raise your arms out to shoulder height | Lower slowly without swinging your body']],
+['reardelt',4,['Отведение рук на задние дельты (пек-дек)','Відведення рук на задні дельти (пек-дек)','Reverse pec deck (rear delts)'],['delts'],['midback'],['Сядьте лицом к тренажёру, рукояти на уровне плеч | Разведите руки назад до линии корпуса | Медленно верните вперёд','Сядьте обличчям до тренажера, рукоятки на рівні плечей | Розведіть руки назад до лінії корпусу | Повільно поверніть уперед','Sit facing the machine, handles at shoulder height | Sweep your arms back to the line of your body | Return forward slowly']],
+['shrug',4,['Шраги в Хаммере','Шраги в Хаммері','Hammer Strength shrugs'],['traps'],[],['Возьмите рукояти, руки прямые | Поднимите плечи к ушам, без вращения | Задержитесь на секунду и опустите','Візьміть рукоятки, руки прямі | Підніміть плечі до вух, без обертання | Затримайтеся на секунду й опустіть','Grab the handles, arms straight | Shrug your shoulders up to your ears, no rolling | Hold for a second and lower']],
+['curl',5,['Подъём штанги на бицепс','Підйом штанги на біцепс','Barbell curl'],['biceps'],['forearms'],['Хват на ширине плеч, локти прижаты к корпусу | Согните руки, поднимая штангу к груди | Опускайте медленно, без раскачки','Хват на ширині плечей, лікті притиснуті до корпусу | Зігніть руки, піднімаючи штангу до грудей | Опускайте повільно, без розгойдування','Shoulder-width grip, elbows tucked in | Curl the bar up toward your chest | Lower slowly without swinging']],
+['hammer',5,['Молотки','Молотки','Hammer curls'],['biceps','forearms'],[],['Гантели нейтральным хватом, ладони смотрят друг на друга | Согните руки, не отводя локти от корпуса | Опустите до полного выпрямления','Гантелі нейтральним хватом, долоні дивляться одна на одну | Зігніть руки, не відводячи лікті від корпусу | Опустіть до повного випрямлення','Dumbbells in a neutral grip, palms facing each other | Curl up without moving your elbows away from your body | Lower to full extension']],
+['french',5,['Французский жим','Французький жим','Skull crushers'],['triceps'],[],['Лягте, штанга над лбом на прямых руках | Сгибайте только локти, опуская штангу ко лбу | Разогните руки, локти не разводите','Ляжте, штанга над чолом на прямих руках | Згинайте лише лікті, опускаючи штангу до чола | Розігніть руки, лікті не розводьте','Lie down with the bar above your forehead, arms straight | Bend only at the elbows, lowering the bar toward your forehead | Extend your arms without flaring your elbows']],
+['pushdown',5,['Разгибание рук на блоке','Розгинання рук на блоці','Cable triceps pushdown'],['triceps'],[],['Встаньте у блока, локти прижаты к корпусу | Разогните руки вниз до полного выпрямления | Верните до угла 90°, локти неподвижны','Станьте біля блока, лікті притиснуті до корпусу | Розігніть руки вниз до повного випрямлення | Поверніть до кута 90°, лікті нерухомі','Stand at the cable, elbows pinned to your sides | Push down to full extension | Return to 90°, elbows still']],
+['crunch',6,['Скручивания','Скручування','Crunches'],['abs'],['obliques'],['Лягте, колени согнуты, руки у висков | Скрутитесь, поднимая лопатки от пола | Медленно опуститесь, не дёргая шею','Ляжте, коліна зігнуті, руки біля скронь | Скрутіться, піднімаючи лопатки від підлоги | Повільно опустіться, не смикаючи шию','Lie down, knees bent, hands by your temples | Curl up, lifting your shoulder blades off the floor | Lower slowly without pulling your neck']],
+['plank',6,['Планка','Планка','Plank'],['abs'],['obliques','delts'],['Упор на предплечья, локти под плечами | Тело — прямая линия от головы до пяток | Держите пресс и ягодицы напряжёнными, дышите ровно','Упор на передпліччя, лікті під плечима | Тіло — пряма лінія від голови до п\'ят | Тримайте прес і сідниці напруженими, дихайте рівно','Forearms on the floor, elbows under shoulders | Body in a straight line from head to heels | Keep abs and glutes tight and breathe steadily']],
+['legraise',6,['Подъём ног в висе','Підйом ніг у висі','Hanging leg raise'],['abs'],['obliques'],['Повисните на перекладине | Поднимите ноги до прямого угла или выше, без раскачки | Опускайте медленно','Повисніть на перекладині | Підніміть ноги до прямого кута або вище, без розгойдування | Опускайте повільно','Hang from the bar | Raise your legs to 90° or higher without swinging | Lower slowly']]
+].map(([id,g,n,p,s,t])=>({id,g,n,p,s,t}));
 const MET=[['str_mid','Силовая (умеренно)','Силове (помірно)',3.5],['str_hi','Силовая (интенсивно)','Силове (інтенсивно)',6],['run','Бег','Біг',9.8],['bike','Велотренажёр','Велотренажер',7],
 ['ellip','Эллипс','Еліпс',5],['walk','Быстрая ходьба','Швидка ходьба',4.3],['hiit','HIIT / круговая','HIIT / колова',8],['swim','Плавание','Плавання',7],['box','Бокс / единоборства','Бокс / єдиноборства',7.8],['yoga','Растяжка / йога','Розтяжка / йога',2.5]];
 /* ---------- английский: перевод по русскому тексту ---------- */
@@ -425,7 +488,7 @@ if(!T[S.lang])S.lang='ru';
 S.bf=S.bf||{};
 const t=k=>T[S.lang][k]??T.ru[k]??k;
 const enOf=x=>Array.isArray(x)?x.map(y=>EN[y]||y):(EN[x]||x);
-const L=a=>!Array.isArray(a)?a:S.lang==='en'?enOf(a[0]):a[S.lang==='uk'?1:0];
+const L=a=>!Array.isArray(a)?a:S.lang==='en'?(a.length>2&&!Array.isArray(a[0])?a[2]:enOf(a[0])):a[S.lang==='uk'?1:0];
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>ymd(new Date());
 const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return ymd(d)};
@@ -473,31 +536,127 @@ V.food=()=>{
  <div class="actions"><button class="btn red" data-a="scan">${ic.scan}${t('scan')}</button><button class="btn" data-a="addFood" data-m="-1">${ic.search}${t('search')}</button><button class="btn" data-a="tab" data-t="recipes">${t('fromRecipe')}</button></div>
  ${meals}<p class="note">${t('approx')}</p>`};
 
-V.train=()=>{
- const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w);
- return `<section class="card"><small class="mute">${t('burned')}</small><div class="big">${fmt(wk+sk)} <small class="mute">${t('kcal')}</small></div>
- <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: ${fmt(sk)}</small></section>
- <section class="card"><h3 style="margin-bottom:10px">${t('body')}</h3><div class="two"><label class="fl">${t('steps')}<input type="number" inputmode="numeric" data-c="steps" value="${d.steps||''}" placeholder="0"></label>
- <label class="fl">${t('weightToday')}<input type="number" inputmode="decimal" step="0.1" data-c="weight" value="${S.weights[cur]??''}" placeholder="${r1(w)}"></label>
- <label class="fl">${t('bf')}<input type="number" inputmode="decimal" step="0.1" data-c="bf" value="${S.bf[cur]??''}" placeholder="—"></label>
- ${S.bf[cur]?`<div class="fl">${t('fatMass')} / ${t('leanMass')}<b style="font:500 18px Oswald,sans-serif;color:var(--ink);padding-top:10px">${r1(w*S.bf[cur]/100)} / ${r1(w-w*S.bf[cur]/100)} ${t('kg')}</b></div>`:''}</div>
+Object.assign(T.ru,{ts_log:'Дневник',ts_cal:'Календарь',ts_lib:'Упражнения',ts_meas:'Замеры',tonnage:'Тоннаж',rest:'Отдых',restDone:'Отдых окончен — следующий подход!',calWo:'Тренировок за месяц',calMin:'Время тренировок',
+tapMuscle:'Нажмите на мышцу, чтобы найти упражнения на неё',reset:'сбросить',own:'Своё',primary:'Основные мышцы',secondary:'Вспомогательные',technique:'Техника',history:'История',addToWo:'Добавить в тренировку',
+group:'Группа',muscles:'Работающие мышцы',techPh:'Шаги техники, каждый с новой строки',newExT:'Своё упражнение',changes:'Изменения с первого замера',noMeas:'Замеров пока нет. Внесите вес, % жира и объёмы — здесь появится история и прогресс.',
+m_neck:'Шея',m_chest:'Грудь',m_waist:'Талия',m_belly:'Живот',m_hips:'Ягодицы (обхват)',m_arm:'Бицепс',m_thigh:'Бедро',m_calf:'Голень',cm:'см',measNote:'Объёмы в сантиметрах. Меряйте утром, в одних и тех же точках.',ownMark:'своё'});
+Object.assign(T.uk,{ts_log:'Щоденник',ts_cal:'Календар',ts_lib:'Вправи',ts_meas:'Заміри',tonnage:'Тоннаж',rest:'Відпочинок',restDone:'Відпочинок закінчено — наступний підхід!',calWo:'Тренувань за місяць',calMin:'Час тренувань',
+tapMuscle:'Натисніть на м\'яз, щоб знайти вправи на нього',reset:'скинути',own:'Своя',primary:'Основні м\'язи',secondary:'Допоміжні',technique:'Техніка',history:'Історія',addToWo:'Додати в тренування',
+group:'Група',muscles:'Робочі м\'язи',techPh:'Кроки техніки, кожен з нового рядка',newExT:'Своя вправа',changes:'Зміни з першого заміру',noMeas:'Замірів поки немає. Внесіть вагу, % жиру та об\'єми — тут з\'явиться історія і прогрес.',
+m_neck:'Шия',m_chest:'Груди',m_waist:'Талія',m_belly:'Живіт',m_hips:'Сідниці (обхват)',m_arm:'Біцепс',m_thigh:'Стегно',m_calf:'Гомілка',cm:'см',measNote:'Об\'єми в сантиметрах. Міряйте вранці, в тих самих точках.',ownMark:'своя'});
+Object.assign(T.en,{ts_log:'Log',ts_cal:'Calendar',ts_lib:'Exercises',ts_meas:'Body',tonnage:'Volume',rest:'Rest',restDone:'Rest over — next set!',calWo:'Workouts this month',calMin:'Training time',
+tapMuscle:'Tap a muscle to find exercises for it',reset:'reset',own:'Custom',primary:'Primary muscles',secondary:'Secondary',technique:'Technique',history:'History',addToWo:'Add to workout',
+group:'Group',muscles:'Muscles worked',techPh:'Technique steps, one per line',newExT:'Custom exercise',changes:'Change since first measurement',noMeas:'No measurements yet. Log weight, body fat % and sizes to see your history and progress.',
+m_neck:'Neck',m_chest:'Chest',m_waist:'Waist',m_belly:'Belly',m_hips:'Hips',m_arm:'Biceps',m_thigh:'Thigh',m_calf:'Calf',cm:'cm',measNote:'Sizes in centimetres. Measure in the morning at the same spots.',ownMark:'custom'});
+const M3=a=>a[S.lang==='uk'?1:S.lang==='en'?2:0];
+S.meas=S.meas||{};S.myEx=S.myEx||[];
+/* ---------- карта мышц ---------- */
+const BACKM=['lats','midback','traps','lowerback','glutes','hamstrings','triceps'];
+const FRONT=[['delts','e',28,45,7,8],['delts','e',72,45,7,8],['chest','p','M36 40Q49 37 49 42L49 58Q42 62 34 56Q32 46 36 40Z'],['chest','p','M64 40Q51 37 51 42L51 58Q58 62 66 56Q68 46 64 40Z'],['biceps','e',25,64,4.5,10],['biceps','e',75,64,4.5,10],['forearms','e',20,90,4,12],['forearms','e',80,90,4,12],['abs','r',43,62,14,38],['obliques','p','M36 64L42 64L42 98L37 96Q34 80 36 64Z'],['obliques','p','M64 64L58 64L58 98L63 96Q66 80 64 64Z'],['quads','e',42,138,7.5,20],['quads','e',58,138,7.5,20],['calves','e',42,182,4.5,14],['calves','e',58,182,4.5,14]];
+const BACK=[['traps','p','M50 31L60 38L55 56L45 56L40 38Z'],['delts','e',28,45,7,8],['delts','e',72,45,7,8],['triceps','e',25,64,4.5,10],['triceps','e',75,64,4.5,10],['forearms','e',20,90,4,12],['forearms','e',80,90,4,12],['lats','p','M36 50L44 57L45 86Q39 82 34 70Z'],['lats','p','M64 50L56 57L55 86Q61 82 66 70Z'],['midback','p','M45 58L55 58L54 74L46 74Z'],['lowerback','r',45,76,10,22],['glutes','e',43,112,8,9],['glutes','e',57,112,8,9],['hamstrings','e',42,142,7,18],['hamstrings','e',58,142,7,18],['calves','e',42,180,5.5,13],['calves','e',58,180,5.5,13]];
+const SIL='<circle cx="50" cy="18" r="11"/><rect x="45" y="27" width="10" height="9"/><path d="M30 38Q50 32 70 38L72 70Q70 100 64 106L36 106Q30 100 28 70Z"/><ellipse cx="25" cy="60" rx="6.5" ry="17"/><ellipse cx="75" cy="60" rx="6.5" ry="17"/><ellipse cx="20" cy="91" rx="5" ry="15"/><ellipse cx="80" cy="91" rx="5" ry="15"/><circle cx="18" cy="110" r="4"/><circle cx="82" cy="110" r="4"/><path d="M35 102L65 102L67 122L33 122Z"/><ellipse cx="42" cy="140" rx="9" ry="26"/><ellipse cx="58" cy="140" rx="9" ry="26"/><ellipse cx="42" cy="184" rx="6" ry="20"/><ellipse cx="58" cy="184" rx="6" ry="20"/><ellipse cx="42" cy="206" rx="6" ry="3.5"/><ellipse cx="58" cy="206" rx="6" ry="3.5"/>';
+function fig(list,p,s,click,sel){return `<g fill="#2b2b30">${SIL}</g>`+list.map(([m,k,...a])=>{
+ const f=p.includes(m)?'#e1251b':s.includes(m)?'rgba(225,37,27,.42)':'#4a4a52';
+ const at=`fill="${f}"${sel===m?' stroke="#fff" stroke-width="1.5"':''}${click?` data-a="mus" data-m="${m}" class="mh"`:''}`;
+ return k==='e'?`<ellipse cx="${a[0]}" cy="${a[1]}" rx="${a[2]}" ry="${a[3]}" ${at}/>`:k==='r'?`<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" rx="4" ${at}/>`:`<path d="${a[0]}" ${at}/>`}).join('')}
+const bodySvg=(p,s,click,sel)=>`<svg viewBox="0 0 210 214" class="body" role="img" aria-label="muscles">${fig(FRONT,p,s,click,sel)}<g transform="translate(110 0)">${fig(BACK,p,s,click,sel)}</g></svg>`;
+const miniSvg=(p,s)=>{const back=p[0]&&BACKM.includes(p[0]);return `<svg viewBox="12 4 76 208" class="mini-body" aria-hidden="true">${fig(back?BACK:FRONT,p,s)}</svg>`};
+/* ---------- упражнения ---------- */
+const allEx=()=>[...EXL,...S.myEx];
+const nm=x=>typeof x.n==='string'?x.n:(x.n.length>2?M3(x.n):L(x.n));
+const exKey=n=>Array.isArray(n)?n[0]:n;
+const exOf=e=>allEx().find(x=>(e.id&&x.id===e.id)||exKey(x.n)===exKey(e.n));
+const exById=id=>allEx().find(x=>x.id===id);
+const setT=s=>(+s.w||0)*(+s.r||0);
+const exTon=e=>e.s.reduce((a,s)=>a+setT(s),0);
+const woTon=x=>(x.ex||[]).reduce((a,e)=>a+exTon(e),0);
+function prevSets(n){const key=exKey(n);const ds=Object.keys(S.days).filter(k=>k<cur).sort().reverse();
+ for(const k of ds){for(const w of S.days[k].wo||[])for(const e of w.ex||[])if(exKey(e.n)===key&&e.s.some(s=>s.w||s.r))return e.s.filter(s=>s.w||s.r)}return null}
+function exHist(x){const key=exKey(x.n),out=[];
+ for(const k of Object.keys(S.days).sort().reverse()){let ton=0,best=null;
+  for(const w of S.days[k].wo||[])for(const e of w.ex||[])if(exKey(e.n)===key){ton+=exTon(e);e.s.forEach(s=>{if((+s.w||0)>(best?+best.w:-1)&&(s.w||s.r))best=s})}
+  if(best){out.push({d:k,ton,best:`${best.w||0}×${best.r||0}`});if(out.length>=8)break}}return out}
+const fDateS=s=>new Date(s+'T12:00').toLocaleDateString(loc(),{day:'numeric',month:'short'});
+const musTxt=x=>[...x.p,...x.s].map(m=>M3(MUS[m])).join(', ');
+const exRow=(x,act)=>`<button class="exr" data-a="${act}" data-id="${esc(x.id)}">${miniSvg(x.p,x.s)}<div><b>${esc(nm(x))}</b><small class="mute">${musTxt(x)||'&nbsp;'}</small><span class="gchip">${M3(GR[x.g]||GR[0])}${x.custom?' · '+t('ownMark'):''}</span></div></button>`;
+let libQ='',libG=-1,libM='',newMus=[];
+const filtEx=(q,g,m)=>{q=(q||'').trim().toLowerCase();return allEx().filter(x=>(g<0||x.g===g)&&(!m||x.p.includes(m)||x.s.includes(m))&&(!q||(Array.isArray(x.n)?x.n.join(' '):x.n).toLowerCase().includes(q)))};
+/* ---------- вкладка тренировок ---------- */
+const TV={};
+V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4">${['log','cal','lib','meas'].map(k=>`<button data-a="tsub" data-s="${k}" class="${sub===k?'on':''}">${t('ts_'+k)}</button>`).join('')}</div>`+TV[sub]()};
+TV.log=()=>{
+ const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
+ return `<section class="card"><div class="two"><div><small class="mute">${t('burned')}</small><div class="big">${fmt(wk+sk)} <small class="mute">${t('kcal')}</small></div></div>
+ <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
+ <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: ${fmt(sk)}</small>
+ <label class="fl" style="margin-top:12px">${t('steps')}<input type="number" inputmode="numeric" data-c="steps" value="${d.steps||''}" placeholder="0"></label>
  <p class="mute" style="font-size:13px;margin:10px 0 0">${t('stepsNote')}</p></section>
  ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
  <button class="btn red wide" data-a="addWo">${t('startWo')}</button>`};
 function woCard(x,i,w){
  const str=x.t.startsWith('str');
  return `<section class="card wo"><div class="woh"><select data-c="woT" data-i="${i}" aria-label="type">${MET.map(m=>`<option value="${m[0]}"${m[0]===x.t?' selected':''}>${L([m[1],m[2]])}</option>`).join('')}</select>
- <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${x.min}" aria-label="${t('minutes')}">${t('minutes')}</label><b class="red">${fmt(woK(x,w))}</b></div>
- ${str?x.ex.map((e,j)=>exBlock(e,i,j)).join('')+`<button class="btn ghost wide" style="margin-top:12px" data-a="addEx" data-i="${i}">${t('addEx')}</button>`:''}
+ <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${x.min}" aria-label="${t('minutes')}">${t('minutes')}</label><b class="red">${fmt(woK(x,w))} ${t('kcal')}</b></div>
+ ${str?`<small class="mute">${t('tonnage')}: <span id="wton-${i}">${fmt(woTon(x))}</span> ${t('kg')}</small>`+x.ex.map((e,j)=>exBlock(e,i,j)).join('')+`<button class="btn ghost wide" style="margin-top:12px" data-a="addEx" data-i="${i}">${t('addEx')}</button>`:''}
  <button class="link" data-a="delWo" data-i="${i}">${t('delWo')}</button></section>`}
-const exKey=n=>Array.isArray(n)?n[0]:n;
-function prevSets(n){const key=exKey(n);const ds=Object.keys(S.days).filter(k=>k<cur).sort().reverse();
- for(const k of ds){for(const w of S.days[k].wo||[])for(const e of w.ex||[])if(exKey(e.n)===key&&e.s.some(s=>s.w||s.r))return e.s.filter(s=>s.w||s.r)}return null}
-function exBlock(e,i,j){const pv=prevSets(e.n);
- return `<div class="ex"><div class="exh"><b>${esc(L(e.n))}</b><button class="icon sm" data-a="delEx" data-i="${i}" data-j="${j}" aria-label="${t('del')}">×</button></div>
+function exBlock(e,i,j){const pv=prevSets(e.n),x=exOf(e);
+ return `<div class="ex"><div class="exh">${x?`<button class="exn" data-a="exInfo" data-id="${esc(x.id)}">${miniSvg(x.p,x.s)}<b>${esc(L(e.n))}</b></button>`:`<b>${esc(L(e.n))}</b>`}<button class="icon sm" data-a="delEx" data-i="${i}" data-j="${j}" aria-label="${t('del')}">×</button></div>
  ${pv?`<small class="mute">${t('last')}: ${esc(pv.map(s=>`${s.w||0}×${s.r||0}`).join(', '))}</small>`:''}
  <div class="sets">${e.s.map((s,k)=>`<div class="set"><span class="mute">${k+1}</span><input type="number" inputmode="decimal" data-c="setW" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.w)}" placeholder="${t('kg')}"><span class="mute">×</span><input type="number" inputmode="numeric" data-c="setR" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.r)}" placeholder="${t('reps')}"></div>`).join('')}</div>
- <button class="link" data-a="addSet" data-i="${i}" data-j="${j}">${t('addSet')}</button></div>`}
+ <div class="exf"><button class="link" data-a="addSet" data-i="${i}" data-j="${j}">${t('addSet')}</button><span class="mute">${t('tonnage')}: <b id="ton-${i}-${j}">${fmt(exTon(e))}</b> ${t('kg')}</span><button class="restb" data-a="rest">⏱ ${S.rest||90}</button></div></div>`}
+TV.cal=()=>{
+ const base=new Date(cur+'T12:00'),y=base.getFullYear(),m=base.getMonth(),dim=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;
+ const wd=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(loc(),{weekday:'short'}));
+ let cells='<span></span>'.repeat(off),nW=0,ton=0,mins=0;
+ for(let d=1;d<=dim;d++){const s=ymd(new Date(y,m,d)),D=peek(s),hw=!!(D&&D.wo.length),hf=!!(D&&D.food.length);
+  if(hw){nW+=D.wo.length;D.wo.forEach(x=>{ton+=woTon(x);mins+=+x.min||0})}
+  cells+=`<button class="cd${s===today()?' td':''}${s===cur?' sel':''}${hw?' hw':''}" data-a="calDay" data-d="${s}"><b>${d}</b><i>${hw?'<em class="dw"></em>':''}${hf?'<em class="df"></em>':''}</i></button>`}
+ return `<section class="card"><div class="pnav"><button class="arrow" data-a="calM" data-d="-1" aria-label="prev">‹</button><b>${base.toLocaleDateString(loc(),{month:'long',year:'numeric'})}</b><button class="arrow" data-a="calM" data-d="1" aria-label="next">›</button></div>
+ <div class="cal">${wd.map(x=>`<small>${x}</small>`).join('')}${cells}</div>
+ <div class="leg"><span><i style="background:var(--red);border-radius:50%"></i>${t('train')}</span><span><i style="background:#8a8a93;border-radius:50%"></i>${t('food')}</span></div></section>
+ <section class="card"><table class="tbl"><tr><td>${t('calWo')}</td><td>${nW}</td></tr><tr><td>${t('tonnage')}</td><td>${fmt(ton)} ${t('kg')}</td></tr><tr><td>${t('calMin')}</td><td>${fmt(mins)} ${t('minutes')}</td></tr></table></section>`};
+const libList=()=>{const l=filtEx(libQ,libG,libM);return l.length?l.map(x=>exRow(x,'exInfo')).join(''):`<p class="empty">${t('nothing')}</p>`};
+TV.lib=()=>`<section class="card bodyc">${bodySvg(libM?[libM]:[],[],true,libM)}<p class="mute" style="text-align:center;font-size:13px;margin:6px 0 0">${libM?`<b style="color:var(--ink)">${esc(M3(MUS[libM]))}</b> · <button class="link" style="min-height:0;padding:0" data-a="mus" data-m="">${t('reset')}</button>`:t('tapMuscle')}</p></section>
+ <div class="row" style="margin-bottom:8px"><input id="libQ" type="search" placeholder="${t('exSearch')}" value="${esc(libQ)}" autocomplete="off"><button class="btn red" data-a="newEx">+ ${t('own')}</button></div>
+ <div class="chips hs"><button class="chip ${libG<0?'on':''}" data-a="libG" data-g="-1">${t('all')}</button>${GR.map((g,i)=>`<button class="chip ${libG===i?'on':''}" data-a="libG" data-g="${i}">${M3(g)}</button>`).join('')}</div>
+ <div id="libList">${libList()}</div>`;
+const MF=['w','bf','neck','chest','waist','belly','hips','arm','thigh','calf'];
+const mLbl=k=>k==='w'?t('weight'):k==='bf'?t('bf'):t('m_'+k)+', '+t('cm');
+const mv=(d,k)=>k==='w'?S.weights[d]:k==='bf'?S.bf[d]:S.meas[d]?.[k];
+const mDates=()=>[...new Set([...Object.keys(S.weights),...Object.keys(S.bf),...Object.keys(S.meas)])].filter(d=>MF.some(k=>mv(d,k)!=null)).sort();
+TV.meas=()=>{
+ const ds=mDates(),w=wOn(cur);
+ const form=`<section class="card"><h3 style="margin-bottom:10px">${t('body')} · ${fmtDate(cur)}</h3><div class="two">${MF.map(k=>`<label class="fl">${mLbl(k)}<input type="number" inputmode="decimal" step="0.1" data-c="meas" data-k="${k}" value="${mv(cur,k)??''}" placeholder="${k==='w'?r1(w):'—'}"></label>`).join('')}</div>
+ ${S.bf[cur]?`<p style="margin:12px 0 0">${t('fatMass')}: <b>${r1(w*S.bf[cur]/100)} ${t('kg')}</b> · ${t('leanMass')}: <b>${r1(w-w*S.bf[cur]/100)} ${t('kg')}</b></p>`:''}
+ <p class="mute" style="font-size:13px;margin:10px 0 0">${t('measNote')}</p></section>`;
+ if(!ds.length)return form+`<p class="empty">${t('noMeas')}</p>`;
+ const ch=MF.map(k=>{const v=ds.filter(d=>mv(d,k)!=null);if(v.length<2)return'';const a=mv(v[0],k),b=mv(v[v.length-1],k),dd=b-a;
+  return `<tr><td>${mLbl(k).split(',')[0]}</td><td>${r1(a)} → ${r1(b)} <span class="${dd<0?'good':dd>0?'bad':''}">(${dd>0?'+':dd<0?'−':''}${r1(Math.abs(Math.round(dd*10)/10))})</span></td></tr>`}).join('');
+ const hist=[...ds].reverse().map(d=>`<button class="hrow" data-a="calDay" data-d="${d}" data-s="meas"><b>${fDateS(d)}</b><span class="mute">${MF.filter(k=>mv(d,k)!=null).map(k=>`${mLbl(k).split(',')[0]} ${r1(mv(d,k))}`).join(' · ')}</span></button>`).join('');
+ return form+(ch?`<section class="card"><h3>${t('changes')}</h3><table class="tbl" style="margin-top:8px">${ch}</table></section>`:'')+`<section class="card"><h3>${t('history')}</h3>${hist}</section>`};
+function exInfo(id,canAdd){const x=exById(id);if(!x)return;const tech=typeof x.t==='string'?x.t:M3(x.t),hist=exHist(x);
+ modal(`<h3>${esc(nm(x))}</h3><div class="bodyc">${bodySvg(x.p,x.s)}</div>
+ <p class="cat">${t('primary')}</p><p style="margin:2px 0">${x.p.map(m=>M3(MUS[m])).join(', ')||'—'}</p>
+ ${x.s.length?`<p class="cat">${t('secondary')}</p><p style="margin:2px 0">${x.s.map(m=>M3(MUS[m])).join(', ')}</p>`:''}
+ ${tech?`<p class="cat">${t('technique')}</p><ol class="steps">${tech.split('|').filter(z=>z.trim()).map(z=>`<li>${esc(z.trim())}</li>`).join('')}</ol>`:''}
+ ${hist.length?`<p class="cat">${t('history')}</p>${hist.map(h=>`<div class="ing"><span>${fDateS(h.d)}</span><span class="mute">${esc(h.best)} · ${fmt(h.ton)} ${t('kg')}</span></div>`).join('')}`:''}
+ <div class="row2">${canAdd?`<button class="btn red" data-a="exAdd" data-id="${esc(x.id)}">${t('addToWo')}</button>`:''}${x.custom?`<button class="btn ghost" data-a="delMyEx" data-id="${esc(x.id)}">${t('del')}</button>`:''}</div>`)}
+/* ---------- таймер отдыха + звук пружинки ---------- */
+let AC=null;const TM={end:0,dur:0,iv:null};
+function audioUnlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+function boing(at){try{audioUnlock();const c=AC,t0=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();
+ o.type='triangle';o.frequency.setValueAtTime(150,t0);o.frequency.exponentialRampToValueAtTime(360,t0+.55);
+ l.type='sine';l.frequency.setValueAtTime(22,t0);l.frequency.linearRampToValueAtTime(9,t0+.8);
+ lg.gain.setValueAtTime(120,t0);lg.gain.exponentialRampToValueAtTime(3,t0+.8);l.connect(lg);lg.connect(o.frequency);
+ g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.55,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+.85);
+ o.connect(g);g.connect(c.destination);o.start(t0);l.start(t0);o.stop(t0+.9);l.stop(t0+.9)}catch(e){}}
+function startRest(sec){audioUnlock();S.rest=sec;save();TM.dur=sec;TM.end=Date.now()+sec*1000;
+ const el=$('#timer');el.innerHTML=`<i id="tmBar"></i><span>${t('rest')} <b id="tmT"></b></span>${[60,90,120,180].map(v=>`<button data-a="restSet" data-v="${v}" class="${v===sec?'on':''}">${v}</button>`).join('')}<button data-a="restStop" aria-label="stop">×</button>`;
+ el.hidden=false;clearInterval(TM.iv);TM.iv=setInterval(tick,250);tick();document.querySelectorAll('.restb').forEach(b=>b.textContent='⏱ '+sec)}
+function stopRest(){clearInterval(TM.iv);TM.iv=null;$('#timer').hidden=true}
+function tick(){const left=Math.ceil((TM.end-Date.now())/1000);
+ if(left<=0){stopRest();boing(0);boing(.5);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}toast(t('restDone'));return}
+ $('#tmT').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;$('#tmBar').style.width=`${(1-left/TM.dur)*100}%`}
 
 function rc(r){let g=0,k=0,p=0,f=0,c=0;r.ing.forEach(([id,gr])=>{const b=FB[id];g+=gr;k+=b.k*gr/100;p+=b.p*gr/100;f+=b.f*gr/100;c+=b.c*gr/100});
  return {k:k/r.por,p:p/r.por,f:f/r.por,c:c/r.por}}
@@ -558,9 +717,10 @@ function render(){
  document.documentElement.lang=S.lang;
  $('#langBtn').textContent=({ru:'RU',uk:'UA',en:'EN'})[S.lang];
  document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t===S.tab);b.querySelector('span').textContent=t(b.dataset.t)});
- $('#datebar').style.display=['food','train'].includes(S.tab)?'':'none';
+ $('#datebar').style.display=(S.tab==='food'||(S.tab==='train'&&['log','meas'].includes(S.tsub||'log')))?'':'none';
  $('#dateLbl').textContent=fmtDate(cur);
  $('#main').innerHTML=V[S.tab]();
+ const lq=$('#libQ');if(lq)lq.oninput=()=>{libQ=lq.value;$('#libList').innerHTML=libList()};
 }
 
 /* ---------- поиск и добавление еды ---------- */
@@ -668,16 +828,35 @@ A.spCat=ds=>{spCat=+ds.c;render()};
 A.spAdd=ds=>{selMeal=defMeal();gramsModal(FB[SP[+ds.i].f])};
 A.addWo=()=>{day().wo.push({t:'str_mid',min:60,ex:[]});save();render()};
 A.delWo=ds=>{day().wo.splice(+ds.i,1);save();render()};
+A.tsub=ds=>{S.tsub=ds.s;save();render();scrollTo(0,0)};
 A.addEx=ds=>{curWo=+ds.i;
- modal(`<h3>${t('addEx')}</h3><input id="exQ" type="search" placeholder="${t('exSearch')}" autocomplete="off"><div id="exL"></div>
- <p class="cat">${t('customEx')}</p><div class="row"><input id="exC" placeholder="${t('name')}"><button class="btn red" data-a="exCustom">${t('add')}</button></div>`);
- const q=$('#exQ'),draw=()=>{const s=q.value.trim().toLowerCase();
-  $('#exL').innerHTML=EX.map((g,gi)=>{const it=g[1].map((e,ei)=>[e,ei]).filter(([e])=>!s||e.join(' ').toLowerCase().includes(s));
-   return it.length?`<p class="cat">${L(g[0])}</p>`+it.map(([e,ei])=>`<button class="ri" data-a="exPick" data-g="${gi}" data-e="${ei}"><span>${L(e)}</span></button>`).join(''):''}).join('')};
- q.oninput=draw;draw()};
-function pushEx(n){const pv=prevSets(n);day().wo[curWo].ex.push({n,s:pv?pv.map(s=>({w:s.w,r:''})):[{w:'',r:''}]});save();close();render()}
-A.exPick=ds=>pushEx(EX[+ds.g][1][+ds.e]);
-A.exCustom=()=>{const v=$('#exC').value.trim();if(v)pushEx(v)};
+ modal(`<h3>${t('addEx')}</h3><input id="exQ" type="search" placeholder="${t('exSearch')}" autocomplete="off"><div id="exL" class="res"></div>
+ <div class="row2"><button class="btn" data-a="newEx" data-add="1">+ ${t('newExT')}</button></div>`);
+ const q=$('#exQ'),draw=()=>{const l=filtEx(q.value,-1,'');$('#exL').innerHTML=l.length?l.map(x=>exRow(x,'exPick')).join(''):`<p class="empty">${t('nothing')}</p>`};q.oninput=draw;draw()};
+function pushEx(x){const pv=prevSets(x.n),d=day();let w=d.wo[curWo];
+ if(!w||!w.t.startsWith('str')){w=d.wo.slice().reverse().find(z=>z.t.startsWith('str'));if(!w){w={t:'str_mid',min:60,ex:[]};d.wo.push(w)}}
+ w.ex.push({id:x.id,n:x.n,s:pv?pv.map(s=>({w:s.w,r:''})):[{w:'',r:''}]});save()}
+A.exPick=ds=>{const x=exById(ds.id);if(!x)return;pushEx(x);close();render()};
+A.exInfo=ds=>exInfo(ds.id,S.tsub==='lib');
+A.exAdd=ds=>{const x=exById(ds.id);if(!x)return;curWo=-1;pushEx(x);close();S.tsub='log';render();toast(t('added'))};
+A.delMyEx=ds=>{S.myEx=S.myEx.filter(x=>x.id!==ds.id);save();close();render()};
+A.newEx=ds=>{newMus=[];const add=ds.add?'1':'';
+ modal(`<h3>${t('newExT')}</h3><div style="display:grid;gap:10px"><label class="fl">${t('name')}<input id="neN"></label>
+ <label class="fl">${t('group')}<select id="neG">${GR.map((g,i)=>`<option value="${i}">${M3(g)}</option>`).join('')}</select></label></div>
+ <p class="cat">${t('muscles')}</p><div class="chips">${Object.keys(MUS).map(m=>`<button class="chip" data-a="togM" data-m="${m}">${M3(MUS[m])}</button>`).join('')}</div>
+ <label class="fl">${t('technique')}<textarea id="neT" rows="4" placeholder="${t('techPh')}"></textarea></label>
+ <div class="row2"><button class="btn red" data-a="saveEx" data-add="${add}">${t('save')}</button></div>`)};
+A.togM=(ds,el)=>{const i=newMus.indexOf(ds.m);if(i<0)newMus.push(ds.m);else newMus.splice(i,1);el.classList.toggle('on',i<0)};
+A.saveEx=ds=>{const n=$('#neN').value.trim();if(!n){$('#neN').focus();return}
+ const x={id:'c'+Date.now(),g:+$('#neG').value,n,p:newMus.slice(0,2),s:newMus.slice(2),t:$('#neT').value.split('\n').map(z=>z.trim()).filter(Boolean).join(' | '),custom:true};
+ S.myEx.push(x);save();if(ds.add){pushEx(x);close();render()}else{close();render();exInfo(x.id,true)}};
+A.mus=ds=>{libM=ds.m===libM?'':ds.m;render()};
+A.libG=ds=>{libG=+ds.g;render()};
+A.calM=ds=>{const x=new Date(cur+'T12:00');cur=ymd(new Date(x.getFullYear(),x.getMonth()+(+ds.d),1));render()};
+A.calDay=ds=>{cur=ds.d;S.tsub=ds.s||'log';save();render();scrollTo(0,0)};
+A.rest=()=>startRest(S.rest||90);
+A.restSet=ds=>startRest(+ds.v);
+A.restStop=()=>stopRest();
 A.delEx=ds=>{day().wo[+ds.i].ex.splice(+ds.j,1);save();render()};
 A.addSet=ds=>{const s=day().wo[+ds.i].ex[+ds.j].s,l=s[s.length-1];s.push({w:l?l.w:'',r:''});save();render()};
 A.per=ds=>{S.per=ds.p;save();render()};
@@ -708,8 +887,10 @@ C.bf=(ds,el)=>{const v=+el.value;if(v>2&&v<70)S.bf[cur]=v;else delete S.bf[cur];
 C.weight=(ds,el)=>{const v=+el.value;if(v>0)S.weights[cur]=v;else delete S.weights[cur];save();render()};
 C.woT=(ds,el)=>{day().wo[+ds.i].t=el.value;save();render()};
 C.woMin=(ds,el)=>{day().wo[+ds.i].min=Math.max(0,+el.value||0);save();render()};
-C.setW=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].w=el.value;save()};
-C.setR=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].r=el.value;save()};
+const upTon=ds=>{const d=day(),w=d.wo[+ds.i],e=w.ex[+ds.j],set=(id,v)=>{const b=document.getElementById(id);if(b)b.textContent=fmt(v)};set('ton-'+ds.i+'-'+ds.j,exTon(e));set('wton-'+ds.i,woTon(w));set('dton',d.wo.reduce((a,x)=>a+woTon(x),0))};
+C.setW=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].w=el.value;save();upTon(ds)};
+C.setR=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].r=el.value;save();upTon(ds)};
+C.meas=(ds,el)=>{const k=ds.k,v=+el.value;if(k==='w'){if(v>0)S.weights[cur]=v;else delete S.weights[cur]}else if(k==='bf'){if(v>2&&v<70)S.bf[cur]=v;else delete S.bf[cur]}else{const m=S.meas[cur]||(S.meas[cur]={});if(v>0)m[k]=v;else delete m[k];if(!Object.keys(m).length)delete S.meas[cur]}save();render()};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.preventDefault();f(el.dataset,el)}});
 document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(!el||el.tagName==='BUTTON')return;const f=C[el.dataset.c];if(f)f(el.dataset,el)});
 render();
