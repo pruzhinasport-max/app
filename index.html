@@ -523,7 +523,7 @@ const woK=(x,w)=>{const m=MET.find(a=>a[0]===x.t)||MET[0];return Math.max(0,m[3]
 const woKcal=(d,w)=>(d?.wo||[]).reduce((s,x)=>s+woK(x,w),0);
 function calc(s){const d=peek(s),w=wOn(s),f=sumFood(d),bmr=BMR(w),tef=f.k*.1,st=stepsK(d?.steps,w),wo=woKcal(d,w);
  return {date:s,has:!!(d&&d.food.length),in:f.k,p:f.p,bmr,tef,st,wo,out:bmr+tef+st+wo}}
-function target(){const w=wOn(cur);return Math.round(BMR(w)*1.4*[0.85,1,1.1][P().goal??1]/10)*10}
+function target(){const w=wOn(cur),p=P(),g=p.goal??1;return Math.round((g===0?24*(+p.tw||w):g===2?35*w:30*w)/10)*10}
 function fmtDate(s){if(s===today())return t('today');if(s===addDays(today(),-1))return t('yesterday');if(s===addDays(today(),1))return t('tomorrow');
  return new Date(s+'T12:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'long'})}
 const defMeal=()=>{const h=new Date().getHours();return h<11?0:h<16?1:h<21?2:3};
@@ -888,6 +888,9 @@ A.libG=ds=>{libG=+ds.g;render()};
 A.calM=ds=>{const x=new Date(cur+'T12:00');cur=ymd(new Date(x.getFullYear(),x.getMonth()+(+ds.d),1));render()};
 A.calDay=ds=>{cur=ds.d;S.tsub=ds.s||'log';save();render();scrollTo(0,0)};
 /* ---------- табата-таймер ---------- */
+Object.assign(T.ru,{tWeight:'Желаемый вес, кг',normNote:'Норма калорий: похудеть — 24 ккал на 1 кг желаемого веса; держать вес — 30 ккал на 1 кг текущего; набрать массу — 35 ккал на 1 кг текущего.'});
+Object.assign(T.uk,{tWeight:'Бажана вага, кг',normNote:'Норма калорій: схуднути — 24 ккал на 1 кг бажаної ваги; тримати вагу — 30 ккал на 1 кг поточної; набрати масу — 35 ккал на 1 кг поточної.'});
+Object.assign(T.en,{tWeight:'Target weight, kg',normNote:'Calorie target: lose weight — 24 kcal per kg of target weight; maintain — 30 kcal per kg of current weight; build muscle — 35 kcal per kg of current weight.'});
 Object.assign(T.ru,{workT:'Работа',restT:'Отдых',finish:'Завершить',woGo:'Начать тренировку',woGoNote:'Время пойдёт само, как только вы запишете первый подход или включите таймер отдыха.',woDone:'Тренировка завершена',totalT:'Общее время',setsN:'Подходов',kcalW:'Калорий потрачено',strL:'Силовые',cardioL:'Кардио'});
 Object.assign(T.uk,{workT:'Робота',restT:'Відпочинок',finish:'Завершити',woGo:'Почати тренування',woGoNote:'Час піде сам, щойно ви запишете перший підхід або ввімкнете таймер відпочинку.',woDone:'Тренування завершено',totalT:'Загальний час',setsN:'Підходів',kcalW:'Калорій витрачено',strL:'Силові',cardioL:'Кардіо'});
 Object.assign(T.en,{workT:'Work',restT:'Rest',finish:'Finish',woGo:'Start workout',woGoNote:'The clock starts by itself as soon as you log your first set or start the rest timer.',woDone:'Workout complete',totalT:'Total time',setsN:'Sets',kcalW:'Calories burned',strL:'Strength',cardioL:'Cardio'});
@@ -938,7 +941,7 @@ A.pshift=ds=>{const d=+ds.d;if(S.per==='day')cur=addDays(cur,d);else if(S.per===
 A.openDay=ds=>{cur=ds.d;S.per='day';save();render();scrollTo(0,0)};
 A.how=()=>modal(`<h3>${t('howCalc')}</h3>${t('howText')}`);
 A.settings=()=>settings();
-A.saveProfile=()=>{const v=id=>$(id).value;const p={sex:v('#pSex'),age:+v('#pAge')||30,height:+v('#pH')||175,weight:+v('#pW')||75,goal:+v('#pG')};
+A.saveProfile=()=>{const v=id=>$(id).value;const p={sex:v('#pSex'),age:+v('#pAge')||30,height:+v('#pH')||175,weight:+v('#pW')||75,goal:+v('#pG'),tw:+v('#pTW')||0};
  S.profile=p;if(!S.weights[today()])S.weights[today()]=p.weight;save();close();render()};
 A.export=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`pruzhina-sport-${today()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 A.import=()=>$('#fileIn').click();
@@ -951,6 +954,8 @@ function settings(first){const p=P();
  <label class="fl">${t('height')}<input id="pH" type="number" inputmode="numeric" value="${p.height}"></label>
  <label class="fl">${t('weight')}<input id="pW" type="number" inputmode="decimal" step="0.1" value="${wOn(today())}"></label></div>
  <label class="fl">${t('goalL')}<select id="pG">${t('goals').map((g,i)=>`<option value="${i}"${(p.goal??1)===i?' selected':''}>${g}</option>`).join('')}</select></label>
+ <label class="fl">${t('tWeight')}<input id="pTW" type="number" inputmode="decimal" step="0.1" value="${p.tw||''}" placeholder="${r1(wOn(today()))}"></label>
+ <p class="mute" style="font-size:13px;margin:0">${t('normNote')}</p>
  <button class="btn red wide" data-a="saveProfile">${t('save')}</button></div>
  ${first?'':`<p class="cat">${t('backup')}</p><div class="row2" style="margin-top:6px"><button class="btn" data-a="export">${t('export')}</button><button class="btn" data-a="import">${t('import')}</button></div>
  <p class="cat">${t('howCalc')}</p><div class="mute">${t('howText')}</div>`}`)}
