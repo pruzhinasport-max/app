@@ -19,6 +19,19 @@
 :root{--bg:#0e0e0f;--card:#18181b;--card2:#202024;--line:#2c2c31;--ink:#f5f5f6;--mute:#9b9ba4;--red:#e1251b;--red2:#ff5144;--good:#34c66a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
+.rc2{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}
+.rc2 img{width:96px;height:72px;object-fit:cover;border-radius:12px;flex:none}.rc2 h3{font-size:17px;margin-bottom:4px}
+.rhero{width:calc(100% + 32px);margin:-6px -16px 12px;aspect-ratio:16/10;object-fit:cover;display:block}
+.tipb{background:var(--card2);border-left:3px solid var(--red);border-radius:10px;padding:10px 12px;margin-top:12px}.tipb p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.spc{display:grid;gap:4px;text-align:left;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px 12px}
+.spc b{font-size:16px;line-height:1.2}.spc small{font-size:12px;line-height:1.35}
+.jar{background:#f1f0ec;border-radius:12px;display:grid;place-items:center;height:110px;overflow:hidden}.jar svg{height:92px;width:auto}
+.jar.big{width:110px;flex:none}.sptop{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.sptag{font-size:12px;font-weight:800}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.evd{display:inline-block;width:16px;height:5px;border-radius:3px;background:#3a3a40;margin-right:3px}.evd.on{background:var(--good)}
+.sps{border-top:1px solid var(--line);padding:10px 0}.sps p{margin:4px 0 0}.sps.dose{background:rgba(225,37,27,.1);border:1px solid rgba(225,37,27,.4);border-radius:12px;padding:10px 12px}
+.sps.warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.4);border-radius:12px;padding:10px 12px;margin-top:8px}
 .rpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.rpick .btn{min-height:64px;font:700 24px Oswald,sans-serif}
 .wsum{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:4px}.wsum .wr{margin-top:4px}
 .wr{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.woel{font:700 22px Oswald,sans-serif}
@@ -746,6 +759,7 @@ function render(){
  $('#dateLbl').textContent=fmtDate(cur);
  $('#main').innerHTML=V[S.tab]();
  const lq=$('#libQ');if(lq)lq.oninput=()=>{libQ=lq.value;$('#libList').innerHTML=libList()};
+ const sq=$('#spQ');if(sq)sq.oninput=()=>{spQ=sq.value;const q=spQ.trim().toLowerCase(),cats=[...new Set(DATA.sp.map(r=>LD(r).tag))];$('#spList').innerHTML=spCards(DATA.sp.map((r,i)=>[r,i]).filter(([r])=>{const x=LD(r);return (!spCatN||x.tag===spCatN)&&(!q||(x.n+' '+x.sub+' '+r.ru.n+' '+r.uk.n).toLowerCase().includes(q))}),cats)};
 }
 
 /* ---------- поиск и добавление еды ---------- */
@@ -814,7 +828,7 @@ async function gotCode(code){
 function offItem(p,code){if(!p||!p.nutriments)return null;const n=p.nutriments;
  let k=n['energy-kcal_100g'];if(k==null&&n['energy_100g']!=null)k=n['energy_100g']/4.184;if(k==null)return null;
  const nm=(p['product_name_'+S.lang]||p.product_name_ru||p.product_name_uk||p.product_name||'').trim();if(!nm)return null;
- const br=(p.brands||'').split(',')[0].trim();
+ const br=(Array.isArray(p.brands)?p.brands.join(','):String(p.brands||'')).split(',')[0].trim();
  return {n:nm+(br&&!nm.includes(br)?' · '+br:''),k:+k||0,p:+n.proteins_100g||0,f:+n.fat_100g||0,c:+n.carbohydrates_100g||0,bc:code||p.code||''}}
 /* ---------- действия ---------- */
 const A={};
@@ -835,8 +849,8 @@ A.editFood=ds=>{const x=day().food[+ds.i];selMeal=x.m;gramsModal(x,{g:x.g,edit:+
 A.delFood=ds=>{day().food.splice(+ds.i,1);save();close();render()};
 A.online=async()=>{const q=($('#q')?.value||'').trim();if(q.length<2){$('#q').focus();return}
  $('#res').innerHTML=`<p class="empty">${t('loading')}</p>`;
- try{const r=await fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=24&fields=code,product_name,product_name_ru,product_name_uk,brands,nutriments`);
-  const j=await r.json();onlineList=(j.products||[]).map(p=>offItem(p,p.code)).filter(Boolean);
+ try{const r=await fetch(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=30&langs=${S.lang==='uk'?'uk,ru':'ru,uk'},en&fields=code,product_name,product_name_ru,product_name_uk,brands,nutriments`);
+  const j=await r.json();onlineList=(j.hits||j.products||[]).map(p=>offItem(p,p.code)).filter(Boolean);
   $('#res').innerHTML=onlineList.length?onlineList.map((x,i)=>itemBtn(x,i,'o')).join(''):`<p class="empty">${t('nothing')}</p>`}
  catch(e){$('#res').innerHTML=`<p class="empty">${t('netErr')}</p>`}};
 A.newProd=()=>newProd('');
@@ -931,6 +945,55 @@ A.tbGo=()=>{audioUnlock();
  TB.iv=setInterval(tbTick,200);try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{TB.wl=l}).catch(()=>{})}catch(e){}tbDraw()};
 A.tbReset=()=>{tbStop();TB.phase='idle';TB.round=0;tbDraw()};
 A.tbAdd=()=>{day().wo.push({t:'hiit',min:Math.max(1,Math.round(tbTotal()/60)),ex:[],rs:(TB.n-1)*TB.r});save();close();S.tab='train';S.tsub='log';render();toast(t('added'))};
+/* ---------- рецепты и спортпит из файлов Pruzhina (recipes.json, sportpit.json) ---------- */
+const DATA={rec:null,sp:null};
+const num=s=>parseFloat(String(s||'').replace(',','.'))||0;
+const LD=o=>o?(S.lang==='uk'?o.uk:o.ru):null;
+const cleanSvg=s=>String(s||'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi,'').replace(/javascript:/gi,'');
+let recCat='',spQ='',spCatN='';
+fetch('./recipes.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){DATA.rec=j;if(S.tab==='recipes')render()}}).catch(()=>{});
+fetch('./sportpit.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){DATA.sp=j;if(S.tab==='sport')render()}}).catch(()=>{});
+const V_recipesOld=V.recipes,V_sportOld=V.sport;
+V.recipes=()=>{if(!DATA.rec)return V_recipesOld();
+ const cats=[...new Set(DATA.rec.map(r=>LD(r).cat))];
+ const list=DATA.rec.map((r,i)=>[r,i]).filter(([r])=>!recCat||LD(r).cat===recCat);
+ return `<div class="chips hs"><button class="chip ${!recCat?'on':''}" data-a="recCat" data-c="">${t('all')}</button>${cats.map(c=>`<button class="chip ${recCat===c?'on':''}" data-a="recCat" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+ <div class="grid">${list.map(([r,i])=>{const x=LD(r);return `<button class="rc2" data-a="recipe2" data-i="${i}"><img src="${esc(r.img)}" alt="" loading="lazy"><div><h3>${esc(x.n)}</h3><small class="mute">${esc(x.kcal)} ${t('kcal')} · ${t('pS')} ${Math.round(num(x.m[0]))} · ${t('fS')} ${Math.round(num(x.m[1]))} · ${t('cS')} ${Math.round(num(x.m[2]))}</small></div></button>`}).join('')}</div>`};
+let recPor=1;
+function recipe2(i){const r=DATA.rec[i],x=LD(r);
+ modal(`<img class="rhero" src="${esc(r.img)}" alt=""><span class="gchip">${esc(x.cat)}</span><h3 style="margin-top:8px">${esc(x.n)}</h3><p class="mute" style="margin:0 0 8px">${esc(x.d)}</p>
+ <div class="kb">${x.meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>
+ <div class="kb" style="margin:10px 0"><span><b>${esc(x.kcal)}</b> ${t('kcal')}</span><span>${t('pS')} <b>${esc(x.m[0])}</b></span><span>${t('fS')} <b>${esc(x.m[1])}</b></span><span>${t('cS')} <b>${esc(x.m[2])}</b></span><small class="mute">${t('perPortion')}</small></div>
+ ${mealSel()}<div class="seg" id="porSeg">${[0.5,1,1.5,2].map(v=>`<button data-a="recPor" data-v="${v}" class="${v===recPor?'on':''}">${v===0.5?'½':v===1.5?'1½':v} ${t('portionsN')}</button>`).join('')}</div>
+ <button class="btn red wide" data-a="addRecipe2" data-i="${i}">+ ${t('addPortion').replace(/1\s*/,'')}</button>
+ ${x.note.map(n=>`<p class="mute" style="font-size:14px">${esc(n)}</p>`).join('')}
+ <p class="cat">${esc(x.h3[0]||t('ingredients'))}</p>${x.ing.map(g=>`<div class="ing"><span>${esc(g[0])}<small class="mute"> · ${esc(g[1])}</small></span><span class="mute">${esc(g[2])} · ${esc(g[3])} ${t('kcal')}</span></div>`).join('')}
+ <p class="cat">${esc(x.h3[1]||t('cooking'))}</p><ol class="steps">${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ ${x.extra.map(e=>{const [h,...b]=String(e).split('\n');return `<div class="tipb"><b>${esc(h)}</b><p>${esc(b.join(' '))}</p></div>`}).join('')}`)}
+A.recCat=ds=>{recCat=ds.c;render()};
+A.recipe2=ds=>{selMeal=defMeal();recPor=1;recipe2(+ds.i)};
+A.recPor=ds=>{recPor=+ds.v;document.querySelectorAll('#porSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===recPor))};
+A.addRecipe2=ds=>{const r=DATA.rec[+ds.i],ru=r.ru,uk=r.uk;day(cur).food.push({n:[ru.n,uk.n],k:num(ru.kcal),p:num(ru.m[0]),f:num(ru.m[1]),c:num(ru.m[2]),g:recPor,u:1,m:selMeal});save();close();toast(t('added'))};
+const SPCOL=['#e1251b','#3b82f6','#f59e0b','#facc15','#94a3b8','#ec4899'];
+V.sport=()=>{if(!DATA.sp)return V_sportOld();
+ const cats=[...new Set(DATA.sp.map(r=>LD(r).tag))],q=spQ.trim().toLowerCase();
+ const list=DATA.sp.map((r,i)=>[r,i]).filter(([r])=>{const x=LD(r);return (!spCatN||x.tag===spCatN)&&(!q||(x.n+' '+x.sub+' '+r.ru.n+' '+r.uk.n).toLowerCase().includes(q))});
+ return `<input id="spQ" type="search" placeholder="${t('spSearch')}" value="${esc(spQ)}" autocomplete="off" style="margin-bottom:8px">
+ <div class="chips hs"><button class="chip ${!spCatN?'on':''}" data-a="spCat2" data-c="">${t('all')}</button>${cats.map((c,i)=>`<button class="chip ${spCatN===c?'on':''}" data-a="spCat2" data-c="${esc(c)}"><i class="dot" style="background:${SPCOL[i%6]}"></i>${esc(c)}</button>`).join('')}</div>
+ <div class="spg" id="spList">${spCards(list,cats)}</div>`};
+const evDots=n=>[1,2,3].map(k=>`<i class="evd${k<=n?' on':''}"></i>`).join('');
+const spCards=(list,cats)=>list.length?list.map(([r,i])=>{const x=LD(r);return `<button class="spc" data-a="sp2" data-i="${i}"><div class="jar">${cleanSvg(r.svg)}</div><span class="sptag" style="color:${SPCOL[cats.indexOf(x.tag)%6]}">${esc(x.tag)}</span><b>${esc(x.n)}</b><small class="mute">${esc(x.sub)}</small><span class="evr">${evDots(x.ev)}</span></button>`}).join(''):`<p class="empty">${t('nothing')}</p>`;
+const SPFOOD=[[/сывороточ|изолят/i,'whey'],[/казеин/i,'casein'],[/гейнер/i,'gainer']];
+function sp2(i){const r=DATA.sp[i],x=LD(r),f=(SPFOOD.find(([re])=>re.test(r.ru.n))||[])[1];
+ modal(`<div class="sptop"><div class="jar big">${cleanSvg(r.svg)}</div><div><span class="gchip">${esc(x.tag)}</span><h3 style="margin:6px 0 4px">${esc(x.n)}</h3><p class="mute" style="margin:0">${esc(x.sub)}</p><p class="evr" style="margin:8px 0 0">${evDots(x.ev)} <small class="mute">${esc(x.evt)}</small></p></div></div>
+ ${x.sec.map(([c,h,p])=>`<div class="sps ${esc(c)}"><b>${esc(h)}</b><p>${esc(p)}</p></div>`).join('')}
+ ${f?`<button class="btn red wide" style="margin-top:12px" data-a="spAdd2" data-f="${f}">${t('addServing')} · ${FB[f].dg} ${t('g')}</button>`:''}
+ <div class="row2"><button class="btn" data-a="sp2" data-i="${(i-1+DATA.sp.length)%DATA.sp.length}">← ${esc(LD(DATA.sp[(i-1+DATA.sp.length)%DATA.sp.length]).n)}</button><button class="btn" data-a="sp2" data-i="${(i+1)%DATA.sp.length}">${esc(LD(DATA.sp[(i+1)%DATA.sp.length]).n)} →</button></div>`)}
+A.spCat2=ds=>{spCatN=ds.c;render()};
+A.sp2=ds=>sp2(+ds.i);
+A.spAdd2=ds=>{selMeal=defMeal();gramsModal(FB[ds.f])};
+Object.assign(T.ru,{spSearch:'Поиск: креатин, магний, сон, суставы…'});Object.assign(T.uk,{spSearch:'Пошук: креатин, магній, сон, суглоби…'});Object.assign(T.en,{spSearch:'Search: creatine, magnesium, sleep, joints…'});
+
 A.rest=()=>{if(woStartAuto())render();startRest(S.rest||90)};
 A.restSet=ds=>startRest(+ds.v);
 A.restStop=()=>stopRest();
