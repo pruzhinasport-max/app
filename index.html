@@ -822,12 +822,13 @@ async function gotCode(code){
  const c=S.custom.find(x=>x.bc===code);if(c)return gramsModal(c);
  $('#sh').innerHTML=`<h3>${t('scan')}</h3><p class="empty">${t('loading')}</p>`;
  try{
-  const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_ru,product_name_uk,brands,nutriments`);
-  const j=await r.json(),it=j.status===1&&offItem(j.product,code);
+  let it=null;try{const r=await fetchT(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_ru,product_name_uk,brands,nutriments`);const j=await r.json();it=j.status===1&&offItem(j.product,code)}catch(e){}
+  if(!it){const r2=await fetchT(`https://search.openfoodfacts.org/search?q=code:${encodeURIComponent(code)}&page_size=1&fields=code,product_name,product_name_ru,product_name_uk,brands,nutriments`);const j2=await r2.json();it=(j2.hits||[]).map(p=>offItem(p,code)).find(Boolean)||null}
   if(it){S.custom.unshift(it);save();return gramsModal(it)}
   newProd(code,t('notFound'));
  }catch(e){newProd(code,t('netErr'))}
 }
+const fetchT=async(u,tries=2)=>{for(let i=0;i<tries;i++){try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),12000);const r=await fetch(u,{signal:c.signal});clearTimeout(tm);if(r.ok||r.status===404)return r}catch(e){if(i===tries-1)throw e}await new Promise(z=>setTimeout(z,800))}throw new Error('net')};
 function offItem(p,code){if(!p||!p.nutriments)return null;const n=p.nutriments;
  let k=n['energy-kcal_100g'];if(k==null&&n['energy_100g']!=null)k=n['energy_100g']/4.184;if(k==null)return null;
  const nm=(p['product_name_'+S.lang]||p.product_name_ru||p.product_name_uk||p.product_name||'').trim();if(!nm)return null;
@@ -852,7 +853,7 @@ A.editFood=ds=>{const x=day().food[+ds.i];selMeal=x.m;gramsModal(x,{g:x.g,edit:+
 A.delFood=ds=>{day().food.splice(+ds.i,1);save();close();render()};
 A.online=async()=>{const q=($('#q')?.value||'').trim();if(q.length<2){$('#q').focus();return}
  $('#res').innerHTML=`<p class="empty">${t('loading')}</p>`;
- try{const r=await fetch(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=30&langs=${S.lang==='uk'?'uk,ru':'ru,uk'},en&fields=code,product_name,product_name_ru,product_name_uk,brands,nutriments`);
+ try{const r=await fetchT(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=30&langs=${S.lang==='uk'?'uk,ru':'ru,uk'},en&fields=code,product_name,product_name_ru,product_name_uk,brands,nutriments`);
   const j=await r.json();onlineList=(j.hits||j.products||[]).map(p=>offItem(p,p.code)).filter(Boolean);
   $('#res').innerHTML=onlineList.length?onlineList.map((x,i)=>itemBtn(x,i,'o')).join(''):`<p class="empty">${t('nothing')}</p>`}
  catch(e){$('#res').innerHTML=`<p class="empty">${t('netErr')}</p>`}};
