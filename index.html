@@ -156,7 +156,7 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);bo
 .cal small{color:var(--mute);font-size:12px;text-transform:capitalize;padding:4px 0}
 .cd{aspect-ratio:1;border:1px solid transparent;background:var(--card2);border-radius:10px;display:grid;place-items:center;align-content:center;gap:2px;padding:0}
 .cd b{font-weight:700;font-size:15px}.cd i{display:flex;gap:3px;height:6px}.cd em{width:6px;height:6px;border-radius:50%}
-.cd .dw{background:var(--red)}.cd .dc{background:#2f80ed}.cd.hc{background:rgba(47,128,237,.18)}.cd .df{background:#8a8a93}.cd.hw{background:rgba(225,37,27,.14)}
+.cd .dw{background:var(--red)}.cd .dc{background:#2f80ed}.cd.hc{background:rgba(47,128,237,.18)}.cd.hb{background:linear-gradient(135deg,rgba(225,37,27,.22) 50%,rgba(47,128,237,.24) 50%)}.cd .df{background:#8a8a93}.cd.hw{background:rgba(225,37,27,.14)}
 .cd.td{border-color:var(--mute)}.cd.sel{border-color:var(--red2);box-shadow:0 0 0 1px var(--red2)}
 .hrow{display:grid;gap:2px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0}.hrow:first-of-type{margin-top:8px}.hrow span{font-size:13px}
 .timer{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:7;max-width:704px;margin:0 auto;background:#000;border:1px solid var(--red);border-radius:16px;display:grid;gap:6px;padding:8px 8px 8px 14px;overflow:hidden}
@@ -633,7 +633,7 @@ TV.cal=()=>{
  let cells='<span></span>'.repeat(off),nW=0,ton=0,mins=0,rsec=0;
  for(let d=1;d<=dim;d++){const s=ymd(new Date(y,m,d)),D=peek(s),hw=!!(D&&D.wo.length),hs=!!(D&&D.wo.some(z=>z.t.startsWith('str'))),hc=!!(D&&D.wo.some(z=>!z.t.startsWith('str'))),hf=!!(D&&D.food.length);
   if(hw){nW+=D.wo.length;D.wo.forEach(x=>{ton+=woTon(x);const mm=woMins(x);mins+=mm;rsec+=Math.min(x.rs||0,mm*60)})}
-  cells+=`<button class="cd${s===today()?' td':''}${s===cur?' sel':''}${hs?' hw':hc?' hc':''}" data-a="calDay" data-d="${s}"><b>${d}</b><i>${hs?'<em class="dw"></em>':''}${hc?'<em class="dc"></em>':''}${hf?'<em class="df"></em>':''}</i></button>`}
+  cells+=`<button class="cd${s===today()?' td':''}${s===cur?' sel':''}${hs&&hc?' hb':hs?' hw':hc?' hc':''}" data-a="calDay" data-d="${s}"><b>${d}</b><i>${hs?'<em class="dw"></em>':''}${hc?'<em class="dc"></em>':''}${hf?'<em class="df"></em>':''}</i></button>`}
  return `<section class="card"><div class="pnav"><button class="arrow" data-a="calM" data-d="-1" aria-label="prev">‹</button><b>${base.toLocaleDateString(loc(),{month:'long',year:'numeric'})}</b><button class="arrow" data-a="calM" data-d="1" aria-label="next">›</button></div>
  <div class="cal">${wd.map(x=>`<small>${x}</small>`).join('')}${cells}</div>
  <div class="leg"><span><i style="background:var(--red);border-radius:50%"></i>${t('strL')}</span><span><i style="background:#2f80ed;border-radius:50%"></i>${t('cardioL')}</span><span><i style="background:#8a8a93;border-radius:50%"></i>${t('food')}</span></div></section>
