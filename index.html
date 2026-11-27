@@ -18,6 +18,12 @@
    LAYOUT: одна колонка под телефон, нижнее меню из 5 вкладок */
 :root{--bg:#0e0e0f;--card:#18181b;--card2:#202024;--line:#2c2c31;--ink:#f5f5f6;--mute:#9b9ba4;--red:#e1251b;--red2:#ff5144;--good:#34c66a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.wr{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.woel{font:700 22px Oswald,sans-serif}
+.split{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#2a2a2f;margin-top:10px}.split i{background:var(--red)}.split em{background:#22a35a}
+.splt{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:6px 0 4px}.splt b{color:var(--ink)}
+.cw,.cr{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}.cw{background:var(--red)}.cr{background:#22a35a}
+.timer{border-color:#22a35a!important}.timer #tmBar{background:rgba(34,163,90,.3)!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,sans-serif}
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:clip}
 body.lock{overflow:hidden}
@@ -153,13 +159,20 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);bo
 .cd .dw{background:var(--red)}.cd .df{background:#8a8a93}.cd.hw{background:rgba(225,37,27,.14)}
 .cd.td{border-color:var(--mute)}.cd.sel{border-color:var(--red2);box-shadow:0 0 0 1px var(--red2)}
 .hrow{display:grid;gap:2px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0}.hrow:first-of-type{margin-top:8px}.hrow span{font-size:13px}
-.timer{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:7;max-width:704px;margin:0 auto;background:#000;border:1px solid var(--red);border-radius:16px;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 14px;overflow:hidden}
+.timer{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:7;max-width:704px;margin:0 auto;background:#000;border:1px solid var(--red);border-radius:16px;display:grid;gap:6px;padding:8px 8px 8px 14px;overflow:hidden}
+.tmr{position:relative;display:flex;align-items:center;gap:6px}.tmc{overflow-x:auto;scrollbar-width:none}.tmc button{flex:none;height:34px!important}
 .timer[hidden]{display:none}
 .timer #tmBar{position:absolute;left:0;top:0;bottom:0;background:rgba(225,37,27,.25);width:0;transition:width .25s linear}
 .timer span{position:relative;flex:1;font-size:14px;white-space:nowrap}.timer b{font:700 22px Oswald,sans-serif;margin-left:4px}
 .timer button{position:relative;border:1px solid var(--line);background:var(--card2);border-radius:10px;min-width:40px;height:40px;font-weight:800;font-size:13px;padding:0 6px}
 .timer button.on{background:var(--red);border-color:var(--red);color:#fff}
-@media(max-width:380px){.timer span{font-size:0}.timer span b{font-size:20px}}
+.tb{border-radius:20px;background:var(--card2);text-align:center;padding:24px 10px;margin-bottom:12px;transition:background .3s}
+.tb.work{background:var(--red);color:#fff}.tb.rest{background:#1e8a4c;color:#fff}.tb.prep{background:#3a3a40}.tb.done{background:#1d1d21;border:2px solid var(--red)}
+.tbph{font:700 24px Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px}.tbt{font:700 clamp(76px,26vw,128px)/1 Oswald,sans-serif;margin:8px 0}
+.tbset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tbs{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center;display:grid;gap:4px}
+.tbs div{display:flex;align-items:center;justify-content:space-between}.tbs button{width:32px;height:36px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px}
+.tbs button:disabled{opacity:.35}.tbs b{font:700 20px Oswald,sans-serif}
+
 .sheet h3{font-size:22px;padding-right:44px;margin-bottom:10px}
 .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:22px}
 .res{display:grid;margin:10px 0;max-height:46vh;overflow:auto}
@@ -504,7 +517,9 @@ const P=()=>S.profile||{sex:'m',age:30,height:178,weight:80,goal:1};
 function wOn(s){const ks=Object.keys(S.weights).filter(k=>k<=s).sort();return ks.length?S.weights[ks[ks.length-1]]:+P().weight}
 function BMR(w){const p=P();return 10*w+6.25*p.height-5*p.age+(p.sex==='f'?-161:5)}
 const stepsK=(st,w)=>(st||0)*w*0.0005;
-const woK=(x,w)=>{const m=MET.find(a=>a[0]===x.t)||MET[0];return Math.max(0,m[3]-1)*w*(+x.min||0)/60};
+const woLive=x=>!!(x.st&&!x.fin&&x.st>Date.now()-12*3600e3);
+const woMins=x=>woLive(x)?(Date.now()-x.st)/60000:(+x.min||0);
+const woK=(x,w)=>{const m=MET.find(a=>a[0]===x.t)||MET[0];return Math.max(0,m[3]-1)*w*woMins(x)/60};
 const woKcal=(d,w)=>(d?.wo||[]).reduce((s,x)=>s+woK(x,w),0);
 function calc(s){const d=peek(s),w=wOn(s),f=sumFood(d),bmr=BMR(w),tef=f.k*.1,st=stepsK(d?.steps,w),wo=woKcal(d,w);
  return {date:s,has:!!(d&&d.food.length),in:f.k,p:f.p,bmr,tef,st,wo,out:bmr+tef+st+wo}}
@@ -549,6 +564,7 @@ tapMuscle:'Tap a muscle to find exercises for it',reset:'reset',own:'Custom',pri
 group:'Group',muscles:'Muscles worked',techPh:'Technique steps, one per line',newExT:'Custom exercise',changes:'Change since first measurement',noMeas:'No measurements yet. Log weight, body fat % and sizes to see your history and progress.',
 m_neck:'Neck',m_chest:'Chest',m_waist:'Waist',m_belly:'Belly',m_hips:'Hips',m_arm:'Biceps',m_thigh:'Thigh',m_calf:'Calf',cm:'cm',measNote:'Sizes in centimetres. Measure in the morning at the same spots.',ownMark:'custom'});
 const M3=a=>a[S.lang==='uk'?1:S.lang==='en'?2:0];
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 S.meas=S.meas||{};S.myEx=S.myEx||[];
 /* ---------- карта мышц ---------- */
 const BACKM=['lats','midback','traps','lowerback','glutes','hamstrings','triceps'];
@@ -592,29 +608,35 @@ TV.log=()=>{
  <label class="fl" style="margin-top:12px">${t('steps')}<input type="number" inputmode="numeric" data-c="steps" value="${d.steps||''}" placeholder="0"></label>
  <p class="mute" style="font-size:13px;margin:10px 0 0">${t('stepsNote')}</p></section>
  ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
- <button class="btn red wide" data-a="addWo">${t('startWo')}</button>`};
+ <div class="two"><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button><button class="btn red" data-a="addWo">${t('startWo')}</button></div>`};
+const minTxt=s=>`${Math.round(s/60)} ${t('minutes')}`;
+const hms=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
+function woSplit(x,i){const tot=woMins(x)*60,rs=Math.min(x.rs||0,tot),ws=Math.max(0,tot-rs),live=woLive(x);
+ return `${live?`<div class="wr"><span class="woel" data-st="${x.st}">⏱ ${hms(tot)}</span><button class="restb" data-a="woFin" data-i="${i}">${t('finish')}</button></div>`:''}
+ ${tot?`<div class="split"><i style="width:${ws/tot*100}%"></i><em style="width:${rs/tot*100}%"></em></div><div class="splt"><span><i class="cw"></i>${t('workT')}: <b>${minTxt(ws)}</b></span><span><i class="cr"></i>${t('restT')}: <b>${minTxt(rs)}</b></span></div>`:''}`}
 function woCard(x,i,w){
  const str=x.t.startsWith('str');
  return `<section class="card wo"><div class="woh"><select data-c="woT" data-i="${i}" aria-label="type">${MET.map(m=>`<option value="${m[0]}"${m[0]===x.t?' selected':''}>${L([m[1],m[2]])}</option>`).join('')}</select>
- <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${x.min}" aria-label="${t('minutes')}">${t('minutes')}</label><b class="red">${fmt(woK(x,w))} ${t('kcal')}</b></div>
+ <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${Math.round(woMins(x))}"${woLive(x)?' disabled':''} aria-label="${t('minutes')}">${t('minutes')}</label><b class="red">${fmt(woK(x,w))} ${t('kcal')}</b></div>
+ ${woSplit(x,i)}
  ${str?`<small class="mute">${t('tonnage')}: <span id="wton-${i}">${fmt(woTon(x))}</span> ${t('kg')}</small>`+x.ex.map((e,j)=>exBlock(e,i,j)).join('')+`<button class="btn ghost wide" style="margin-top:12px" data-a="addEx" data-i="${i}">${t('addEx')}</button>`:''}
  <button class="link" data-a="delWo" data-i="${i}">${t('delWo')}</button></section>`}
 function exBlock(e,i,j){const pv=prevSets(e.n),x=exOf(e);
  return `<div class="ex"><div class="exh">${x?`<button class="exn" data-a="exInfo" data-id="${esc(x.id)}">${miniSvg(x.p,x.s)}<b>${esc(L(e.n))}</b></button>`:`<b>${esc(L(e.n))}</b>`}<button class="icon sm" data-a="delEx" data-i="${i}" data-j="${j}" aria-label="${t('del')}">×</button></div>
  ${pv?`<small class="mute">${t('last')}: ${esc(pv.map(s=>`${s.w||0}×${s.r||0}`).join(', '))}</small>`:''}
  <div class="sets">${e.s.map((s,k)=>`<div class="set"><span class="mute">${k+1}</span><input type="number" inputmode="decimal" data-c="setW" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.w)}" placeholder="${t('kg')}"><span class="mute">×</span><input type="number" inputmode="numeric" data-c="setR" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.r)}" placeholder="${t('reps')}"></div>`).join('')}</div>
- <div class="exf"><button class="link" data-a="addSet" data-i="${i}" data-j="${j}">${t('addSet')}</button><span class="mute">${t('tonnage')}: <b id="ton-${i}-${j}">${fmt(exTon(e))}</b> ${t('kg')}</span><button class="restb" data-a="rest">⏱ ${S.rest||90}</button></div></div>`}
+ <div class="exf"><button class="link" data-a="addSet" data-i="${i}" data-j="${j}">${t('addSet')}</button><span class="mute">${t('tonnage')}: <b id="ton-${i}-${j}">${fmt(exTon(e))}</b> ${t('kg')}</span><button class="restb" data-a="rest">⏱ ${mmss(S.rest||90)}</button></div></div>`}
 TV.cal=()=>{
  const base=new Date(cur+'T12:00'),y=base.getFullYear(),m=base.getMonth(),dim=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;
  const wd=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(loc(),{weekday:'short'}));
- let cells='<span></span>'.repeat(off),nW=0,ton=0,mins=0;
+ let cells='<span></span>'.repeat(off),nW=0,ton=0,mins=0,rsec=0;
  for(let d=1;d<=dim;d++){const s=ymd(new Date(y,m,d)),D=peek(s),hw=!!(D&&D.wo.length),hf=!!(D&&D.food.length);
-  if(hw){nW+=D.wo.length;D.wo.forEach(x=>{ton+=woTon(x);mins+=+x.min||0})}
+  if(hw){nW+=D.wo.length;D.wo.forEach(x=>{ton+=woTon(x);const mm=woMins(x);mins+=mm;rsec+=Math.min(x.rs||0,mm*60)})}
   cells+=`<button class="cd${s===today()?' td':''}${s===cur?' sel':''}${hw?' hw':''}" data-a="calDay" data-d="${s}"><b>${d}</b><i>${hw?'<em class="dw"></em>':''}${hf?'<em class="df"></em>':''}</i></button>`}
  return `<section class="card"><div class="pnav"><button class="arrow" data-a="calM" data-d="-1" aria-label="prev">‹</button><b>${base.toLocaleDateString(loc(),{month:'long',year:'numeric'})}</b><button class="arrow" data-a="calM" data-d="1" aria-label="next">›</button></div>
  <div class="cal">${wd.map(x=>`<small>${x}</small>`).join('')}${cells}</div>
  <div class="leg"><span><i style="background:var(--red);border-radius:50%"></i>${t('train')}</span><span><i style="background:#8a8a93;border-radius:50%"></i>${t('food')}</span></div></section>
- <section class="card"><table class="tbl"><tr><td>${t('calWo')}</td><td>${nW}</td></tr><tr><td>${t('tonnage')}</td><td>${fmt(ton)} ${t('kg')}</td></tr><tr><td>${t('calMin')}</td><td>${fmt(mins)} ${t('minutes')}</td></tr></table></section>`};
+ <section class="card"><table class="tbl"><tr><td>${t('calWo')}</td><td>${nW}</td></tr><tr><td>${t('tonnage')}</td><td>${fmt(ton)} ${t('kg')}</td></tr><tr><td>${t('calMin')}</td><td>${fmt(mins)} ${t('minutes')}</td></tr><tr class="sub"><td><i class="cw"></i>${t('workT')}</td><td>${minTxt(mins*60-rsec)}</td></tr><tr class="sub"><td><i class="cr"></i>${t('restT')}</td><td>${minTxt(rsec)}</td></tr></table></section>`};
 const libList=()=>{const l=filtEx(libQ,libG,libM);return l.length?l.map(x=>exRow(x,'exInfo')).join(''):`<p class="empty">${t('nothing')}</p>`};
 TV.lib=()=>`<section class="card bodyc">${bodySvg(libM?[libM]:[],[],true,libM)}<p class="mute" style="text-align:center;font-size:13px;margin:6px 0 0">${libM?`<b style="color:var(--ink)">${esc(M3(MUS[libM]))}</b> · <button class="link" style="min-height:0;padding:0" data-a="mus" data-m="">${t('reset')}</button>`:t('tapMuscle')}</p></section>
  <div class="row" style="margin-bottom:8px"><input id="libQ" type="search" placeholder="${t('exSearch')}" value="${esc(libQ)}" autocomplete="off"><button class="btn red" data-a="newEx">+ ${t('own')}</button></div>
@@ -650,10 +672,11 @@ function boing(at){try{audioUnlock();const c=AC,t0=c.currentTime+(at||0),o=c.cre
  lg.gain.setValueAtTime(120,t0);lg.gain.exponentialRampToValueAtTime(3,t0+.8);l.connect(lg);lg.connect(o.frequency);
  g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.55,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+.85);
  o.connect(g);g.connect(c.destination);o.start(t0);l.start(t0);o.stop(t0+.9);l.stop(t0+.9)}catch(e){}}
-function startRest(sec){audioUnlock();S.rest=sec;save();TM.dur=sec;TM.end=Date.now()+sec*1000;
- const el=$('#timer');el.innerHTML=`<i id="tmBar"></i><span>${t('rest')} <b id="tmT"></b></span>${[60,90,120,180].map(v=>`<button data-a="restSet" data-v="${v}" class="${v===sec?'on':''}">${v}</button>`).join('')}<button data-a="restStop" aria-label="stop">×</button>`;
- el.hidden=false;clearInterval(TM.iv);TM.iv=setInterval(tick,250);tick();document.querySelectorAll('.restb').forEach(b=>b.textContent='⏱ '+sec)}
-function stopRest(){clearInterval(TM.iv);TM.iv=null;$('#timer').hidden=true}
+function restCredit(){if(!TM.t0)return;const s=Math.min((Date.now()-TM.t0)/1000,TM.dur+1),d=S.days[today()],w=d&&d.wo.slice().reverse().find(z=>z.t.startsWith('str'));if(w){w.rs=(w.rs||0)+s;save()}TM.t0=0}
+function startRest(sec){audioUnlock();restCredit();TM.t0=Date.now();S.rest=sec;save();TM.dur=sec;TM.end=Date.now()+sec*1000;
+ const el=$('#timer');el.innerHTML=`<i id="tmBar"></i><div class="tmr"><span>${t('rest')} <b id="tmT"></b></span><button data-a="restAdd" data-d="-15">−15</button><button data-a="restAdd" data-d="15">+15</button><button data-a="restStop" aria-label="stop">×</button></div><div class="tmr tmc">${[30,60,90,120,180,240,300].map(v=>`<button data-a="restSet" data-v="${v}" class="${v===sec?'on':''}">${mmss(v)}</button>`).join('')}</div>`;
+ el.hidden=false;clearInterval(TM.iv);TM.iv=setInterval(tick,250);tick();document.querySelectorAll('.restb').forEach(b=>b.textContent='⏱ '+mmss(sec))}
+function stopRest(){clearInterval(TM.iv);TM.iv=null;$('#timer').hidden=true;restCredit();const ae=document.activeElement;if(S.tab==='train'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render()}
 function tick(){const left=Math.ceil((TM.end-Date.now())/1000);
  if(left<=0){stopRest();boing(0);boing(.5);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}toast(t('restDone'));return}
  $('#tmT').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;$('#tmBar').style.width=`${(1-left/TM.dur)*100}%`}
@@ -826,7 +849,9 @@ A.recipe=ds=>{const r=RECIPES[+ds.i],v=rc(r);selMeal=defMeal();
 A.addRecipe=ds=>{const r=RECIPES[+ds.i],v=rc(r);day(cur).food.push({n:r.n,k:v.k,p:v.p,f:v.f,c:v.c,g:1,u:1,m:selMeal});save();close();toast(t('added'))};
 A.spCat=ds=>{spCat=+ds.c;render()};
 A.spAdd=ds=>{selMeal=defMeal();gramsModal(FB[SP[+ds.i].f])};
-A.addWo=()=>{day().wo.push({t:'str_mid',min:60,ex:[]});save();render()};
+A.addWo=()=>{const w={t:'str_mid',min:60,ex:[]};if(cur===today())w.st=Date.now();day().wo.push(w);save();render()};
+A.woFin=ds=>{const x=day().wo[+ds.i];x.fin=Date.now();x.min=Math.max(1,Math.round((x.fin-x.st)/60000));if(TM.iv)stopRest();save();render()};
+setInterval(()=>document.querySelectorAll('.woel').forEach(e=>{e.textContent='⏱ '+hms((Date.now()-+e.dataset.st)/1000)}),1000);
 A.delWo=ds=>{day().wo.splice(+ds.i,1);save();render()};
 A.tsub=ds=>{S.tsub=ds.s;save();render();scrollTo(0,0)};
 A.addEx=ds=>{curWo=+ds.i;
@@ -854,9 +879,47 @@ A.mus=ds=>{libM=ds.m===libM?'':ds.m;render()};
 A.libG=ds=>{libG=+ds.g;render()};
 A.calM=ds=>{const x=new Date(cur+'T12:00');cur=ymd(new Date(x.getFullYear(),x.getMonth()+(+ds.d),1));render()};
 A.calDay=ds=>{cur=ds.d;S.tsub=ds.s||'log';save();render();scrollTo(0,0)};
+/* ---------- табата-таймер ---------- */
+Object.assign(T.ru,{workT:'Работа',restT:'Отдых',finish:'Завершить'});Object.assign(T.uk,{workT:'Робота',restT:'Відпочинок',finish:'Завершити'});Object.assign(T.en,{workT:'Work',restT:'Rest',finish:'Finish'});
+Object.assign(T.ru,{tabata:'Табата-таймер',tbWork:'Работа',tbRest:'Отдых',tbRounds:'Раунды',start:'Старт',pause:'Пауза',resume:'Продолжить',resetT:'Сброс',ph_idle:'Готовы?',ph_prep:'Приготовиться',ph_work:'Работа',ph_rest:'Отдых',ph_done:'Готово!',round:'Раунд',tbAdd:'Записать в дневник как HIIT',tbTotal:'Всего'});
+Object.assign(T.uk,{tabata:'Табата-таймер',tbWork:'Робота',tbRest:'Відпочинок',tbRounds:'Раунди',start:'Старт',pause:'Пауза',resume:'Продовжити',resetT:'Скинути',ph_idle:'Готові?',ph_prep:'Приготуйтеся',ph_work:'Робота',ph_rest:'Відпочинок',ph_done:'Готово!',round:'Раунд',tbAdd:'Записати в щоденник як HIIT',tbTotal:'Усього'});
+Object.assign(T.en,{tabata:'Tabata timer',tbWork:'Work',tbRest:'Rest',tbRounds:'Rounds',start:'Start',pause:'Pause',resume:'Resume',resetT:'Reset',ph_idle:'Ready?',ph_prep:'Get ready',ph_work:'Work',ph_rest:'Rest',ph_done:'Done!',round:'Round',tbAdd:'Log as HIIT workout',tbTotal:'Total'});
+const TB={w:20,r:10,n:8,prep:10,phase:'idle',round:0,end:0,rem:0,iv:null,paused:false,wl:null};
+const tbTotal=()=>TB.n*TB.w+(TB.n-1)*TB.r;
+function tbPhase(ph){TB.phase=ph;TB.end=Date.now()+(ph==='prep'?TB.prep:ph==='work'?TB.w:TB.r)*1000}
+function tbStop(){clearInterval(TB.iv);TB.iv=null;TB.paused=false;try{TB.wl&&TB.wl.release()}catch(e){}TB.wl=null}
+function tbNext(){
+ if(TB.phase==='prep'){TB.round=1;tbPhase('work')}
+ else if(TB.phase==='work'){if(TB.round>=TB.n){tbStop();TB.phase='done';boing(0);boing(.45);boing(.9);try{navigator.vibrate&&navigator.vibrate([300,100,300,100,300])}catch(e){}return}tbPhase('rest')}
+ else{TB.round++;tbPhase('work')}
+ boing(0);try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}}
+function tbTick(){if(Date.now()>=TB.end)tbNext();tbDraw()}
+function tbDraw(){const box=$('#tb');if(!box)return;
+ const left=TB.phase==='idle'?tbTotal():TB.phase==='done'?0:Math.max(0,Math.ceil((TB.paused?TB.rem:TB.end-Date.now())/1000));
+ box.className='tb '+TB.phase;$('#tbPh').textContent=t('ph_'+TB.phase);$('#tbT').textContent=mmss(left);
+ $('#tbR').textContent=TB.phase==='idle'?`${t('tbTotal')}: ${mmss(tbTotal())}`:`${t('round')} ${TB.round} / ${TB.n}`;
+ ['w','r','n'].forEach(k=>{$('#tb_'+k).textContent=k==='n'?TB[k]:mmss(TB[k])});
+ $('#tbGo').textContent=TB.iv?t('pause'):TB.paused?t('resume'):t('start');
+ $('#tbAdd').hidden=TB.phase!=='done';document.querySelectorAll('.tbs button').forEach(b=>b.disabled=!!(TB.iv||TB.paused))}
+A.tabata=()=>{Object.assign(TB,S.tabata||{});tbStop();TB.phase='idle';TB.round=0;
+ modal(`<h3>${t('tabata')}</h3><div class="tb" id="tb"><div class="tbph" id="tbPh"></div><div class="tbt" id="tbT"></div><div id="tbR"></div></div>
+ <div class="tbset">${[['w',t('tbWork')],['r',t('tbRest')],['n',t('tbRounds')]].map(([k,l])=>`<div class="tbs"><small class="mute">${l}</small><div><button data-a="tbAdj" data-k="${k}" data-d="-1" aria-label="−">−</button><b id="tb_${k}"></b><button data-a="tbAdj" data-k="${k}" data-d="1" aria-label="+">+</button></div></div>`).join('')}</div>
+ <div class="chips">${['20,10,8','30,15,10','45,15,6','60,30,6','120,60,5','180,60,4','300,60,3'].map(v=>{const[a,b,c]=v.split(',').map(Number);return `<button class="chip" data-a="tbPre" data-v="${v}">${a<60?a:mmss(a)}/${b<60?b:mmss(b)} × ${c}</button>`}).join('')}</div>
+ <div class="row2"><button class="btn red" id="tbGo" data-a="tbGo"></button><button class="btn" data-a="tbReset">${t('resetT')}</button></div>
+ <button class="btn wide" id="tbAdd" data-a="tbAdd" style="margin-top:8px" hidden>${t('tbAdd')}</button>`,()=>{tbStop();TB.phase='idle'});
+ tbDraw()};
+A.tbAdj=ds=>{if(TB.iv||TB.paused)return;const k=ds.k,st=k==='n'?1:5;TB[k]=Math.max(k==='n'?1:5,Math.min(k==='n'?50:300,TB[k]+st*(+ds.d)));S.tabata={w:TB.w,r:TB.r,n:TB.n};save();tbDraw()};
+A.tbPre=ds=>{if(TB.iv||TB.paused)return;const[a,b,c]=ds.v.split(',').map(Number);Object.assign(TB,{w:a,r:b,n:c});S.tabata={w:a,r:b,n:c};save();TB.phase='idle';tbDraw()};
+A.tbGo=()=>{audioUnlock();
+ if(TB.iv){TB.rem=TB.end-Date.now();clearInterval(TB.iv);TB.iv=null;TB.paused=true;tbDraw();return}
+ if(TB.paused){TB.end=Date.now()+TB.rem;TB.paused=false}else{TB.round=0;tbPhase('prep');boing(0)}
+ TB.iv=setInterval(tbTick,200);try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{TB.wl=l}).catch(()=>{})}catch(e){}tbDraw()};
+A.tbReset=()=>{tbStop();TB.phase='idle';TB.round=0;tbDraw()};
+A.tbAdd=()=>{day().wo.push({t:'hiit',min:Math.max(1,Math.round(tbTotal()/60)),ex:[],rs:(TB.n-1)*TB.r});save();close();S.tab='train';S.tsub='log';render();toast(t('added'))};
 A.rest=()=>startRest(S.rest||90);
 A.restSet=ds=>startRest(+ds.v);
 A.restStop=()=>stopRest();
+A.restAdd=ds=>{if(!TM.iv)return;const left=Math.ceil((TM.end-Date.now())/1000),nl=Math.max(5,Math.min(300,left+(+ds.d)));TM.end=Date.now()+nl*1000;TM.dur=Math.max(TM.dur,nl);S.rest=Math.max(30,Math.min(300,S.rest+(+ds.d)));save();tick()};
 A.delEx=ds=>{day().wo[+ds.i].ex.splice(+ds.j,1);save();render()};
 A.addSet=ds=>{const s=day().wo[+ds.i].ex[+ds.j].s,l=s[s.length-1];s.push({w:l?l.w:'',r:''});save();render()};
 A.per=ds=>{S.per=ds.p;save();render()};
