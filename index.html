@@ -19,6 +19,7 @@
 :root{--bg:#0e0e0f;--card:#18181b;--card2:#202024;--line:#2c2c31;--ink:#f5f5f6;--mute:#9b9ba4;--red:#e1251b;--red2:#ff5144;--good:#34c66a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
+.rpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.rpick .btn{min-height:64px;font:700 24px Oswald,sans-serif}
 .wsum{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:4px}.wsum .wr{margin-top:4px}
 .wr{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.woel{font:700 22px Oswald,sans-serif}
 .split{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#2a2a2f;margin-top:10px}.split i{background:var(--red)}.split em{background:#22a35a}
@@ -604,7 +605,7 @@ V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4">${['log','cal',
 TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
- <div class="two"><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button><button class="btn red" data-a="addWo">${t('startWo')}</button></div>
+ <div class="two"><button class="btn" data-a="restPick">⏱ ${t('restTimer')}</button><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button></div><button class="btn red wide" style="margin-top:8px" data-a="addWo">${t('startWo')}</button>
  <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${L([(MET.find(m=>m[0]===x.t)||MET[0])[1],(MET.find(m=>m[0]===x.t)||MET[0])[2]])}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big">${fmt(wk+sk)} <small class="mute">${t('kcal')}</small></div></div>
  <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
  <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: ${fmt(sk)}</small>
@@ -675,7 +676,7 @@ function boing(at){try{audioUnlock();const c=AC,t0=c.currentTime+(at||0),o=c.cre
  o.connect(g);g.connect(c.destination);o.start(t0);l.start(t0);o.stop(t0+.9);l.stop(t0+.9)}catch(e){}}
 function restCredit(){if(!TM.t0)return;const s=Math.min((Date.now()-TM.t0)/1000,TM.dur+1),d=S.days[today()],w=d&&(d.wo.find(woLive)||d.wo.slice().reverse().find(z=>z.t.startsWith('str')));if(w){w.rs=(w.rs||0)+s;save()}TM.t0=0}
 function startRest(sec){audioUnlock();restCredit();TM.t0=Date.now();S.rest=sec;save();TM.dur=sec;TM.end=Date.now()+sec*1000;
- const el=$('#timer');el.innerHTML=`<i id="tmBar"></i><div class="tmr"><span>${t('rest')} <b id="tmT"></b></span><button data-a="restAdd" data-d="-15">−15</button><button data-a="restAdd" data-d="15">+15</button><button data-a="restStop" aria-label="stop">×</button></div><div class="tmr tmc">${[30,60,90,120,180,240,300].map(v=>`<button data-a="restSet" data-v="${v}" class="${v===sec?'on':''}">${mmss(v)}</button>`).join('')}</div>`;
+ const el=$('#timer');el.innerHTML=`<i id="tmBar"></i><div class="tmr"><span>${t('rest')} <b id="tmT"></b></span><button data-a="restAdd" data-d="-15">−15</button><button data-a="restAdd" data-d="15">+15</button><button data-a="restStop" aria-label="stop">×</button></div><div class="tmr tmc">${[60,90,120,180,300].map(v=>`<button data-a="restSet" data-v="${v}" class="${v===sec?'on':''}">${mmss(v)}</button>`).join('')}</div>`;
  el.hidden=false;clearInterval(TM.iv);TM.iv=setInterval(tick,250);tick();document.querySelectorAll('.restb').forEach(b=>b.textContent='⏱ '+mmss(sec))}
 function stopRest(){clearInterval(TM.iv);TM.iv=null;$('#timer').hidden=true;restCredit();const ae=document.activeElement;if(S.tab==='train'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render()}
 function tick(){const left=Math.ceil((TM.end-Date.now())/1000);
@@ -888,6 +889,7 @@ A.libG=ds=>{libG=+ds.g;render()};
 A.calM=ds=>{const x=new Date(cur+'T12:00');cur=ymd(new Date(x.getFullYear(),x.getMonth()+(+ds.d),1));render()};
 A.calDay=ds=>{cur=ds.d;S.tsub=ds.s||'log';save();render();scrollTo(0,0)};
 /* ---------- табата-таймер ---------- */
+Object.assign(T.ru,{restTimer:'Таймер отдыха',restPickNote:'Когда время выйдет, прозвучит пружинка и телефон завибрирует.'});Object.assign(T.uk,{restTimer:'Таймер відпочинку',restPickNote:'Коли час вийде, пролунає пружинка і телефон завібрує.'});Object.assign(T.en,{restTimer:'Rest timer',restPickNote:'When time is up you\'ll hear the spring sound and feel a vibration.'});
 Object.assign(T.ru,{tWeight:'Желаемый вес, кг',normNote:'Норма калорий: похудеть — 24 ккал на 1 кг желаемого веса; держать вес — 30 ккал на 1 кг текущего; набрать массу — 35 ккал на 1 кг текущего.'});
 Object.assign(T.uk,{tWeight:'Бажана вага, кг',normNote:'Норма калорій: схуднути — 24 ккал на 1 кг бажаної ваги; тримати вагу — 30 ккал на 1 кг поточної; набрати масу — 35 ккал на 1 кг поточної.'});
 Object.assign(T.en,{tWeight:'Target weight, kg',normNote:'Calorie target: lose weight — 24 kcal per kg of target weight; maintain — 30 kcal per kg of current weight; build muscle — 35 kcal per kg of current weight.'});
@@ -932,6 +934,8 @@ A.tbAdd=()=>{day().wo.push({t:'hiit',min:Math.max(1,Math.round(tbTotal()/60)),ex
 A.rest=()=>{if(woStartAuto())render();startRest(S.rest||90)};
 A.restSet=ds=>startRest(+ds.v);
 A.restStop=()=>stopRest();
+A.restPick=()=>modal(`<h3>${t('restTimer')}</h3><div class="rpick">${[60,90,120,180,300].map(v=>`<button class="btn${v===(S.rest||90)?' red':''}" data-a="restGo" data-v="${v}">${mmss(v)}</button>`).join('')}</div><p class="mute" style="font-size:13px;margin:12px 0 0">${t('restPickNote')}</p>`);
+A.restGo=ds=>{close();if(woStartAuto())render();startRest(+ds.v)};
 A.restAdd=ds=>{if(!TM.iv)return;const left=Math.ceil((TM.end-Date.now())/1000),nl=Math.max(5,Math.min(300,left+(+ds.d)));TM.end=Date.now()+nl*1000;TM.dur=Math.max(TM.dur,nl);S.rest=Math.max(30,Math.min(300,S.rest+(+ds.d)));save();tick()};
 A.delEx=ds=>{day().wo[+ds.i].ex.splice(+ds.j,1);save();render()};
 A.addSet=ds=>{const s=day().wo[+ds.i].ex[+ds.j].s,l=s[s.length-1];s.push({w:l?l.w:'',r:''});save();render()};
