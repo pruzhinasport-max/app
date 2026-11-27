@@ -19,6 +19,7 @@
 :root{--bg:#0e0e0f;--card:#18181b;--card2:#202024;--line:#2c2c31;--ink:#f5f5f6;--mute:#9b9ba4;--red:#e1251b;--red2:#ff5144;--good:#34c66a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
+.wsum{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:4px}.wsum .wr{margin-top:4px}
 .wr{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.woel{font:700 22px Oswald,sans-serif}
 .split{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#2a2a2f;margin-top:10px}.split i{background:var(--red)}.split em{background:#22a35a}
 .splt{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:6px 0 4px}.splt b{color:var(--ink)}
@@ -604,7 +605,7 @@ TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
  <div class="two"><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button><button class="btn red" data-a="addWo">${t('startWo')}</button></div>
- <section class="card" style="margin-top:12px"><div class="two"><div><small class="mute">${t('burned')}</small><div class="big">${fmt(wk+sk)} <small class="mute">${t('kcal')}</small></div></div>
+ <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${L([(MET.find(m=>m[0]===x.t)||MET[0])[1],(MET.find(m=>m[0]===x.t)||MET[0])[2]])}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big">${fmt(wk+sk)} <small class="mute">${t('kcal')}</small></div></div>
  <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
  <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: ${fmt(sk)}</small>
  <label class="fl" style="margin-top:12px">${t('steps')}<input type="number" inputmode="numeric" data-c="steps" value="${d.steps||''}" placeholder="0"></label>
@@ -619,7 +620,6 @@ function woCard(x,i,w){
  const str=x.t.startsWith('str');
  return `<section class="card wo"><div class="woh"><select data-c="woT" data-i="${i}" aria-label="type">${MET.map(m=>`<option value="${m[0]}"${m[0]===x.t?' selected':''}>${L([m[1],m[2]])}</option>`).join('')}</select>
  <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${Math.round(woMins(x))}"${woLive(x)?' disabled':''} aria-label="${t('minutes')}">${t('minutes')}</label><b class="red">${fmt(woK(x,w))} ${t('kcal')}</b></div>
- ${woSplit(x,i)}
  ${str?`<small class="mute">${t('tonnage')}: <span id="wton-${i}">${fmt(woTon(x))}</span> ${t('kg')}</small>`+x.ex.map((e,j)=>exBlock(e,i,j)).join('')+`<button class="btn ghost wide" style="margin-top:12px" data-a="addEx" data-i="${i}">${t('addEx')}</button>`:''}
  <button class="link" data-a="delWo" data-i="${i}">${t('delWo')}</button></section>`}
 function exBlock(e,i,j){const pv=prevSets(e.n),x=exOf(e);
