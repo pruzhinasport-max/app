@@ -602,13 +602,13 @@ const TV={};
 V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4">${['log','cal','lib','meas'].map(k=>`<button data-a="tsub" data-s="${k}" class="${sub===k?'on':''}">${t('ts_'+k)}</button>`).join('')}</div>`+TV[sub]()};
 TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
- return `<section class="card"><div class="two"><div><small class="mute">${t('burned')}</small><div class="big">${fmt(wk+sk)} <small class="mute">${t('kcal')}</small></div></div>
+ return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
+ <div class="two"><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button><button class="btn red" data-a="addWo">${t('startWo')}</button></div>
+ <section class="card" style="margin-top:12px"><div class="two"><div><small class="mute">${t('burned')}</small><div class="big">${fmt(wk+sk)} <small class="mute">${t('kcal')}</small></div></div>
  <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
  <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: ${fmt(sk)}</small>
  <label class="fl" style="margin-top:12px">${t('steps')}<input type="number" inputmode="numeric" data-c="steps" value="${d.steps||''}" placeholder="0"></label>
- <p class="mute" style="font-size:13px;margin:10px 0 0">${t('stepsNote')}</p></section>
- ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
- <div class="two"><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button><button class="btn red" data-a="addWo">${t('startWo')}</button></div>`};
+ <p class="mute" style="font-size:13px;margin:10px 0 0">${t('stepsNote')}</p></section>`};
 const minTxt=s=>`${Math.round(s/60)} ${t('minutes')}`;
 const hms=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
 function woSplit(x,i){const tot=woMins(x)*60,rs=Math.min(x.rs||0,tot),ws=Math.max(0,tot-rs),live=woLive(x);
