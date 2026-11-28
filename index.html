@@ -19,6 +19,19 @@
 :root{--bg:#0e0e0f;--card:#18181b;--card2:#202024;--line:#2c2c31;--ink:#f5f5f6;--mute:#9b9ba4;--red:#e1251b;--red2:#ff5144;--good:#34c66a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
+.water .mh{margin-bottom:8px}.wv{font:700 22px Oswald,sans-serif;color:#4aa3ff}.wbar{height:12px;border-radius:6px;background:#2a2a2f;overflow:hidden;margin-bottom:6px}.wbar i{display:block;height:100%;background:linear-gradient(90deg,#2f80ed,#4aa3ff);transition:width .3s}
+.wbtn{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:8px;margin-top:10px}.wbtn .btn{min-height:44px;font-size:15px}
+.mgrid{align-items:end}
+.tgb{display:flex;align-items:center;gap:12px;margin:14px 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#e1251b,#9e140d);color:#fff;text-decoration:none}
+.tgb svg{width:30px;height:30px;fill:#fff;flex:none}.tgb span{display:grid;gap:2px;flex:1}.tgb b{font:700 17px Oswald,sans-serif}.tgb small{opacity:.9;font-size:13px;line-height:1.3}.tgb em{font-style:normal;font-size:22px;font-weight:800}
+.mb div span:first-child{color:var(--ink);font-weight:700}.mb .mv{color:var(--good);font:700 16px Oswald,sans-serif}.mb i b{background:var(--good)!important}.mb.ov .mv{color:var(--red2)}.mb.ov i b{background:var(--red2)!important}
+.sum h3{margin-bottom:2px}.mbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#2a2a2f;margin-top:6px}.mbar i{display:block;height:100%}
+.mleg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 0 12px}.mleg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.mleg b{color:var(--ink)}
+.srow{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:6px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}
+.srow>*:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.srow.th{border-top:0;font-size:12px;color:var(--mute);font-weight:700;padding-top:0}
+.srow.big1 b{font:700 18px Oswald,sans-serif}.srow b{font-weight:800}
+.mrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.mrow>span:first-child{display:grid}.mrow>span:last-child{text-align:right;white-space:nowrap}
+.netl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
 .set.drop{padding-left:16px}.set.drop span:first-child{color:var(--red2);font-weight:800}.set.drop input{border-style:dashed}
 .exf .link{padding:8px 0;min-height:36px}.ssb{color:var(--mute)!important;font-weight:700!important}.ssb.on{color:var(--red2)!important}
 .exw.ss-a,.exw.ss-b{border-left:3px solid var(--red);padding-left:10px;margin-left:-4px}.exw.ss-a .ex{padding-bottom:4px}.exw.ss-b .ex{border-top:1px dashed var(--line)}
@@ -628,10 +641,32 @@ search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l
 
 /* ---------- вкладки ---------- */
 const V={};
+function waterCard(d,w){const base=Math.round(30*w/50)*50,woMin=(d?.wo||[]).reduce((a,x)=>a+woMins(x),0),extra=Math.round(woMin*12/50)*50,goal=base+extra,v=d?.water||0,pc=Math.min(100,goal?v/goal*100:0);
+ return `<section class="card water"><div class="mh"><h3>💧 ${t('water')}</h3><span><b class="wv">${fmt(v)}</b> <span class="mute">/ ${fmt(goal)} ${t('ml')}</span></span></div>
+ <div class="wbar"><i style="width:${pc}%"></i></div>
+ <small class="mute">${t('waterNorm')}: 30 ${t('ml')} × ${r1(w)} ${t('kg')} = ${fmt(base)} ${t('ml')}${extra?` + ${fmt(extra)} ${t('ml')} ${t('waterWo')}`:''}${v>=goal?' · ✓':''}</small>
+ <div class="wbtn"><button class="btn" data-a="water" data-v="-250">− 250</button><button class="btn" data-a="water" data-v="250">+ 250 ${t('ml')}</button><button class="btn" data-a="water" data-v="500">+ 500 ${t('ml')}</button></div></section>`}
+const gTxt=g=>g[0]===g[1]?fmt(g[1]):fmt(g[0])+'–'+fmt(g[1]);
+function macroGoals(){const p=P(),g=p.goal??1,w=wOn(cur),b=g===0?(+p.tw||w):w;
+ return g===0?{p:[2*b,2*b],c:[2*b,2*b],f:[0.7*b,b]}:g===2?{p:[2*b,2*b],f:[1.2*b,1.2*b],c:[3*b,5*b]}:{p:[2*b,2*b],f:[1.2*b,1.2*b],c:[3*b,3*b]}}
+function daySummary(d,tot,tg,pg,fg,cg){
+ if(!tot.k)return '';
+ const kP=tot.p*4,kF=tot.f*9,kC=tot.c*4,kS=(kP+kF+kC)||1,pc=v=>Math.round(v/kS*100);
+ const row=(lbl,v,g,u,cls)=>{if(!Array.isArray(g))g=[g,g];const l=g[1]-v,ov=v>g[1]*(cls?1:1.05);return `<div class="srow ${cls||''}"><span>${lbl}</span><b class="${ov?'bad':''}">${fmt(v)}</b><span class="mute">${gTxt(g)}</span><span class="${ov?'bad':'good'}">${l<0?'−':''}${fmt(Math.abs(l))}${u}</span></div>`};
+ const meals=t('meals').map((mn,i)=>{const s={k:0,p:0,f:0,c:0};(d?.food||[]).filter(x=>x.m===i).forEach(x=>{const m=mult(x);s.k+=x.k*m;s.p+=x.p*m;s.f+=x.f*m;s.c+=x.c*m});return [mn,s]}).filter(([,s])=>s.k>0);
+ const c=calc(cur),bal=c.in-c.out;
+ return `<section class="card sum"><h3>${t('daySum')}</h3>
+ <p class="cat" style="margin-top:10px">${t('macroSplit')}</p>
+ <div class="mbar"><i style="width:${pc(kP)}%;background:#e1251b"></i><i style="width:${pc(kF)}%;background:#f5b301"></i><i style="width:${pc(kC)}%;background:#3b82f6"></i></div>
+ <div class="mleg"><span><i style="background:#e1251b"></i>${t('protein')} <b>${pc(kP)}%</b></span><span><i style="background:#f5b301"></i>${t('fat')} <b>${pc(kF)}%</b></span><span><i style="background:#3b82f6"></i>${t('carbs')} <b>${pc(kC)}%</b></span></div>
+ <div class="stab"><div class="srow th"><span></span><span>${t('eatenC')}</span><span>${t('goalC')}</span><span>${t('leftC')}</span></div>
+ ${row(t('kcalL'),tot.k,tg,'','big1')}${row(t('protein')+', '+t('g'),tot.p,pg,'')}${row(t('fat')+', '+t('g'),tot.f,fg,'')}${row(t('carbs')+', '+t('g'),tot.c,cg,'')}</div>
+ ${meals.length?`<p class="cat">${t('byMeal')}</p>${meals.map(([mn,s])=>`<div class="mrow"><span><b>${mn}</b><small class="mute">${t('pS')} ${fmt(s.p)} · ${t('fS')} ${fmt(s.f)} · ${t('cS')} ${fmt(s.c)}</small></span><span><b>${fmt(s.k)}</b> <small class="mute">${t('kcal')} · ${Math.round(s.k/tot.k*100)}%</small></span></div>`).join('')}`:''}
+ <div class="netl"><span>${t('outgo')} ≈ <b>${fmt(c.out)}</b> ${t('kcal')}</span><span class="${bal<=0?'good':'bad'}">${bal<=0?t('deficit'):t('surplus')} <b>${fmt(Math.abs(bal))}</b></span></div></section>`}
 V.food=()=>{
  const d=peek(cur),tot=sumFood(d),tg=target(),w=wOn(cur),rem=tg-tot.k;
- const pg=1.8*w,fg=0.9*w,cg=Math.max(0,(tg-pg*4-fg*9)/4);
- const mb=(k,v,g)=>`<div class="mb"><div><span>${t(k)}</span><span>${fmt(v)} / ${fmt(g)} ${t('g')}</span></div><i><b style="width:${Math.min(100,g?v/g*100:0)}%"></b></i></div>`;
+ const MG=macroGoals(),pg=MG.p,fg=MG.f,cg=MG.c;
+ const mb=(k,v,g)=>`<div class="mb${v>g[1]*1.05?' ov':''}"><div><span>${t(k)}</span><span><b class="mv">${fmt(v)}</b> / ${gTxt(g)} ${t('g')}</span></div><i><b style="width:${Math.min(100,g[1]?v/g[1]*100:0)}%"></b></i></div>`;
  const meals=t('meals').map((mn,i)=>{const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);
   const k=items.reduce((s,[x])=>s+x.k*mult(x),0);
   return `<section class="card"><div class="mh"><h3>${mn}</h3><span class="mute">${fmt(k)} ${t('kcal')}</span><button class="icon" data-a="addFood" data-m="${i}" aria-label="${t('add')}">+</button></div>
@@ -639,6 +674,8 @@ V.food=()=>{
  return `<section class="card hero"><div class="ring" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
  <div><small class="mute">${t('goal')}: ${fmt(tg)} ${t('kcal')}</small><div class="big ${rem<0?'bad':''}">${rem<0?t('over'):t('left')}: ${fmt(Math.abs(rem))}</div>
  ${mb('protein',tot.p,pg)}${mb('fat',tot.f,fg)}${mb('carbs',tot.c,cg)}</div></section>
+ ${waterCard(d,w)}
+ ${daySummary(d,tot,tg,pg,fg,cg)}
  <div class="actions"><button class="btn red" data-a="scan">${ic.scan}${t('scan')}</button><button class="btn" data-a="addFood" data-m="-1">${ic.search}${t('search')}</button><button class="btn" data-a="tab" data-t="recipes">${t('fromRecipe')}</button></div>
  ${meals}<p class="note">${t('approx')}</p>`};
 
@@ -736,22 +773,27 @@ TV.lib=()=>`<section class="card bodyc">${bodySvg(libM?[libM]:[],[],true,libM)}<
  <div class="row" style="margin-bottom:8px"><input id="libQ" type="search" placeholder="${t('exSearch')}" value="${esc(libQ)}" autocomplete="off"><button class="btn red" data-a="newEx">+ ${t('own')}</button></div>
  <div class="chips hs"><button class="chip ${libG<0?'on':''}" data-a="libG" data-g="-1">${t('all')}</button>${GR.map((g,i)=>`<button class="chip ${libG===i?'on':''}" data-a="libG" data-g="${i}">${M3(g)}</button>`).join('')}</div>
  <div id="libList">${libList()}</div>`;
-const MF=['w','bf','neck','chest','waist','belly','hips','arm','thigh','calf'];
+const MF=['w','bf','neck','shoulders','chest','waist','belly','hips','armL','armR','forearmL','forearmR','thighL','thighR','calf'];
+Object.values(S.meas||{}).forEach(m=>{if(m.arm!=null&&m.armR==null){m.armR=m.arm;delete m.arm}if(m.thigh!=null&&m.thighR==null){m.thighR=m.thigh;delete m.thigh}});
+Object.assign(T.ru,{m_shoulders:'Плечи (обхват)',m_armL:'Бицепс левый',m_armR:'Бицепс правый',m_forearmL:'Предплечье левое',m_forearmR:'Предплечье правое',m_thighL:'Бедро левое',m_thighR:'Бедро правое'});
+Object.assign(T.uk,{m_shoulders:'Плечі (обхват)',m_armL:'Біцепс лівий',m_armR:'Біцепс правий',m_forearmL:'Передпліччя ліве',m_forearmR:'Передпліччя праве',m_thighL:'Стегно ліве',m_thighR:'Стегно праве'});
+Object.assign(T.en,{m_shoulders:'Shoulders',m_armL:'Left biceps',m_armR:'Right biceps',m_forearmL:'Left forearm',m_forearmR:'Right forearm',m_thighL:'Left thigh',m_thighR:'Right thigh'});
+const mCls=(k,dd)=>!dd?'':['w','bf','waist','belly'].includes(k)?(dd<0?'good':'bad'):['shoulders','chest','armL','armR','forearmL','forearmR','thighL','thighR','calf'].includes(k)?(dd>0?'good':'bad'):'';
 const mLbl=k=>k==='w'?t('weight'):k==='bf'?t('bf'):t('m_'+k)+', '+t('cm');
 const mv=(d,k)=>k==='w'?S.weights[d]:k==='bf'?S.bf[d]:S.meas[d]?.[k];
 const mDates=()=>[...new Set([...Object.keys(S.weights),...Object.keys(S.bf),...Object.keys(S.meas)])].filter(d=>MF.some(k=>mv(d,k)!=null)).sort();
 TV.meas=()=>{
  const ds=mDates(),w=wOn(cur);
- const form=`<section class="card"><h3 style="margin-bottom:10px">${t('body')} · ${fmtDate(cur)}</h3><div class="two">${MF.map(k=>`<label class="fl">${mLbl(k)}<input type="number" inputmode="decimal" step="0.1" data-c="meas" data-k="${k}" value="${mv(cur,k)??''}" placeholder="${k==='w'?r1(w):'—'}"></label>`).join('')}</div>
+ const form=`<section class="card"><h3 style="margin-bottom:10px">${t('body')} · ${fmtDate(cur)}</h3><div class="two mgrid">${MF.map(k=>`<label class="fl">${mLbl(k)}<input type="number" inputmode="decimal" step="0.1" data-c="meas" data-k="${k}" value="${mv(cur,k)??''}" placeholder="${k==='w'?r1(w):'—'}"></label>`).join('')}</div>
  ${S.bf[cur]?`<p style="margin:12px 0 0">${t('fatMass')}: <b>${r1(w*S.bf[cur]/100)} ${t('kg')}</b> · ${t('leanMass')}: <b>${r1(w-w*S.bf[cur]/100)} ${t('kg')}</b></p>`:''}
  <p class="mute" style="font-size:13px;margin:10px 0 0">${t('measNote')}</p></section>`;
  if(!ds.length)return form+`<p class="empty">${t('noMeas')}</p>`;
  const ch=MF.map(k=>{const v=ds.filter(d=>mv(d,k)!=null);if(v.length<2)return'';const a=mv(v[0],k),b=mv(v[v.length-1],k),dd=b-a;
-  return `<tr><td>${mLbl(k).split(',')[0]}</td><td>${r1(a)} → ${r1(b)} <span class="${dd<0?'good':dd>0?'bad':''}">(${dd>0?'+':dd<0?'−':''}${r1(Math.abs(Math.round(dd*10)/10))})</span></td></tr>`}).join('');
+  return `<tr><td>${mLbl(k).split(',')[0]}</td><td>${r1(a)} → ${r1(b)} <span class="${mCls(k,dd)}">(${dd>0?'+':dd<0?'−':''}${r1(Math.abs(Math.round(dd*10)/10))})</span></td></tr>`}).join('');
  const hist=[...ds].reverse().map(d=>`<button class="hrow" data-a="calDay" data-d="${d}" data-s="meas"><b>${fDateS(d)}</b><span class="mute">${MF.filter(k=>mv(d,k)!=null).map(k=>`${mLbl(k).split(',')[0]} ${r1(mv(d,k))}`).join(' · ')}</span></button>`).join('');
  return form+(ch?`<section class="card"><h3>${t('changes')}</h3><table class="tbl" style="margin-top:8px">${ch}</table></section>`:'')+`<section class="card"><h3>${t('history')}</h3>${hist}</section>`};
 function exInfo(id,canAdd){const x=exById(id);if(!x)return;const tech=typeof x.t==='string'?x.t:M3(x.t),hist=exHist(x);
- modal(`<h3>${esc(nm(x))}</h3>${x.v?`<video class="exvid" src="videos/${x.v}.mp4" controls playsinline loop muted autoplay preload="metadata"></video>`:''}<div class="bodyc">${bodySvg(x.p,x.s)}</div>
+ modal(`<h3>${esc(nm(x))}</h3>${x.v?`<video class="exvid" src="${BASE}videos/${x.v}.mp4" controls playsinline loop muted autoplay preload="metadata"></video>`:''}<div class="bodyc">${bodySvg(x.p,x.s)}</div>
  <p class="cat">${t('primary')}</p><p style="margin:2px 0">${x.p.map(m=>M3(MUS[m])).join(', ')||'—'}</p>
  ${x.s.length?`<p class="cat">${t('secondary')}</p><p style="margin:2px 0">${x.s.map(m=>M3(MUS[m])).join(', ')}</p>`:''}
  ${tech?`<p class="cat">${t('technique')}</p><ol class="steps">${tech.split('|').filter(z=>z.trim()).map(z=>`<li>${esc(z.trim())}</li>`).join('')}</ol>`:''}
@@ -983,13 +1025,16 @@ A.libG=ds=>{libG=+ds.g;render()};
 A.calM=ds=>{const x=new Date(cur+'T12:00');cur=ymd(new Date(x.getFullYear(),x.getMonth()+(+ds.d),1));render()};
 A.calDay=ds=>{cur=ds.d;S.tsub=ds.s||'log';save();render();scrollTo(0,0)};
 /* ---------- табата-таймер ---------- */
+Object.assign(T.ru,{water:'Вода',ml:'мл',waterNorm:'Норма',waterWo:'за тренировку'});Object.assign(T.uk,{water:'Вода',ml:'мл',waterNorm:'Норма',waterWo:'за тренування'});Object.assign(T.en,{water:'Water',ml:'ml',waterNorm:'Target',waterWo:'for training'});
+Object.assign(T.ru,{tgTitle:'Мой закрытый канал Pruzhina Sport',tgText:'Программы, разборы техники и питание — оформить доступ в Telegram'});Object.assign(T.uk,{tgTitle:'Мій закритий канал Pruzhina Sport',tgText:'Програми, розбори техніки та харчування — оформити доступ у Telegram'});Object.assign(T.en,{tgTitle:'My private Pruzhina Sport channel',tgText:'Programs, technique breakdowns and nutrition — get access on Telegram'});
+Object.assign(T.ru,{daySum:'Сводка дня',macroSplit:'Доля калорий из белков, жиров и углеводов',eatenC:'Съедено',goalC:'Норма',leftC:'Осталось',kcalL:'Калории',byMeal:'По приёмам пищи'});Object.assign(T.uk,{daySum:'Підсумок дня',macroSplit:'Частка калорій з білків, жирів і вуглеводів',eatenC:'З\'їдено',goalC:'Норма',leftC:'Залишилось',kcalL:'Калорії',byMeal:'За прийомами їжі'});Object.assign(T.en,{daySum:'Daily summary',macroSplit:'Calories from protein, fat and carbs',eatenC:'Eaten',goalC:'Target',leftC:'Left',kcalL:'Calories',byMeal:'By meal'});
 Object.assign(T.ru,{dropAdd:'+ дроп',superset:'Суперсет',ssHint:'Добавьте следующее упражнение — оно войдёт в суперсет'});Object.assign(T.uk,{dropAdd:'+ дроп',superset:'Суперсет',ssHint:'Додайте наступну вправу — вона увійде в суперсет'});Object.assign(T.en,{dropAdd:'+ drop',superset:'Superset',ssHint:'Add the next exercise — it will join the superset'});
 Object.assign(T.ru,{tStr:'Силовая',video:'видео'});Object.assign(T.uk,{tStr:'Силове',video:'відео'});Object.assign(T.en,{tStr:'Strength',video:'video'});
 Object.assign(T.ru,{woNamePh:'Название: Грудь + трицепс, Бег, Табата…'});Object.assign(T.uk,{woNamePh:'Назва: Груди + трицепс, Біг, Табата…'});Object.assign(T.en,{woNamePh:'Name: Chest + triceps, Running, Tabata…'});
 Object.assign(T.ru,{restTimer:'Таймер отдыха',restPickNote:'Когда время выйдет, прозвучит пружинка и телефон завибрирует.'});Object.assign(T.uk,{restTimer:'Таймер відпочинку',restPickNote:'Коли час вийде, пролунає пружинка і телефон завібрує.'});Object.assign(T.en,{restTimer:'Rest timer',restPickNote:'When time is up you\'ll hear the spring sound and feel a vibration.'});
-Object.assign(T.ru,{tWeight:'Желаемый вес, кг',normNote:'Норма калорий: похудеть — 24 ккал на 1 кг желаемого веса; держать вес — 30 ккал на 1 кг текущего; набрать массу — 35 ккал на 1 кг текущего.'});
-Object.assign(T.uk,{tWeight:'Бажана вага, кг',normNote:'Норма калорій: схуднути — 24 ккал на 1 кг бажаної ваги; тримати вагу — 30 ккал на 1 кг поточної; набрати масу — 35 ккал на 1 кг поточної.'});
-Object.assign(T.en,{tWeight:'Target weight, kg',normNote:'Calorie target: lose weight — 24 kcal per kg of target weight; maintain — 30 kcal per kg of current weight; build muscle — 35 kcal per kg of current weight.'});
+Object.assign(T.ru,{tWeight:'Желаемый вес, кг',normNote:'Норма калорий: похудеть — 24 ккал на 1 кг желаемого веса; держать вес — 30 ккал на 1 кг текущего; набрать массу — 35 ккал на 1 кг текущего. БЖУ на 1 кг: похудеть — белки 2 г, жиры 0,7–1 г, углеводы 2 г (от желаемого веса); держать вес — белки 2 г, жиры 1,2 г, углеводы до 3 г; набрать массу — белки 2 г, жиры 1,2 г, углеводы 3–5 г.'});
+Object.assign(T.uk,{tWeight:'Бажана вага, кг',normNote:'Норма калорій: схуднути — 24 ккал на 1 кг бажаної ваги; тримати вагу — 30 ккал на 1 кг поточної; набрати масу — 35 ккал на 1 кг поточної. БЖВ на 1 кг: схуднути — білки 2 г, жири 0,7–1 г, вуглеводи 2 г (від бажаної ваги); тримати вагу — білки 2 г, жири 1,2 г, вуглеводи до 3 г; набрати масу — білки 2 г, жири 1,2 г, вуглеводи 3–5 г.'});
+Object.assign(T.en,{tWeight:'Target weight, kg',normNote:'Calorie target: lose weight — 24 kcal per kg of target weight; maintain — 30 kcal per kg of current weight; build muscle — 35 kcal per kg of current weight. Macros per kg: lose — protein 2 g, fat 0.7–1 g, carbs 2 g (target weight); maintain — protein 2 g, fat 1.2 g, carbs up to 3 g; build — protein 2 g, fat 1.2 g, carbs 3–5 g.'});
 Object.assign(T.ru,{workT:'Работа',restT:'Отдых',finish:'Завершить',woGo:'Начать тренировку',woGoNote:'Время пойдёт само, как только вы запишете первый подход или включите таймер отдыха.',woDone:'Тренировка завершена',totalT:'Общее время',setsN:'Подходов',kcalW:'Калорий потрачено',strL:'Силовые',cardioL:'Кардио'});
 Object.assign(T.uk,{workT:'Робота',restT:'Відпочинок',finish:'Завершити',woGo:'Почати тренування',woGoNote:'Час піде сам, щойно ви запишете перший підхід або ввімкнете таймер відпочинку.',woDone:'Тренування завершено',totalT:'Загальний час',setsN:'Підходів',kcalW:'Калорій витрачено',strL:'Силові',cardioL:'Кардіо'});
 Object.assign(T.en,{workT:'Work',restT:'Rest',finish:'Finish',woGo:'Start workout',woGoNote:'The clock starts by itself as soon as you log your first set or start the rest timer.',woDone:'Workout complete',totalT:'Total time',setsN:'Sets',kcalW:'Calories burned',strL:'Strength',cardioL:'Cardio'});
@@ -1029,19 +1074,22 @@ A.tbGo=()=>{audioUnlock();
 A.tbReset=()=>{tbStop();TB.phase='idle';TB.round=0;tbDraw()};
 A.tbAdd=()=>{day().wo.push({name:t('tabata').replace(/-?таймер|-?timer/i,'').trim(),t:'hiit',min:Math.max(1,Math.round(tbTotal()/60)),ex:[],rs:(TB.n-1)*TB.r});save();close();S.tab='train';S.tsub='log';render();toast(t('added'))};
 /* ---------- рецепты и спортпит из файлов Pruzhina (recipes.json, sportpit.json) ---------- */
+const TG_URL='https://t.me/tribute/app?startapp=s1dLK';
+const tgBanner=()=>`<a class="tgb" href="${TG_URL}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.5 4.5 2.8 11.7c-1 .4-1 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L23 5.8c.3-1.3-.5-1.9-1.5-1.3Z"/></svg><span><b>${t('tgTitle')}</b><small>${t('tgText')}</small></span><em>→</em></a>`;
+const BASE=/github\.io$/.test(location.hostname)?'./':'https://pruzhinasport-max.github.io/app/';
 const DATA={rec:null,sp:null};
 const num=s=>parseFloat(String(s||'').replace(',','.'))||0;
 const LD=o=>o?(S.lang==='uk'?o.uk:o.ru):null;
 const cleanSvg=s=>String(s||'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi,'').replace(/javascript:/gi,'');
 let recCat='',spQ='',spCatN='';
-fetch('./recipes.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){DATA.rec=j;if(S.tab==='recipes')render()}}).catch(()=>{});
-fetch('./sportpit.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){DATA.sp=j;if(S.tab==='sport')render()}}).catch(()=>{});
+fetch(BASE+'recipes.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){DATA.rec=j;if(S.tab==='recipes')render()}}).catch(()=>{});
+fetch(BASE+'sportpit.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){DATA.sp=j;if(S.tab==='sport')render()}}).catch(()=>{});
 const V_recipesOld=V.recipes,V_sportOld=V.sport;
 V.recipes=()=>{if(!DATA.rec)return V_recipesOld();
  const cats=[...new Set(DATA.rec.map(r=>LD(r).cat))];
  const list=DATA.rec.map((r,i)=>[r,i]).filter(([r])=>!recCat||LD(r).cat===recCat);
  return `<div class="chips hs"><button class="chip ${!recCat?'on':''}" data-a="recCat" data-c="">${t('all')}</button>${cats.map(c=>`<button class="chip ${recCat===c?'on':''}" data-a="recCat" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
- <div class="grid">${list.map(([r,i])=>{const x=LD(r);return `<button class="rc2" data-a="recipe2" data-i="${i}"><img src="${esc(r.img)}" alt="" loading="lazy"><div><h3>${esc(x.n)}</h3><small class="mute">${esc(x.kcal)} ${t('kcal')} · ${t('pS')} ${Math.round(num(x.m[0]))} · ${t('fS')} ${Math.round(num(x.m[1]))} · ${t('cS')} ${Math.round(num(x.m[2]))}</small></div></button>`}).join('')}</div>`};
+ <div class="grid">${list.map(([r,i])=>{const x=LD(r);return `<button class="rc2" data-a="recipe2" data-i="${i}"><img src="${esc(r.img)}" alt="" loading="lazy"><div><h3>${esc(x.n)}</h3><small class="mute">${esc(x.kcal)} ${t('kcal')} · ${t('pS')} ${Math.round(num(x.m[0]))} · ${t('fS')} ${Math.round(num(x.m[1]))} · ${t('cS')} ${Math.round(num(x.m[2]))}</small></div></button>`}).join('')}</div>${tgBanner()}`};
 let recPor=1;
 function recipe2(i){const r=DATA.rec[i],x=LD(r);
  modal(`<img class="rhero" src="${esc(r.img)}" alt=""><span class="gchip">${esc(x.cat)}</span><h3 style="margin-top:8px">${esc(x.n)}</h3><p class="mute" style="margin:0 0 8px">${esc(x.d)}</p>
@@ -1063,7 +1111,7 @@ V.sport=()=>{if(!DATA.sp)return V_sportOld();
  const list=DATA.sp.map((r,i)=>[r,i]).filter(([r])=>{const x=LD(r);return (!spCatN||x.tag===spCatN)&&(!q||(x.n+' '+x.sub+' '+r.ru.n+' '+r.uk.n).toLowerCase().includes(q))});
  return `<input id="spQ" type="search" placeholder="${t('spSearch')}" value="${esc(spQ)}" autocomplete="off" style="margin-bottom:8px">
  <div class="chips hs"><button class="chip ${!spCatN?'on':''}" data-a="spCat2" data-c="">${t('all')}</button>${cats.map((c,i)=>`<button class="chip ${spCatN===c?'on':''}" data-a="spCat2" data-c="${esc(c)}"><i class="dot" style="background:${SPCOL[i%6]}"></i>${esc(c)}</button>`).join('')}</div>
- <div class="spg" id="spList">${spCards(list,cats)}</div>`};
+ <div class="spg" id="spList">${spCards(list,cats)}</div>${tgBanner()}`};
 const evDots=n=>[1,2,3].map(k=>`<i class="evd${k<=n?' on':''}"></i>`).join('');
 const spCards=(list,cats)=>list.length?list.map(([r,i])=>{const x=LD(r);return `<button class="spc" data-a="sp2" data-i="${i}"><div class="jar">${cleanSvg(r.svg)}</div><span class="sptag" style="color:${SPCOL[cats.indexOf(x.tag)%6]}">${esc(x.tag)}</span><b>${esc(x.n)}</b><small class="mute">${esc(x.sub)}</small><span class="evr">${evDots(x.ev)}</span></button>`}).join(''):`<p class="empty">${t('nothing')}</p>`;
 const SPFOOD=[[/сывороточ|изолят/i,'whey'],[/казеин/i,'casein'],[/гейнер/i,'gainer']];
@@ -1077,6 +1125,7 @@ A.sp2=ds=>sp2(+ds.i);
 A.spAdd2=ds=>{selMeal=defMeal();gramsModal(FB[ds.f])};
 Object.assign(T.ru,{spSearch:'Поиск: креатин, магний, сон, суставы…'});Object.assign(T.uk,{spSearch:'Пошук: креатин, магній, сон, суглоби…'});Object.assign(T.en,{spSearch:'Search: creatine, magnesium, sleep, joints…'});
 
+A.water=ds=>{const d=day();d.water=Math.max(0,(d.water||0)+(+ds.v));save();render()};
 A.rest=()=>{if(woStartAuto())render();startRest(S.rest||90)};
 A.restSet=ds=>startRest(+ds.v);
 A.restStop=()=>stopRest();
@@ -1100,7 +1149,7 @@ A.import=()=>$('#fileIn').click();
 $('#fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j.days!=='object')throw 0;S=Object.assign(S,j);save();close();render();toast(t('imported'))}catch(x){toast(t('badFile'))}};r.readAsText(f);e.target.value=''});
 function settings(first){const p=P();
- modal(`<h3>${t('profile')}</h3>${first?`<p class="mute">${t('welcome')}</p>`:''}<div style="display:grid;gap:10px">
+ modal(`<h3>${t('profile')}</h3>${first?`<p class="mute">${t('welcome')}</p>`:tgBanner()}<div style="display:grid;gap:10px">
  <div class="two"><label class="fl">${t('sex')}<select id="pSex"><option value="m"${p.sex!=='f'?' selected':''}>${t('male')}</option><option value="f"${p.sex==='f'?' selected':''}>${t('female')}</option></select></label>
  <label class="fl">${t('age')}<input id="pAge" type="number" inputmode="numeric" value="${p.age}"></label>
  <label class="fl">${t('height')}<input id="pH" type="number" inputmode="numeric" value="${p.height}"></label>
