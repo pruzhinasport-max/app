@@ -27,7 +27,7 @@
 .mgrid{align-items:end}
 .tgb{display:flex;align-items:center;gap:12px;margin:14px 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#e1251b,#9e140d);color:#fff;text-decoration:none}
 .tgb svg{width:30px;height:30px;fill:#fff;flex:none}.tgb span{display:grid;gap:2px;flex:1}.tgb b{font:700 17px Oswald,sans-serif}.tgb small{opacity:.9;font-size:13px;line-height:1.3}.tgb em{font-style:normal;font-size:22px;font-weight:800}
-.mb div span:first-child{color:var(--ink);font-weight:700}.mb .mv{color:var(--good);font:700 16px Oswald,sans-serif}.mb i b{background:var(--good)!important}.mb.ov .mv{color:var(--red2)}.mb.ov i b{background:var(--red2)!important}
+.mb div span:first-child{color:var(--ink);font-weight:700}.mb .mv{color:var(--good);font:700 16px Oswald,sans-serif}.mb i b{background:var(--good)!important}.mb.over .mv{color:var(--red2)}.mb.over i b{background:var(--red2)!important}
 .sum h3{margin-bottom:2px}.mbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#2a2a2f;margin-top:6px}.mbar i{display:block;height:100%}
 .mleg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 0 12px}.mleg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.mleg b{color:var(--ink)}
 .srow{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:6px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}
@@ -689,7 +689,7 @@ function daySummary(d,tot,tg,pg,fg,cg){
 V.food=()=>{
  const d=peek(cur),tot=sumFood(d),tg=target(),w=wOn(cur),rem=tg-tot.k;
  const MG=macroGoals(),pg=MG.p,fg=MG.f,cg=MG.c;
- const mb=(k,v,g)=>`<div class="mb${v>g[1]*1.05?' ov':''}"><div><span>${t(k)}</span><span><b class="mv">${fmt(v)}</b> / ${gTxt(g)} ${t('g')}</span></div><i><b style="width:${Math.min(100,g[1]?v/g[1]*100:0)}%"></b></i></div>`;
+ const mb=(k,v,g)=>`<div class="mb${v>g[1]*1.05?' over':''}"><div><span>${t(k)}</span><span><b class="mv">${fmt(v)}</b> / ${gTxt(g)} ${t('g')}</span></div><i><b style="width:${Math.min(100,g[1]?v/g[1]*100:0)}%"></b></i></div>`;
  const meals=MO.map(i=>{const mn=t('meals')[i],sub=t('mealSub')[i];const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);
   const k=items.reduce((s,[x])=>s+x.k*mult(x),0);
   return `<section class="card${sub?' snack':''}${sub&&!items.length?' empty':''}"><div class="mh"><h3>${mn}${sub?` <small class="mute">${sub}</small>`:''}</h3><span class="mute">${fmt(k)} ${t('kcal')}</span><button class="icon" data-a="addFood" data-m="${i}" aria-label="${t('add')}">+</button></div>
