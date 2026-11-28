@@ -665,7 +665,7 @@ function daySummary(d,tot,tg,pg,fg,cg){
  <div class="mleg"><span><i style="background:#e1251b"></i>${t('protein')} <b>${pc(kP)}%</b></span><span><i style="background:#f5b301"></i>${t('fat')} <b>${pc(kF)}%</b></span><span><i style="background:#3b82f6"></i>${t('carbs')} <b>${pc(kC)}%</b></span></div>
  <div class="stab"><div class="srow th"><span></span><span>${t('eatenC')}</span><span>${t('goalC')}</span><span>${t('leftC')}</span></div>
  ${row(t('kcalL'),tot.k,tg,'','big1')}${row(t('protein')+', '+t('g'),tot.p,pg,'')}${row(t('fat')+', '+t('g'),tot.f,fg,'')}${row(t('carbs')+', '+t('g'),tot.c,cg,'')}</div>
- ${meals.length?`<p class="cat">${t('byMeal')}</p>${meals.map(([mn,s])=>`<div class="mrow"><span><b>${mn}</b><small class="mute">${t('pS')} ${fmt(s.p)} · ${t('fS')} ${fmt(s.f)} · ${t('cS')} ${fmt(s.c)}</small></span><span><b>${fmt(s.k)}</b> <small class="mute">${t('kcal')} · ${Math.round(s.k/tot.k*100)}%</small></span></div>`).join('')}`:''}
+
  <div class="netl"><span>${t('outgo')} ≈ <b>${fmt(c.out)}</b> ${t('kcal')}</span><span class="${bal<=0?'good':'bad'}">${bal<=0?t('deficit'):t('surplus')} <b>${fmt(Math.abs(bal))}</b></span></div></section>`}
 V.food=()=>{
  const d=peek(cur),tot=sumFood(d),tg=target(),w=wOn(cur),rem=tg-tot.k;
