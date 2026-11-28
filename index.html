@@ -19,6 +19,9 @@
 :root{--bg:#0e0e0f;--card:#18181b;--card2:#202024;--line:#2c2c31;--ink:#f5f5f6;--mute:#9b9ba4;--red:#e1251b;--red2:#ff5144;--good:#34c66a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
+.seg.mseg{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr))}.seg.mseg button{font-size:13px}
+.card.snack{padding:12px 16px}.card.snack h3{font-size:17px}.card.snack h3 small{font:600 12px Manrope,sans-serif}.card.snack.empty{background:transparent;border-style:dashed}
+.card.hero{margin-top:18px}
 .water .mh{margin-bottom:8px}.wv{font:700 22px Oswald,sans-serif;color:#4aa3ff}.wbar{height:12px;border-radius:6px;background:#2a2a2f;overflow:hidden;margin-bottom:6px}.wbar i{display:block;height:100%;background:linear-gradient(90deg,#2f80ed,#4aa3ff);transition:width .3s}
 .wbtn{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:8px;margin-top:10px}.wbtn .btn{min-height:44px;font-size:15px}
 .mgrid{align-items:end}
@@ -261,7 +264,7 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);bo
 const T={
 ru:{train:'Тренировки',food:'Питание',recipes:'Рецепты',sport:'Спортпит',stats:'Итоги',today:'Сегодня',yesterday:'Вчера',tomorrow:'Завтра',
 eaten:'съедено',left:'Осталось',over:'Перебор',goal:'Ориентир',kcal:'ккал',pS:'Б',fS:'Ж',cS:'У',protein:'Белки',fat:'Жиры',carbs:'Углеводы',
-meals:['Завтрак','Обед','Ужин','Перекус'],scan:'Сканировать штрих-код',search:'Найти продукт',fromRecipe:'Из рецептов',add:'Добавить',added:'Добавлено',
+meals:['Завтрак','Обед','Ужин','Перекус','Перекус','Перекус'],mealsS:['Завтрак','Обед','Ужин','Перекус 3','Перекус 1','Перекус 2'],mealSub:['','','','после ужина','после завтрака','после обеда'],scan:'Сканировать штрих-код',search:'Найти продукт',fromRecipe:'Из рецептов',add:'Добавить',added:'Добавлено',
 grams:'Граммы',portionsL:'Порции',g:'г',pc:'шт',searchPh:'Гречка, курица, творог…',my:'мой',online:'Искать в интернете',newProd:'Свой продукт',name:'Название',
 per100:'На 100 г',save:'Сохранить',del:'Удалить',pointCam:'Наведите камеру на штрих-код',orType:'или введите цифры кода',find:'Найти',
 camErr:'Камера недоступна. Разрешите доступ к камере или введите цифры кода вручную.',notFound:'Этого штрих-кода нет в базе. Внесите продукт один раз — дальше он будет находиться сам.',
@@ -281,7 +284,7 @@ howText:'<p><b>Приход</b> — всё, что записано во вкл�
 approx:'КБЖУ продуктов — ориентировочные. Онлайн-база: Open Food Facts.',scanNote:'База штрих-кодов работает через интернет.',proteinGoal:'белка'},
 uk:{train:'Тренування',food:'Харчування',recipes:'Рецепти',sport:'Спортпіт',stats:'Підсумки',today:'Сьогодні',yesterday:'Учора',tomorrow:'Завтра',
 eaten:'з\'їдено',left:'Залишилось',over:'Перебір',goal:'Орієнтир',kcal:'ккал',pS:'Б',fS:'Ж',cS:'В',protein:'Білки',fat:'Жири',carbs:'Вуглеводи',
-meals:['Сніданок','Обід','Вечеря','Перекус'],scan:'Сканувати штрих-код',search:'Знайти продукт',fromRecipe:'З рецептів',add:'Додати',added:'Додано',
+meals:['Сніданок','Обід','Вечеря','Перекус','Перекус','Перекус'],mealsS:['Сніданок','Обід','Вечеря','Перекус 3','Перекус 1','Перекус 2'],mealSub:['','','','після вечері','після сніданку','після обіду'],scan:'Сканувати штрих-код',search:'Знайти продукт',fromRecipe:'З рецептів',add:'Додати',added:'Додано',
 grams:'Грами',portionsL:'Порції',g:'г',pc:'шт',searchPh:'Гречка, курка, сир…',my:'мій',online:'Шукати в інтернеті',newProd:'Свій продукт',name:'Назва',
 per100:'На 100 г',save:'Зберегти',del:'Видалити',pointCam:'Наведіть камеру на штрих-код',orType:'або введіть цифри коду',find:'Знайти',
 camErr:'Камера недоступна. Дозвольте доступ до камери або введіть цифри коду вручну.',notFound:'Цього штрих-коду немає в базі. Внесіть продукт один раз — далі він знаходитиметься сам.',
@@ -305,7 +308,7 @@ compNeed:'Щоб побачити, що росте — м\'язи чи жир, �
 v:['Жир іде, безжирова маса росте — чудова рекомпозиція','Іде і жир, і безжирова маса — стежте за білком і силовими','Ростуть і м\'язи, і жир','Жир росте, безжирова маса зменшується']},
 en:{train:'Workouts',food:'Nutrition',recipes:'Recipes',sport:'Supplements',stats:'Summary',today:'Today',yesterday:'Yesterday',tomorrow:'Tomorrow',
 eaten:'eaten',left:'Left',over:'Over',goal:'Target',kcal:'kcal',pS:'P',fS:'F',cS:'C',protein:'Protein',fat:'Fat',carbs:'Carbs',
-meals:['Breakfast','Lunch','Dinner','Snack'],scan:'Scan barcode',search:'Find food',fromRecipe:'From recipes',add:'Add',added:'Added',
+meals:['Breakfast','Lunch','Dinner','Snack','Snack','Snack'],mealsS:['Breakfast','Lunch','Dinner','Snack 3','Snack 1','Snack 2'],mealSub:['','','','after dinner','after breakfast','after lunch'],scan:'Scan barcode',search:'Find food',fromRecipe:'From recipes',add:'Add',added:'Added',
 grams:'Grams',portionsL:'Servings',g:'g',pc:'pc',searchPh:'Buckwheat, chicken, cottage cheese…',my:'mine',online:'Search online',newProd:'My own food',name:'Name',
 per100:'Per 100 g',save:'Save',del:'Delete',pointCam:'Point the camera at the barcode',orType:'or type the barcode digits',find:'Find',
 camErr:'Camera unavailable. Allow camera access or type the barcode digits.',notFound:'This barcode isn\'t in the database. Add the food once and it will be found automatically next time.',
@@ -630,12 +633,13 @@ function calc(s){const d=peek(s),w=wOn(s),f=sumFood(d),bmr=BMR(w),tef=f.k*.1,st=
 function target(){const w=wOn(cur),p=P(),g=p.goal??1;return Math.round((g===0?24*(+p.tw||w):g===2?35*w:30*w)/10)*10}
 function fmtDate(s){if(s===today())return t('today');if(s===addDays(today(),-1))return t('yesterday');if(s===addDays(today(),1))return t('tomorrow');
  return new Date(s+'T12:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'long'})}
-const defMeal=()=>{const h=new Date().getHours();return h<11?0:h<16?1:h<21?2:3};
+const MO=[0,4,1,5,2,3];
+const defMeal=()=>{const h=new Date().getHours();return h<10?0:h<12?4:h<15?1:h<18?5:h<21?2:3};
 function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600)}
 function modal(html,cb){onClose=cb||null;$('#sh').innerHTML=html;$('#ov').hidden=false;document.body.classList.add('lock');$('.sheet').scrollTop=0}
 function close(){$('#ov').hidden=true;document.body.classList.remove('lock');const f=onClose;onClose=null;if(f)f()}
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
-const mealSel=()=>`<div class="seg" id="mealSeg">${t('meals').map((m,i)=>`<button data-a="selMeal" data-m="${i}" class="${i===selMeal?'on':''}">${m}</button>`).join('')}</div>`;
+const mealSel=()=>`<div class="seg mseg" id="mealSeg">${MO.map(i=>`<button data-a="selMeal" data-m="${i}" class="${i===selMeal?'on':''}">${t('mealsS')[i]}</button>`).join('')}</div>`;
 const ic={scan:'<svg viewBox="0 0 24 24"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>',
 search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'};
 
@@ -653,7 +657,7 @@ function daySummary(d,tot,tg,pg,fg,cg){
  if(!tot.k)return '';
  const kP=tot.p*4,kF=tot.f*9,kC=tot.c*4,kS=(kP+kF+kC)||1,pc=v=>Math.round(v/kS*100);
  const row=(lbl,v,g,u,cls)=>{if(!Array.isArray(g))g=[g,g];const l=g[1]-v,ov=v>g[1]*(cls?1:1.05);return `<div class="srow ${cls||''}"><span>${lbl}</span><b class="${ov?'bad':''}">${fmt(v)}</b><span class="mute">${gTxt(g)}</span><span class="${ov?'bad':'good'}">${l<0?'−':''}${fmt(Math.abs(l))}${u}</span></div>`};
- const meals=t('meals').map((mn,i)=>{const s={k:0,p:0,f:0,c:0};(d?.food||[]).filter(x=>x.m===i).forEach(x=>{const m=mult(x);s.k+=x.k*m;s.p+=x.p*m;s.f+=x.f*m;s.c+=x.c*m});return [mn,s]}).filter(([,s])=>s.k>0);
+ const meals=MO.map(i=>[t('mealsS')[i],i]).map(([mn,i])=>{const s={k:0,p:0,f:0,c:0};(d?.food||[]).filter(x=>x.m===i).forEach(x=>{const m=mult(x);s.k+=x.k*m;s.p+=x.p*m;s.f+=x.f*m;s.c+=x.c*m});return [mn,s]}).filter(([,s])=>s.k>0);
  const c=calc(cur),bal=c.in-c.out;
  return `<section class="card sum"><h3>${t('daySum')}</h3>
  <p class="cat" style="margin-top:10px">${t('macroSplit')}</p>
@@ -667,17 +671,18 @@ V.food=()=>{
  const d=peek(cur),tot=sumFood(d),tg=target(),w=wOn(cur),rem=tg-tot.k;
  const MG=macroGoals(),pg=MG.p,fg=MG.f,cg=MG.c;
  const mb=(k,v,g)=>`<div class="mb${v>g[1]*1.05?' ov':''}"><div><span>${t(k)}</span><span><b class="mv">${fmt(v)}</b> / ${gTxt(g)} ${t('g')}</span></div><i><b style="width:${Math.min(100,g[1]?v/g[1]*100:0)}%"></b></i></div>`;
- const meals=t('meals').map((mn,i)=>{const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);
+ const meals=MO.map(i=>{const mn=t('meals')[i],sub=t('mealSub')[i];const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);
   const k=items.reduce((s,[x])=>s+x.k*mult(x),0);
-  return `<section class="card"><div class="mh"><h3>${mn}</h3><span class="mute">${fmt(k)} ${t('kcal')}</span><button class="icon" data-a="addFood" data-m="${i}" aria-label="${t('add')}">+</button></div>
+  return `<section class="card${sub?' snack':''}${sub&&!items.length?' empty':''}"><div class="mh"><h3>${mn}${sub?` <small class="mute">${sub}</small>`:''}</h3><span class="mute">${fmt(k)} ${t('kcal')}</span><button class="icon" data-a="addFood" data-m="${i}" aria-label="${t('add')}">+</button></div>
   ${items.map(([x,j])=>{const m=mult(x);return `<div class="fi" data-a="editFood" data-i="${j}"><div><div>${esc(L(x.n))}</div><small class="mute">${x.u?r1(x.g)+' '+t('portionsN'):fmt(x.g)+' '+t('g')} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</section>`}).join('');
- return `<section class="card hero"><div class="ring" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
+ return `<div class="actions"><button class="btn red" data-a="scan">${ic.scan}${t('scan')}</button><button class="btn" data-a="addFood" data-m="-1">${ic.search}${t('search')}</button><button class="btn" data-a="tab" data-t="recipes">${t('fromRecipe')}</button></div>
+ ${meals}
+ <section class="card hero"><div class="ring" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
  <div><small class="mute">${t('goal')}: ${fmt(tg)} ${t('kcal')}</small><div class="big ${rem<0?'bad':''}">${rem<0?t('over'):t('left')}: ${fmt(Math.abs(rem))}</div>
  ${mb('protein',tot.p,pg)}${mb('fat',tot.f,fg)}${mb('carbs',tot.c,cg)}</div></section>
  ${waterCard(d,w)}
  ${daySummary(d,tot,tg,pg,fg,cg)}
- <div class="actions"><button class="btn red" data-a="scan">${ic.scan}${t('scan')}</button><button class="btn" data-a="addFood" data-m="-1">${ic.search}${t('search')}</button><button class="btn" data-a="tab" data-t="recipes">${t('fromRecipe')}</button></div>
- ${meals}<p class="note">${t('approx')}</p>`};
+ <p class="note">${t('approx')}</p>`};
 
 Object.assign(T.ru,{ts_log:'Дневник',ts_cal:'Календарь',ts_lib:'Упражнения',ts_meas:'Замеры',tonnage:'Тоннаж',rest:'Отдых',restDone:'Отдых окончен — следующий подход!',calWo:'Тренировок за месяц',calMin:'Время тренировок',
 tapMuscle:'Нажмите на мышцу, чтобы найти упражнения на неё',reset:'сбросить',own:'Своё',primary:'Основные мышцы',secondary:'Вспомогательные',technique:'Техника',history:'История',addToWo:'Добавить в тренировку',
@@ -958,7 +963,7 @@ A.tab=ds=>{S.tab=ds.t;save();close();render();scrollTo(0,0)};
 A.lang=()=>{S.lang=({ru:'uk',uk:'en',en:'ru'})[S.lang]||'ru';save();render()};
 A.day=ds=>{cur=addDays(cur,+ds.d);render()};
 A.close=()=>close();
-A.selMeal=ds=>{selMeal=+ds.m;document.querySelectorAll('#mealSeg button').forEach((b,i)=>b.classList.toggle('on',i===selMeal))};
+A.selMeal=ds=>{selMeal=+ds.m;document.querySelectorAll('#mealSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.m===selMeal))};
 A.addFood=ds=>openSearch(+ds.m);
 A.scan=()=>openScanner();
 A.bcGo=()=>{const v=$('#bcIn').value.replace(/\D/g,'');if(v.length>=6)gotCode(v)};
