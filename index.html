@@ -230,6 +230,15 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);bo
 .lnk{color:var(--red2);font-weight:800}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:380px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.mb{text-align:left;width:100%}}
+.rmap{height:240px;border-radius:14px;overflow:hidden;background:var(--card2);margin:6px 0 12px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.rgrid>div{background:var(--card2);border-radius:12px;padding:10px 12px}
+.rgrid b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.rsvg{width:100%;max-height:160px;display:block}
+.rsp{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:8px;font-size:14px;margin:4px 0}
+.rsp i{display:block;height:10px;border-radius:5px;background:#e53935}
+.rsp b{text-align:right;font-variant-numeric:tabular-nums}
+.runc{margin-top:8px}
 </style>
 </head>
 <body>
@@ -636,7 +645,7 @@ function BMR(w){const p=P();return 10*w+6.25*p.height-5*p.age+(p.sex==='f'?-161:
 const stepsK=(st,w)=>(st||0)*w*0.0005;
 const woLive=x=>!!(x.st&&!x.fin&&x.st>Date.now()-12*3600e3);
 const woMins=x=>woLive(x)?Math.min(180,(Date.now()-x.st)/60000):Math.min(300,+x.min||0);
-const woK=(x,w)=>{const m=MET.find(a=>a[0]===x.t)||MET[0];return Math.max(0,m[3]-1)*w*woMins(x)/60};
+const woK=(x,w)=>{if(x.gps&&x.km)return (w||70)*x.km;const m=MET.find(a=>a[0]===x.t)||MET[0];return Math.max(0,m[3]-1)*w*woMins(x)/60};
 const woKcal=(d,w)=>(d?.wo||[]).reduce((s,x)=>s+woK(x,w),0);
 function calc(s){const d=peek(s),w=wOn(s),f=sumFood(d),bmr=BMR(w),tef=f.k*.1,st=stepsK(d?.steps,w),wo=woKcal(d,w);
  return {date:s,has:!!(d&&d.food.length),in:f.k,p:f.p,bmr,tef,st,wo,out:bmr+tef+st+wo}}
@@ -746,7 +755,7 @@ V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4">${['log','cal',
 TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
- <div class="two"><button class="btn" data-a="restPick">⏱ ${t('restTimer')}</button><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button></div><button class="btn red wide" style="margin-top:8px" data-a="addWo">${t('startWo')}</button>
+ <div class="two"><button class="btn" data-a="restPick">⏱ ${t('restTimer')}</button><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button></div><button class="btn red wide" style="margin-top:8px" data-a="addWo">${t('startWo')}</button><button class="btn wide" style="margin-top:8px" data-a="runOpen">🏃 ${t('runOut')}</button>
  <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${esc(x.name||typeLbl(x))}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big">${fmt(wk+sk)} <small class="mute">${t('kcal')}</small></div></div>
  <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
  <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: ${fmt(sk)}</small>
@@ -765,6 +774,7 @@ function woCard(x,i,w){
  const str=x.t.startsWith('str');
  return `<section class="card wo"><div class="woh"><div class="won"><input data-c="woName" data-i="${i}" value="${esc(x.name||'')}" placeholder="${t('woNamePh')}" autocomplete="off"><span class="gchip ${x.t.startsWith('str')?'tstr':'tcar'}">${typeLbl(x)}</span></div>
  <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${Math.round(woMins(x))}"${woLive(x)?' disabled':''} aria-label="${t('minutes')}">${t('minutes')}</label><b class="red">${fmt(woK(x,w))} ${t('kcal')}</b></div>
+ ${x.gps?runBlock(x,i):''}
  ${str?`<small class="mute">${t('tonnage')}: <span id="wton-${i}">${fmt(woTon(x))}</span> ${t('kg')}</small>`+x.ex.map((e,j)=>`<div class="exw${e.ss&&x.ex[j+1]?' ss-a':''}${j>0&&x.ex[j-1].ss?' ss-b':''}">${e.ss&&x.ex[j+1]&&!(j>0&&x.ex[j-1].ss)?`<span class="sslbl">🔗 ${t('superset')}</span>`:''}${exBlock(e,i,j)}</div>`).join('')+`<button class="btn ghost wide" style="margin-top:12px" data-a="addEx" data-i="${i}">${t('addEx')}</button>`:''}
  <button class="link" data-a="delWo" data-i="${i}">${t('delWo')}</button></section>`}
 function exBlock(e,i,j){const pv=prevSets(e.n),x=exOf(e);
@@ -1088,6 +1098,75 @@ A.tbGo=()=>{audioUnlock();
  TB.iv=setInterval(tbTick,200);try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{TB.wl=l}).catch(()=>{})}catch(e){}tbDraw()};
 A.tbReset=()=>{tbStop();TB.phase='idle';TB.round=0;tbDraw()};
 A.tbAdd=()=>{day().wo.push({name:t('tabata').replace(/-?таймер|-?timer/i,'').trim(),t:'hiit',min:Math.max(1,Math.round(tbTotal()/60)),ex:[],rs:(TB.n-1)*TB.r});save();close();S.tab='train';S.tsub='log';render();toast(t('added'))};
+/* ---------- бег на улице (GPS) ---------- */
+Object.assign(T.ru,{runOut:'Бег на улице (GPS)',runGo:'Старт',runPause:'Пауза',runResume:'Продолжить',runFin:'Завершить',runKm:'км',runPace:'Темп',runPaceU:'мин/км',runTime:'Время',runKcal:'Ккал',runAvg:'Средний темп',runSplits:'Отрезки по км',runMap:'Карта маршрута',runWait:'Ищу GPS…',runAcc:'Точность GPS',runNoGeo:'Телефон не дал доступ к геолокации. Разрешите доступ к местоположению для сайта в настройках браузера.',runNote:'Не блокируйте экран во время пробежки: браузер на телефоне может остановить GPS в фоне. Экран будет оставаться включённым.',runSaved:'Пробежка сохранена',runName:'Бег на улице',runDiscard:'Удалить без сохранения',runShort:'Слишком короткая пробежка — нечего сохранять',runSpeed:'Скорость',runKmh:'км/ч'});
+Object.assign(T.uk,{runOut:'Біг на вулиці (GPS)',runGo:'Старт',runPause:'Пауза',runResume:'Продовжити',runFin:'Завершити',runKm:'км',runPace:'Темп',runPaceU:'хв/км',runTime:'Час',runKcal:'Ккал',runAvg:'Середній темп',runSplits:'Відрізки по км',runMap:'Карта маршруту',runWait:'Шукаю GPS…',runAcc:'Точність GPS',runNoGeo:'Телефон не дав доступ до геолокації. Дозвольте доступ до місцезнаходження для сайту в налаштуваннях браузера.',runNote:'Не блокуйте екран під час пробіжки: браузер на телефоні може зупинити GPS у фоні. Екран залишатиметься увімкненим.',runSaved:'Пробіжку збережено',runName:'Біг на вулиці',runDiscard:'Видалити без збереження',runShort:'Занадто коротка пробіжка — нічого зберігати',runSpeed:'Швидкість',runKmh:'км/год'});
+Object.assign(T.en,{runOut:'Outdoor run (GPS)',runGo:'Start',runPause:'Pause',runResume:'Resume',runFin:'Finish',runKm:'km',runPace:'Pace',runPaceU:'min/km',runTime:'Time',runKcal:'Kcal',runAvg:'Avg pace',runSplits:'Splits per km',runMap:'Route map',runWait:'Looking for GPS…',runAcc:'GPS accuracy',runNoGeo:'Location access was denied. Allow location for this site in your browser settings.',runNote:'Keep the screen on during the run: mobile browsers may pause GPS in the background. The screen will stay awake.',runSaved:'Run saved',runName:'Outdoor run',runDiscard:'Discard',runShort:'Run is too short to save',runSpeed:'Speed',runKmh:'km/h'});
+const RUN={on:false,paused:false,pts:[],km:0,ms:0,t0:0,watch:null,iv:null,wl:null,acc:null,last:null,splits:[],map:null,line:null,dot:null};
+const hav=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dg=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const paceTxt=(sec,km)=>{if(!km||km<0.02)return '–:–';const p=sec/km;return Math.floor(p/60)+':'+String(Math.round(p%60)).padStart(2,'0')};
+const runKcal=(km,w)=>Math.round((w||70)*km*1.0);
+const runEl=()=>RUN.ms+(RUN.on&&!RUN.paused?Date.now()-RUN.t0:0);
+function loadLeaflet(){return new Promise((ok,no)=>{if(window.L&&window.L.map)return ok();
+ const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);
+ const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=()=>ok();s.onerror=()=>no();document.head.appendChild(s)})}
+function mkMap(el,pts,live){return loadLeaflet().then(()=>{if(!document.getElementById(el))return null;
+ const m=window.L.map(el,{zoomControl:false,attributionControl:true});window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
+ const line=window.L.polyline(pts,{color:'#e53935',weight:5}).addTo(m);let dot=null;
+ if(pts.length){if(live){dot=window.L.circleMarker(pts[pts.length-1],{radius:7,color:'#fff',weight:2,fillColor:'#e53935',fillOpacity:1}).addTo(m);m.setView(pts[pts.length-1],16)}else{window.L.circleMarker(pts[0],{radius:6,color:'#fff',weight:2,fillColor:'#2e7d32',fillOpacity:1}).addTo(m);window.L.circleMarker(pts[pts.length-1],{radius:6,color:'#fff',weight:2,fillColor:'#e53935',fillOpacity:1}).addTo(m);m.fitBounds(line.getBounds(),{padding:[20,20]})}}else m.setView([50.45,30.52],12);
+ return {m,line,dot}}).catch(()=>{const e=document.getElementById(el);if(e)e.innerHTML=routeSvg(pts);return null})}
+function routeSvg(pts){if(!pts||pts.length<2)return '';let a=1e9,b=-1e9,c=1e9,d=-1e9;pts.forEach(p=>{a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1])});
+ const k=Math.cos((a+b)/2*Math.PI/180),W=(d-c)*k||1e-6,H=(b-a)||1e-6,s=Math.min(280/W,140/H);
+ const xy=p=>[10+((p[1]-c)*k)*s,10+(b-p[0])*s];const path=pts.map((p,i)=>(i?'L':'M')+xy(p).map(v=>v.toFixed(1)).join(' ')).join('');
+ return `<svg viewBox="0 0 ${20+W*s} ${20+H*s}" class="rsvg"><path d="${path}" fill="none" stroke="#ff5144" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+function runDraw(){const el=runEl()/1000,w=wOn(cur);
+ const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+ set('rT',hms(el));set('rD',RUN.km.toFixed(2));set('rP',paceTxt(el,RUN.km));set('rK',runKcal(RUN.km,w));
+ set('rA',RUN.acc==null?t('runWait'):t('runAcc')+': ±'+Math.round(RUN.acc)+' м');
+ const g=document.getElementById('rGo');if(g)g.textContent=!RUN.on?t('runGo'):RUN.paused?t('runResume'):t('runPause');
+ const f=document.getElementById('rFin');if(f)f.hidden=!RUN.on}
+function runPos(p){const c=p.coords;RUN.acc=c.accuracy;if(!RUN.on||RUN.paused){runDraw();return}
+ if(c.accuracy>35){runDraw();return}
+ const pt=[+c.latitude.toFixed(6),+c.longitude.toFixed(6)],now=p.timestamp||Date.now();
+ if(RUN.last){const dkm=hav(RUN.last.pt,pt),dt=(now-RUN.last.t)/1000;if(dkm<0.004){runDraw();return}if(dt>0&&dkm*1000/dt>12){runDraw();return}
+  const before=Math.floor(RUN.km);RUN.km+=dkm;if(Math.floor(RUN.km)>before)RUN.splits.push(runEl()/1000)}
+ RUN.last={pt,t:now};RUN.pts.push(pt);
+ if(RUN.map){RUN.map.line.addLatLng(pt);if(RUN.map.dot)RUN.map.dot.setLatLng(pt);else RUN.map.dot=window.L.circleMarker(pt,{radius:7,color:'#fff',weight:2,fillColor:'#e53935',fillOpacity:1}).addTo(RUN.map.m);RUN.map.m.panTo(pt)}
+ try{S.runLive={pts:RUN.pts,km:RUN.km,ms:runEl(),splits:RUN.splits,start:RUN.start};save()}catch(e){}
+ runDraw()}
+function runWatch(){if(RUN.watch!=null||!navigator.geolocation)return;
+ RUN.watch=navigator.geolocation.watchPosition(runPos,e=>{if(e.code===1){const a=document.getElementById('rA');if(a)a.textContent=t('runNoGeo')}},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
+function runStopAll(){if(RUN.watch!=null)navigator.geolocation.clearWatch(RUN.watch);RUN.watch=null;clearInterval(RUN.iv);RUN.iv=null;try{RUN.wl&&RUN.wl.release()}catch(e){}RUN.wl=null}
+function runWake(){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{RUN.wl=l}).catch(()=>{})}catch(e){}}
+A.runOpen=()=>{const lv=S.runLive;
+ if(!RUN.on){Object.assign(RUN,{paused:false,pts:[],km:0,ms:0,splits:[],last:null,acc:null,start:0});
+  if(lv&&lv.pts&&lv.pts.length){Object.assign(RUN,{on:true,paused:true,pts:lv.pts,km:lv.km||0,ms:lv.ms||0,splits:lv.splits||[],start:lv.start||Date.now(),last:{pt:lv.pts[lv.pts.length-1],t:Date.now()}})}}
+ modal(`<h3>🏃 ${t('runOut')}</h3><div id="rMap" class="rmap"></div>
+ <div class="rgrid"><div><small class="mute">${t('runTime')}</small><b id="rT">0:00</b></div><div><small class="mute">${t('runKm')}</small><b id="rD">0.00</b></div><div><small class="mute">${t('runPace')} (${t('runPaceU')})</small><b id="rP">–:–</b></div><div><small class="mute">${t('runKcal')}</small><b id="rK">0</b></div></div>
+ <small class="mute" id="rA">${t('runWait')}</small>
+ <div class="row2" style="margin-top:10px"><button class="btn red" id="rGo" data-a="runGo">${t('runGo')}</button><button class="btn" id="rFin" data-a="runFin" hidden>${t('runFin')}</button></div>
+ <p class="mute" style="font-size:12px;margin:10px 0 0">${t('runNote')}</p>`,()=>{if(!RUN.on)runStopAll();if(RUN.map){try{RUN.map.m.remove()}catch(e){}RUN.map=null}});
+ runWatch();mkMap('rMap',RUN.pts,true).then(r=>{RUN.map=r});runDraw();if(RUN.on&&!RUN.iv)RUN.iv=setInterval(runDraw,1000)};
+A.runGo=()=>{audioUnlock();runWatch();runWake();
+ if(!RUN.on){RUN.on=true;RUN.paused=false;RUN.t0=Date.now();RUN.start=Date.now();RUN.ms=0;boing(0)}
+ else if(RUN.paused){RUN.paused=false;RUN.t0=Date.now();RUN.last=null}
+ else{RUN.ms+=Date.now()-RUN.t0;RUN.paused=true}
+ if(!RUN.iv)RUN.iv=setInterval(runDraw,1000);runDraw()};
+A.runFin=()=>{if(!RUN.paused){RUN.ms+=Date.now()-RUN.t0;RUN.paused=true}runStopAll();
+ const sec=RUN.ms/1000,km=+RUN.km.toFixed(2);RUN.on=false;delete S.runLive;
+ if(km<0.05||sec<30){save();close();toast(t('runShort'));render();return}
+ let pts=RUN.pts;const step=Math.ceil(pts.length/400);if(step>1)pts=pts.filter((p,i)=>i%step===0||i===pts.length-1);
+ const x={name:t('runName'),t:'run',gps:1,km,sec:Math.round(sec),min:Math.max(1,Math.round(sec/60)),route:pts,splits:RUN.splits.map(v=>Math.round(v)),st:RUN.start,fin:RUN.start+Math.round(sec*1000),ex:[]};
+ day().wo.push(x);save();close();S.tab='train';S.tsub='log';render();toast(t('runSaved'));boing(0);runSummary(day().wo.length-1)};
+function runSummary(i){const x=day().wo[i];if(!x||!x.gps)return;const w=wOn(cur);
+ const sp=(x.splits||[]).map((v,k,a)=>v-(k?a[k-1]:0));
+ modal(`<h3>🏃 ${esc(x.name||t('runName'))}</h3><div id="rMapS" class="rmap"></div>
+ <div class="rgrid"><div><small class="mute">${t('runKm')}</small><b>${x.km.toFixed(2)}</b></div><div><small class="mute">${t('runTime')}</small><b>${hms(x.sec)}</b></div><div><small class="mute">${t('runAvg')}</small><b>${paceTxt(x.sec,x.km)}</b></div><div><small class="mute">${t('runKcal')}</small><b>${runKcal(x.km,w)}</b></div></div>
+ <small class="mute">${t('runSpeed')}: ${(x.km/(x.sec/3600)).toFixed(1)} ${t('runKmh')}</small>
+ ${sp.length?`<h4 style="margin:14px 0 6px">${t('runSplits')}</h4>${sp.map((v,k)=>{const mx=Math.max(...sp);return `<div class="rsp"><span>${k+1} ${t('runKm')}</span><i style="width:${Math.round(v/mx*100)}%"></i><b>${paceTxt(v,1)}</b></div>`}).join('')}`:''}`,()=>{});
+ mkMap('rMapS',x.route||[],false)}
+A.runShow=ds=>runSummary(+ds.i);
+const runBlock=(x,i)=>`<div class="runc" data-a="runShow" data-i="${i}" role="button">${routeSvg(x.route)}<div class="two" style="margin-top:6px"><div><small class="mute">${t('runKm')}</small><div class="big">${(+x.km).toFixed(2)}</div></div><div><small class="mute">${t('runAvg')}</small><div class="big">${paceTxt(x.sec,x.km)} <small class="mute">${t('runPaceU')}</small></div></div></div><small class="mute">${t('runTime')}: ${hms(x.sec)} · ${t('runMap')} ›</small></div>`;
 /* ---------- рецепты и спортпит из файлов Pruzhina (recipes.json, sportpit.json) ---------- */
 const TG_URL='https://t.me/tribute/app?startapp=s1dLK';
 const tgBanner=()=>`<a class="tgb" href="${TG_URL}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.5 4.5 2.8 11.7c-1 .4-1 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L23 5.8c.3-1.3-.5-1.9-1.5-1.3Z"/></svg><span><b>${t('tgTitle')}</b><small>${t('tgText')}</small></span><em>→</em></a>`;
