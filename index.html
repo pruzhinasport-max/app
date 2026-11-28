@@ -905,7 +905,7 @@ function render(){
  $('#dateLbl').textContent=fmtDate(cur);
  $('#main').innerHTML=V[S.tab]();
  const lq=$('#libQ');if(lq)lq.oninput=()=>{libQ=lq.value;$('#libList').innerHTML=libList()};
- const sq=$('#spQ');if(sq)sq.oninput=()=>{spQ=sq.value;const q=spQ.trim().toLowerCase(),cats=[...new Set(DATA.sp.map(r=>LD(r).tag))];$('#spList').innerHTML=spCards(DATA.sp.map((r,i)=>[r,i]).filter(([r])=>{const x=LD(r);return (!spCatN||x.tag===spCatN)&&(!q||(x.n+' '+x.sub+' '+r.ru.n+' '+r.uk.n).toLowerCase().includes(q))}),cats)};
+ const sq=$('#spQ');if(sq)sq.oninput=()=>{spQ=sq.value;const q=spQ.trim().toLowerCase(),cats=[...new Set(DATA.sp.map(r=>LD(r).tag))];$('#spList').innerHTML=spCards(DATA.sp.map((r,i)=>[r,i]).filter(([r])=>{const x=LD(r);return (!spCatN||[r.ru.tag,r.uk.tag,r.en&&r.en.tag].includes(spCatN))&&(!q||(x.n+' '+x.sub+' '+r.ru.n+' '+r.uk.n+' '+(r.en?r.en.n:'')).toLowerCase().includes(q))}),cats)};
 }
 
 /* ---------- поиск и добавление еды ---------- */
@@ -1173,15 +1173,18 @@ const tgBanner=()=>`<a class="tgb" href="${TG_URL}" target="_blank" rel="noopene
 const BASE=/github\.io$/.test(location.hostname)?'./':'https://pruzhinasport-max.github.io/app/';
 const DATA={rec:null,sp:null};
 const num=s=>parseFloat(String(s||'').replace(',','.'))||0;
-const LD=o=>o?(S.lang==='uk'?o.uk:o.ru):null;
+const LD=o=>o?(S.lang==='uk'?o.uk:S.lang==='en'&&o.en?o.en:o.ru):null;
+const ENX={rec:null,sp:null};const attachEn=()=>{if(DATA.rec&&ENX.rec)DATA.rec.forEach((r,i)=>{if(ENX.rec[i])r.en=ENX.rec[i]});if(DATA.sp&&ENX.sp)DATA.sp.forEach((r,i)=>{if(ENX.sp[i])r.en=ENX.sp[i]})};
+fetch(BASE+'recipes_en.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)){ENX.rec=j;attachEn();if(S.tab==='recipes')render()}}).catch(()=>{});
+fetch(BASE+'sportpit_en.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)){ENX.sp=j;attachEn();if(S.tab==='sport')render()}}).catch(()=>{});
 const cleanSvg=s=>String(s||'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi,'').replace(/javascript:/gi,'');
 let recCat='',spQ='',spCatN='';
-fetch(BASE+'recipes.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){DATA.rec=j;if(S.tab==='recipes')render()}}).catch(()=>{});
-fetch(BASE+'sportpit.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){DATA.sp=j;if(S.tab==='sport')render()}}).catch(()=>{});
+fetch(BASE+'recipes.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){DATA.rec=j;attachEn();if(S.tab==='recipes')render()}}).catch(()=>{});
+fetch(BASE+'sportpit.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){DATA.sp=j;attachEn();if(S.tab==='sport')render()}}).catch(()=>{});
 const V_recipesOld=V.recipes,V_sportOld=V.sport;
 V.recipes=()=>{if(!DATA.rec)return V_recipesOld();
  const cats=[...new Set(DATA.rec.map(r=>LD(r).cat))];
- const list=DATA.rec.map((r,i)=>[r,i]).filter(([r])=>!recCat||LD(r).cat===recCat);
+ const list=DATA.rec.map((r,i)=>[r,i]).filter(([r])=>!recCat||[r.ru.cat,r.uk.cat,r.en&&r.en.cat].includes(recCat));
  return `<div class="chips hs"><button class="chip ${!recCat?'on':''}" data-a="recCat" data-c="">${t('all')}</button>${cats.map(c=>`<button class="chip ${recCat===c?'on':''}" data-a="recCat" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <div class="grid">${list.map(([r,i])=>{const x=LD(r);return `<button class="rc2" data-a="recipe2" data-i="${i}"><img src="${esc(r.img)}" alt="" loading="lazy"><div><h3>${esc(x.n)}</h3><small class="mute">${esc(x.kcal)} ${t('kcal')} · ${t('pS')} ${Math.round(num(x.m[0]))} · ${t('fS')} ${Math.round(num(x.m[1]))} · ${t('cS')} ${Math.round(num(x.m[2]))}</small></div></button>`}).join('')}</div>${tgBanner()}`};
 let recPor=1;
@@ -1202,7 +1205,7 @@ A.addRecipe2=ds=>{const r=DATA.rec[+ds.i],ru=r.ru,uk=r.uk;day(cur).food.push({n:
 const SPCOL=['#e1251b','#3b82f6','#f59e0b','#facc15','#94a3b8','#ec4899'];
 V.sport=()=>{if(!DATA.sp)return V_sportOld();
  const cats=[...new Set(DATA.sp.map(r=>LD(r).tag))],q=spQ.trim().toLowerCase();
- const list=DATA.sp.map((r,i)=>[r,i]).filter(([r])=>{const x=LD(r);return (!spCatN||x.tag===spCatN)&&(!q||(x.n+' '+x.sub+' '+r.ru.n+' '+r.uk.n).toLowerCase().includes(q))});
+ const list=DATA.sp.map((r,i)=>[r,i]).filter(([r])=>{const x=LD(r);return (!spCatN||[r.ru.tag,r.uk.tag,r.en&&r.en.tag].includes(spCatN))&&(!q||(x.n+' '+x.sub+' '+r.ru.n+' '+r.uk.n+' '+(r.en?r.en.n:'')).toLowerCase().includes(q))});
  return `<input id="spQ" type="search" placeholder="${t('spSearch')}" value="${esc(spQ)}" autocomplete="off" style="margin-bottom:8px">
  <div class="chips hs"><button class="chip ${!spCatN?'on':''}" data-a="spCat2" data-c="">${t('all')}</button>${cats.map((c,i)=>`<button class="chip ${spCatN===c?'on':''}" data-a="spCat2" data-c="${esc(c)}"><i class="dot" style="background:${SPCOL[i%6]}"></i>${esc(c)}</button>`).join('')}</div>
  <div class="spg" id="spList">${spCards(list,cats)}</div>${tgBanner()}`};
