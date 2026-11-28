@@ -625,7 +625,7 @@ function wOn(s){const ks=Object.keys(S.weights).filter(k=>k<=s).sort();return ks
 function BMR(w){const p=P();return 10*w+6.25*p.height-5*p.age+(p.sex==='f'?-161:5)}
 const stepsK=(st,w)=>(st||0)*w*0.0005;
 const woLive=x=>!!(x.st&&!x.fin&&x.st>Date.now()-12*3600e3);
-const woMins=x=>woLive(x)?(Date.now()-x.st)/60000:(+x.min||0);
+const woMins=x=>woLive(x)?Math.min(180,(Date.now()-x.st)/60000):Math.min(300,+x.min||0);
 const woK=(x,w)=>{const m=MET.find(a=>a[0]===x.t)||MET[0];return Math.max(0,m[3]-1)*w*woMins(x)/60};
 const woKcal=(d,w)=>(d?.wo||[]).reduce((s,x)=>s+woK(x,w),0);
 function calc(s){const d=peek(s),w=wOn(s),f=sumFood(d),bmr=BMR(w),tef=f.k*.1,st=stepsK(d?.steps,w),wo=woKcal(d,w);
@@ -645,7 +645,7 @@ search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l
 
 /* ---------- вкладки ---------- */
 const V={};
-function waterCard(d,w){const base=Math.round(30*w/50)*50,woMin=(d?.wo||[]).reduce((a,x)=>a+woMins(x),0),extra=Math.round(woMin*12/50)*50,goal=base+extra,v=d?.water||0,pc=Math.min(100,goal?v/goal*100:0);
+function waterCard(d,w){const base=Math.round(30*w/50)*50,woMin=(d?.wo||[]).filter(x=>!x.t.startsWith('str')||x.st||(x.ex||[]).some(e=>e.s.some(s=>s.r))).reduce((a,x)=>a+woMins(x),0),extra=Math.min(1000,Math.round(woMin*12/50)*50),goal=base+extra,v=d?.water||0,pc=Math.min(100,goal?v/goal*100:0);
  return `<section class="card water"><div class="mh"><h3>💧 ${t('water')}</h3><span><b class="wv">${fmt(v)}</b> <span class="mute">/ ${fmt(goal)} ${t('ml')}</span></span></div>
  <div class="wbar"><i style="width:${pc}%"></i></div>
  <small class="mute">${t('waterNorm')}: 30 ${t('ml')} × ${r1(w)} ${t('kg')} = ${fmt(base)} ${t('ml')}${extra?` + ${fmt(extra)} ${t('ml')} ${t('waterWo')}`:''}${v>=goal?' · ✓':''}</small>
