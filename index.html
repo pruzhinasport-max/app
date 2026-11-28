@@ -240,7 +240,7 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);bo
 .rsp b{text-align:right;font-variant-numeric:tabular-nums}
 .runc{margin-top:8px}
 </style>
-</head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pruzhina"></head>
 <body>
 <header>
   <div class="top">
@@ -1269,6 +1269,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
 document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(!el||el.tagName==='BUTTON')return;const f=C[el.dataset.c];if(f)f(el.dataset,el)});
 render();
 if(!S.profile)settings(true);
+
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- напоминание: тренировка идёт больше часа ---------- */
 Object.assign(T.ru,{woAskH:'Тренировка ещё идёт?',woAskT:'Таймер тренировки работает уже',woAskQ:'Завершить тренировку?',woAskYes:'Да, завершить',woAskNo:'Нет, продолжить',woAskMin:'Сколько минут засчитать',woAskNote:'Если забыли выключить — поправьте минуты на реальное время тренировки.'});
 Object.assign(T.uk,{woAskH:'Тренування ще триває?',woAskT:'Таймер тренування працює вже',woAskQ:'Завершити тренування?',woAskYes:'Так, завершити',woAskNo:'Ні, продовжити',woAskMin:'Скільки хвилин зарахувати',woAskNote:'Якщо забули вимкнути — виправте хвилини на реальний час тренування.'});
