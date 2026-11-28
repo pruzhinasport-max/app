@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0e0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Pruzhina Sport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спортивный, уверенный, по-тренерски прямой
+   IDEA: табло в зале — крупные цифры на чёрном, красный акцент
+   PICTURE: кольцо калорий и столбики «приход / расход»
+   COLOUR and TYPE: чёрный, красный #e1251b, белый; Oswald + Manrope
+   LAYOUT: одна колонка под телефон, нижнее меню из 5 вкладок */
+:root{--bg:#0e0e0f;--card:#18181b;--card2:#202024;--line:#2c2c31;--ink:#f5f5f6;--mute:#9b9ba4;--red:#e1251b;--red2:#ff5144;--good:#34c66a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.tgb{display:flex;align-items:center;gap:12px;margin:14px 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#e1251b,#9e140d);color:#fff;text-decoration:none}
+.tgb svg{width:30px;height:30px;fill:#fff;flex:none}.tgb span{display:grid;gap:2px;flex:1}.tgb b{font:700 17px Oswald,sans-serif}.tgb small{opacity:.9;font-size:13px;line-height:1.3}.tgb em{font-style:normal;font-size:22px;font-weight:800}
+.mb div span:first-child{color:var(--ink);font-weight:700}.mb .mv{color:var(--good);font:700 16px Oswald,sans-serif}.mb i b{background:var(--good)!important}.mb.ov .mv{color:var(--red2)}.mb.ov i b{background:var(--red2)!important}
+.sum h3{margin-bottom:2px}.mbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#2a2a2f;margin-top:6px}.mbar i{display:block;height:100%}
+.mleg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:8px 0 12px}.mleg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.mleg b{color:var(--ink)}
+.srow{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:6px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}
+.srow>*:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.srow.th{border-top:0;font-size:12px;color:var(--mute);font-weight:700;padding-top:0}
+.srow.big1 b{font:700 18px Oswald,sans-serif}.srow b{font-weight:800}
+.mrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.mrow>span:first-child{display:grid}.mrow>span:last-child{text-align:right;white-space:nowrap}
+.netl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.set.drop{padding-left:16px}.set.drop span:first-child{color:var(--red2);font-weight:800}.set.drop input{border-style:dashed}
+.exf .link{padding:8px 0;min-height:36px}.ssb{color:var(--mute)!important;font-weight:700!important}.ssb.on{color:var(--red2)!important}
+.exw.ss-a,.exw.ss-b{border-left:3px solid var(--red);padding-left:10px;margin-left:-4px}.exw.ss-a .ex{padding-bottom:4px}.exw.ss-b .ex{border-top:1px dashed var(--line)}
+.sslbl{display:inline-block;margin-top:12px;font-size:12px;font-weight:800;color:var(--red2);text-transform:uppercase;letter-spacing:.5px}
+.exvid{display:block;width:100%;max-height:60vh;background:#000;border-radius:14px;margin-bottom:10px}
+.rc2{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}
+.rc2 img{width:96px;height:72px;object-fit:cover;border-radius:12px;flex:none}.rc2 h3{font-size:17px;margin-bottom:4px}
+.rhero{width:calc(100% + 32px);margin:-6px -16px 12px;aspect-ratio:16/10;object-fit:cover;display:block}
+.tipb{background:var(--card2);border-left:3px solid var(--red);border-radius:10px;padding:10px 12px;margin-top:12px}.tipb p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.spc{display:grid;gap:4px;text-align:left;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px 12px}
+.spc b{font-size:16px;line-height:1.2}.spc small{font-size:12px;line-height:1.35}
+.jar{background:#f1f0ec;border-radius:12px;display:grid;place-items:center;height:110px;overflow:hidden}.jar svg{height:92px;width:auto}
+.jar.big{width:110px;flex:none}.sptop{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.sptag{font-size:12px;font-weight:800}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.evd{display:inline-block;width:16px;height:5px;border-radius:3px;background:#3a3a40;margin-right:3px}.evd.on{background:var(--good)}
+.sps{border-top:1px solid var(--line);padding:10px 0}.sps p{margin:4px 0 0}.sps.dose{background:rgba(225,37,27,.1);border:1px solid rgba(225,37,27,.4);border-radius:12px;padding:10px 12px}
+.sps.warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.4);border-radius:12px;padding:10px 12px;margin-top:8px}
+.rpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.rpick .btn{min-height:64px;font:700 24px Oswald,sans-serif}
+.wsum{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:4px}.wsum .wr{margin-top:4px}
+.wr{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.woel{font:700 22px Oswald,sans-serif}
+.split{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#2a2a2f;margin-top:10px}.split i{background:var(--red)}.split em{background:#22a35a}
+.splt{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:6px 0 4px}.splt b{color:var(--ink)}
+.cw,.cr{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}.cw{background:var(--red)}.cr{background:#22a35a}
+.timer{border-color:#22a35a!important}.timer #tmBar{background:rgba(34,163,90,.3)!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,sans-serif}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:Oswald,sans-serif;font-weight:700;margin:0;line-height:1.1}
+h3{font-size:19px}
+button,input,select{font:inherit;color:inherit}
+input,select{font-size:16px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;outline:none}
+input:focus,select:focus{border-color:var(--red)}
+button{cursor:pointer}
+button:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+.mute{color:var(--mute)}small{font-size:13px}
+header{position:sticky;top:0;z-index:5;background:rgba(14,14,15,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.top{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font:700 21px/1 Oswald,sans-serif;letter-spacing:.3px;flex:1}
+.logo b{color:var(--red)}
+.logo svg{width:26px;height:26px;stroke:var(--red);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hbtn{background:var(--card2);border:1px solid var(--line);border-radius:12px;height:40px;min-width:44px;padding:0 10px;font-weight:800;display:grid;place-items:center}
+.hbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.datebar{display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:8px auto 0}
+.datebar b{font-family:Oswald,sans-serif;font-size:18px;font-weight:500;text-transform:capitalize}
+.arrow{background:none;border:0;width:44px;height:36px;font-size:24px;color:var(--mute)}
+main{max-width:720px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.hero{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center}
+.ring{width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--red) calc(var(--p)*1%),#2a2a2f 0);display:grid;place-items:center;transition:background .4s}
+.ring>div{width:104px;height:104px;border-radius:50%;background:var(--card);display:grid;place-items:center;align-content:center;text-align:center}
+.ring b{font:700 30px/1 Oswald,sans-serif}
+.big{font:700 26px/1.15 Oswald,sans-serif;margin:2px 0 8px}
+.big.bad,.bad{color:var(--red2)}.good{color:var(--good)}
+.mb{margin-top:7px}.mb div{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.mb i{display:block;height:6px;border-radius:3px;background:#2a2a2f;margin-top:3px;overflow:hidden}
+.mb i b{display:block;height:100%;background:var(--ink);border-radius:3px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.actions .btn:first-child{grid-column:1/-1}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-weight:800;padding:10px 14px;text-align:center}
+.btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;flex:none}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent}
+.btn.wide{width:100%}
+.mh{display:flex;align-items:center;gap:10px}.mh h3{flex:1}
+.icon{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:22px;line-height:1;display:grid;place-items:center;flex:none}
+.icon.sm{width:34px;height:34px;font-size:18px}
+.fi{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.fi:first-of-type{margin-top:10px}
+.fi b{font-family:Oswald,sans-serif;font-size:18px;white-space:nowrap}
+.note{color:var(--mute);font-size:13px;text-align:center;margin:6px 0 18px}
+.empty{color:var(--mute);text-align:center;padding:18px 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fl{display:grid;gap:5px;font-size:13px;color:var(--mute);font-weight:600}
+.fl input,.fl select{color:var(--ink);font-weight:400}
+.woh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.woh .won{grid-column:1/-1;display:grid;gap:6px}.won input{font-weight:700}.won .gchip{justify-self:start}.gchip.tstr{color:var(--red2)}.gchip.tcar{color:#5b9bf0}.woh .mini input{width:84px}
+.woh b{font-family:Oswald,sans-serif;font-size:18px;white-space:nowrap}
+.mini{display:flex;align-items:center;gap:4px;color:var(--mute);font-size:13px}
+.mini input{padding:10px 6px;text-align:center}
+.red{color:var(--red2)}
+.ex{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.exh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sets{display:grid;gap:6px;margin-top:8px}
+.set{display:grid;grid-template-columns:20px minmax(0,1fr) 14px minmax(0,1fr);gap:6px;align-items:center}
+.set input{padding:9px 8px;text-align:center}
+.link{background:none;border:0;color:var(--red2);font-weight:800;padding:10px 0;min-height:40px}
+.wo .link:last-child{color:var(--mute);font-weight:600;font-size:13px;display:block;margin:6px auto 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.rc{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:6px}
+.rc h3{font-size:20px}
+.kb{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.kb b{color:var(--ink);font-family:Oswald,sans-serif;font-size:17px;font-weight:500}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;min-height:38px}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+details.sp{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px}
+details.sp summary{list-style:none;padding:16px;display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer}
+details.sp summary::-webkit-details-marker{display:none}
+details.sp summary h3{font-size:19px}
+details.sp[open] summary{border-bottom:1px solid var(--line)}
+.sp .body{padding:4px 16px 16px}
+.sp dt{color:var(--mute);font-size:13px;font-weight:700;margin-top:12px}.sp dd{margin:2px 0 0}
+.ev{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap;border:1px solid var(--line)}
+.ev.h{background:rgba(52,198,106,.15);color:var(--good);border-color:transparent}
+.ev.m{background:rgba(255,255,255,.08)}
+.ev.l{color:var(--mute)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{border:0;background:none;border-radius:10px;min-height:40px;font-weight:800;color:var(--mute);font-size:14px}
+.seg button.on{background:var(--red);color:#fff}
+.pnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pnav b{font-family:Oswald,sans-serif;font-size:19px;font-weight:500;text-transform:capitalize;text-align:center}
+.balance{text-align:center;padding:22px 16px}
+.balance .lbl{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.5px}
+.balance .num{font:700 clamp(44px,13vw,64px)/1 Oswald,sans-serif;margin:6px 0}
+.balance .fat{font:500 22px/1.2 Oswald,sans-serif}
+.tbl{width:100%;border-collapse:collapse}
+.tbl td{padding:9px 0;border-top:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-family:Oswald,sans-serif;font-size:17px;white-space:nowrap}
+.tbl tr.sub td{color:var(--mute);font-size:14px;padding:6px 0 6px 14px;border-top:0}
+.tbl tr.sub td:last-child{font-size:15px}
+.tbl tr:first-child td{border-top:0}
+.cols{display:flex;align-items:flex-end;gap:3px;height:170px;margin-top:10px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;cursor:pointer;background:none;border:0;padding:0}
+.bars{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.bars i{display:block;width:44%;max-width:16px;border-radius:3px 3px 0 0;min-height:2px}
+.bars .bi{background:var(--red)}.bars .bo{background:#6f6f78}
+.col.off .bo{opacity:.35}
+.col small{font-size:11px;color:var(--mute)}
+.col.now small{color:var(--ink);font-weight:800}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(14,14,15,.97);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{background:none;border:0;display:grid;justify-items:center;gap:3px;padding:6px 0;color:var(--mute);font-size:11px;font-weight:700;min-height:52px}
+nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--red2)}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.65);display:flex;align-items:flex-start;justify-content:center}
+.ov[hidden]{display:none}
+.sheet{position:relative;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px;width:100%;max-width:720px;max-height:100%;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 20px}
+.sheet:has(.res){height:100%;display:flex;flex-direction:column}.sheet:has(.res) .res{flex:1;max-height:none;min-height:120px}
+.x{top:calc(10px + env(safe-area-inset-top))!important}
+textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;resize:vertical}
+.seg.t4 button{font-size:13px;padding:0 2px}
+.body{display:block;width:100%;max-width:360px;margin:0 auto;height:auto}.mh{cursor:pointer}
+.mini-body{width:34px;height:94px;flex:none}
+.exr{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:8px}
+.res .exr{background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.exr div{display:grid;gap:3px}.exr b{font-size:16px}
+.gchip{justify-self:start;font-size:12px;font-weight:700;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.exn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;text-align:left}.exn .mini-body{width:20px;height:56px}
+.exf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.exf .mute{font-size:13px}
+.restb{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:6px 12px;font-weight:800;min-height:36px}
+.hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hs .chip{flex:none}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal small{color:var(--mute);font-size:12px;text-transform:capitalize;padding:4px 0}
+.cd{aspect-ratio:1;border:1px solid transparent;background:var(--card2);border-radius:10px;display:grid;place-items:center;align-content:center;gap:2px;padding:0}
+.cd b{font-weight:700;font-size:15px}.cd i{display:flex;gap:3px;height:6px}.cd em{width:6px;height:6px;border-radius:50%}
+.cd .dw{background:var(--red)}.cd .dc{background:#2f80ed}.cd.hc{background:rgba(47,128,237,.18)}.cd.hb{background:linear-gradient(135deg,rgba(225,37,27,.22) 50%,rgba(47,128,237,.24) 50%)}.cd .df{background:#8a8a93}.cd.hw{background:rgba(225,37,27,.14)}
+.cd.td{border-color:var(--mute)}.cd.sel{border-color:var(--red2);box-shadow:0 0 0 1px var(--red2)}
+.hrow{display:grid;gap:2px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0}.hrow:first-of-type{margin-top:8px}.hrow span{font-size:13px}
+.timer{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:7;max-width:704px;margin:0 auto;background:#000;border:1px solid var(--red);border-radius:16px;display:grid;gap:6px;padding:8px 8px 8px 14px;overflow:hidden}
+.tmr{position:relative;display:flex;align-items:center;gap:6px}.tmc{overflow-x:auto;scrollbar-width:none}.tmc button{flex:none;height:34px!important}
+.timer[hidden]{display:none}
+.timer #tmBar{position:absolute;left:0;top:0;bottom:0;background:rgba(225,37,27,.25);width:0;transition:width .25s linear}
+.timer span{position:relative;flex:1;font-size:14px;white-space:nowrap}.timer b{font:700 22px Oswald,sans-serif;margin-left:4px}
+.timer button{position:relative;border:1px solid var(--line);background:var(--card2);border-radius:10px;min-width:40px;height:40px;font-weight:800;font-size:13px;padding:0 6px}
+.timer button.on{background:var(--red);border-color:var(--red);color:#fff}
+.tb{border-radius:20px;background:var(--card2);text-align:center;padding:24px 10px;margin-bottom:12px;transition:background .3s}
+.tb.work{background:var(--red);color:#fff}.tb.rest{background:#1e8a4c;color:#fff}.tb.prep{background:#3a3a40}.tb.done{background:#1d1d21;border:2px solid var(--red)}
+.tbph{font:700 24px Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px}.tbt{font:700 clamp(76px,26vw,128px)/1 Oswald,sans-serif;margin:8px 0}
+.tbset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tbs{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center;display:grid;gap:4px}
+.tbs div{display:flex;align-items:center;justify-content:space-between}.tbs button{width:32px;height:36px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px}
+.tbs button:disabled{opacity:.35}.tbs b{font:700 20px Oswald,sans-serif}
+
+.sheet h3{font-size:22px;padding-right:44px;margin-bottom:10px}
+.x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:22px}
+.res{display:grid;margin:10px 0;max-height:46vh;overflow:auto}
+.ri{display:flex;justify-content:space-between;gap:10px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;min-height:48px}
+.ri small{white-space:nowrap;color:var(--mute)}
+.ri .tag{font-size:11px;color:var(--red2);font-weight:800;display:block}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+.prev{background:var(--card2);border-radius:12px;padding:12px;margin-top:8px;color:var(--mute)}
+.prev b{color:var(--ink);font:700 24px Oswald,sans-serif}
+.cam{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3;margin:6px 0 10px}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .frame{position:absolute;left:12%;right:12%;top:34%;bottom:34%;border:3px solid var(--red);border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.steps li{margin-bottom:8px}
+.ing{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line)}
+.toast{width:max-content;max-width:88vw;text-align:center;position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#111;font-weight:800;padding:10px 18px;border-radius:999px;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.cat{font-size:12px;color:var(--mute);font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 2px}
+.lnk{color:var(--red2);font-weight:800}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:380px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.mb{text-align:left;width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M5 3l14 3-14 3 14 3-14 3 14 3-14 3"/></svg><span>PRUZHINA <b>SPORT</b></span></div>
+    <button class="hbtn" id="langBtn" data-a="lang">RU</button>
+    <button class="hbtn" data-a="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+  </div>
+  <div class="datebar" id="datebar">
+    <button class="arrow" data-a="day" data-d="-1" aria-label="prev">‹</button>
+    <b id="dateLbl"></b>
+    <button class="arrow" data-a="day" data-d="1" aria-label="next">›</button>
+  </div>
+</header>
+<main id="main"></main>
+<nav>
+  <button data-a="tab" data-t="train"><svg viewBox="0 0 24 24"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg><span></span></button>
+  <button data-a="tab" data-t="food"><svg viewBox="0 0 24 24"><circle cx="14" cy="12" r="6.5"/><path d="M4 3v6a2 2 0 0 0 2 2v10M8 3v6a2 2 0 0 1-2 2"/></svg><span></span></button>
+  <button data-a="tab" data-t="recipes"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6M9 10.5h6"/></svg><span></span></button>
+  <button data-a="tab" data-t="sport"><svg viewBox="0 0 24 24"><rect x="6.5" y="8" width="11" height="13" rx="2.5"/><path d="M8 3h8v5H8zM10 14h4M12 12v4"/></svg><span></span></button>
+  <button data-a="tab" data-t="stats"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span></span></button>
+</nav>
+<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true"><button class="x" data-a="close" aria-label="close">×</button><div id="sh"></div></div></div>
+<div class="timer" id="timer" hidden></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script>
+{
+/* ---------- тексты ---------- */
+const T={
+ru:{train:'Тренировки',food:'Питание',recipes:'Рецепты',sport:'Спортпит',stats:'Итоги',today:'Сегодня',yesterday:'Вчера',tomorrow:'Завтра',
+eaten:'съедено',left:'Осталось',over:'Перебор',goal:'Ориентир',kcal:'ккал',pS:'Б',fS:'Ж',cS:'У',protein:'Белки',fat:'Жиры',carbs:'Углеводы',
+meals:['Завтрак','Обед','Ужин','Перекус'],scan:'Сканировать штрих-код',search:'Найти продукт',fromRecipe:'Из рецептов',add:'Добавить',added:'Добавлено',
+grams:'Граммы',portionsL:'Порции',g:'г',pc:'шт',searchPh:'Гречка, курица, творог…',my:'мой',online:'Искать в интернете',newProd:'Свой продукт',name:'Название',
+per100:'На 100 г',save:'Сохранить',del:'Удалить',pointCam:'Наведите камеру на штрих-код',orType:'или введите цифры кода',find:'Найти',
+camErr:'Камера недоступна. Разрешите доступ к камере или введите цифры кода вручную.',notFound:'Этого штрих-кода нет в базе. Внесите продукт один раз — дальше он будет находиться сам.',
+netErr:'Нет связи с базой продуктов. Можно внести продукт вручную.',loading:'Ищу…',nothing:'Ничего не найдено. Попробуйте поиск в интернете или создайте свой продукт.',
+barcode:'Штрих-код',steps:'Шаги за день',weightToday:'Вес сегодня, кг',stepsNote:'Пока шаги вводятся вручную. В Android-версии они будут приходить с браслета Mi Fitness.',
+burned:'Потрачено за день',startWo:'Добавить тренировку',minutes:'мин',addEx:'Добавить упражнение',addSet:'+ подход',kg:'кг',reps:'повт',last:'Прошлый раз',
+noWo:'Тренировок за этот день нет. Добавьте силовую или кардио — калории посчитаются сами.',customEx:'Своё упражнение',delWo:'Удалить тренировку',exSearch:'Поиск упражнения',
+portion:'порция',portionsN:'порц.',min:'мин',ingredients:'Ингредиенты',cooking:'Приготовление',addPortion:'Добавить 1 порцию в дневник',perPortion:'на порцию',
+what:'Что это',how:'Как принимать',when:'Когда',evidence:'Доказательность',evH:'высокая',evM:'средняя',evL:'низкая',addServing:'Добавить порцию в дневник',all:'Все',
+day:'День',week:'Неделя',month:'Месяц',intake:'Приход — еда',outgo:'Расход',bmr:'Базовый обмен',tef:'Переваривание пищи',stepsK:'Шаги',woK:'Тренировки',
+deficit:'Дефицит',surplus:'Профицит',fatLost:'жира сожжено',fatGain:'жира набрано',noData:'За этот период нет записей еды. Итог считается только по дням, где записано питание.',
+daysCounted:'Дней с записями питания',avgIn:'В среднем съедено за день',avgP:'В среднем белка за день',weightCh:'Вес за период',legIn:'Съедено',legOut:'Потрачено',tapDay:'Нажмите на столбик, чтобы открыть день.',
+profile:'Мои данные',sex:'Пол',male:'Мужской',female:'Женский',age:'Возраст',height:'Рост, см',weight:'Вес, кг',goalL:'Цель',goals:['Похудеть','Держать вес','Набрать массу'],
+lang:'Язык',backup:'Резервная копия',export:'Сохранить копию в файл',import:'Загрузить копию из файла',imported:'Копия загружена',badFile:'Не получилось прочитать файл',
+howCalc:'Как считается',welcome:'Заполните свои данные — по ним приложение посчитает ваш расход калорий.',
+howText:'<p><b>Приход</b> — всё, что записано во вкладке «Питание».</p><p><b>Расход</b> = базовый обмен (формула Миффлина — Сан Жеора по полу, возрасту, росту и весу) + переваривание пищи (≈10% от съеденного) + шаги (≈0,5 ккал на каждые 1000 шагов на 1 кг веса) + тренировки (по виду и длительности, сверх базового обмена).</p><p><b>Жир:</b> 1 кг жира ≈ 7700 ккал. Это оценка: реальный расход может отличаться на 10–20%, поэтому смотрите на тренд за неделю и месяц и сверяйте с весами.</p><p>Итог за сегодня становится полным вечером, когда записана вся еда и шаги.</p>',
+approx:'КБЖУ продуктов — ориентировочные. Онлайн-база: Open Food Facts.',scanNote:'База штрих-кодов работает через интернет.',proteinGoal:'белка'},
+uk:{train:'Тренування',food:'Харчування',recipes:'Рецепти',sport:'Спортпіт',stats:'Підсумки',today:'Сьогодні',yesterday:'Учора',tomorrow:'Завтра',
+eaten:'з\'їдено',left:'Залишилось',over:'Перебір',goal:'Орієнтир',kcal:'ккал',pS:'Б',fS:'Ж',cS:'В',protein:'Білки',fat:'Жири',carbs:'Вуглеводи',
+meals:['Сніданок','Обід','Вечеря','Перекус'],scan:'Сканувати штрих-код',search:'Знайти продукт',fromRecipe:'З рецептів',add:'Додати',added:'Додано',
+grams:'Грами',portionsL:'Порції',g:'г',pc:'шт',searchPh:'Гречка, курка, сир…',my:'мій',online:'Шукати в інтернеті',newProd:'Свій продукт',name:'Назва',
+per100:'На 100 г',save:'Зберегти',del:'Видалити',pointCam:'Наведіть камеру на штрих-код',orType:'або введіть цифри коду',find:'Знайти',
+camErr:'Камера недоступна. Дозвольте доступ до камери або введіть цифри коду вручну.',notFound:'Цього штрих-коду немає в базі. Внесіть продукт один раз — далі він знаходитиметься сам.',
+netErr:'Немає зв\'язку з базою продуктів. Можна внести продукт вручну.',loading:'Шукаю…',nothing:'Нічого не знайдено. Спробуйте пошук в інтернеті або створіть свій продукт.',
+barcode:'Штрих-код',steps:'Кроки за день',weightToday:'Вага сьогодні, кг',stepsNote:'Поки що кроки вводяться вручну. В Android-версії вони надходитимуть з браслета Mi Fitness.',
+burned:'Витрачено за день',startWo:'Додати тренування',minutes:'хв',addEx:'Додати вправу',addSet:'+ підхід',kg:'кг',reps:'повт',last:'Минулого разу',
+noWo:'Тренувань за цей день немає. Додайте силове або кардіо — калорії порахуються самі.',customEx:'Своя вправа',delWo:'Видалити тренування',exSearch:'Пошук вправи',
+portion:'порція',portionsN:'порц.',min:'хв',ingredients:'Інгредієнти',cooking:'Приготування',addPortion:'Додати 1 порцію в щоденник',perPortion:'на порцію',
+what:'Що це',how:'Як приймати',when:'Коли',evidence:'Доказовість',evH:'висока',evM:'середня',evL:'низька',addServing:'Додати порцію в щоденник',all:'Усі',
+day:'День',week:'Тиждень',month:'Місяць',intake:'Прихід — їжа',outgo:'Витрата',bmr:'Базовий обмін',tef:'Перетравлення їжі',stepsK:'Кроки',woK:'Тренування',
+deficit:'Дефіцит',surplus:'Профіцит',fatLost:'жиру спалено',fatGain:'жиру набрано',noData:'За цей період немає записів їжі. Підсумок рахується лише за днями, де записано харчування.',
+daysCounted:'Днів із записами харчування',avgIn:'У середньому з\'їдено за день',avgP:'У середньому білка за день',weightCh:'Вага за період',legIn:'З\'їдено',legOut:'Витрачено',tapDay:'Натисніть на стовпчик, щоб відкрити день.',
+profile:'Мої дані',sex:'Стать',male:'Чоловіча',female:'Жіноча',age:'Вік',height:'Зріст, см',weight:'Вага, кг',goalL:'Мета',goals:['Схуднути','Тримати вагу','Набрати масу'],
+lang:'Мова',backup:'Резервна копія',export:'Зберегти копію у файл',import:'Завантажити копію з файлу',imported:'Копію завантажено',badFile:'Не вдалося прочитати файл',
+howCalc:'Як рахується',welcome:'Заповніть свої дані — за ними застосунок порахує ваші витрати калорій.',
+howText:'<p><b>Прихід</b> — усе, що записано у вкладці «Харчування».</p><p><b>Витрата</b> = базовий обмін (формула Міффліна — Сан Жеора за статтю, віком, зростом і вагою) + перетравлення їжі (≈10% від з\'їденого) + кроки (≈0,5 ккал на кожні 1000 кроків на 1 кг ваги) + тренування (за видом і тривалістю, понад базовий обмін).</p><p><b>Жир:</b> 1 кг жиру ≈ 7700 ккал. Це оцінка: реальна витрата може відрізнятися на 10–20%, тож дивіться на тренд за тиждень і місяць та звіряйте з вагами.</p><p>Підсумок за сьогодні стає повним увечері, коли записана вся їжа та кроки.</p>',
+approx:'КБЖВ продуктів — орієнтовні. Онлайн-база: Open Food Facts.',scanNote:'База штрих-кодів працює через інтернет.',proteinGoal:'білка',
+body:'Заміри тіла',bf:'% жиру',fatMass:'Жирова маса',leanMass:'Безжирова маса (м\'язи)',comp:'Склад тіла за вагами',
+compNote:'Безжирова маса — це м\'язи, вода й кістки. Зважуйтеся вранці натщесерце, тоді дані ваг точніші.',
+compNeed:'Щоб побачити, що росте — м\'язи чи жир, вносьте вагу та % жиру з ваг хоча б 2 рази за період.',
+v:['Жир іде, безжирова маса росте — чудова рекомпозиція','Іде і жир, і безжирова маса — стежте за білком і силовими','Ростуть і м\'язи, і жир','Жир росте, безжирова маса зменшується']},
+en:{train:'Workouts',food:'Nutrition',recipes:'Recipes',sport:'Supplements',stats:'Summary',today:'Today',yesterday:'Yesterday',tomorrow:'Tomorrow',
+eaten:'eaten',left:'Left',over:'Over',goal:'Target',kcal:'kcal',pS:'P',fS:'F',cS:'C',protein:'Protein',fat:'Fat',carbs:'Carbs',
+meals:['Breakfast','Lunch','Dinner','Snack'],scan:'Scan barcode',search:'Find food',fromRecipe:'From recipes',add:'Add',added:'Added',
+grams:'Grams',portionsL:'Servings',g:'g',pc:'pc',searchPh:'Buckwheat, chicken, cottage cheese…',my:'mine',online:'Search online',newProd:'My own food',name:'Name',
+per100:'Per 100 g',save:'Save',del:'Delete',pointCam:'Point the camera at the barcode',orType:'or type the barcode digits',find:'Find',
+camErr:'Camera unavailable. Allow camera access or type the barcode digits.',notFound:'This barcode isn\'t in the database. Add the food once and it will be found automatically next time.',
+netErr:'No connection to the food database. You can add the food manually.',loading:'Searching…',nothing:'Nothing found. Try searching online or create your own food.',
+barcode:'Barcode',steps:'Steps today',weightToday:'Weight today, kg',
+burned:'Burned today',startWo:'Add workout',minutes:'min',addEx:'Add exercise',addSet:'+ set',kg:'kg',reps:'reps',last:'Last time',
+noWo:'No workouts this day. Add strength or cardio and calories will be calculated automatically.',customEx:'Custom exercise',delWo:'Delete workout',exSearch:'Search exercise',
+portion:'serving',portionsN:'serv.',min:'min',ingredients:'Ingredients',cooking:'Method',addPortion:'Add 1 serving to diary',perPortion:'per serving',
+what:'What it is',how:'How to take',when:'When',evidence:'Evidence',evH:'strong',evM:'moderate',evL:'weak',addServing:'Add a serving to diary',all:'All',
+day:'Day',week:'Week',month:'Month',intake:'In — food',outgo:'Out',bmr:'Basal metabolism',tef:'Digesting food',stepsK:'Steps',woK:'Workouts',
+deficit:'Deficit',surplus:'Surplus',fatLost:'fat burned',fatGain:'fat gained',noData:'No food entries for this period. The summary only counts days with food logged.',
+daysCounted:'Days with food logged',avgIn:'Average eaten per day',avgP:'Average protein per day',weightCh:'Weight over period',legIn:'Eaten',legOut:'Burned',tapDay:'Tap a bar to open that day.',
+profile:'My details',sex:'Sex',male:'Male',female:'Female',age:'Age',height:'Height, cm',weight:'Weight, kg',goalL:'Goal',goals:['Lose weight','Maintain','Build muscle'],
+lang:'Language',backup:'Backup',export:'Save backup to file',import:'Load backup from file',imported:'Backup loaded',badFile:'Couldn\'t read the file',
+howCalc:'How it\'s calculated',welcome:'Fill in your details so the app can calculate how many calories you burn.',
+howText:'<p><b>In</b> is everything logged in the Nutrition tab.</p><p><b>Out</b> = basal metabolism (Mifflin–St Jeor formula from sex, age, height and weight) + digesting food (≈10% of what you ate) + steps (≈0.5 kcal per 1000 steps per kg of body weight) + workouts (by type and duration, on top of basal metabolism).</p><p><b>Fat:</b> 1 kg of fat ≈ 7700 kcal. This is an estimate: real burn can differ by 10–20%, so watch the weekly and monthly trend and check it against the scale.</p><p>Today\'s total is complete in the evening, once all food and steps are logged.</p>',
+approx:'Food values are approximate. Online database: Open Food Facts.',scanNote:'The barcode database works over the internet.',proteinGoal:'protein',
+body:'Body measurements',bf:'Body fat %',fatMass:'Fat mass',leanMass:'Lean mass (muscle)',comp:'Body composition (scale)',
+compNote:'Lean mass is muscle, water and bone. Weigh yourself in the morning before eating for more consistent readings.',
+compNeed:'To see whether you\'re gaining muscle or fat, log weight and body fat % from your scale at least twice in the period.',
+stepsNote:'For now steps, weight and body fat % are entered by hand. In the phone app they\'ll arrive automatically from Mi Fitness, Apple Watch (via Apple Health) and Yunmai scales.',
+v:['Fat is going down and lean mass is going up — great recomposition','Losing both fat and lean mass — watch your protein and keep lifting','Gaining both muscle and fat','Fat is going up, lean mass is going down']}
+};
+T.ru.body='Замеры тела';T.ru.bf='% жира';T.ru.fatMass='Жировая масса';T.ru.leanMass='Безжировая масса (мышцы)';T.ru.comp='Состав тела по весам';
+T.ru.compNote='Безжировая масса — это мышцы, вода и кости. Взвешивайтесь утром натощак, тогда данные весов точнее.';
+T.ru.compNeed='Чтобы увидеть, что растёт — мышцы или жир, вносите вес и % жира с весов хотя бы 2 раза за период.';
+T.ru.v=['Жир уходит, безжировая масса растёт — отличная рекомпозиция','Уходит и жир, и безжировая масса — следите за белком и силовыми','Растут и мышцы, и жир','Жир растёт, безжировая масса уменьшается'];
+T.ru.stepsNote='Пока шаги, вес и % жира вводятся вручную. В приложении для телефона они будут приходить сами: с Mi Fitness, Apple Watch (через Apple Health) и весов Yunmai.';
+T.uk.stepsNote='Поки що кроки, вага та % жиру вводяться вручну. У застосунку для телефона вони надходитимуть самі: з Mi Fitness, Apple Watch (через Apple Health) і ваг Yunmai.';
+/* ---------- база продуктов: id, ru, uk, ккал, Б, Ж, У (на 100 г), порция-подсказка г ---------- */
+const FOODS=[
+['chick','Куриное филе','Куряче філе',113,23.6,1.9,0.4,150],['chickc','Куриное филе варёное','Куряче філе варене',153,29.8,3.5,0],
+['egg','Яйцо куриное','Яйце куряче',157,12.7,11.5,0.7,55],['eggw','Яичный белок','Яєчний білок',48,11.1,0,0.4,33],
+['buck','Гречка сухая','Гречка суха',343,12.6,3.3,62.1,60],['buckc','Гречка варёная','Гречка варена',110,4.2,1.1,21.3,200],
+['rice','Рис белый сухой','Рис білий сухий',344,6.7,0.7,78.9,60],['ricec','Рис варёный','Рис варений',116,2.2,0.5,24.9,200],
+['oats','Овсяные хлопья','Вівсяні пластівці',352,12.3,6.1,59.5,50],['cot0','Творог 0%','Кисломолочний сир 0%',71,16.5,0,1.3,200],
+['cot5','Творог 5%','Кисломолочний сир 5%',121,17.2,5,1.8,200],['cot9','Творог 9%','Кисломолочний сир 9%',159,16.7,9,2,200],
+['banana','Банан','Банан',96,1.5,0.5,21,120],['apple','Яблоко','Яблуко',47,0.4,0.4,9.8,180],
+['turkey','Филе индейки','Філе індички',114,24,1.5,0,150],['beef','Говядина постная','Яловичина пісна',158,22,7.5,0,150],
+['pork','Свиная вырезка','Свиняча вирізка',143,21,6.5,0,150],['thigh','Куриные бёдра без кожи','Курячі стегна без шкіри',177,18,11.5,0,150],
+['liver','Печень куриная','Печінка куряча',137,20.4,5.9,0.7,100],['mince','Фарш говяжий','Фарш яловичий',254,17,20,0,100],
+['salmon','Лосось','Лосось',208,20,13,0,120],['pollock','Минтай','Минтай',72,15.9,0.9,0,200],['hake','Хек','Хек',86,16.6,2.2,0,200],
+['tuna','Тунец в собственном соку','Тунець у власному соку',96,21,1,0,120],['shrimp','Креветки','Креветки',95,18.9,2.2,0,150],['mack','Скумбрия','Скумбрія',191,18,13.2,0,120],
+['milk','Молоко 2,5%','Молоко 2,5%',52,2.8,2.5,4.7,250],['kefir','Кефир 1%','Кефір 1%',40,3,1,4,250],['yog','Греческий йогурт 2%','Грецький йогурт 2%',73,10,2,3.6,150],
+['cheese','Сыр твёрдый','Сир твердий',350,26,27,0,30],['mozz','Моцарелла','Моцарела',240,18,17,2.5,50],['sour','Сметана 15%','Сметана 15%',158,2.6,15,3,30],['butter','Масло сливочное','Масло вершкове',748,0.5,82.5,0.8,10],
+['bulgur','Булгур сухой','Булгур сухий',342,12.3,1.3,57.6,60],['pasta','Макароны твёрдых сортов сухие','Макарони з твердих сортів сухі',350,12,1.5,71,70],['pastac','Макароны варёные','Макарони варені',112,3.5,0.4,23,200],
+['quinoa','Киноа сухая','Кіноа суха',368,14.1,6.1,64.2,60],['millet','Пшено сухое','Пшоно сухе',348,11.5,3.3,66.5,60],['barley','Перловка сухая','Перловка суха',315,9.3,1.1,66.9,60],
+['bread','Хлеб цельнозерновой','Хліб цільнозерновий',247,13,3.4,41,30],['crisp','Хлебцы','Хлібці',300,10,2,60,10],
+['potato','Картофель','Картопля',77,2,0.4,16.3,200],['potatoc','Картофель варёный','Картопля варена',82,2,0.4,16.7,200],['batat','Батат','Батат',86,1.6,0.1,20,200],
+['cucumber','Огурец','Огірок',15,0.8,0.1,2.8,100],['tomato','Помидор','Помідор',20,0.9,0.2,3.7,100],['brocc','Брокколи','Броколі',34,2.8,0.4,6.6,150],
+['cabbage','Капуста белокочанная','Капуста білокачанна',27,1.8,0.1,4.7,150],['carrot','Морковь','Морква',35,1.3,0.1,6.9,80],['pepper','Перец болгарский','Перець болгарський',26,1.3,0.1,5.3,100],
+['spinach','Шпинат','Шпинат',23,2.9,0.4,3.6,50],['zucch','Кабачок','Кабачок',24,0.6,0.3,4.6,150],['onion','Лук репчатый','Цибуля ріпчаста',41,1.4,0,8.2,50],
+['beans','Фасоль стручковая','Квасоля стручкова',31,1.8,0.2,7,150],['avocado','Авокадо','Авокадо',160,2,14.7,8.5,70],['mush','Шампиньоны','Печериці',27,4.3,1,0.1,100],
+['orange','Апельсин','Апельсин',43,0.9,0.2,8.1,150],['pear','Груша','Груша',47,0.4,0.3,10.3,170],['straw','Клубника','Полуниця',41,0.8,0.4,7.5,150],
+['blueb','Черника','Чорниця',57,0.7,0.3,14.5,80],['grape','Виноград','Виноград',72,0.6,0.6,15.4,150],['kiwi','Киви','Ківі',61,1.1,0.5,14.6,75],['dates','Финики','Фініки',282,2.5,0.4,75,30],
+['almond','Миндаль','Мигдаль',609,18.6,53.7,13,20],['walnut','Грецкий орех','Волоський горіх',654,15.2,65.2,7,20],['pb','Арахисовая паста','Арахісова паста',588,25,50,20,20],
+['olive','Масло оливковое','Олія оливкова',898,0,99.8,0,10],['chia','Семена чиа','Насіння чіа',486,17,31,42,15],['honey','Мёд','Мед',304,0.8,0,82,10],
+['lentil','Чечевица сухая','Сочевиця суха',314,24,1.5,53,60],['chickpea','Нут сухой','Нут сухий',364,19,6,61,60],['kidney','Фасоль красная консервированная','Квасоля червона консервована',92,7,0.5,13,120],['hummus','Хумус','Хумус',166,7.9,9.6,14.3,50],
+['whey','Протеин сывороточный','Протеїн сироватковий',380,75,6,8,30],['casein','Казеин','Казеїн',360,80,1.5,6,30],['gainer','Гейнер','Гейнер',380,20,3,70,80],['bar','Протеиновый батончик','Протеїновий батончик',350,30,10,35,60],
+['choc','Шоколад горький 70%','Шоколад чорний 70%',580,8,40,45,20],['sugar','Сахар','Цукор',399,0,0,99.8,5],['coffee','Кофе чёрный','Кава чорна',2,0.2,0,0.3,200]
+];
+const FB={};FOODS.forEach(a=>FB[a[0]]={id:a[0],n:[a[1],a[2]],k:a[3],p:a[4],f:a[5],c:a[6],dg:a[7]});
+/* ---------- расширенная база: id, ru, uk, en, ккал, Б, Ж, У (на 100 г), порция г ---------- */
+const FOODS2=[
+['beefst','Говядина стейк (рибай)','Яловичина стейк (рібай)','Beef ribeye steak',250,20,19,0,200],['veal','Телятина','Телятина','Veal',97,19.7,1.2,0,150],['porkneck','Свиная шея','Свиняча шия','Pork neck',267,16,22,0,150],['porkloin','Свиная корейка','Свиняча корейка','Pork loin',180,20,11,0,150],
+['bacon','Бекон','Бекон','Bacon',458,12,45,0,30],['salo','Сало','Сало','Salo (pork fat)',797,2.4,89,0,20],['lamb','Баранина','Баранина','Lamb',209,16,16,0,150],['wings','Куриные крылья','Курячі крильця','Chicken wings',186,19,12,0,150],
+['drum','Куриная голень','Куряча гомілка','Chicken drumstick',158,18,9,0,150],['grillch','Курица гриль','Курка гриль','Rotisserie chicken',210,24,13,0,200],['turkmince','Фарш индюшиный','Фарш індичий','Ground turkey',161,19,9,0,150],['chmince','Фарш куриный','Фарш курячий','Ground chicken',143,17,8,0,150],
+['pbmince','Фарш свино-говяжий','Фарш свино-яловичий','Ground pork & beef',263,17,21,0,150],['ham','Ветчина','Шинка','Ham',145,17,8,1.5,30],['sausb','Колбаса варёная','Ковбаса варена','Boiled sausage',257,12,23,1.5,30],['sauss','Колбаса сырокопчёная','Ковбаса сирокопчена','Dry-cured sausage',473,24,41,0,20],
+['franks','Сосиски','Сосиски','Frankfurters',266,11,24,1.6,50],['bliver','Печень говяжья','Печінка яловича','Beef liver',127,18,3.7,5,100],['hearts','Куриные сердечки','Курячі серця','Chicken hearts',159,16,10.3,0.8,100],['gizz','Куриные желудки','Курячі шлунки','Chicken gizzards',94,17.7,2.1,0,100],
+['duck','Утка без кожи','Качка без шкіри','Duck, skinless',132,18.3,6,0,150],['rabbit','Кролик','Кролик','Rabbit',156,21,8,0,150],
+['dorado','Дорадо','Дорадо','Gilt-head bream',96,18,3,0,200],['seabass','Сибас','Сибас','Sea bass',97,18,3,0,200],['trout','Форель','Форель','Trout',141,20,6.5,0,150],['cod','Треска','Тріска','Cod',82,18,0.7,0,150],
+['herring','Сельдь солёная','Оселедець солоний','Salted herring',217,19,15,0,50],['sprats','Шпроты в масле','Шпроти в олії','Sprats in oil',363,17,32,0.4,50],['salmsalt','Сёмга слабосолёная','Сьомга слабосолона','Lightly salted salmon',202,22,12.5,0,50],['squid','Кальмар','Кальмар','Squid',100,18,2.2,2,100],
+['mussels','Мидии','Мідії','Mussels',86,12,2.2,3.7,100],['crabst','Крабовые палочки','Крабові палички','Crab sticks',95,6,1,15,50],['caviar','Икра красная','Ікра червона','Red caviar',263,32,17,0,20],['tunafr','Тунец свежий','Тунець свіжий','Fresh tuna',109,24,1,0,150],['pangas','Пангасиус','Пангасіус','Pangasius',90,15,3,0,150],
+['qegg','Яйцо перепелиное','Яйце перепелине','Quail egg',168,11.9,13.1,0.6,10],['milk1','Молоко 1%','Молоко 1%','Milk 1%',42,3.3,1,4.8,250],['milk32','Молоко 3,2%','Молоко 3,2%','Milk 3.2%',59,2.9,3.2,4.7,250],['kefir25','Кефир 2,5%','Кефір 2,5%','Kefir 2.5%',51,2.9,2.5,4,250],
+['ryazh','Ряженка 4%','Ряжанка 4%','Ryazhenka 4%',67,2.9,4,4.2,250],['yognat','Йогурт натуральный 2,5%','Йогурт натуральний 2,5%','Plain yogurt 2.5%',60,4,2.5,5,150],['yogfr','Йогурт фруктовый','Йогурт фруктовий','Fruit yogurt',85,3,2.5,12.5,150],['skyr','Скир','Скір','Skyr',63,11,0.2,4,150],
+['cgrain','Зернистый творог','Зернистий сир','Grainy cottage cheese',101,11,5,3,150],['sour10','Сметана 10%','Сметана 10%','Sour cream 10%',115,3,10,2.9,30],['cream10','Сливки 10%','Вершки 10%','Cream 10%',118,3,10,4,30],['brynza','Брынза','Бринза','Brynza cheese',260,18,20,0,30],
+['feta','Фета','Фета','Feta',264,14,21,4,30],['parm','Пармезан','Пармезан','Parmesan',392,35,26,3.2,20],['chlight','Сыр лёгкий 17%','Сир легкий 17%','Light cheese 17%',270,30,17,0,30],['chproc','Сыр плавленый','Сир плавлений','Processed cheese',257,16,20,4,30],
+['ricotta','Рикотта','Рікота','Ricotta',174,11,13,3,50],['glazed','Сырок глазированный','Сирок глазурований','Glazed curd snack',407,8.5,27,32,45],['icecr','Мороженое пломбир','Морозиво пломбір','Ice cream',232,3.2,15,20.8,80],
+['bwhite','Хлеб белый','Хліб білий','White bread',265,8,3.2,49,30],['brye','Хлеб ржаной','Хліб житній','Rye bread',210,6.6,1.2,40,30],['lavash','Лаваш','Лаваш','Lavash flatbread',275,9,1.2,56,50],['tortilla','Тортилья пшеничная','Тортилья пшенична','Wheat tortilla',310,8,8,52,60],
+['bun','Булочка','Булочка','Bun',300,8,6,53,60],['pastawg','Макароны цельнозерновые сухие','Макарони цільнозернові сухі','Whole wheat pasta, dry',348,13,2.5,65,70],['ricebr','Рис бурый сухой','Рис бурий сухий','Brown rice, dry',362,7.5,2.7,76,60],['ricebas','Рис басмати сухой','Рис басматі сухий','Basmati rice, dry',350,8,1,77,60],
+['oatw','Овсянка на воде','Вівсянка на воді','Oatmeal with water',71,2.5,1.5,12,250],['semol','Манка','Манка','Semolina',333,10.3,1,70.6,50],['corngr','Кукурузная крупа','Кукурудзяна крупа','Corn grits',337,8.3,1.2,71,60],['cousc','Кускус сухой','Кускус сухий','Couscous, dry',376,12.8,0.6,77,60],
+['muesli','Мюсли','Мюслі','Muesli',370,10,7,64,50],['granola','Гранола','Гранола','Granola',450,10,17,64,50],['cflakes','Кукурузные хлопья','Кукурудзяні пластівці','Corn flakes',357,7.5,0.4,84,30],['flour','Мука пшеничная','Борошно пшеничне','Wheat flour',334,10.3,1.1,70,30],
+['flourr','Мука рисовая','Борошно рисове','Rice flour',366,6,1.4,80,30],['noodles','Лапша быстрого приготовления','Локшина швидкого приготування','Instant noodles',450,9,20,60,60],
+['cauli','Цветная капуста','Цвітна капуста','Cauliflower',25,1.9,0.3,5,150],['beet','Свёкла','Буряк','Beetroot',43,1.6,0.2,9.6,100],['pumpkin','Тыква','Гарбуз','Pumpkin',26,1,0.1,6.5,150],['eggpl','Баклажан','Баклажан','Eggplant',25,1,0.2,5.9,150],
+['gpeas','Горошек зелёный','Горошок зелений','Green peas',81,5.4,0.4,14.5,80],['corncan','Кукуруза консервированная','Кукурудза консервована','Canned sweet corn',82,2.4,1.2,15.4,80],['radish','Редис','Редиска','Radish',16,0.7,0.1,3.4,100],['lettuce','Салат листовой','Салат листовий','Lettuce',15,1.4,0.2,2.9,50],
+['arugula','Руккола','Рукола','Arugula',25,2.6,0.7,3.7,30],['celery','Сельдерей','Селера','Celery',16,0.7,0.2,3,100],['garlic','Чеснок','Часник','Garlic',149,6.4,0.5,33,5],['dill','Укроп','Кріп','Dill',43,3.5,1.1,7,10],
+['parsley','Петрушка','Петрушка','Parsley',36,3,0.8,6.3,10],['gonion','Лук зелёный','Цибуля зелена','Green onion',32,1.8,0.2,7.3,20],['kraut','Капуста квашеная','Капуста квашена','Sauerkraut',19,0.9,0.1,4.3,100],['pickles','Огурцы маринованные','Огірки мариновані','Pickled cucumbers',16,0.5,0.1,3,100],
+['olives','Оливки','Оливки','Olives',145,1,15,3.8,30],['oyster','Вешенки','Гливи','Oyster mushrooms',33,3.3,0.4,6,100],['aspar','Спаржа','Спаржа','Asparagus',20,2.2,0.1,3.9,100],['brussels','Брюссельская капуста','Брюссельська капуста','Brussels sprouts',43,3.4,0.3,9,100],
+['cherryt','Помидоры черри','Помідори черрі','Cherry tomatoes',18,0.9,0.2,3.9,100],['fries','Картофель фри','Картопля фрі','French fries',312,3.4,15,41,150],['mashed','Картофельное пюре','Картопляне пюре','Mashed potatoes',88,2,3.4,13,200],['bakedpot','Картофель запечённый','Картопля запечена','Baked potato',93,2.5,0.1,21,200],
+['mandarin','Мандарин','Мандарин','Tangerine',53,0.8,0.3,13,80],['grapefr','Грейпфрут','Грейпфрут','Grapefruit',42,0.8,0.1,10.7,200],['lemon','Лимон','Лимон','Lemon',29,1.1,0.3,9,50],['peach','Персик','Персик','Peach',39,0.9,0.3,9.5,150],
+['apricot','Абрикос','Абрикос','Apricot',48,1.4,0.4,11,40],['plum','Слива','Слива','Plum',46,0.7,0.3,11.4,40],['scherry','Черешня','Черешня','Sweet cherries',63,1.1,0.2,16,100],['vishnya','Вишня','Вишня','Sour cherries',50,1,0.3,12.2,100],
+['raspb','Малина','Малина','Raspberries',52,1.2,0.7,12,100],['currant','Смородина','Смородина','Currants',56,1.4,0.4,13.8,100],['watermel','Арбуз','Кавун','Watermelon',30,0.6,0.2,7.6,300],['melon','Дыня','Диня','Melon',34,0.8,0.2,8.2,200],
+['pineap','Ананас','Ананас','Pineapple',50,0.5,0.1,13,150],['mango','Манго','Манго','Mango',60,0.8,0.4,15,150],['pomegr','Гранат','Гранат','Pomegranate',83,1.7,1.2,18.7,150],['persim','Хурма','Хурма','Persimmon',70,0.6,0.2,18.6,150],
+['dapricot','Курага','Курага','Dried apricots',241,3.4,0.5,63,30],['raisins','Изюм','Родзинки','Raisins',299,3.1,0.5,79,30],['prunes','Чернослив','Чорнослив','Prunes',240,2.2,0.4,64,30],
+['cashew','Кешью','Кеш\'ю','Cashews',553,18,44,30,20],['hazel','Фундук','Фундук','Hazelnuts',628,15,61,17,20],['peanuts','Арахис','Арахіс','Peanuts',567,26,49,16,20],['pistach','Фисташки','Фісташки','Pistachios',560,20,45,28,20],
+['sunseed','Семечки подсолнечника','Насіння соняшнику','Sunflower seeds',584,21,51,20,20],['pseeds','Тыквенные семечки','Гарбузове насіння','Pumpkin seeds',559,30,49,11,20],['flax','Семена льна','Насіння льону','Flax seeds',534,18,42,29,10],['sesame','Кунжут','Кунжут','Sesame seeds',573,18,50,23,10],['coconut','Кокосовая стружка','Кокосова стружка','Desiccated coconut',660,6.9,65,24,10],
+['wbeans','Фасоль белая сухая','Квасоля біла суха','White beans, dry',333,23,0.9,60,60],['speas','Горох колотый','Горох колотий','Split peas, dry',341,24,1.2,60,60],['tofu','Тофу','Тофу','Tofu',76,8,4.8,1.9,100],['soymilk','Соевое молоко','Соєве молоко','Soy milk',54,3.3,1.8,6,250],['redlent','Чечевица красная сухая','Сочевиця червона суха','Red lentils, dry',358,24,2,60,60],
+['sunoil','Масло подсолнечное','Олія соняшникова','Sunflower oil',899,0,99.9,0,10],['cocooil','Масло кокосовое','Олія кокосова','Coconut oil',892,0,99,0,10],['mayo','Майонез','Майонез','Mayonnaise',680,1,75,2.6,15],['mayol','Майонез лёгкий','Майонез легкий','Light mayonnaise',300,0.5,30,6,15],
+['ketchup','Кетчуп','Кетчуп','Ketchup',112,1.8,0.1,26,15],['mustard','Горчица','Гірчиця','Mustard',66,4.4,4,5.3,10],['soysauce','Соевый соус','Соєвий соус','Soy sauce',53,6,0,8,10],['tompaste','Томатная паста','Томатна паста','Tomato paste',82,4.3,0.5,16,20],['pesto','Песто','Песто','Pesto',450,5,45,6,15],
+['jam','Варенье','Варення','Jam',265,0.4,0.1,68,20],['chocspr','Шоколадная паста','Шоколадна паста','Chocolate spread',540,6,31,57,20],
+['chocmilk','Шоколад молочный','Шоколад молочний','Milk chocolate',550,7,32,56,20],['cookies','Печенье','Печиво','Cookies',450,6.5,17,68,15],['oatcook','Печенье овсяное','Печиво вівсяне','Oatmeal cookies',437,6.5,14,71,15],['wafers','Вафли','Вафлі','Wafers',540,4,30,62,20],
+['cake','Торт бисквитный с кремом','Торт бісквітний з кремом','Sponge cake with cream',380,5,20,45,100],['zefir','Зефир','Зефір','Zefir (marshmallow)',326,0.8,0.1,79,30],['halva','Халва','Халва','Halva',523,12,30,54,30],['chips','Чипсы','Чипси','Potato chips',536,6.6,34,53,30],
+['popcorn','Попкорн','Попкорн','Popcorn',387,13,4.5,78,30],['candy','Конфеты шоколадные','Цукерки шоколадні','Chocolate candies',500,4,25,63,15],['croiss','Круассан','Круасан','Croissant',406,8,21,45,60],['donut','Пончик','Пончик','Donut',420,5,22,50,60],['cbar','Батончик злаковый','Батончик злаковий','Cereal bar',400,6,12,68,25],
+['ojuice','Сок апельсиновый','Сік апельсиновий','Orange juice',45,0.7,0.2,10.4,250],['cola','Кола','Кола','Cola',42,0,0,10.6,330],['colaz','Кола без сахара','Кола без цукру','Cola zero',0.3,0,0,0,330],['beer','Пиво','Пиво','Beer',43,0.5,0,3.6,500],
+['wine','Вино сухое','Вино сухе','Dry wine',75,0.1,0,2.6,150],['latte','Латте','Лате','Latte',54,2.9,2.8,4.4,300],['capp','Капучино','Капучино','Cappuccino',40,2,2,3.5,250],['kvass','Квас','Квас','Kvass',27,0.2,0,5.2,500],['kompot','Компот','Компот','Kompot',60,0.2,0,15,250],
+['borsch','Борщ','Борщ','Borscht',57,2.5,3,5.5,300],['chsoup','Суп куриный с лапшой','Суп курячий з локшиною','Chicken noodle soup',45,3,1.5,5,300],['solyanka','Солянка','Солянка','Solyanka soup',70,4.5,4.6,2.5,300],['okroshka','Окрошка на кефире','Окрошка на кефірі','Okroshka (kefir)',60,3.5,3,4.5,300],
+['varpot','Вареники с картошкой','Вареники з картоплею','Varenyky with potato',180,4.5,3.5,32,200],['varcurd','Вареники с творогом','Вареники з сиром','Varenyky with cottage cheese',200,10,5,28,200],['pelmeni','Пельмени','Пельмені','Pelmeni',250,12,12,24,200],
+['golub','Голубцы','Голубці','Cabbage rolls',105,6,5,9,250],['deruny','Драники','Деруни','Potato pancakes',190,4,9,23,150],['syrfr','Сырники жареные','Сирники смажені','Fried syrniki',220,14,10,19,150],['blini','Блины','Млинці','Crepes',230,6,9,30,60],
+['cutlet','Котлета жареная','Котлета смажена','Fried meat patty',260,16,18,9,100],['kiev','Котлета по-киевски','Котлета по-київськи','Chicken Kiev',300,17,21,10,150],['plov','Плов','Плов','Plov',180,6,8,21,300],['olivier','Салат Оливье','Салат Олів\'є','Olivier salad',198,5,17,7,200],
+['vinegret','Винегрет','Вінегрет','Vinegret salad',76,1.6,4.6,7.6,200],['greek','Салат Греческий','Салат Грецький','Greek salad',105,3,8.5,4.5,200],['caesar','Салат Цезарь с курицей','Салат Цезар з куркою','Chicken Caesar salad',190,12,13,6,250],['shuba','Сельдь под шубой','Оселедець під шубою','Herring under a fur coat',190,6,15,8,200],
+['kholod','Холодец','Холодець','Meat aspic (kholodets)',120,15,6,1,150],['shashl','Шашлык свиной','Шашлик зі свинини','Pork shashlik',300,19,24,1,200],['shawarma','Шаурма','Шаурма','Shawarma',230,11,11,22,350],['pizza','Пицца','Піца','Pizza',266,11,10,33,150],
+['burger','Бургер','Бургер','Burger',250,13,12,23,220],['sushi','Роллы Филадельфия','Роли Філадельфія','Philadelphia roll',180,7,6,25,200],['lasagna','Лазанья','Лазанья','Lasagna',150,9,7,13,300],['carbon','Паста карбонара','Паста карбонара','Pasta carbonara',300,12,14,30,300],
+['buckmeat','Гречка с мясом','Гречка з м\'ясом','Buckwheat with meat',160,10,6,17,300],['omelet2','Омлет','Омлет','Omelette',154,10,12,1.5,130],['friedegg','Яичница','Яєчня','Fried eggs',196,13,15,0.8,110]
+];
+FOODS2.forEach(a=>{if(!FB[a[0]])FB[a[0]]={id:a[0],n:[a[1],a[2],a[3]],k:a[4],p:a[5],f:a[6],c:a[7],dg:a[8]}});
+
+/* ---------- рецепты ---------- */
+const RECIPES=[
+{n:['Омлет с овощами','Омлет з овочами'],t:10,por:1,ing:[['egg',110],['eggw',66],['spinach',40],['tomato',80],['cheese',15]],
+s:[['Взбейте яйца с белками и щепоткой соли.','Обжарьте шпинат и нарезанный помидор 1–2 минуты на антипригарной сковороде.','Залейте яйцами, посыпьте тёртым сыром и готовьте под крышкой 5–6 минут.'],
+['Збийте яйця з білками та дрібкою солі.','Обсмажте шпинат і нарізаний помідор 1–2 хвилини на антипригарній сковороді.','Залийте яйцями, посипте тертим сиром і готуйте під кришкою 5–6 хвилин.']]},
+{n:['Овсянка с бананом и творогом','Вівсянка з бананом і сиром'],t:10,por:1,ing:[['oats',50],['milk',150],['banana',80],['cot5',100]],
+s:[['Залейте хлопья молоком и варите 4–5 минут, помешивая.','Снимите с огня, добавьте творог и перемешайте.','Сверху выложите нарезанный банан.'],
+['Залийте пластівці молоком і варіть 4–5 хвилин, помішуючи.','Зніміть з вогню, додайте кисломолочний сир і перемішайте.','Зверху викладіть нарізаний банан.']]},
+{n:['Курица с гречкой и брокколи','Курка з гречкою та броколі'],t:30,por:1,ing:[['chick',150],['buck',60],['brocc',150],['olive',5]],
+s:[['Отварите гречку: 1 часть крупы на 2 части воды, 15–20 минут.','Курицу нарежьте, посолите и обжарьте на масле 8–10 минут.','Брокколи приготовьте на пару или отварите 5 минут.','Подавайте вместе.'],
+['Відваріть гречку: 1 частина крупи на 2 частини води, 15–20 хвилин.','Курку наріжте, посоліть і обсмажте на олії 8–10 хвилин.','Броколі приготуйте на парі або відваріть 5 хвилин.','Подавайте разом.']]},
+{n:['Лосось с рисом и брокколи','Лосось з рисом та броколі'],t:30,por:1,ing:[['salmon',120],['rice',60],['brocc',150]],
+s:[['Отварите рис 15–18 минут.','Лосось посолите, поперчите и запеките при 200 °C 12–15 минут.','Брокколи приготовьте на пару 5 минут и подавайте всё вместе.'],
+['Відваріть рис 15–18 хвилин.','Лосось посоліть, поперчіть і запечіть при 200 °C 12–15 хвилин.','Броколі приготуйте на парі 5 хвилин і подавайте все разом.']]},
+{n:['Творожная запеканка','Сирна запіканка'],t:45,por:3,ing:[['cot5',400],['egg',110],['oats',40],['banana',100]],
+s:[['Разомните банан вилкой.','Смешайте творог, яйца, хлопья и банан до однородности.','Выложите в форму и выпекайте при 180 °C 30–35 минут.','Остудите и разрежьте на 3 порции.'],
+['Розімніть банан виделкою.','Змішайте сир, яйця, пластівці та банан до однорідності.','Викладіть у форму та випікайте при 180 °C 30–35 хвилин.','Охолодіть і розріжте на 3 порції.']]},
+{n:['Индейка с бататом','Індичка з бататом'],t:35,por:1,ing:[['turkey',150],['batat',200],['pepper',100],['olive',5]],
+s:[['Батат нарежьте кубиками и запекайте при 200 °C 20–25 минут.','Индейку нарежьте и обжарьте на масле 8–10 минут, в конце добавьте перец.','Подавайте с бататом.'],
+['Батат наріжте кубиками та запікайте при 200 °C 20–25 хвилин.','Індичку наріжте й обсмажте на олії 8–10 хвилин, наприкінці додайте перець.','Подавайте з бататом.']]},
+{n:['Салат с тунцом и яйцом','Салат з тунцем і яйцем'],t:15,por:1,ing:[['tuna',120],['cucumber',100],['tomato',100],['egg',55],['spinach',30],['olive',5]],
+s:[['Сварите яйцо вкрутую (9 минут), остудите и нарежьте.','Нарежьте огурец и помидор, добавьте шпинат.','Добавьте тунец без жидкости, заправьте маслом, посолите по вкусу.'],
+['Зваріть яйце накруто (9 хвилин), охолодіть і наріжте.','Наріжте огірок і помідор, додайте шпинат.','Додайте тунець без рідини, заправте олією, посоліть до смаку.']]},
+{n:['Протеиновые панкейки','Протеїнові панкейки'],t:15,por:1,ing:[['oats',40],['egg',55],['whey',30],['banana',60],['milk',50]],
+s:[['Измельчите хлопья в блендере в муку.','Добавьте яйцо, протеин, банан и молоко и взбейте тесто.','Жарьте небольшие панкейки на сухой антипригарной сковороде по 1–2 минуты с каждой стороны.'],
+['Подрібніть пластівці в блендері на борошно.','Додайте яйце, протеїн, банан і молоко та збийте тісто.','Смажте невеликі панкейки на сухій антипригарній сковороді по 1–2 хвилини з кожного боку.']]},
+{n:['Чечевичный суп','Сочевичний суп'],t:40,por:4,ing:[['lentil',150],['potato',200],['carrot',100],['onion',80],['olive',10]],
+s:[['Обжарьте на масле нарезанные лук и морковь 5 минут.','Добавьте промытую чечевицу, картофель кубиками и 1,5 л воды.','Варите 25–30 минут, посолите и поперчите по вкусу.','По желанию пробейте блендером.'],
+['Обсмажте на олії нарізані цибулю й моркву 5 хвилин.','Додайте промиту сочевицю, картоплю кубиками та 1,5 л води.','Варіть 25–30 хвилин, посоліть і поперчіть до смаку.','За бажанням збийте блендером.']]},
+{n:['Говядина с булгуром и кабачком','Яловичина з булгуром і кабачком'],t:40,por:1,ing:[['beef',150],['bulgur',60],['zucch',150],['onion',50],['olive',5]],
+s:[['Отварите булгур 12–15 минут (1 часть крупы на 2 части воды).','Говядину нарежьте тонкими полосками и обжарьте с луком на масле 10 минут.','Добавьте кабачок и тушите ещё 5–7 минут.','Подавайте с булгуром.'],
+['Відваріть булгур 12–15 хвилин (1 частина крупи на 2 частини води).','Яловичину наріжте тонкими смужками й обсмажте з цибулею на олії 10 хвилин.','Додайте кабачок і тушкуйте ще 5–7 хвилин.','Подавайте з булгуром.']]},
+{n:['Греческий йогурт с ягодами','Грецький йогурт з ягодами'],t:5,por:1,ing:[['yog',200],['blueb',80],['almond',15],['honey',10]],
+s:[['Выложите йогурт в миску.','Сверху добавьте ягоды, рубленый миндаль и мёд.'],['Викладіть йогурт у миску.','Зверху додайте ягоди, рубаний мигдаль і мед.']]},
+{n:['Минтай с овощами в духовке','Минтай з овочами в духовці'],t:35,por:1,ing:[['pollock',200],['zucch',150],['pepper',100],['carrot',80],['olive',5]],
+s:[['Овощи нарежьте, сбрызните маслом и выложите на противень.','Сверху положите филе минтая, посолите и поперчите.','Запекайте при 190 °C 20–25 минут.'],
+['Овочі наріжте, збризніть олією та викладіть на деко.','Зверху покладіть філе минтаю, посоліть і поперчіть.','Запікайте при 190 °C 20–25 хвилин.']]}
+];
+/* ---------- спортпит ---------- */
+const SP=[
+{c:0,ev:'h',f:'whey',n:['Сывороточный протеин','Сироватковий протеїн'],w:['Быстро усваиваемый белок из молочной сыворотки. Удобный способ добрать дневную норму белка.','Білок із молочної сироватки, що швидко засвоюється. Зручний спосіб добрати денну норму білка.'],
+h:['25–30 г порошка (1 мерная ложка) на 250–300 мл воды или молока.','25–30 г порошку (1 мірна ложка) на 250–300 мл води або молока.'],t:['После тренировки или между приёмами пищи, когда белка за день не хватает.','Після тренування або між прийомами їжі, коли білка за день не вистачає.']},
+{c:0,ev:'h',f:'casein',n:['Казеин','Казеїн'],w:['Медленный белок: усваивается несколько часов и долго подпитывает мышцы.','Повільний білок: засвоюється кілька годин і довго живить м\'язи.'],
+h:['30 г порошка на 250–300 мл воды или молока.','30 г порошку на 250–300 мл води або молока.'],t:['Перед сном или если впереди долгий перерыв в еде.','Перед сном або якщо попереду довга перерва в їжі.']},
+{c:1,ev:'h',n:['Креатин моногидрат','Креатин моногідрат'],w:['Одна из самых изученных добавок. Помогает прибавлять в силе и рабочем весе, мышцы набирают немного воды.','Одна з найбільш вивчених добавок. Допомагає додавати в силі та робочій вазі, м\'язи набирають трохи води.'],
+h:['3–5 г в день каждый день, без загрузки и без перерывов. Пейте достаточно воды.','3–5 г на день щодня, без завантаження і без перерв. Пийте достатньо води.'],t:['В любое время дня; удобно после тренировки вместе с едой.','У будь-який час дня; зручно після тренування разом з їжею.']},
+{c:1,ev:'m',f:'gainer',n:['Гейнер','Гейнер'],w:['Смесь углеводов и белка для тех, кому трудно добрать калории едой.','Суміш вуглеводів і білка для тих, кому важко добрати калорії їжею.'],
+h:['1 порция (60–100 г) с водой или молоком. Только при наборе массы.','1 порція (60–100 г) з водою або молоком. Лише під час набору маси.'],t:['Между приёмами пищи или после тренировки.','Між прийомами їжі або після тренування.']},
+{c:1,ev:'l',n:['BCAA / EAA','BCAA / EAA'],w:['Аминокислоты. Если белка в рационе достаточно, заметной пользы почти нет; EAA полезнее, чем BCAA.','Амінокислоти. Якщо білка в раціоні достатньо, помітної користі майже немає; EAA корисніші, ніж BCAA.'],
+h:['5–10 г, растворить в воде.','5–10 г, розчинити у воді.'],t:['До или во время тренировки, особенно натощак.','До або під час тренування, особливо натщесерце.']},
+{c:2,ev:'m',n:['Омега-3','Омега-3'],w:['Жирные кислоты из рыбьего жира для сердца и сосудов. Особенно если рыбу едите редко.','Жирні кислоти з риб\'ячого жиру для серця й судин. Особливо якщо рибу їсте рідко.'],
+h:['1–2 г EPA + DHA в день (смотрите на этикетке именно EPA и DHA).','1–2 г EPA + DHA на день (дивіться на етикетці саме EPA і DHA).'],t:['Во время еды.','Під час їжі.']},
+{c:2,ev:'m',n:['Витамин D3','Вітамін D3'],w:['Его часто не хватает зимой. Нужен костям, мышцам и иммунитету.','Його часто бракує взимку. Потрібен кісткам, м\'язам та імунітету.'],
+h:['Обычно 1000–2000 МЕ в день. Лучше сдать анализ и подобрать дозу с врачом.','Зазвичай 1000–2000 МО на день. Краще здати аналіз і підібрати дозу з лікарем.'],t:['Утром или днём вместе с едой, где есть жиры.','Уранці або вдень разом із їжею, де є жири.']},
+{c:2,ev:'m',n:['Магний','Магній'],w:['Участвует в работе мышц и нервной системы. Может помочь, если его мало в питании.','Бере участь у роботі м\'язів і нервової системи. Може допомогти, якщо його мало в харчуванні.'],
+h:['200–400 мг в день (цитрат или глицинат усваиваются лучше).','200–400 мг на день (цитрат або гліцинат засвоюються краще).'],t:['Вечером.','Увечері.']},
+{c:3,ev:'h',n:['Кофеин / предтрен','Кофеїн / передтрен'],w:['Даёт бодрость, силу и выносливость на тренировке.','Дає бадьорість, силу та витривалість на тренуванні.'],
+h:['Около 3 мг на кг веса (≈200–250 мг). Не сочетайте с кофе и энергетиками. При проблемах с давлением или сердцем сначала посоветуйтесь с врачом.','Близько 3 мг на кг ваги (≈200–250 мг). Не поєднуйте з кавою та енергетиками. За проблем із тиском чи серцем спершу порадьтеся з лікарем.'],t:['За 30–60 минут до тренировки и не позже чем за 6 часов до сна.','За 30–60 хвилин до тренування і не пізніше ніж за 6 годин до сну.']},
+{c:4,ev:'l',n:['L-карнитин','L-карнітин'],w:['Популярен как «жиросжигатель», но на похудение заметно не влияет. Главное — дефицит калорий.','Популярний як «жироспалювач», але на схуднення помітно не впливає. Головне — дефіцит калорій.'],
+h:['1–2 г в день.','1–2 г на день.'],t:['До тренировки или утром.','До тренування або вранці.']},
+{c:2,ev:'l',n:['Коллаген','Колаген'],w:['Белок для связок, суставов и кожи. Как источник белка для мышц слабее протеина.','Білок для зв\'язок, суглобів і шкіри. Як джерело білка для м\'язів слабший за протеїн.'],
+h:['10 г в день, можно вместе с витамином C.','10 г на день, можна разом із вітаміном C.'],t:['За 30–60 минут до тренировки или в любое время.','За 30–60 хвилин до тренування або в будь-який час.']}
+];
+const SPCAT=[['Белок','Білок'],['Сила и масса','Сила і маса'],['Здоровье','Здоров\'я'],['Энергия','Енергія'],['Похудение','Схуднення']];
+/* ---------- упражнения и виды тренировок ---------- */
+/* ---------- библиотека упражнений: id, группа, [ru,uk,en], основные, вспомогательные, техника [ru,uk,en] (шаги через |) ---------- */
+const MUS={chest:['Грудные','Грудні','Chest'],delts:['Дельты','Дельти','Shoulders'],triceps:['Трицепс','Трицепс','Triceps'],biceps:['Бицепс','Біцепс','Biceps'],forearms:['Предплечья','Передпліччя','Forearms'],
+abs:['Пресс','Прес','Abs'],obliques:['Косые мышцы живота','Косі м\'язи живота','Obliques'],lats:['Широчайшие','Найширші','Lats'],midback:['Середина спины','Середина спини','Mid back'],traps:['Трапеции','Трапеції','Traps'],
+lowerback:['Поясница','Поперек','Lower back'],glutes:['Ягодицы','Сідниці','Glutes'],quads:['Квадрицепс','Квадрицепс','Quads'],hamstrings:['Бицепс бедра','Біцепс стегна','Hamstrings'],calves:['Икры','Литки','Calves']};
+const GR=[['Грудь','Груди','Chest'],['Спина','Спина','Back'],['Ноги','Ноги','Legs'],['Ягодицы','Сідниці','Glutes'],['Плечи','Плечі','Shoulders'],['Руки','Руки','Arms'],['Пресс','Прес','Abs']];
+const EXL=[
+['bench',0,['Жим штанги лёжа','Жим штанги лежачи','Barbell bench press'],['chest'],['delts','triceps'],['Лягте, сведите лопатки, стопы упираются в пол | Опустите штангу к низу груди, локти под углом ~45° к корпусу | Выжмите вверх, не отрывая таз от скамьи','Ляжте, зведіть лопатки, стопи впираються в підлогу | Опустіть штангу до низу грудей, лікті під кутом ~45° до корпусу | Вижміть угору, не відриваючи таз від лави','Lie down, pull your shoulder blades together, feet planted | Lower the bar to your lower chest, elbows about 45° from your body | Press up without lifting your hips off the bench']],
+['incdb',0,['Жим гантелей на наклонной','Жим гантелей на похилій','Incline dumbbell press'],['chest'],['delts','triceps'],['Скамья под углом 30–45°, лопатки сведены | Опустите гантели к верху груди, локти чуть ниже плеч | Выжмите вверх, сводя гантели над грудью','Лава під кутом 30–45°, лопатки зведені | Опустіть гантелі до верху грудей, лікті трохи нижче плечей | Вижміть угору, зводячи гантелі над грудьми','Bench at 30–45°, shoulder blades pinned | Lower the dumbbells to your upper chest, elbows slightly below shoulders | Press up, bringing the dumbbells together over your chest']],
+['hamchest',0,['Жим в Хаммере на грудь','Жим у Хаммері на груди','Hammer Strength chest press'],['chest'],['delts','triceps'],['Настройте сиденье: рукояти на уровне середины груди | Прижмите спину и лопатки к спинке | Выжимайте плавно, не выпрямляя локти до щелчка, медленно возвращайте','Налаштуйте сидіння: рукоятки на рівні середини грудей | Притисніть спину й лопатки до спинки | Вижимайте плавно, не випрямляючи лікті до клацання, повільно повертайте','Set the seat so the handles are at mid-chest | Keep your back and shoulder blades against the pad | Press smoothly without locking your elbows, return slowly']],
+['pecdeck',0,['Бабочка / пек-дек','Метелик / пек-дек','Pec deck fly'],['chest'],['delts'],['Сядьте ровно, рукояти на уровне груди, локти слегка согнуты | Сведите руки перед собой, напрягая грудь | Медленно разведите до лёгкого растяжения','Сядьте рівно, рукоятки на рівні грудей, лікті злегка зігнуті | Зведіть руки перед собою, напружуючи груди | Повільно розведіть до легкого розтягнення','Sit upright, handles at chest height, elbows slightly bent | Bring your arms together in front, squeezing your chest | Open slowly to a light stretch']],
+['dips',0,['Отжимания на брусьях','Віджимання на брусах','Dips'],['chest','triceps'],['delts'],['Упор на брусьях, корпус слегка наклонён вперёд | Опускайтесь, пока плечо не станет параллельно полу | Выжмите себя вверх, не раскачиваясь','Упор на брусах, корпус злегка нахилений уперед | Опускайтеся, доки плече не стане паралельним підлозі | Вижміть себе вгору, не розгойдуючись','Support yourself on the bars, torso leaning slightly forward | Lower until your upper arms are parallel to the floor | Push yourself back up without swinging']],
+['pushup',0,['Отжимания','Віджимання','Push-ups'],['chest'],['triceps','delts','abs'],['Ладони чуть шире плеч, тело — прямая линия | Опуститесь грудью почти до пола, локти под 45° | Выжмите себя вверх, держа пресс напряжённым','Долоні трохи ширше плечей, тіло — пряма лінія | Опустіться грудьми майже до підлоги, лікті під 45° | Вижміть себе вгору, тримаючи прес напруженим','Hands slightly wider than shoulders, body in a straight line | Lower your chest almost to the floor, elbows at 45° | Push back up, keeping your core tight']],
+['pullup',1,['Подтягивания','Підтягування','Pull-ups'],['lats'],['biceps','midback'],['Хват чуть шире плеч, повисните на прямых руках | Тянитесь грудью к перекладине, сводя лопатки | Опускайтесь подконтрольно до полного выпрямления рук','Хват трохи ширше плечей, повисніть на прямих руках | Тягніться грудьми до перекладини, зводячи лопатки | Опускайтеся підконтрольно до повного випрямлення рук','Grip slightly wider than shoulders, hang with straight arms | Pull your chest toward the bar, squeezing your shoulder blades | Lower under control to full arm extension']],
+['latpd',1,['Тяга верхнего блока','Тяга верхнього блока','Lat pulldown'],['lats'],['biceps','midback'],['Сядьте, зафиксируйте бёдра под валиками | Тяните рукоять к верху груди, ведя локти вниз | Плавно отпустите вверх до растяжения спины','Сядьте, зафіксуйте стегна під валиками | Тягніть рукоятку до верху грудей, ведучи лікті вниз | Плавно відпустіть угору до розтягнення спини','Sit down and lock your thighs under the pads | Pull the bar to your upper chest, driving your elbows down | Let it rise smoothly until your back stretches']],
+['bbrow',1,['Тяга штанги к поясу в наклоне','Тяга штанги до поясу в нахилі','Bent-over barbell row'],['midback','lats'],['biceps','lowerback','delts'],['Наклонитесь до 30–45° к полу, спина прямая, колени согнуты | Тяните штангу к низу живота, сводя лопатки | Опускайте медленно, не округляя спину','Нахиліться до 30–45° до підлоги, спина пряма, коліна зігнуті | Тягніть штангу до низу живота, зводячи лопатки | Опускайте повільно, не округлюючи спину','Hinge to 30–45° above the floor, back flat, knees bent | Row the bar to your lower stomach, squeezing your shoulder blades | Lower slowly without rounding your back']],
+['tbar',1,['Т-тяга','Т-тяга','T-bar row'],['midback','lats'],['biceps','lowerback'],['Встаньте над грифом, наклон корпуса, спина прямая | Тяните рукоять к животу, локти вдоль корпуса | Опускайте подконтрольно, сохраняя наклон','Станьте над грифом, нахил корпусу, спина пряма | Тягніть рукоятку до живота, лікті вздовж корпусу | Опускайте підконтрольно, зберігаючи нахил','Stand over the bar, hinge forward, back flat | Pull the handle to your stomach, elbows close to your body | Lower under control, keeping the hinge']],
+['dbrow',1,['Тяга гантели к поясу','Тяга гантелі до поясу','Dumbbell row'],['lats','midback'],['biceps'],['Упритесь коленом и рукой в скамью, спина параллельна полу | Тяните гантель к поясу, локоть вдоль корпуса | Опустите до полного растяжения широчайшей','Упріться коліном і рукою в лаву, спина паралельна підлозі | Тягніть гантель до поясу, лікоть уздовж корпусу | Опустіть до повного розтягнення найширшого м\'яза','Brace a knee and hand on the bench, back parallel to the floor | Row the dumbbell to your hip, elbow close to your body | Lower to a full lat stretch']],
+['cablerow',1,['Тяга нижнего блока','Тяга нижнього блока','Seated cable row'],['midback'],['lats','biceps'],['Сядьте, колени слегка согнуты, спина прямая | Тяните рукоять к животу, сводя лопатки | Отпустите вперёд, не заваливаясь корпусом','Сядьте, коліна злегка зігнуті, спина пряма | Тягніть рукоятку до живота, зводячи лопатки | Відпустіть уперед, не завалюючись корпусом','Sit with knees slightly bent and back straight | Pull the handle to your stomach, squeezing your shoulder blades | Let it go forward without rocking your torso']],
+['deadlift',1,['Становая тяга','Станова тяга','Deadlift'],['lowerback','glutes','hamstrings'],['quads','traps'],['Гриф над серединой стопы, хват чуть шире ног, спина прямая | Поднимайте штангу вдоль ног, разгибая колени и таз одновременно | Опускайте тем же путём, не округляя поясницу','Гриф над серединою стопи, хват трохи ширше ніг, спина пряма | Піднімайте штангу вздовж ніг, розгинаючи коліна й таз одночасно | Опускайте тим самим шляхом, не округлюючи поперек','Bar over mid-foot, grip just outside your legs, back flat | Lift the bar along your legs, extending knees and hips together | Lower the same way without rounding your lower back']],
+['hyper',1,['Гиперэкстензия','Гіперекстензія','Back extension'],['lowerback'],['glutes','hamstrings'],['Валик под тазом, руки скрещены на груди | Опуститесь с прямой спиной | Поднимитесь до прямой линии тела, без переразгибания','Валик під тазом, руки схрещені на грудях | Опустіться з прямою спиною | Підніміться до прямої лінії тіла, без перерозгинання','Pad under your hips, arms crossed on your chest | Lower with a flat back | Rise to a straight line, without overarching']],
+['squat',2,['Приседания со штангой','Присідання зі штангою','Barbell squat'],['quads','glutes'],['hamstrings','lowerback'],['Штанга на трапециях, стопы на ширине плеч | Садитесь назад и вниз до параллели бедра с полом, колени по направлению носков | Вставайте, отталкиваясь всей стопой, спина прямая','Штанга на трапеціях, стопи на ширині плечей | Сідайте назад і вниз до паралелі стегна з підлогою, коліна за напрямком носків | Вставайте, відштовхуючись усією стопою, спина пряма','Bar on your traps, feet shoulder-width | Sit back and down until thighs are parallel, knees tracking your toes | Stand up driving through the whole foot, back straight']],
+['legpress',2,['Жим ногами','Жим ногами','Leg press'],['quads','glutes'],['hamstrings'],['Стопы на платформе на ширине плеч, поясница прижата | Опустите платформу до угла в коленях ~90° | Выжмите, не выпрямляя колени до замка','Стопи на платформі на ширині плечей, поперек притиснутий | Опустіть платформу до кута в колінах ~90° | Вижміть, не випрямляючи коліна до замка','Feet shoulder-width on the platform, lower back pressed in | Lower until your knees reach about 90° | Press out without locking your knees']],
+['legext',2,['Разгибание ног сидя','Розгинання ніг сидячи','Leg extension'],['quads'],[],['Валик над голеностопом, колени на оси тренажёра | Разогните ноги до почти прямых, задержитесь на секунду | Опускайте медленно','Валик над гомілковостопом, коліна на осі тренажера | Розігніть ноги майже до прямих, затримайтеся на секунду | Опускайте повільно','Pad above your ankles, knees in line with the machine pivot | Extend your legs almost straight and hold for a second | Lower slowly']],
+['legcurl',2,['Сгибание ног лёжа','Згинання ніг лежачи','Lying leg curl'],['hamstrings'],['calves'],['Лягте, валик над пятками, колени чуть за краем скамьи | Согните ноги, подтягивая пятки к ягодицам | Опускайте медленно, не отрывая таз','Ляжте, валик над п\'ятами, коліна трохи за краєм лави | Зігніть ноги, підтягуючи п\'яти до сідниць | Опускайте повільно, не відриваючи таз','Lie down, pad above your heels, knees just off the bench | Curl your heels toward your glutes | Lower slowly without lifting your hips']],
+['rdl',2,['Румынская тяга','Румунська тяга','Romanian deadlift'],['hamstrings','glutes'],['lowerback'],['Штанга в руках, колени слегка согнуты | Отводите таз назад, скользя штангой по ногам до растяжения задней поверхности бедра | Вернитесь, подавая таз вперёд, спина прямая','Штанга в руках, коліна злегка зігнуті | Відводьте таз назад, ковзаючи штангою по ногах до розтягнення задньої поверхні стегна | Поверніться, подаючи таз уперед, спина пряма','Hold the bar, knees slightly bent | Push your hips back, sliding the bar down your legs until your hamstrings stretch | Return by driving your hips forward, back flat']],
+['lunge',2,['Выпады','Випади','Lunges'],['quads','glutes'],['hamstrings'],['Шагните вперёд, корпус ровный | Опуститесь, пока заднее колено почти не коснётся пола | Оттолкнитесь передней ногой и вернитесь','Ступіть уперед, корпус рівний | Опустіться, доки заднє коліно майже не торкнеться підлоги | Відштовхніться передньою ногою й поверніться','Step forward, torso upright | Lower until your back knee almost touches the floor | Push off the front leg and return']],
+['calf',2,['Подъём на носки','Підйом на носки','Calf raise'],['calves'],[],['Носки на краю платформы, пятки свисают | Поднимитесь на носки как можно выше | Опустите пятки ниже уровня платформы до растяжения','Носки на краю платформи, п\'яти звисають | Підніміться на носки якомога вище | Опустіть п\'яти нижче рівня платформи до розтягнення','Balls of your feet on the edge, heels hanging | Rise up on your toes as high as you can | Drop your heels below the edge to a stretch']],
+['bridge',3,['Ягодичный мост','Сідничний міст','Glute bridge'],['glutes'],['hamstrings'],['Лопатки на скамье, вес на тазу, стопы под коленями | Поднимите таз до прямой линии от колен до плеч | Сожмите ягодицы вверху и медленно опуститесь','Лопатки на лаві, вага на тазу, стопи під колінами | Підніміть таз до прямої лінії від колін до плечей | Стисніть сідниці вгорі й повільно опустіться','Shoulder blades on a bench, weight on your hips, feet under your knees | Raise your hips to a straight line from knees to shoulders | Squeeze your glutes at the top and lower slowly']],
+['abduct',3,['Отведение ног в тренажёре','Відведення ніг у тренажері','Hip abduction machine'],['glutes'],[],['Сядьте, прижмите спину, валики снаружи коленей | Разведите ноги в стороны, напрягая ягодицы | Медленно сведите обратно','Сядьте, притисніть спину, валики ззовні колін | Розведіть ноги в сторони, напружуючи сідниці | Повільно зведіть назад','Sit with your back against the pad, pads outside your knees | Push your legs apart, squeezing your glutes | Bring them back together slowly']],
+['dbpress',4,['Жим гантелей сидя','Жим гантелей сидячи','Seated dumbbell press'],['delts'],['triceps'],['Сядьте со спинкой, гантели у плеч | Выжмите вверх над головой, не прогибаясь в пояснице | Опустите до уровня ушей','Сядьте зі спинкою, гантелі біля плечей | Вижміть угору над головою, не прогинаючись у попереку | Опустіть до рівня вух','Sit with back support, dumbbells at your shoulders | Press overhead without arching your lower back | Lower to ear level']],
+['hamshould',4,['Жим в Хаммере на плечи','Жим у Хаммері на плечі','Hammer Strength shoulder press'],['delts'],['triceps'],['Рукояти на уровне плеч, спина прижата | Выжимайте вверх, не выпрямляя локти до замка | Возвращайте медленно до уровня плеч','Рукоятки на рівні плечей, спина притиснута | Вижимайте вгору, не випрямляючи лікті до замка | Повертайте повільно до рівня плечей','Handles at shoulder height, back against the pad | Press up without locking your elbows | Return slowly to shoulder level']],
+['lateral',4,['Махи гантелями в стороны','Махи гантелями в сторони','Lateral raises'],['delts'],[],['Гантели у бёдер, локти слегка согнуты | Поднимите руки в стороны до уровня плеч | Опускайте медленно, без раскачки корпусом','Гантелі біля стегон, лікті злегка зігнуті | Підніміть руки в сторони до рівня плечей | Опускайте повільно, без розгойдування корпусом','Dumbbells by your thighs, elbows slightly bent | Raise your arms out to shoulder height | Lower slowly without swinging your body']],
+['reardelt',4,['Отведение рук на задние дельты (пек-дек)','Відведення рук на задні дельти (пек-дек)','Reverse pec deck (rear delts)'],['delts'],['midback'],['Сядьте лицом к тренажёру, рукояти на уровне плеч | Разведите руки назад до линии корпуса | Медленно верните вперёд','Сядьте обличчям до тренажера, рукоятки на рівні плечей | Розведіть руки назад до лінії корпусу | Повільно поверніть уперед','Sit facing the machine, handles at shoulder height | Sweep your arms back to the line of your body | Return forward slowly']],
+['shrug',4,['Шраги в Хаммере','Шраги в Хаммері','Hammer Strength shrugs'],['traps'],[],['Возьмите рукояти, руки прямые | Поднимите плечи к ушам, без вращения | Задержитесь на секунду и опустите','Візьміть рукоятки, руки прямі | Підніміть плечі до вух, без обертання | Затримайтеся на секунду й опустіть','Grab the handles, arms straight | Shrug your shoulders up to your ears, no rolling | Hold for a second and lower']],
+['curl',5,['Подъём штанги на бицепс','Підйом штанги на біцепс','Barbell curl'],['biceps'],['forearms'],['Хват на ширине плеч, локти прижаты к корпусу | Согните руки, поднимая штангу к груди | Опускайте медленно, без раскачки','Хват на ширині плечей, лікті притиснуті до корпусу | Зігніть руки, піднімаючи штангу до грудей | Опускайте повільно, без розгойдування','Shoulder-width grip, elbows tucked in | Curl the bar up toward your chest | Lower slowly without swinging']],
+['hammer',5,['Молотки','Молотки','Hammer curls'],['biceps','forearms'],[],['Гантели нейтральным хватом, ладони смотрят друг на друга | Согните руки, не отводя локти от корпуса | Опустите до полного выпрямления','Гантелі нейтральним хватом, долоні дивляться одна на одну | Зігніть руки, не відводячи лікті від корпусу | Опустіть до повного випрямлення','Dumbbells in a neutral grip, palms facing each other | Curl up without moving your elbows away from your body | Lower to full extension']],
+['french',5,['Французский жим','Французький жим','Skull crushers'],['triceps'],[],['Лягте, штанга над лбом на прямых руках | Сгибайте только локти, опуская штангу ко лбу | Разогните руки, локти не разводите','Ляжте, штанга над чолом на прямих руках | Згинайте лише лікті, опускаючи штангу до чола | Розігніть руки, лікті не розводьте','Lie down with the bar above your forehead, arms straight | Bend only at the elbows, lowering the bar toward your forehead | Extend your arms without flaring your elbows']],
+['pushdown',5,['Разгибание рук на блоке','Розгинання рук на блоці','Cable triceps pushdown'],['triceps'],[],['Встаньте у блока, локти прижаты к корпусу | Разогните руки вниз до полного выпрямления | Верните до угла 90°, локти неподвижны','Станьте біля блока, лікті притиснуті до корпусу | Розігніть руки вниз до повного випрямлення | Поверніть до кута 90°, лікті нерухомі','Stand at the cable, elbows pinned to your sides | Push down to full extension | Return to 90°, elbows still']],
+['crunch',6,['Скручивания','Скручування','Crunches'],['abs'],['obliques'],['Лягте, колени согнуты, руки у висков | Скрутитесь, поднимая лопатки от пола | Медленно опуститесь, не дёргая шею','Ляжте, коліна зігнуті, руки біля скронь | Скрутіться, піднімаючи лопатки від підлоги | Повільно опустіться, не смикаючи шию','Lie down, knees bent, hands by your temples | Curl up, lifting your shoulder blades off the floor | Lower slowly without pulling your neck']],
+['plank',6,['Планка','Планка','Plank'],['abs'],['obliques','delts'],['Упор на предплечья, локти под плечами | Тело — прямая линия от головы до пяток | Держите пресс и ягодицы напряжёнными, дышите ровно','Упор на передпліччя, лікті під плечима | Тіло — пряма лінія від голови до п\'ят | Тримайте прес і сідниці напруженими, дихайте рівно','Forearms on the floor, elbows under shoulders | Body in a straight line from head to heels | Keep abs and glutes tight and breathe steadily']],
+['legraise',6,['Подъём ног в висе','Підйом ніг у висі','Hanging leg raise'],['abs'],['obliques'],['Повисните на перекладине | Поднимите ноги до прямого угла или выше, без раскачки | Опускайте медленно','Повисніть на перекладині | Підніміть ноги до прямого кута або вище, без розгойдування | Опускайте повільно','Hang from the bar | Raise your legs to 90° or higher without swinging | Lower slowly']]
+].map(([id,g,n,p,s,t])=>({id,g,n,p,s,t}));
+/* ---------- видео техники Pruzhina (videos/*.mp4) ---------- */
+[
+['hack',2,['Гакк-присед','Гак-присід','Hack squat'],['quads','glutes'],['hamstrings'],['Встаньте в тренажёр, спина плотно прижата, стопы на ширине плеч | Опуститесь до угла в коленях 90° или чуть ниже | Выжмите вверх, не выпрямляя колени до замка','Станьте в тренажер, спина щільно притиснута, стопи на ширині плечей | Опустіться до кута в колінах 90° або трохи нижче | Вижміть угору, не випрямляючи коліна до замка','Stand in the machine, back pressed into the pad, feet shoulder-width | Lower until your knees reach 90° or slightly below | Press up without locking your knees']],
+['crossover',0,['Сведение рук в кроссовере','Зведення рук у кросовері','Cable crossover'],['chest'],['delts'],['Встаньте между блоками, шаг вперёд, корпус слегка наклонён | Сведите рукояти перед грудью по дуге, локти чуть согнуты | Медленно разведите до растяжения груди','Станьте між блоками, крок уперед, корпус злегка нахилений | Зведіть рукоятки перед грудьми по дузі, лікті трохи зігнуті | Повільно розведіть до розтягнення грудей','Stand between the cables, step forward, lean slightly | Bring the handles together in front of your chest in an arc, elbows slightly bent | Open slowly to a chest stretch']],
+['incline_bench',0,['Жим штанги на наклонной','Жим штанги на похилій','Incline barbell press'],['chest'],['delts','triceps'],['Скамья 30–45°, лопатки сведены, стопы в пол | Опустите штангу к верху груди | Выжмите вверх, не отрывая таз','Лава 30–45°, лопатки зведені, стопи в підлогу | Опустіть штангу до верху грудей | Вижміть угору, не відриваючи таз','Bench at 30–45°, shoulder blades pinned, feet planted | Lower the bar to your upper chest | Press up without lifting your hips']],
+['lever_row',1,['Тяга в рычажном тренажёре','Тяга у важільному тренажері','Lever row machine'],['midback','lats'],['biceps'],['Упритесь грудью в валик, возьмитесь за рукояти | Тяните рукояти к поясу, сводя лопатки | Медленно верните до растяжения спины','Упріться грудьми у валик, візьміться за рукоятки | Тягніть рукоятки до поясу, зводячи лопатки | Повільно поверніть до розтягнення спини','Chest against the pad, grab the handles | Row the handles to your waist, squeezing your shoulder blades | Return slowly to a back stretch']],
+['db_rdl',2,['Румынская тяга с гантелями','Румунська тяга з гантелями','Dumbbell Romanian deadlift'],['hamstrings','glutes'],['lowerback'],['Гантели перед бёдрами, колени слегка согнуты | Отводите таз назад, опуская гантели вдоль ног до растяжения | Вернитесь, подавая таз вперёд, спина прямая','Гантелі перед стегнами, коліна злегка зігнуті | Відводьте таз назад, опускаючи гантелі вздовж ніг до розтягнення | Поверніться, подаючи таз уперед, спина пряма','Dumbbells in front of your thighs, knees slightly bent | Push your hips back, lowering the dumbbells along your legs to a stretch | Return by driving your hips forward, back flat']],
+['calf_seat',2,['Подъём на носки сидя','Підйом на носки сидячи','Seated calf raise'],['calves'],[],['Сядьте, валик на бёдрах, носки на платформе | Поднимите пятки как можно выше | Опустите пятки до растяжения икр','Сядьте, валик на стегнах, носки на платформі | Підніміть п\'яти якомога вище | Опустіть п\'яти до розтягнення литок','Sit with the pad on your thighs, balls of your feet on the platform | Raise your heels as high as you can | Lower your heels to a calf stretch']],
+['upright_row',4,['Тяга штанги к подбородку','Тяга штанги до підборіддя','Upright row'],['delts','traps'],['biceps'],['Хват чуть уже плеч, штанга у бёдер | Тяните штангу вдоль корпуса до низа груди, локти выше кистей | Опускайте медленно, не раскачиваясь','Хват трохи вужче плечей, штанга біля стегон | Тягніть штангу вздовж корпусу до низу грудей, лікті вище кистей | Опускайте повільно, не розгойдуючись','Grip slightly narrower than shoulders, bar at your thighs | Pull the bar up along your body to lower chest, elbows above wrists | Lower slowly without swinging']],
+['db_curl',5,['Подъём гантелей на бицепс','Підйом гантелей на біцепс','Dumbbell curl'],['biceps'],['forearms'],['Гантели в опущенных руках, локти прижаты | Согните руки, разворачивая ладони вверх | Опускайте медленно до полного выпрямления','Гантелі в опущених руках, лікті притиснуті | Зігніть руки, розвертаючи долоні вгору | Опускайте повільно до повного випрямлення','Dumbbells at your sides, elbows tucked | Curl up, turning your palms to face up | Lower slowly to full extension']],
+['incline_db_curl',5,['Сгибания рук на наклонной скамье','Згинання рук на похилій лаві','Incline dumbbell curl'],['biceps'],[],['Сядьте на наклонную скамью, руки с гантелями свисают вниз | Согните руки, не выводя локти вперёд | Опустите до полного растяжения бицепса','Сядьте на похилу лаву, руки з гантелями звисають униз | Зігніть руки, не виводячи лікті вперед | Опустіть до повного розтягнення біцепса','Sit on an incline bench, arms hanging with the dumbbells | Curl up without moving your elbows forward | Lower to a full biceps stretch']],
+['cable_overhead_ext',5,['Разгибание рук из-за головы на блоке','Розгинання рук з-за голови на блоці','Cable overhead extension'],['triceps'],[],['Встаньте спиной к блоку, канат за головой, локти смотрят вперёд | Разогните руки вверх-вперёд до прямых | Верните за голову, локти неподвижны','Станьте спиною до блока, канат за головою, лікті дивляться вперед | Розігніть руки вгору-вперед до прямих | Поверніть за голову, лікті нерухомі','Stand facing away from the cable, rope behind your head, elbows forward | Extend your arms up and forward until straight | Return behind your head, elbows still']],
+['burpee',2,['Бёрпи','Берпі','Burpee'],['quads','chest'],['delts','abs','glutes'],['Присядьте и поставьте ладони на пол | Отпрыгните ногами в планку, сделайте отжимание | Вернитесь в присед и выпрыгните вверх','Присядьте й поставте долоні на підлогу | Відстрибніть ногами в планку, зробіть віджимання | Поверніться в присід і вистрибніть угору','Squat down and place your hands on the floor | Jump your feet back to a plank and do a push-up | Jump back to a squat and leap up']]
+].forEach(([id,g,n,p,s,t])=>EXL.push({id,g,n,p,s,t}));
+const VID={bench:'bench',incdb:'incline_db',dips:'dips',pushup:'pushup',pullup:'pullup',latpd:'pulldown',bbrow:'bb_row',tbar:'tbar',dbrow:'db_row',cablerow:'cable_row',deadlift:'deadlift',squat:'squat',legpress:'leg_press',legext:'leg_ext',legcurl:'leg_curl',rdl:'rdl',lunge:'lunges',calf:'calf_press',hamshould:'machine_shoulder_press',dbpress:'db_press',lateral:'lat_raise',reardelt:'rear_fly',shrug:'shrug',curl:'bb_curl',hammer:'hammer',french:'overhead_ext',pushdown:'pushdown',hack:'hack',crossover:'crossover',incline_bench:'incline_bench',lever_row:'lever_row',db_rdl:'db_rdl',calf_seat:'calf_seat',upright_row:'upright_row',db_curl:'db_curl',incline_db_curl:'incline_db_curl',cable_overhead_ext:'cable_overhead_ext',burpee:'burpee'};
+EXL.forEach(x=>{if(VID[x.id])x.v=VID[x.id]});
+
+const MET=[['str_mid','Силовая (умеренно)','Силове (помірно)',3.5],['str_hi','Силовая (интенсивно)','Силове (інтенсивно)',6],['run','Бег','Біг',9.8],['bike','Велотренажёр','Велотренажер',7],
+['ellip','Эллипс','Еліпс',5],['walk','Быстрая ходьба','Швидка ходьба',4.3],['hiit','HIIT / круговая','HIIT / колова',8],['swim','Плавание','Плавання',7],['box','Бокс / единоборства','Бокс / єдиноборства',7.8],['yoga','Растяжка / йога','Розтяжка / йога',2.5]];
+/* ---------- английский: перевод по русскому тексту ---------- */
+const EN={
+'Куриное филе':'Chicken breast','Куриное филе варёное':'Chicken breast, boiled','Яйцо куриное':'Egg','Яичный белок':'Egg white','Гречка сухая':'Buckwheat, dry','Гречка варёная':'Buckwheat, cooked',
+'Рис белый сухой':'White rice, dry','Рис варёный':'Rice, cooked','Овсяные хлопья':'Rolled oats','Творог 0%':'Cottage cheese 0%','Творог 5%':'Cottage cheese 5%','Творог 9%':'Cottage cheese 9%',
+'Банан':'Banana','Яблоко':'Apple','Филе индейки':'Turkey breast','Говядина постная':'Lean beef','Свиная вырезка':'Pork tenderloin','Куриные бёдра без кожи':'Chicken thighs, skinless',
+'Печень куриная':'Chicken liver','Фарш говяжий':'Ground beef','Лосось':'Salmon','Минтай':'Pollock','Хек':'Hake','Тунец в собственном соку':'Tuna in water','Креветки':'Shrimp','Скумбрия':'Mackerel',
+'Молоко 2,5%':'Milk 2.5%','Кефир 1%':'Kefir 1%','Греческий йогурт 2%':'Greek yogurt 2%','Сыр твёрдый':'Hard cheese','Моцарелла':'Mozzarella','Сметана 15%':'Sour cream 15%','Масло сливочное':'Butter',
+'Булгур сухой':'Bulgur, dry','Макароны твёрдых сортов сухие':'Durum pasta, dry','Макароны варёные':'Pasta, cooked','Киноа сухая':'Quinoa, dry','Пшено сухое':'Millet, dry','Перловка сухая':'Pearl barley, dry',
+'Хлеб цельнозерновой':'Wholegrain bread','Хлебцы':'Crispbread','Картофель':'Potato','Картофель варёный':'Potato, boiled','Батат':'Sweet potato','Огурец':'Cucumber','Помидор':'Tomato','Брокколи':'Broccoli',
+'Капуста белокочанная':'White cabbage','Морковь':'Carrot','Перец болгарский':'Bell pepper','Шпинат':'Spinach','Кабачок':'Zucchini','Лук репчатый':'Onion','Фасоль стручковая':'Green beans','Авокадо':'Avocado','Шампиньоны':'Mushrooms',
+'Апельсин':'Orange','Груша':'Pear','Клубника':'Strawberries','Черника':'Blueberries','Виноград':'Grapes','Киви':'Kiwi','Финики':'Dates','Миндаль':'Almonds','Грецкий орех':'Walnuts','Арахисовая паста':'Peanut butter',
+'Масло оливковое':'Olive oil','Семена чиа':'Chia seeds','Мёд':'Honey','Чечевица сухая':'Lentils, dry','Нут сухой':'Chickpeas, dry','Фасоль красная консервированная':'Red kidney beans, canned','Хумус':'Hummus',
+'Протеин сывороточный':'Whey protein','Казеин':'Casein','Гейнер':'Mass gainer','Протеиновый батончик':'Protein bar','Шоколад горький 70%':'Dark chocolate 70%','Сахар':'Sugar','Кофе чёрный':'Black coffee',
+'Омлет с овощами':'Vegetable omelette','Взбейте яйца с белками и щепоткой соли.':'Whisk the eggs and egg whites with a pinch of salt.','Обжарьте шпинат и нарезанный помидор 1–2 минуты на антипригарной сковороде.':'Sauté the spinach and chopped tomato for 1–2 minutes in a non-stick pan.','Залейте яйцами, посыпьте тёртым сыром и готовьте под крышкой 5–6 минут.':'Pour in the eggs, sprinkle with grated cheese and cook covered for 5–6 minutes.',
+'Овсянка с бананом и творогом':'Oatmeal with banana and cottage cheese','Залейте хлопья молоком и варите 4–5 минут, помешивая.':'Cover the oats with milk and simmer for 4–5 minutes, stirring.','Снимите с огня, добавьте творог и перемешайте.':'Take off the heat, add the cottage cheese and stir.','Сверху выложите нарезанный банан.':'Top with sliced banana.',
+'Курица с гречкой и брокколи':'Chicken with buckwheat and broccoli','Отварите гречку: 1 часть крупы на 2 части воды, 15–20 минут.':'Boil the buckwheat: 1 part grain to 2 parts water, 15–20 minutes.','Курицу нарежьте, посолите и обжарьте на масле 8–10 минут.':'Slice the chicken, salt it and fry in the oil for 8–10 minutes.','Брокколи приготовьте на пару или отварите 5 минут.':'Steam or boil the broccoli for 5 minutes.','Подавайте вместе.':'Serve together.',
+'Лосось с рисом и брокколи':'Salmon with rice and broccoli','Отварите рис 15–18 минут.':'Boil the rice for 15–18 minutes.','Лосось посолите, поперчите и запеките при 200 °C 12–15 минут.':'Season the salmon and bake at 200 °C for 12–15 minutes.','Брокколи приготовьте на пару 5 минут и подавайте всё вместе.':'Steam the broccoli for 5 minutes and serve everything together.',
+'Творожная запеканка':'Cottage cheese bake','Разомните банан вилкой.':'Mash the banana with a fork.','Смешайте творог, яйца, хлопья и банан до однородности.':'Mix the cottage cheese, eggs, oats and banana until smooth.','Выложите в форму и выпекайте при 180 °C 30–35 минут.':'Pour into a dish and bake at 180 °C for 30–35 minutes.','Остудите и разрежьте на 3 порции.':'Let it cool and cut into 3 servings.',
+'Индейка с бататом':'Turkey with sweet potato','Батат нарежьте кубиками и запекайте при 200 °C 20–25 минут.':'Dice the sweet potato and roast at 200 °C for 20–25 minutes.','Индейку нарежьте и обжарьте на масле 8–10 минут, в конце добавьте перец.':'Slice the turkey and fry in the oil for 8–10 minutes, adding the pepper at the end.','Подавайте с бататом.':'Serve with the sweet potato.',
+'Салат с тунцом и яйцом':'Tuna and egg salad','Сварите яйцо вкрутую (9 минут), остудите и нарежьте.':'Hard-boil the egg (9 minutes), cool and chop.','Нарежьте огурец и помидор, добавьте шпинат.':'Chop the cucumber and tomato, add the spinach.','Добавьте тунец без жидкости, заправьте маслом, посолите по вкусу.':'Add the drained tuna, dress with oil and salt to taste.',
+'Протеиновые панкейки':'Protein pancakes','Измельчите хлопья в блендере в муку.':'Blend the oats into flour.','Добавьте яйцо, протеин, банан и молоко и взбейте тесто.':'Add the egg, protein, banana and milk and blend into a batter.','Жарьте небольшие панкейки на сухой антипригарной сковороде по 1–2 минуты с каждой стороны.':'Cook small pancakes in a dry non-stick pan for 1–2 minutes per side.',
+'Чечевичный суп':'Lentil soup','Обжарьте на масле нарезанные лук и морковь 5 минут.':'Fry the chopped onion and carrot in the oil for 5 minutes.','Добавьте промытую чечевицу, картофель кубиками и 1,5 л воды.':'Add the rinsed lentils, diced potato and 1.5 l of water.','Варите 25–30 минут, посолите и поперчите по вкусу.':'Simmer for 25–30 minutes and season to taste.','По желанию пробейте блендером.':'Blend if you like.',
+'Говядина с булгуром и кабачком':'Beef with bulgur and zucchini','Отварите булгур 12–15 минут (1 часть крупы на 2 части воды).':'Boil the bulgur for 12–15 minutes (1 part grain to 2 parts water).','Говядину нарежьте тонкими полосками и обжарьте с луком на масле 10 минут.':'Cut the beef into thin strips and fry with the onion in the oil for 10 minutes.','Добавьте кабачок и тушите ещё 5–7 минут.':'Add the zucchini and cook for another 5–7 minutes.','Подавайте с булгуром.':'Serve with the bulgur.',
+'Греческий йогурт с ягодами':'Greek yogurt with berries','Выложите йогурт в миску.':'Put the yogurt in a bowl.','Сверху добавьте ягоды, рубленый миндаль и мёд.':'Top with berries, chopped almonds and honey.',
+'Минтай с овощами в духовке':'Oven-baked pollock with vegetables','Овощи нарежьте, сбрызните маслом и выложите на противень.':'Chop the vegetables, drizzle with oil and spread on a baking tray.','Сверху положите филе минтая, посолите и поперчите.':'Lay the pollock fillet on top and season.','Запекайте при 190 °C 20–25 минут.':'Bake at 190 °C for 20–25 minutes.',
+'Сывороточный протеин':'Whey protein','Быстро усваиваемый белок из молочной сыворотки. Удобный способ добрать дневную норму белка.':'Fast-digesting protein from milk whey. An easy way to hit your daily protein target.','25–30 г порошка (1 мерная ложка) на 250–300 мл воды или молока.':'25–30 g of powder (1 scoop) in 250–300 ml of water or milk.','После тренировки или между приёмами пищи, когда белка за день не хватает.':'After training or between meals when you\'re short on protein for the day.',
+'Медленный белок: усваивается несколько часов и долго подпитывает мышцы.':'Slow protein: digests over several hours and feeds muscles for a long time.','30 г порошка на 250–300 мл воды или молока.':'30 g of powder in 250–300 ml of water or milk.','Перед сном или если впереди долгий перерыв в еде.':'Before bed or ahead of a long gap between meals.',
+'Креатин моногидрат':'Creatine monohydrate','Одна из самых изученных добавок. Помогает прибавлять в силе и рабочем весе, мышцы набирают немного воды.':'One of the most researched supplements. Helps you gain strength and lift heavier; muscles hold a little more water.','3–5 г в день каждый день, без загрузки и без перерывов. Пейте достаточно воды.':'3–5 g every day, no loading phase and no breaks. Drink enough water.','В любое время дня; удобно после тренировки вместе с едой.':'Any time of day; after training with a meal is convenient.',
+'Смесь углеводов и белка для тех, кому трудно добрать калории едой.':'A carb and protein mix for people who struggle to eat enough calories.','1 порция (60–100 г) с водой или молоком. Только при наборе массы.':'1 serving (60–100 g) with water or milk. Only when bulking.','Между приёмами пищи или после тренировки.':'Between meals or after training.',
+'Аминокислоты. Если белка в рационе достаточно, заметной пользы почти нет; EAA полезнее, чем BCAA.':'Amino acids. If you already eat enough protein there\'s little benefit; EAA are more useful than BCAA.','5–10 г, растворить в воде.':'5–10 g dissolved in water.','До или во время тренировки, особенно натощак.':'Before or during training, especially on an empty stomach.',
+'Омега-3':'Omega-3','Жирные кислоты из рыбьего жира для сердца и сосудов. Особенно если рыбу едите редко.':'Fatty acids from fish oil for heart and blood vessels. Especially if you rarely eat fish.','1–2 г EPA + DHA в день (смотрите на этикетке именно EPA и DHA).':'1–2 g of EPA + DHA a day (check the label for EPA and DHA specifically).','Во время еды.':'With a meal.',
+'Витамин D3':'Vitamin D3','Его часто не хватает зимой. Нужен костям, мышцам и иммунитету.':'Often low in winter. Needed for bones, muscles and immunity.','Обычно 1000–2000 МЕ в день. Лучше сдать анализ и подобрать дозу с врачом.':'Usually 1000–2000 IU a day. Best to get a blood test and choose the dose with a doctor.','Утром или днём вместе с едой, где есть жиры.':'Morning or afternoon with a meal that contains fat.',
+'Магний':'Magnesium','Участвует в работе мышц и нервной системы. Может помочь, если его мало в питании.':'Involved in muscle and nerve function. May help if your diet is low in it.','200–400 мг в день (цитрат или глицинат усваиваются лучше).':'200–400 mg a day (citrate or glycinate absorb better).','Вечером.':'In the evening.',
+'Кофеин / предтрен':'Caffeine / pre-workout','Даёт бодрость, силу и выносливость на тренировке.':'Boosts alertness, strength and endurance during training.','Около 3 мг на кг веса (≈200–250 мг). Не сочетайте с кофе и энергетиками. При проблемах с давлением или сердцем сначала посоветуйтесь с врачом.':'About 3 mg per kg of body weight (≈200–250 mg). Don\'t combine with coffee or energy drinks. If you have blood pressure or heart problems, ask a doctor first.','За 30–60 минут до тренировки и не позже чем за 6 часов до сна.':'30–60 minutes before training and no later than 6 hours before bed.',
+'L-карнитин':'L-carnitine','Популярен как «жиросжигатель», но на похудение заметно не влияет. Главное — дефицит калорий.':'Popular as a "fat burner" but has no noticeable effect on weight loss. A calorie deficit is what matters.','1–2 г в день.':'1–2 g a day.','До тренировки или утром.':'Before training or in the morning.',
+'Коллаген':'Collagen','Белок для связок, суставов и кожи. Как источник белка для мышц слабее протеина.':'Protein for ligaments, joints and skin. A weaker protein source for muscle than whey.','10 г в день, можно вместе с витамином C.':'10 g a day, optionally with vitamin C.','За 30–60 минут до тренировки или в любое время.':'30–60 minutes before training or any time.',
+'Белок':'Protein','Сила и масса':'Strength & size','Здоровье':'Health','Энергия':'Energy','Похудение':'Weight loss',
+'Грудь':'Chest','Спина':'Back','Ноги и ягодицы':'Legs & glutes','Плечи':'Shoulders','Руки':'Arms','Пресс':'Abs',
+'Жим штанги лёжа':'Barbell bench press','Жим гантелей на наклонной':'Incline dumbbell press','Жим в Хаммере на грудь':'Hammer Strength chest press','Бабочка / пек-дек':'Pec deck fly','Отжимания на брусьях':'Dips','Отжимания':'Push-ups',
+'Подтягивания':'Pull-ups','Тяга верхнего блока':'Lat pulldown','Тяга штанги к поясу в наклоне':'Bent-over barbell row','Т-тяга':'T-bar row','Тяга гантели к поясу':'Dumbbell row','Тяга нижнего блока':'Seated cable row','Становая тяга':'Deadlift','Гиперэкстензия':'Back extension',
+'Приседания со штангой':'Barbell squat','Жим ногами':'Leg press','Разгибание ног сидя':'Leg extension','Сгибание ног лёжа':'Lying leg curl','Румынская тяга':'Romanian deadlift','Выпады':'Lunges','Ягодичный мост':'Glute bridge','Подъём на носки':'Calf raise',
+'Жим гантелей сидя':'Seated dumbbell press','Жим в Хаммере на плечи':'Hammer Strength shoulder press','Махи гантелями в стороны':'Lateral raises','Отведение рук на задние дельты (пек-дек)':'Reverse pec deck (rear delts)','Шраги в Хаммере':'Hammer Strength shrugs',
+'Подъём штанги на бицепс':'Barbell curl','Молотки':'Hammer curls','Французский жим':'Skull crushers','Разгибание рук на блоке':'Cable triceps pushdown','Скручивания':'Crunches','Планка':'Plank','Подъём ног в висе':'Hanging leg raise',
+'Силовая (умеренно)':'Strength (moderate)','Силовая (интенсивно)':'Strength (hard)','Бег':'Running','Велотренажёр':'Exercise bike','Эллипс':'Elliptical','Быстрая ходьба':'Brisk walking','HIIT / круговая':'HIIT / circuit','Плавание':'Swimming','Бокс / единоборства':'Boxing / martial arts','Растяжка / йога':'Stretching / yoga'
+};
+
+/* ---------- состояние ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='pruzhina-sport-v1';
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=Object.assign({lang:'ru',tab:'food',per:'week',profile:null,days:{},custom:[],weights:{}},S||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!T[S.lang])S.lang='ru';
+S.bf=S.bf||{};
+const t=k=>T[S.lang][k]??T.ru[k]??k;
+const enOf=x=>Array.isArray(x)?x.map(y=>EN[y]||y):(EN[x]||x);
+const L=a=>!Array.isArray(a)?a:S.lang==='en'?(a.length>2&&!Array.isArray(a[0])?a[2]:enOf(a[0])):a[S.lang==='uk'?1:0];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return ymd(d)};
+const loc=()=>({uk:'uk-UA',en:'en-GB'})[S.lang]||'ru-RU';
+const fmt=n=>Math.round(n||0).toLocaleString(loc());
+const r1=n=>(Math.round((n||0)*10)/10).toLocaleString(loc());
+let cur=today(),selMeal=0,pending=null,onClose=null,spCat=-1,curWo=0;
+const peek=s=>S.days[s];
+const day=(s=cur)=>S.days[s]||(S.days[s]={food:[],wo:[],steps:0});
+const mult=x=>x.u?x.g:x.g/100;
+const sumFood=d=>{const r={k:0,p:0,f:0,c:0};(d?.food||[]).forEach(x=>{const m=mult(x);r.k+=x.k*m;r.p+=x.p*m;r.f+=x.f*m;r.c+=x.c*m});return r};
+const P=()=>S.profile||{sex:'m',age:30,height:178,weight:80,goal:1};
+function wOn(s){const ks=Object.keys(S.weights).filter(k=>k<=s).sort();return ks.length?S.weights[ks[ks.length-1]]:+P().weight}
+function BMR(w){const p=P();return 10*w+6.25*p.height-5*p.age+(p.sex==='f'?-161:5)}
+const stepsK=(st,w)=>(st||0)*w*0.0005;
+const woLive=x=>!!(x.st&&!x.fin&&x.st>Date.now()-12*3600e3);
+const woMins=x=>woLive(x)?(Date.now()-x.st)/60000:(+x.min||0);
+const woK=(x,w)=>{const m=MET.find(a=>a[0]===x.t)||MET[0];return Math.max(0,m[3]-1)*w*woMins(x)/60};
+const woKcal=(d,w)=>(d?.wo||[]).reduce((s,x)=>s+woK(x,w),0);
+function calc(s){const d=peek(s),w=wOn(s),f=sumFood(d),bmr=BMR(w),tef=f.k*.1,st=stepsK(d?.steps,w),wo=woKcal(d,w);
+ return {date:s,has:!!(d&&d.food.length),in:f.k,p:f.p,bmr,tef,st,wo,out:bmr+tef+st+wo}}
+function target(){const w=wOn(cur),p=P(),g=p.goal??1;return Math.round((g===0?24*(+p.tw||w):g===2?35*w:30*w)/10)*10}
+function fmtDate(s){if(s===today())return t('today');if(s===addDays(today(),-1))return t('yesterday');if(s===addDays(today(),1))return t('tomorrow');
+ return new Date(s+'T12:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'long'})}
+const defMeal=()=>{const h=new Date().getHours();return h<11?0:h<16?1:h<21?2:3};
+function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600)}
+function modal(html,cb){onClose=cb||null;$('#sh').innerHTML=html;$('#ov').hidden=false;document.body.classList.add('lock');$('.sheet').scrollTop=0}
+function close(){$('#ov').hidden=true;document.body.classList.remove('lock');const f=onClose;onClose=null;if(f)f()}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+const mealSel=()=>`<div class="seg" id="mealSeg">${t('meals').map((m,i)=>`<button data-a="selMeal" data-m="${i}" class="${i===selMeal?'on':''}">${m}</button>`).join('')}</div>`;
+const ic={scan:'<svg viewBox="0 0 24 24"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>',
+search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'};
+
+/* ---------- вкладки ---------- */
+const V={};
+const gTxt=g=>g[0]===g[1]?fmt(g[1]):fmt(g[0])+'–'+fmt(g[1]);
+function macroGoals(){const p=P(),g=p.goal??1,w=wOn(cur),b=g===0?(+p.tw||w):w;
+ return g===0?{p:[2*b,2*b],c:[2*b,2*b],f:[0.7*b,b]}:g===2?{p:[2*b,2*b],f:[1.2*b,1.2*b],c:[3*b,5*b]}:{p:[2*b,2*b],f:[1.2*b,1.2*b],c:[3*b,3*b]}}
+function daySummary(d,tot,tg,pg,fg,cg){
+ if(!tot.k)return '';
+ const kP=tot.p*4,kF=tot.f*9,kC=tot.c*4,kS=(kP+kF+kC)||1,pc=v=>Math.round(v/kS*100);
+ const row=(lbl,v,g,u,cls)=>{if(!Array.isArray(g))g=[g,g];const l=g[1]-v,ov=v>g[1]*(cls?1:1.05);return `<div class="srow ${cls||''}"><span>${lbl}</span><b class="${ov?'bad':''}">${fmt(v)}</b><span class="mute">${gTxt(g)}</span><span class="${ov?'bad':'good'}">${l<0?'−':''}${fmt(Math.abs(l))}${u}</span></div>`};
+ const meals=t('meals').map((mn,i)=>{const s={k:0,p:0,f:0,c:0};(d?.food||[]).filter(x=>x.m===i).forEach(x=>{const m=mult(x);s.k+=x.k*m;s.p+=x.p*m;s.f+=x.f*m;s.c+=x.c*m});return [mn,s]}).filter(([,s])=>s.k>0);
+ const c=calc(cur),bal=c.in-c.out;
+ return `<section class="card sum"><h3>${t('daySum')}</h3>
+ <p class="cat" style="margin-top:10px">${t('macroSplit')}</p>
+ <div class="mbar"><i style="width:${pc(kP)}%;background:#e1251b"></i><i style="width:${pc(kF)}%;background:#f5b301"></i><i style="width:${pc(kC)}%;background:#3b82f6"></i></div>
+ <div class="mleg"><span><i style="background:#e1251b"></i>${t('protein')} <b>${pc(kP)}%</b></span><span><i style="background:#f5b301"></i>${t('fat')} <b>${pc(kF)}%</b></span><span><i style="background:#3b82f6"></i>${t('carbs')} <b>${pc(kC)}%</b></span></div>
+ <div class="stab"><div class="srow th"><span></span><span>${t('eatenC')}</span><span>${t('goalC')}</span><span>${t('leftC')}</span></div>
+ ${row(t('kcalL'),tot.k,tg,'','big1')}${row(t('protein')+', '+t('g'),tot.p,pg,'')}${row(t('fat')+', '+t('g'),tot.f,fg,'')}${row(t('carbs')+', '+t('g'),tot.c,cg,'')}</div>
+ ${meals.length?`<p class="cat">${t('byMeal')}</p>${meals.map(([mn,s])=>`<div class="mrow"><span><b>${mn}</b><small class="mute">${t('pS')} ${fmt(s.p)} · ${t('fS')} ${fmt(s.f)} · ${t('cS')} ${fmt(s.c)}</small></span><span><b>${fmt(s.k)}</b> <small class="mute">${t('kcal')} · ${Math.round(s.k/tot.k*100)}%</small></span></div>`).join('')}`:''}
+ <div class="netl"><span>${t('outgo')} ≈ <b>${fmt(c.out)}</b> ${t('kcal')}</span><span class="${bal<=0?'good':'bad'}">${bal<=0?t('deficit'):t('surplus')} <b>${fmt(Math.abs(bal))}</b></span></div></section>`}
+V.food=()=>{
+ const d=peek(cur),tot=sumFood(d),tg=target(),w=wOn(cur),rem=tg-tot.k;
+ const MG=macroGoals(),pg=MG.p,fg=MG.f,cg=MG.c;
+ const mb=(k,v,g)=>`<div class="mb${v>g[1]*1.05?' ov':''}"><div><span>${t(k)}</span><span><b class="mv">${fmt(v)}</b> / ${gTxt(g)} ${t('g')}</span></div><i><b style="width:${Math.min(100,g[1]?v/g[1]*100:0)}%"></b></i></div>`;
+ const meals=t('meals').map((mn,i)=>{const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);
+  const k=items.reduce((s,[x])=>s+x.k*mult(x),0);
+  return `<section class="card"><div class="mh"><h3>${mn}</h3><span class="mute">${fmt(k)} ${t('kcal')}</span><button class="icon" data-a="addFood" data-m="${i}" aria-label="${t('add')}">+</button></div>
+  ${items.map(([x,j])=>{const m=mult(x);return `<div class="fi" data-a="editFood" data-i="${j}"><div><div>${esc(L(x.n))}</div><small class="mute">${x.u?r1(x.g)+' '+t('portionsN'):fmt(x.g)+' '+t('g')} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</section>`}).join('');
+ return `<section class="card hero"><div class="ring" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
+ <div><small class="mute">${t('goal')}: ${fmt(tg)} ${t('kcal')}</small><div class="big ${rem<0?'bad':''}">${rem<0?t('over'):t('left')}: ${fmt(Math.abs(rem))}</div>
+ ${mb('protein',tot.p,pg)}${mb('fat',tot.f,fg)}${mb('carbs',tot.c,cg)}</div></section>
+ ${daySummary(d,tot,tg,pg,fg,cg)}
+ <div class="actions"><button class="btn red" data-a="scan">${ic.scan}${t('scan')}</button><button class="btn" data-a="addFood" data-m="-1">${ic.search}${t('search')}</button><button class="btn" data-a="tab" data-t="recipes">${t('fromRecipe')}</button></div>
+ ${meals}<p class="note">${t('approx')}</p>`};
+
+Object.assign(T.ru,{ts_log:'Дневник',ts_cal:'Календарь',ts_lib:'Упражнения',ts_meas:'Замеры',tonnage:'Тоннаж',rest:'Отдых',restDone:'Отдых окончен — следующий подход!',calWo:'Тренировок за месяц',calMin:'Время тренировок',
+tapMuscle:'Нажмите на мышцу, чтобы найти упражнения на неё',reset:'сбросить',own:'Своё',primary:'Основные мышцы',secondary:'Вспомогательные',technique:'Техника',history:'История',addToWo:'Добавить в тренировку',
+group:'Группа',muscles:'Работающие мышцы',techPh:'Шаги техники, каждый с новой строки',newExT:'Своё упражнение',changes:'Изменения с первого замера',noMeas:'Замеров пока нет. Внесите вес, % жира и объёмы — здесь появится история и прогресс.',
+m_neck:'Шея',m_chest:'Грудь',m_waist:'Талия',m_belly:'Живот',m_hips:'Ягодицы (обхват)',m_arm:'Бицепс',m_thigh:'Бедро',m_calf:'Голень',cm:'см',measNote:'Объёмы в сантиметрах. Меряйте утром, в одних и тех же точках.',ownMark:'своё'});
+Object.assign(T.uk,{ts_log:'Щоденник',ts_cal:'Календар',ts_lib:'Вправи',ts_meas:'Заміри',tonnage:'Тоннаж',rest:'Відпочинок',restDone:'Відпочинок закінчено — наступний підхід!',calWo:'Тренувань за місяць',calMin:'Час тренувань',
+tapMuscle:'Натисніть на м\'яз, щоб знайти вправи на нього',reset:'скинути',own:'Своя',primary:'Основні м\'язи',secondary:'Допоміжні',technique:'Техніка',history:'Історія',addToWo:'Додати в тренування',
+group:'Група',muscles:'Робочі м\'язи',techPh:'Кроки техніки, кожен з нового рядка',newExT:'Своя вправа',changes:'Зміни з першого заміру',noMeas:'Замірів поки немає. Внесіть вагу, % жиру та об\'єми — тут з\'явиться історія і прогрес.',
+m_neck:'Шия',m_chest:'Груди',m_waist:'Талія',m_belly:'Живіт',m_hips:'Сідниці (обхват)',m_arm:'Біцепс',m_thigh:'Стегно',m_calf:'Гомілка',cm:'см',measNote:'Об\'єми в сантиметрах. Міряйте вранці, в тих самих точках.',ownMark:'своя'});
+Object.assign(T.en,{ts_log:'Log',ts_cal:'Calendar',ts_lib:'Exercises',ts_meas:'Body',tonnage:'Volume',rest:'Rest',restDone:'Rest over — next set!',calWo:'Workouts this month',calMin:'Training time',
+tapMuscle:'Tap a muscle to find exercises for it',reset:'reset',own:'Custom',primary:'Primary muscles',secondary:'Secondary',technique:'Technique',history:'History',addToWo:'Add to workout',
+group:'Group',muscles:'Muscles worked',techPh:'Technique steps, one per line',newExT:'Custom exercise',changes:'Change since first measurement',noMeas:'No measurements yet. Log weight, body fat % and sizes to see your history and progress.',
+m_neck:'Neck',m_chest:'Chest',m_waist:'Waist',m_belly:'Belly',m_hips:'Hips',m_arm:'Biceps',m_thigh:'Thigh',m_calf:'Calf',cm:'cm',measNote:'Sizes in centimetres. Measure in the morning at the same spots.',ownMark:'custom'});
+const M3=a=>a[S.lang==='uk'?1:S.lang==='en'?2:0];
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+S.meas=S.meas||{};S.myEx=S.myEx||[];
+/* ---------- карта мышц ---------- */
+const BACKM=['lats','midback','traps','lowerback','glutes','hamstrings','triceps'];
+const FRONT=[['delts','e',28,45,7,8],['delts','e',72,45,7,8],['chest','p','M36 40Q49 37 49 42L49 58Q42 62 34 56Q32 46 36 40Z'],['chest','p','M64 40Q51 37 51 42L51 58Q58 62 66 56Q68 46 64 40Z'],['biceps','e',25,64,4.5,10],['biceps','e',75,64,4.5,10],['forearms','e',20,90,4,12],['forearms','e',80,90,4,12],['abs','r',43,62,14,38],['obliques','p','M36 64L42 64L42 98L37 96Q34 80 36 64Z'],['obliques','p','M64 64L58 64L58 98L63 96Q66 80 64 64Z'],['quads','e',42,138,7.5,20],['quads','e',58,138,7.5,20],['calves','e',42,182,4.5,14],['calves','e',58,182,4.5,14]];
+const BACK=[['traps','p','M50 31L60 38L55 56L45 56L40 38Z'],['delts','e',28,45,7,8],['delts','e',72,45,7,8],['triceps','e',25,64,4.5,10],['triceps','e',75,64,4.5,10],['forearms','e',20,90,4,12],['forearms','e',80,90,4,12],['lats','p','M36 50L44 57L45 86Q39 82 34 70Z'],['lats','p','M64 50L56 57L55 86Q61 82 66 70Z'],['midback','p','M45 58L55 58L54 74L46 74Z'],['lowerback','r',45,76,10,22],['glutes','e',43,112,8,9],['glutes','e',57,112,8,9],['hamstrings','e',42,142,7,18],['hamstrings','e',58,142,7,18],['calves','e',42,180,5.5,13],['calves','e',58,180,5.5,13]];
+const SIL='<circle cx="50" cy="18" r="11"/><rect x="45" y="27" width="10" height="9"/><path d="M30 38Q50 32 70 38L72 70Q70 100 64 106L36 106Q30 100 28 70Z"/><ellipse cx="25" cy="60" rx="6.5" ry="17"/><ellipse cx="75" cy="60" rx="6.5" ry="17"/><ellipse cx="20" cy="91" rx="5" ry="15"/><ellipse cx="80" cy="91" rx="5" ry="15"/><circle cx="18" cy="110" r="4"/><circle cx="82" cy="110" r="4"/><path d="M35 102L65 102L67 122L33 122Z"/><ellipse cx="42" cy="140" rx="9" ry="26"/><ellipse cx="58" cy="140" rx="9" ry="26"/><ellipse cx="42" cy="184" rx="6" ry="20"/><ellipse cx="58" cy="184" rx="6" ry="20"/><ellipse cx="42" cy="206" rx="6" ry="3.5"/><ellipse cx="58" cy="206" rx="6" ry="3.5"/>';
+function fig(list,p,s,click,sel){return `<g fill="#2b2b30">${SIL}</g>`+list.map(([m,k,...a])=>{
+ const f=p.includes(m)?'#e1251b':s.includes(m)?'rgba(225,37,27,.42)':'#4a4a52';
+ const at=`fill="${f}"${sel===m?' stroke="#fff" stroke-width="1.5"':''}${click?` data-a="mus" data-m="${m}" class="mh"`:''}`;
+ return k==='e'?`<ellipse cx="${a[0]}" cy="${a[1]}" rx="${a[2]}" ry="${a[3]}" ${at}/>`:k==='r'?`<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" rx="4" ${at}/>`:`<path d="${a[0]}" ${at}/>`}).join('')}
+const bodySvg=(p,s,click,sel)=>`<svg viewBox="0 0 210 214" class="body" role="img" aria-label="muscles">${fig(FRONT,p,s,click,sel)}<g transform="translate(110 0)">${fig(BACK,p,s,click,sel)}</g></svg>`;
+const miniSvg=(p,s)=>{const back=p[0]&&BACKM.includes(p[0]);return `<svg viewBox="12 4 76 208" class="mini-body" aria-hidden="true">${fig(back?BACK:FRONT,p,s)}</svg>`};
+/* ---------- упражнения ---------- */
+const allEx=()=>[...EXL,...S.myEx];
+const nm=x=>typeof x.n==='string'?x.n:(x.n.length>2?M3(x.n):L(x.n));
+const exKey=n=>Array.isArray(n)?n[0]:n;
+const exOf=e=>allEx().find(x=>(e.id&&x.id===e.id)||exKey(x.n)===exKey(e.n));
+const exById=id=>allEx().find(x=>x.id===id);
+const setT=s=>(+s.w||0)*(+s.r||0);
+const exTon=e=>e.s.reduce((a,s)=>a+setT(s),0);
+const woTon=x=>(x.ex||[]).reduce((a,e)=>a+exTon(e),0);
+function prevSets(n){const key=exKey(n);const ds=Object.keys(S.days).filter(k=>k<cur).sort().reverse();
+ for(const k of ds){for(const w of S.days[k].wo||[])for(const e of w.ex||[])if(exKey(e.n)===key&&e.s.some(s=>s.w||s.r))return e.s.filter(s=>s.w||s.r)}return null}
+function exHist(x){const key=exKey(x.n),out=[];
+ for(const k of Object.keys(S.days).sort().reverse()){let ton=0,best=null;
+  for(const w of S.days[k].wo||[])for(const e of w.ex||[])if(exKey(e.n)===key){ton+=exTon(e);e.s.forEach(s=>{if((+s.w||0)>(best?+best.w:-1)&&(s.w||s.r))best=s})}
+  if(best){out.push({d:k,ton,best:`${best.w||0}×${best.r||0}`});if(out.length>=8)break}}return out}
+const fDateS=s=>new Date(s+'T12:00').toLocaleDateString(loc(),{day:'numeric',month:'short'});
+const musTxt=x=>[...x.p,...x.s].map(m=>M3(MUS[m])).join(', ');
+const exRow=(x,act)=>`<button class="exr" data-a="${act}" data-id="${esc(x.id)}">${miniSvg(x.p,x.s)}<div><b>${esc(nm(x))}</b><small class="mute">${musTxt(x)||'&nbsp;'}</small><span class="gchip">${M3(GR[x.g]||GR[0])}${x.custom?' · '+t('ownMark'):''}${x.v?' · ▶ '+t('video'):''}</span></div></button>`;
+let libQ='',libG=-1,libM='',newMus=[];
+const filtEx=(q,g,m)=>{q=(q||'').trim().toLowerCase();return allEx().filter(x=>(g<0||x.g===g)&&(!m||x.p.includes(m)||x.s.includes(m))&&(!q||(Array.isArray(x.n)?x.n.join(' '):x.n).toLowerCase().includes(q)))};
+/* ---------- вкладка тренировок ---------- */
+const TV={};
+V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4">${['log','cal','lib','meas'].map(k=>`<button data-a="tsub" data-s="${k}" class="${sub===k?'on':''}">${t('ts_'+k)}</button>`).join('')}</div>`+TV[sub]()};
+TV.log=()=>{
+ const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
+ return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
+ <div class="two"><button class="btn" data-a="restPick">⏱ ${t('restTimer')}</button><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button></div><button class="btn red wide" style="margin-top:8px" data-a="addWo">${t('startWo')}</button>
+ <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${esc(x.name||typeLbl(x))}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big">${fmt(wk+sk)} <small class="mute">${t('kcal')}</small></div></div>
+ <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
+ <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: ${fmt(sk)}</small>
+ <label class="fl" style="margin-top:12px">${t('steps')}<input type="number" inputmode="numeric" data-c="steps" value="${d.steps||''}" placeholder="0"></label>
+ <p class="mute" style="font-size:13px;margin:10px 0 0">${t('stepsNote')}</p></section>`};
+const minTxt=s=>`${Math.round(s/60)} ${t('minutes')}`;
+const hms=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
+function woSplit(x,i){const tot=woMins(x)*60,rs=Math.min(x.rs||0,tot),ws=Math.max(0,tot-rs),live=woLive(x);
+ if(!x.st&&!x.fin&&cur===today()&&x.t.startsWith('str'))return `<button class="btn wide" style="margin-top:10px" data-a="woStart" data-i="${i}">▶ ${t('woGo')}</button><p class="mute" style="font-size:13px;margin:6px 0 0">${t('woGoNote')}</p>`;
+ return `${live?`<div class="wr"><span class="woel" data-st="${x.st}">⏱ ${hms(tot)}</span><button class="restb" data-a="woFin" data-i="${i}">${t('finish')}</button></div>`:''}
+ ${tot?`<div class="split"><i style="width:${ws/tot*100}%"></i><em style="width:${rs/tot*100}%"></em></div><div class="splt"><span><i class="cw"></i>${t('workT')}: <b>${minTxt(ws)}</b></span><span><i class="cr"></i>${t('restT')}: <b>${minTxt(rs)}</b></span></div>`:''}`}
+const TYPE_RE=[['run',/бег|біг|пробіж|пробеж|run|jog/],['bike',/вело|bike|cycl|спин/],['ellip',/эллипс|еліпс|ellip|орбітр|орбитр/],['walk',/ходьб|walk|прогул|степпер|кроков/],['swim',/плав|swim|бассейн|басейн/],['box',/бокс|единобор|єдинобор|mma|кікбокс|кикбокс|box/],['yoga',/йог|yoga|растяж|розтяж|stretch|пилат|пілат|мобильн|мобільн/],['hiit',/hiit|табат|tabata|кругов|колов|кросфит|кросфіт|crossfit|интервал|інтервал|кардио|кардіо|cardio|скакал|функционал|функціонал/]];
+const detectT=(name,x)=>{const n=String(name||'').toLowerCase();for(const [k,re] of TYPE_RE)if(re.test(n))return k;return 'str_mid'};
+const typeLbl=x=>{const m=MET.find(a=>a[0]===x.t)||MET[0];return x.t.startsWith('str')?t('tStr'):t('cardioL')+(x.t==='hiit'?' · HIIT':' · '+L([m[1],m[2]]))};
+function woCard(x,i,w){
+ const str=x.t.startsWith('str');
+ return `<section class="card wo"><div class="woh"><div class="won"><input data-c="woName" data-i="${i}" value="${esc(x.name||'')}" placeholder="${t('woNamePh')}" autocomplete="off"><span class="gchip ${x.t.startsWith('str')?'tstr':'tcar'}">${typeLbl(x)}</span></div>
+ <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${Math.round(woMins(x))}"${woLive(x)?' disabled':''} aria-label="${t('minutes')}">${t('minutes')}</label><b class="red">${fmt(woK(x,w))} ${t('kcal')}</b></div>
+ ${str?`<small class="mute">${t('tonnage')}: <span id="wton-${i}">${fmt(woTon(x))}</span> ${t('kg')}</small>`+x.ex.map((e,j)=>`<div class="exw${e.ss&&x.ex[j+1]?' ss-a':''}${j>0&&x.ex[j-1].ss?' ss-b':''}">${e.ss&&x.ex[j+1]&&!(j>0&&x.ex[j-1].ss)?`<span class="sslbl">🔗 ${t('superset')}</span>`:''}${exBlock(e,i,j)}</div>`).join('')+`<button class="btn ghost wide" style="margin-top:12px" data-a="addEx" data-i="${i}">${t('addEx')}</button>`:''}
+ <button class="link" data-a="delWo" data-i="${i}">${t('delWo')}</button></section>`}
+function exBlock(e,i,j){const pv=prevSets(e.n),x=exOf(e);
+ return `<div class="ex"><div class="exh">${x?`<button class="exn" data-a="exInfo" data-id="${esc(x.id)}">${miniSvg(x.p,x.s)}<b>${esc(L(e.n))}</b></button>`:`<b>${esc(L(e.n))}</b>`}<button class="icon sm" data-a="delEx" data-i="${i}" data-j="${j}" aria-label="${t('del')}">×</button></div>
+ ${pv?`<small class="mute">${t('last')}: ${esc(pv.map(s=>`${s.w||0}×${s.r||0}`).join(', '))}</small>`:''}
+ <div class="sets">${e.s.map((s,k)=>`<div class="set${s.d?' drop':''}"><span class="mute">${s.d?'↓':e.s.slice(0,k+1).filter(z=>!z.d).length}</span><input type="number" inputmode="decimal" data-c="setW" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.w)}" placeholder="${t('kg')}"><span class="mute">×</span><input type="number" inputmode="numeric" data-c="setR" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.r)}" placeholder="${t('reps')}"></div>`).join('')}</div>
+ <div class="exf"><button class="link" data-a="addSet" data-i="${i}" data-j="${j}">${t('addSet')}</button><button class="link" data-a="addDrop" data-i="${i}" data-j="${j}">${t('dropAdd')}</button><button class="link ssb${e.ss?' on':''}" data-a="togSS" data-i="${i}" data-j="${j}">${e.ss?'✓':'🔗'} ${t('superset')}</button><span class="mute">${t('tonnage')}: <b id="ton-${i}-${j}">${fmt(exTon(e))}</b> ${t('kg')}</span><button class="restb" data-a="rest">⏱ ${mmss(S.rest||90)}</button></div></div>`}
+TV.cal=()=>{
+ const base=new Date(cur+'T12:00'),y=base.getFullYear(),m=base.getMonth(),dim=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;
+ const wd=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(loc(),{weekday:'short'}));
+ let cells='<span></span>'.repeat(off),nW=0,ton=0,mins=0,rsec=0;
+ for(let d=1;d<=dim;d++){const s=ymd(new Date(y,m,d)),D=peek(s),hw=!!(D&&D.wo.length),hs=!!(D&&D.wo.some(z=>z.t.startsWith('str'))),hc=!!(D&&D.wo.some(z=>!z.t.startsWith('str'))),hf=!!(D&&D.food.length);
+  if(hw){nW+=D.wo.length;D.wo.forEach(x=>{ton+=woTon(x);const mm=woMins(x);mins+=mm;rsec+=Math.min(x.rs||0,mm*60)})}
+  cells+=`<button class="cd${s===today()?' td':''}${s===cur?' sel':''}${hs&&hc?' hb':hs?' hw':hc?' hc':''}" data-a="calDay" data-d="${s}"><b>${d}</b><i>${hs?'<em class="dw"></em>':''}${hc?'<em class="dc"></em>':''}${hf?'<em class="df"></em>':''}</i></button>`}
+ return `<section class="card"><div class="pnav"><button class="arrow" data-a="calM" data-d="-1" aria-label="prev">‹</button><b>${base.toLocaleDateString(loc(),{month:'long',year:'numeric'})}</b><button class="arrow" data-a="calM" data-d="1" aria-label="next">›</button></div>
+ <div class="cal">${wd.map(x=>`<small>${x}</small>`).join('')}${cells}</div>
+ <div class="leg"><span><i style="background:var(--red);border-radius:50%"></i>${t('strL')}</span><span><i style="background:#2f80ed;border-radius:50%"></i>${t('cardioL')}</span><span><i style="background:#8a8a93;border-radius:50%"></i>${t('food')}</span></div></section>
+ <section class="card"><table class="tbl"><tr><td>${t('calWo')}</td><td>${nW}</td></tr><tr><td>${t('tonnage')}</td><td>${fmt(ton)} ${t('kg')}</td></tr><tr><td>${t('calMin')}</td><td>${fmt(mins)} ${t('minutes')}</td></tr><tr class="sub"><td><i class="cw"></i>${t('workT')}</td><td>${minTxt(mins*60-rsec)}</td></tr><tr class="sub"><td><i class="cr"></i>${t('restT')}</td><td>${minTxt(rsec)}</td></tr></table></section>`};
+const libList=()=>{const l=filtEx(libQ,libG,libM);return l.length?l.map(x=>exRow(x,'exInfo')).join(''):`<p class="empty">${t('nothing')}</p>`};
+TV.lib=()=>`<section class="card bodyc">${bodySvg(libM?[libM]:[],[],true,libM)}<p class="mute" style="text-align:center;font-size:13px;margin:6px 0 0">${libM?`<b style="color:var(--ink)">${esc(M3(MUS[libM]))}</b> · <button class="link" style="min-height:0;padding:0" data-a="mus" data-m="">${t('reset')}</button>`:t('tapMuscle')}</p></section>
+ <div class="row" style="margin-bottom:8px"><input id="libQ" type="search" placeholder="${t('exSearch')}" value="${esc(libQ)}" autocomplete="off"><button class="btn red" data-a="newEx">+ ${t('own')}</button></div>
+ <div class="chips hs"><button class="chip ${libG<0?'on':''}" data-a="libG" data-g="-1">${t('all')}</button>${GR.map((g,i)=>`<button class="chip ${libG===i?'on':''}" data-a="libG" data-g="${i}">${M3(g)}</button>`).join('')}</div>
+ <div id="libList">${libList()}</div>`;
+const MF=['w','bf','neck','chest','waist','belly','hips','arm','thigh','calf'];
+const mLbl=k=>k==='w'?t('weight'):k==='bf'?t('bf'):t('m_'+k)+', '+t('cm');
+const mv=(d,k)=>k==='w'?S.weights[d]:k==='bf'?S.bf[d]:S.meas[d]?.[k];
+const mDates=()=>[...new Set([...Object.keys(S.weights),...Object.keys(S.bf),...Object.keys(S.meas)])].filter(d=>MF.some(k=>mv(d,k)!=null)).sort();
+TV.meas=()=>{
+ const ds=mDates(),w=wOn(cur);
+ const form=`<section class="card"><h3 style="margin-bottom:10px">${t('body')} · ${fmtDate(cur)}</h3><div class="two">${MF.map(k=>`<label class="fl">${mLbl(k)}<input type="number" inputmode="decimal" step="0.1" data-c="meas" data-k="${k}" value="${mv(cur,k)??''}" placeholder="${k==='w'?r1(w):'—'}"></label>`).join('')}</div>
+ ${S.bf[cur]?`<p style="margin:12px 0 0">${t('fatMass')}: <b>${r1(w*S.bf[cur]/100)} ${t('kg')}</b> · ${t('leanMass')}: <b>${r1(w-w*S.bf[cur]/100)} ${t('kg')}</b></p>`:''}
+ <p class="mute" style="font-size:13px;margin:10px 0 0">${t('measNote')}</p></section>`;
+ if(!ds.length)return form+`<p class="empty">${t('noMeas')}</p>`;
+ const ch=MF.map(k=>{const v=ds.filter(d=>mv(d,k)!=null);if(v.length<2)return'';const a=mv(v[0],k),b=mv(v[v.length-1],k),dd=b-a;
+  return `<tr><td>${mLbl(k).split(',')[0]}</td><td>${r1(a)} → ${r1(b)} <span class="${dd<0?'good':dd>0?'bad':''}">(${dd>0?'+':dd<0?'−':''}${r1(Math.abs(Math.round(dd*10)/10))})</span></td></tr>`}).join('');
+ const hist=[...ds].reverse().map(d=>`<button class="hrow" data-a="calDay" data-d="${d}" data-s="meas"><b>${fDateS(d)}</b><span class="mute">${MF.filter(k=>mv(d,k)!=null).map(k=>`${mLbl(k).split(',')[0]} ${r1(mv(d,k))}`).join(' · ')}</span></button>`).join('');
+ return form+(ch?`<section class="card"><h3>${t('changes')}</h3><table class="tbl" style="margin-top:8px">${ch}</table></section>`:'')+`<section class="card"><h3>${t('history')}</h3>${hist}</section>`};
+function exInfo(id,canAdd){const x=exById(id);if(!x)return;const tech=typeof x.t==='string'?x.t:M3(x.t),hist=exHist(x);
+ modal(`<h3>${esc(nm(x))}</h3>${x.v?`<video class="exvid" src="${BASE}videos/${x.v}.mp4" controls playsinline loop muted autoplay preload="metadata"></video>`:''}<div class="bodyc">${bodySvg(x.p,x.s)}</div>
+ <p class="cat">${t('primary')}</p><p style="margin:2px 0">${x.p.map(m=>M3(MUS[m])).join(', ')||'—'}</p>
+ ${x.s.length?`<p class="cat">${t('secondary')}</p><p style="margin:2px 0">${x.s.map(m=>M3(MUS[m])).join(', ')}</p>`:''}
+ ${tech?`<p class="cat">${t('technique')}</p><ol class="steps">${tech.split('|').filter(z=>z.trim()).map(z=>`<li>${esc(z.trim())}</li>`).join('')}</ol>`:''}
+ ${hist.length?`<p class="cat">${t('history')}</p>${hist.map(h=>`<div class="ing"><span>${fDateS(h.d)}</span><span class="mute">${esc(h.best)} · ${fmt(h.ton)} ${t('kg')}</span></div>`).join('')}`:''}
+ <div class="row2">${canAdd?`<button class="btn red" data-a="exAdd" data-id="${esc(x.id)}">${t('addToWo')}</button>`:''}${x.custom?`<button class="btn ghost" data-a="delMyEx" data-id="${esc(x.id)}">${t('del')}</button>`:''}</div>`)}
+/* ---------- таймер отдыха + звук пружинки ---------- */
+let AC=null;const TM={end:0,dur:0,iv:null};
+function audioUnlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+function boing(at){try{audioUnlock();const c=AC,t0=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain();
+ o.type='triangle';o.frequency.setValueAtTime(150,t0);o.frequency.exponentialRampToValueAtTime(360,t0+.55);
+ l.type='sine';l.frequency.setValueAtTime(22,t0);l.frequency.linearRampToValueAtTime(9,t0+.8);
+ lg.gain.setValueAtTime(120,t0);lg.gain.exponentialRampToValueAtTime(3,t0+.8);l.connect(lg);lg.connect(o.frequency);
+ g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.55,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+.85);
+ o.connect(g);g.connect(c.destination);o.start(t0);l.start(t0);o.stop(t0+.9);l.stop(t0+.9)}catch(e){}}
+function restCredit(){if(!TM.t0)return;const s=Math.min((Date.now()-TM.t0)/1000,TM.dur+1),d=S.days[today()],w=d&&(d.wo.find(woLive)||d.wo.slice().reverse().find(z=>z.t.startsWith('str')));if(w){w.rs=(w.rs||0)+s;save()}TM.t0=0}
+function startRest(sec){audioUnlock();restCredit();TM.t0=Date.now();S.rest=sec;save();TM.dur=sec;TM.end=Date.now()+sec*1000;
+ const el=$('#timer');el.innerHTML=`<i id="tmBar"></i><div class="tmr"><span>${t('rest')} <b id="tmT"></b></span><button data-a="restAdd" data-d="-15">−15</button><button data-a="restAdd" data-d="15">+15</button><button data-a="restStop" aria-label="stop">×</button></div><div class="tmr tmc">${[60,90,120,180,300].map(v=>`<button data-a="restSet" data-v="${v}" class="${v===sec?'on':''}">${mmss(v)}</button>`).join('')}</div>`;
+ el.hidden=false;clearInterval(TM.iv);TM.iv=setInterval(tick,250);tick();document.querySelectorAll('.restb').forEach(b=>b.textContent='⏱ '+mmss(sec))}
+function stopRest(){clearInterval(TM.iv);TM.iv=null;$('#timer').hidden=true;restCredit();const ae=document.activeElement;if(S.tab==='train'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render()}
+function tick(){const left=Math.ceil((TM.end-Date.now())/1000);
+ if(left<=0){stopRest();boing(0);boing(.5);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}toast(t('restDone'));return}
+ $('#tmT').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;$('#tmBar').style.width=`${(1-left/TM.dur)*100}%`}
+
+function rc(r){let g=0,k=0,p=0,f=0,c=0;r.ing.forEach(([id,gr])=>{const b=FB[id];g+=gr;k+=b.k*gr/100;p+=b.p*gr/100;f+=b.f*gr/100;c+=b.c*gr/100});
+ return {k:k/r.por,p:p/r.por,f:f/r.por,c:c/r.por}}
+V.recipes=()=>`<div class="grid">${RECIPES.map((r,i)=>{const v=rc(r);return `<button class="rc" data-a="recipe" data-i="${i}"><h3>${esc(L(r.n))}</h3>
+ <div class="kb"><span><b>${fmt(v.k)}</b> ${t('kcal')}</span><span>${t('pS')} <b>${fmt(v.p)}</b></span><span>${t('fS')} <b>${fmt(v.f)}</b></span><span>${t('cS')} <b>${fmt(v.c)}</b></span></div>
+ <small class="mute">${t('perPortion')} · ${r.t} ${t('min')}${r.por>1?' · '+r.por+' '+t('portionsN'):''}</small></button>`}).join('')}</div><p class="note">${t('approx')}</p>`;
+
+V.sport=()=>`<div class="chips"><button class="chip ${spCat<0?'on':''}" data-a="spCat" data-c="-1">${t('all')}</button>${SPCAT.map((c,i)=>`<button class="chip ${spCat===i?'on':''}" data-a="spCat" data-c="${i}">${L(c)}</button>`).join('')}</div>
+ ${SP.map((x,i)=>[x,i]).filter(([x])=>spCat<0||x.c===spCat).map(([x,i])=>`<details class="sp"><summary><div><h3>${L(x.n)}</h3><small class="mute">${L(SPCAT[x.c])}</small></div><span class="ev ${x.ev}">${t('ev'+x.ev.toUpperCase())}</span></summary>
+ <div class="body"><dl><dt>${t('what')}</dt><dd>${L(x.w)}</dd><dt>${t('how')}</dt><dd>${L(x.h)}</dd><dt>${t('when')}</dt><dd>${L(x.t)}</dd><dt>${t('evidence')}</dt><dd>${t('ev'+x.ev.toUpperCase())}</dd></dl>
+ ${x.f?`<button class="btn wide" style="margin-top:14px" data-a="spAdd" data-i="${i}">${t('addServing')} · ${FB[x.f].dg} ${t('g')}</button>`:''}</div></details>`).join('')}`;
+
+function range(){if(S.per==='day')return[cur,cur];
+ if(S.per==='week'){const dow=(new Date(cur+'T12:00').getDay()+6)%7;const a=addDays(cur,-dow);return[a,addDays(a,6)]}
+ const d=new Date(cur+'T12:00');return[ymd(new Date(d.getFullYear(),d.getMonth(),1)),ymd(new Date(d.getFullYear(),d.getMonth()+1,0))]}
+function perLabel(a,b){const o={day:'numeric',month:'long'};
+ if(S.per==='day')return fmtDate(a);
+ if(S.per==='month')return new Date(a+'T12:00').toLocaleDateString(loc(),{month:'long',year:'numeric'});
+ const A=new Date(a+'T12:00'),B=new Date(b+'T12:00');return A.getMonth()===B.getMonth()?`${A.getDate()}–${B.toLocaleDateString(loc(),o)}`:`${A.toLocaleDateString(loc(),o)} – ${B.toLocaleDateString(loc(),o)}`}
+function compBlock(a,b){
+ const ks=Object.keys(S.bf).filter(k=>k>=a&&k<=b).sort();
+ if(ks.length<2)return `<section class="card"><h3>${t('comp')}</h3><p class="mute" style="margin:8px 0 0">${t('compNeed')}</p></section>`;
+ const m=k=>{const w=S.weights[k]??wOn(k),fm=w*S.bf[k]/100;return{w,fm,lm:w-fm,bf:S.bf[k]}};
+ const A0=m(ks[0]),B0=m(ks[ks.length-1]),dF=B0.fm-A0.fm,dL=B0.lm-A0.lm;
+ const sg=v=>(v>0?'+':v<0?'−':'')+r1(Math.abs(Math.round(v*10)/10));
+ const verdict=t('v')[dF<=0?(dL>=0?0:1):(dL>=0?2:3)];
+ return `<section class="card"><h3>${t('comp')}</h3><p class="${dF<=0&&dL>=0?'good':dF>0&&dL<0?'bad':''}" style="font-weight:800;margin:8px 0 6px">${verdict}</p>
+ <table class="tbl"><tr><td>${t('fatMass')}</td><td class="${dF<=0?'good':'bad'}">${sg(dF)} ${t('kg')}</td></tr>
+ <tr class="sub"><td>${r1(A0.bf)}% → ${r1(B0.bf)}%</td><td>${r1(A0.fm)} → ${r1(B0.fm)} ${t('kg')}</td></tr>
+ <tr><td>${t('leanMass')}</td><td class="${dL>=0?'good':'bad'}">${sg(dL)} ${t('kg')}</td></tr>
+ <tr class="sub"><td></td><td>${r1(A0.lm)} → ${r1(B0.lm)} ${t('kg')}</td></tr></table>
+ <p class="mute" style="font-size:13px;margin:10px 0 0">${t('compNote')}</p></section>`}
+function fatTxt(kcal){const kg=Math.abs(kcal)/7700;return kg<1?`${fmt(kg*1000)} ${t('g')}`:`${r1(Math.round(kg*100)/100)} ${t('kg')}`}
+V.stats=()=>{
+ const [a,b]=range(),dates=[];for(let s=a;s<=b;s=addDays(s,1))dates.push(s);
+ const rows=dates.map(calc),has=rows.filter(r=>r.has),sm=k=>has.reduce((x,r)=>x+r[k],0);
+ const IN=sm('in'),OUT=sm('out'),bal=IN-OUT,n=has.length;
+ const head=`<div class="seg">${['day','week','month'].map(p=>`<button data-a="per" data-p="${p}" class="${S.per===p?'on':''}">${t(p)}</button>`).join('')}</div>
+ <div class="pnav"><button class="arrow" data-a="pshift" data-d="-1" aria-label="prev">‹</button><b>${perLabel(a,b)}</b><button class="arrow" data-a="pshift" data-d="1" aria-label="next">›</button></div>`;
+ let chart='';
+ if(S.per!=='day'){const mx=Math.max(1,...rows.map(r=>Math.max(r.has?r.in:0,r.out)));
+  chart=`<section class="card"><div class="cols">${rows.map(r=>`<button class="col ${r.has?'':'off'} ${r.date===today()?'now':''}" data-a="openDay" data-d="${r.date}" aria-label="${r.date}"><div class="bars"><i class="bi" style="height:${r.has?r.in/mx*100:0}%"></i><i class="bo" style="height:${r.out/mx*100}%"></i></div><small>${S.per==='week'?new Date(r.date+'T12:00').toLocaleDateString(loc(),{weekday:'short'}):(+r.date.slice(8)%5===1||rows.length<12?+r.date.slice(8):'')}</small></button>`).join('')}</div>
+  <div class="leg"><span><i style="background:var(--red)"></i>${t('legIn')}</span><span><i style="background:#6f6f78"></i>${t('legOut')}</span></div><p class="mute" style="font-size:13px;margin:8px 0 0">${t('tapDay')}</p></section>`}
+ const comp=S.per==='day'?'':compBlock(a,b);
+ chart=comp+chart;
+ if(!n)return head+`<section class="card"><p class="empty">${t('noData')}</p></section>`+chart;
+ const wk=Object.keys(S.weights).filter(k=>k>=a&&k<=b).sort();
+ const wl=wk.length>1?`<tr><td>${t('weightCh')}</td><td>${r1(S.weights[wk[0]])} → ${r1(S.weights[wk[wk.length-1]])} ${t('kg')}</td></tr>`:'';
+ return head+`<section class="card balance"><div class="lbl ${bal<=0?'good':'bad'}">${bal<=0?t('deficit'):t('surplus')}</div><div class="num">${bal<=0?'−':'+'}${fmt(Math.abs(bal))}</div><div class="mute">${t('kcal')}</div>
+ <div class="fat ${bal<=0?'good':'bad'}" style="margin-top:10px">≈ ${bal<=0?'−':'+'}${fatTxt(bal)} <span class="mute" style="font-size:16px">${bal<=0?t('fatLost'):t('fatGain')}</span></div></section>
+ <section class="card"><table class="tbl"><tr><td><b>${t('intake')}</b></td><td>${fmt(IN)}</td></tr><tr><td><b>${t('outgo')}</b></td><td>${fmt(OUT)}</td></tr>
+ <tr class="sub"><td>${t('bmr')}</td><td>${fmt(sm('bmr'))}</td></tr><tr class="sub"><td>${t('tef')}</td><td>${fmt(sm('tef'))}</td></tr><tr class="sub"><td>${t('stepsK')}</td><td>${fmt(sm('st'))}</td></tr><tr class="sub"><td>${t('woK')}</td><td>${fmt(sm('wo'))}</td></tr>
+ ${S.per!=='day'?`<tr><td>${t('daysCounted')}</td><td>${n} / ${rows.length}</td></tr><tr><td>${t('avgIn')}</td><td>${fmt(IN/n)} ${t('kcal')}</td></tr>`:''}
+ <tr><td>${S.per==='day'?t('protein'):t('avgP')}</td><td>${fmt(sm('p')/n)} ${t('g')}</td></tr>${wl}</table>
+ <p style="margin:12px 0 0"><button class="link" data-a="how">${t('howCalc')} →</button></p></section>`+chart};
+
+function render(){
+ document.documentElement.lang=S.lang;
+ $('#langBtn').textContent=({ru:'RU',uk:'UA',en:'EN'})[S.lang];
+ document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t===S.tab);b.querySelector('span').textContent=t(b.dataset.t)});
+ $('#datebar').style.display=(S.tab==='food'||(S.tab==='train'&&['log','meas'].includes(S.tsub||'log')))?'':'none';
+ $('#dateLbl').textContent=fmtDate(cur);
+ $('#main').innerHTML=V[S.tab]();
+ const lq=$('#libQ');if(lq)lq.oninput=()=>{libQ=lq.value;$('#libList').innerHTML=libList()};
+ const sq=$('#spQ');if(sq)sq.oninput=()=>{spQ=sq.value;const q=spQ.trim().toLowerCase(),cats=[...new Set(DATA.sp.map(r=>LD(r).tag))];$('#spList').innerHTML=spCards(DATA.sp.map((r,i)=>[r,i]).filter(([r])=>{const x=LD(r);return (!spCatN||x.tag===spCatN)&&(!q||(x.n+' '+x.sub+' '+r.ru.n+' '+r.uk.n).toLowerCase().includes(q))}),cats)};
+}
+
+/* ---------- поиск и добавление еды ---------- */
+function allItems(){return [...S.custom.map((x,i)=>({...x,_c:i})),...Object.values(FB)]}
+function showRes(q){q=q.trim().toLowerCase();
+ let list=allItems().filter(x=>!q||(Array.isArray(x.n)?x.n.join(' '):x.n).toLowerCase().includes(q)).slice(0,40);
+ $('#res').innerHTML=list.length?list.map(x=>itemBtn(x)).join(''):`<p class="empty">${t('nothing')}</p>`;
+ lastList=list}
+let lastList=[],onlineList=[];
+const itemBtn=(x,i,src)=>`<button class="ri" data-a="pick" data-src="${src||'l'}" data-i="${i??lastListIdx(x)}"><span>${x._c!=null?`<span class="tag">${t('my')}</span>`:''}${esc(L(x.n))}</span><small>${fmt(x.k)} ${t('kcal')}</small></button>`;
+function lastListIdx(x){return lastList.length}
+function openSearch(m){if(m>=0)selMeal=m;else selMeal=defMeal();
+ modal(`<h3>${t('search')}</h3>${mealSel()}<input id="q" type="search" placeholder="${t('searchPh')}" autocomplete="off"><div id="res" class="res"></div>
+ <div class="row2"><button class="btn" data-a="online">${ic.search}${t('online')}</button><button class="btn" data-a="newProd">+ ${t('newProd')}</button></div>`);
+ const q=$('#q');q.oninput=()=>renderLocal(q.value);renderLocal('')}
+function renderLocal(q){q=q.trim().toLowerCase();
+ lastList=allItems().filter(x=>!q||(Array.isArray(x.n)?x.n.join(' '):x.n).toLowerCase().includes(q)).slice(0,40);
+ $('#res').innerHTML=lastList.length?lastList.map((x,i)=>itemBtn(x,i,'l')).join(''):`<p class="empty">${t('nothing')}</p>`}
+function gramsModal(item,o={}){
+ pending=item;const edit=o.edit??-1,u=!!item.u,g=o.g??(u?1:(item.dg||100));
+ const chips=u?[0.5,1,1.5,2]:[...new Set([item.dg,50,100,150,200].filter(Boolean))].sort((a,b)=>a-b);
+ modal(`<h3>${esc(L(item.n))}</h3><p class="mute" style="margin-top:-4px">${u?t('perPortion'):t('per100')}: ${fmt(item.k)} ${t('kcal')} · ${t('pS')} ${r1(item.p)} · ${t('fS')} ${r1(item.f)} · ${t('cS')} ${r1(item.c)}</p>
+ ${mealSel()}<label class="fl">${u?t('portionsL'):t('grams')}<input id="gIn" type="number" inputmode="decimal" step="${u?0.5:1}" value="${g}"></label>
+ <div class="chips">${chips.map(v=>`<button class="chip" data-a="setG" data-v="${v}">${r1(v)}${u?'':(item.id==='egg'&&v===55?' = 1 '+t('pc'):' '+t('g'))}</button>`).join('')}</div>
+ <div class="prev" id="gPrev"></div><div class="row2">${edit>=0?`<button class="btn ghost" data-a="delFood" data-i="${edit}">${t('del')}</button>`:''}<button class="btn red" data-a="saveFood" data-i="${edit}">${edit>=0?t('save'):t('add')}</button></div>`);
+ const gi=$('#gIn'),up=()=>{const m=(+gi.value||0)/(u?1:100);$('#gPrev').innerHTML=`<b>${fmt(item.k*m)}</b> ${t('kcal')} · ${t('pS')} ${r1(item.p*m)} · ${t('fS')} ${r1(item.f*m)} · ${t('cS')} ${r1(item.c*m)}`};
+ gi.oninput=up;up()}
+function newProd(bc,msg){
+ modal(`<h3>${t('newProd')}</h3>${msg?`<p class="mute">${esc(msg)}</p>`:''}<div style="display:grid;gap:10px">
+ <label class="fl">${t('name')}<input id="npN"></label>${bc?`<label class="fl">${t('barcode')}<input id="npB" value="${esc(bc)}" inputmode="numeric"></label>`:''}
+ <p class="mute" style="margin:4px 0 0">${t('per100')}:</p><div class="two"><label class="fl">${t('kcal')}<input id="npK" type="number" inputmode="decimal"></label><label class="fl">${t('protein')}, ${t('g')}<input id="npP" type="number" inputmode="decimal"></label>
+ <label class="fl">${t('fat')}, ${t('g')}<input id="npF" type="number" inputmode="decimal"></label><label class="fl">${t('carbs')}, ${t('g')}<input id="npC" type="number" inputmode="decimal"></label></div></div>
+ <div class="row2"><button class="btn red" data-a="saveProd">${t('save')}</button></div>`)}
+/* ---------- штрих-код ---------- */
+let stream=null,timer=null,zx=null,got=false;
+function stopScan(){clearTimeout(timer);if(zx){try{zx.reset()}catch(e){}zx=null}if(stream){stream.getTracks().forEach(tr=>tr.stop());stream=null}}
+function loadZX(){return new Promise((ok,no)=>{if(window.ZXing)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function openScanner(){
+ selMeal=defMeal();got=false;
+ modal(`<h3>${t('scan')}</h3>${mealSel()}<div class="cam"><video id="vid" playsinline muted autoplay></video><div class="frame"></div></div><p class="mute" id="scanMsg">${t('pointCam')}</p>
+ <div class="row"><input id="bcIn" inputmode="numeric" placeholder="${t('orType')}"><button class="btn red" data-a="bcGo">${t('find')}</button></div><p class="note">${t('scanNote')}</p>`,stopScan);
+ const vid=$('#vid');
+ try{
+  let det=null;
+  if('BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes('ean_13'))det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e'].filter(x=>f.includes(x))})}catch(e){}}
+  if(det){
+   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});vid.srcObject=stream;await vid.play();
+   const loop=async()=>{if(!stream||got)return;try{const r=await det.detect(vid);if(r.length){gotCode(r[0].rawValue);return}}catch(e){}timer=setTimeout(loop,200)};loop();
+  }else{
+   await loadZX();zx=new ZXing.BrowserMultiFormatReader();
+   zx.decodeFromVideoDevice(null,vid,res=>{if(res&&!got)gotCode(res.getText())});
+  }
+ }catch(e){const m=$('#scanMsg');if(m)m.textContent=t('camErr')}
+}
+async function gotCode(code){
+ if(got)return;got=true;code=String(code).replace(/\D/g,'');stopScan();onClose=null;
+ const c=S.custom.find(x=>x.bc===code);if(c)return gramsModal(c);
+ $('#sh').innerHTML=`<h3>${t('scan')}</h3><p class="empty">${t('loading')}</p>`;
+ try{
+  let it=null;try{const r=await fetchT(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_ru,product_name_uk,brands,nutriments`);const j=await r.json();it=j.status===1&&offItem(j.product,code)}catch(e){}
+  if(!it){const r2=await fetchT(`https://search.openfoodfacts.org/search?q=code:${encodeURIComponent(code)}&page_size=1&fields=code,product_name,product_name_ru,product_name_uk,brands,nutriments`);const j2=await r2.json();it=(j2.hits||[]).map(p=>offItem(p,code)).find(Boolean)||null}
+  if(it){S.custom.unshift(it);save();return gramsModal(it)}
+  newProd(code,t('notFound'));
+ }catch(e){newProd(code,t('netErr'))}
+}
+const fetchT=async(u,tries=2)=>{for(let i=0;i<tries;i++){try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),12000);const r=await fetch(u,{signal:c.signal});clearTimeout(tm);if(r.ok||r.status===404)return r}catch(e){if(i===tries-1)throw e}await new Promise(z=>setTimeout(z,800))}throw new Error('net')};
+function offItem(p,code){if(!p||!p.nutriments)return null;const n=p.nutriments;
+ let k=n['energy-kcal_100g'];if(k==null&&n['energy_100g']!=null)k=n['energy_100g']/4.184;if(k==null)return null;
+ const nm=(p['product_name_'+S.lang]||p.product_name_ru||p.product_name_uk||p.product_name||'').trim();if(!nm)return null;
+ const br=(Array.isArray(p.brands)?p.brands.join(','):String(p.brands||'')).split(',')[0].trim();
+ return {n:nm+(br&&!nm.includes(br)?' · '+br:''),k:+k||0,p:+n.proteins_100g||0,f:+n.fat_100g||0,c:+n.carbohydrates_100g||0,bc:code||p.code||''}}
+/* ---------- действия ---------- */
+const A={};
+A.tab=ds=>{S.tab=ds.t;save();close();render();scrollTo(0,0)};
+A.lang=()=>{S.lang=({ru:'uk',uk:'en',en:'ru'})[S.lang]||'ru';save();render()};
+A.day=ds=>{cur=addDays(cur,+ds.d);render()};
+A.close=()=>close();
+A.selMeal=ds=>{selMeal=+ds.m;document.querySelectorAll('#mealSeg button').forEach((b,i)=>b.classList.toggle('on',i===selMeal))};
+A.addFood=ds=>openSearch(+ds.m);
+A.scan=()=>openScanner();
+A.bcGo=()=>{const v=$('#bcIn').value.replace(/\D/g,'');if(v.length>=6)gotCode(v)};
+A.pick=ds=>{const x=(ds.src==='o'?onlineList:lastList)[+ds.i];if(!x)return;if(ds.src==='o'){S.custom.unshift(x);save()}const{_c,...it}=x;gramsModal(it)};
+A.setG=ds=>{const g=$('#gIn');g.value=ds.v;g.dispatchEvent(new Event('input'))};
+A.saveFood=ds=>{const g=+$('#gIn').value;if(!(g>0))return;const x=pending,i=+ds.i,d=day();
+ const e={n:x.n,k:x.k,p:x.p,f:x.f,c:x.c,g,m:selMeal};if(x.u)e.u=1;if(x.id)e.id=x.id;if(x.dg)e.dg=x.dg;
+ if(i>=0)d.food[i]=e;else d.food.push(e);save();close();if(S.tab!=='food'&&i<0){toast(t('added'))}else{render();toast(i>=0?'✓':t('added'))}};
+A.editFood=ds=>{const x=day().food[+ds.i];selMeal=x.m;gramsModal(x,{g:x.g,edit:+ds.i})};
+A.delFood=ds=>{day().food.splice(+ds.i,1);save();close();render()};
+A.online=async()=>{const q=($('#q')?.value||'').trim();if(q.length<2){$('#q').focus();return}
+ $('#res').innerHTML=`<p class="empty">${t('loading')}</p>`;
+ try{const r=await fetchT(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=30&langs=${S.lang==='uk'?'uk,ru':'ru,uk'},en&fields=code,product_name,product_name_ru,product_name_uk,brands,nutriments`);
+  const j=await r.json();onlineList=(j.hits||j.products||[]).map(p=>offItem(p,p.code)).filter(Boolean);
+  $('#res').innerHTML=onlineList.length?onlineList.map((x,i)=>itemBtn(x,i,'o')).join(''):`<p class="empty">${t('nothing')}</p>`}
+ catch(e){$('#res').innerHTML=`<p class="empty">${t('netErr')}</p>`}};
+A.newProd=()=>newProd('');
+A.saveProd=()=>{const n=$('#npN').value.trim(),k=+$('#npK').value;if(!n){$('#npN').focus();return}if(!(k>=0)||$('#npK').value===''){$('#npK').focus();return}
+ const it={n,k,p:+$('#npP').value||0,f:+$('#npF').value||0,c:+$('#npC').value||0};const b=$('#npB');if(b&&b.value.trim())it.bc=b.value.replace(/\D/g,'');
+ S.custom.unshift(it);save();gramsModal(it)};
+A.recipe=ds=>{const r=RECIPES[+ds.i],v=rc(r);selMeal=defMeal();
+ modal(`<h3>${esc(L(r.n))}</h3><div class="kb"><span><b>${fmt(v.k)}</b> ${t('kcal')}</span><span>${t('pS')} <b>${fmt(v.p)}</b></span><span>${t('fS')} <b>${fmt(v.f)}</b></span><span>${t('cS')} <b>${fmt(v.c)}</b></span></div>
+ <small class="mute">${t('perPortion')} · ${r.t} ${t('min')}${r.por>1?' · '+r.por+' '+t('portionsN'):''}</small>
+ <p class="cat">${t('ingredients')}${r.por>1?' · '+r.por+' '+t('portionsN'):''}</p>${r.ing.map(([id,g])=>`<div class="ing"><span>${L(FB[id].n)}</span><span class="mute">${g} ${t('g')}</span></div>`).join('')}
+ <p class="cat">${t('cooking')}</p><ol class="steps">${L(r.s).map(x=>`<li>${x}</li>`).join('')}</ol>${mealSel()}<button class="btn red wide" data-a="addRecipe" data-i="${ds.i}">${t('addPortion')}</button>`)};
+A.addRecipe=ds=>{const r=RECIPES[+ds.i],v=rc(r);day(cur).food.push({n:r.n,k:v.k,p:v.p,f:v.f,c:v.c,g:1,u:1,m:selMeal});save();close();toast(t('added'))};
+A.spCat=ds=>{spCat=+ds.c;render()};
+A.spAdd=ds=>{selMeal=defMeal();gramsModal(FB[SP[+ds.i].f])};
+A.addWo=()=>{day().wo.push({t:'str_mid',min:60,ex:[]});save();render()};
+function woStartAuto(i){if(cur!==today())return false;const d=day(),x=i!=null?d.wo[i]:(d.wo.find(woLive)||d.wo.find(z=>!z.st&&!z.fin&&z.t.startsWith('str')));if(!x||x.st||x.fin)return false;x.st=Date.now();save();return true}
+A.woStart=ds=>{woStartAuto(+ds.i);render()};
+A.woFin=ds=>{const x=day().wo[+ds.i];if(TM.iv)stopRest();x.fin=Date.now();x.min=Math.max(1,Math.round((x.fin-x.st)/60000));save();render();
+ const tot=(x.fin-x.st)/1000,rs=Math.min(x.rs||0,tot),sets=x.ex.reduce((a,e)=>a+e.s.filter(s=>s.w||s.r).length,0);
+ modal(`<h3>${t('woDone')}</h3><section class="balance" style="padding:10px 0"><div class="lbl mute">${t('totalT')}</div><div class="num">${hms(tot)}</div></section>
+ <div class="split" style="height:12px"><i style="width:${tot?(tot-rs)/tot*100:0}%"></i><em style="width:${tot?rs/tot*100:0}%"></em></div>
+ <table class="tbl" style="margin-top:10px"><tr><td><i class="cw"></i>${t('workT')}</td><td>${hms(tot-rs)}</td></tr><tr><td><i class="cr"></i>${t('restT')}</td><td>${hms(rs)}</td></tr>
+ <tr><td>${t('tonnage')}</td><td>${fmt(woTon(x))} ${t('kg')}</td></tr><tr><td>${t('setsN')}</td><td>${sets}</td></tr><tr><td>${t('kcalW')}</td><td>${fmt(woK(x,wOn(cur)))} ${t('kcal')}</td></tr></table>`)};
+setInterval(()=>document.querySelectorAll('.woel').forEach(e=>{e.textContent='⏱ '+hms((Date.now()-+e.dataset.st)/1000)}),1000);
+A.delWo=ds=>{day().wo.splice(+ds.i,1);save();render()};
+A.tsub=ds=>{S.tsub=ds.s;save();render();scrollTo(0,0)};
+A.addEx=ds=>{curWo=+ds.i;
+ modal(`<h3>${t('addEx')}</h3><input id="exQ" type="search" placeholder="${t('exSearch')}" autocomplete="off"><div id="exL" class="res"></div>
+ <div class="row2"><button class="btn" data-a="newEx" data-add="1">+ ${t('newExT')}</button></div>`);
+ const q=$('#exQ'),draw=()=>{const l=filtEx(q.value,-1,'');$('#exL').innerHTML=l.length?l.map(x=>exRow(x,'exPick')).join(''):`<p class="empty">${t('nothing')}</p>`};q.oninput=draw;draw()};
+function pushEx(x){const pv=prevSets(x.n),d=day();let w=d.wo[curWo];
+ if(!w||!w.t.startsWith('str')){w=d.wo.slice().reverse().find(z=>z.t.startsWith('str'));if(!w){w={t:'str_mid',min:60,ex:[]};d.wo.push(w)}}
+ w.ex.push({id:x.id,n:x.n,s:pv?pv.map(s=>({w:s.w,r:''})):[{w:'',r:''}]});save()}
+A.exPick=ds=>{const x=exById(ds.id);if(!x)return;pushEx(x);close();render()};
+A.exInfo=ds=>exInfo(ds.id,S.tsub==='lib');
+A.exAdd=ds=>{const x=exById(ds.id);if(!x)return;curWo=-1;pushEx(x);close();S.tsub='log';render();toast(t('added'))};
+A.delMyEx=ds=>{S.myEx=S.myEx.filter(x=>x.id!==ds.id);save();close();render()};
+A.newEx=ds=>{newMus=[];const add=ds.add?'1':'';
+ modal(`<h3>${t('newExT')}</h3><div style="display:grid;gap:10px"><label class="fl">${t('name')}<input id="neN"></label>
+ <label class="fl">${t('group')}<select id="neG">${GR.map((g,i)=>`<option value="${i}">${M3(g)}</option>`).join('')}</select></label></div>
+ <p class="cat">${t('muscles')}</p><div class="chips">${Object.keys(MUS).map(m=>`<button class="chip" data-a="togM" data-m="${m}">${M3(MUS[m])}</button>`).join('')}</div>
+ <label class="fl">${t('technique')}<textarea id="neT" rows="4" placeholder="${t('techPh')}"></textarea></label>
+ <div class="row2"><button class="btn red" data-a="saveEx" data-add="${add}">${t('save')}</button></div>`)};
+A.togM=(ds,el)=>{const i=newMus.indexOf(ds.m);if(i<0)newMus.push(ds.m);else newMus.splice(i,1);el.classList.toggle('on',i<0)};
+A.saveEx=ds=>{const n=$('#neN').value.trim();if(!n){$('#neN').focus();return}
+ const x={id:'c'+Date.now(),g:+$('#neG').value,n,p:newMus.slice(0,2),s:newMus.slice(2),t:$('#neT').value.split('\n').map(z=>z.trim()).filter(Boolean).join(' | '),custom:true};
+ S.myEx.push(x);save();if(ds.add){pushEx(x);close();render()}else{close();render();exInfo(x.id,true)}};
+A.mus=ds=>{libM=ds.m===libM?'':ds.m;render()};
+A.libG=ds=>{libG=+ds.g;render()};
+A.calM=ds=>{const x=new Date(cur+'T12:00');cur=ymd(new Date(x.getFullYear(),x.getMonth()+(+ds.d),1));render()};
+A.calDay=ds=>{cur=ds.d;S.tsub=ds.s||'log';save();render();scrollTo(0,0)};
+/* ---------- табата-таймер ---------- */
+Object.assign(T.ru,{tgTitle:'Мой закрытый канал Pruzhina Sport',tgText:'Программы, разборы техники и питание — оформить доступ в Telegram'});Object.assign(T.uk,{tgTitle:'Мій закритий канал Pruzhina Sport',tgText:'Програми, розбори техніки та харчування — оформити доступ у Telegram'});Object.assign(T.en,{tgTitle:'My private Pruzhina Sport channel',tgText:'Programs, technique breakdowns and nutrition — get access on Telegram'});
+Object.assign(T.ru,{daySum:'Сводка дня',macroSplit:'Доля калорий из белков, жиров и углеводов',eatenC:'Съедено',goalC:'Норма',leftC:'Осталось',kcalL:'Калории',byMeal:'По приёмам пищи'});Object.assign(T.uk,{daySum:'Підсумок дня',macroSplit:'Частка калорій з білків, жирів і вуглеводів',eatenC:'З\'їдено',goalC:'Норма',leftC:'Залишилось',kcalL:'Калорії',byMeal:'За прийомами їжі'});Object.assign(T.en,{daySum:'Daily summary',macroSplit:'Calories from protein, fat and carbs',eatenC:'Eaten',goalC:'Target',leftC:'Left',kcalL:'Calories',byMeal:'By meal'});
+Object.assign(T.ru,{dropAdd:'+ дроп',superset:'Суперсет',ssHint:'Добавьте следующее упражнение — оно войдёт в суперсет'});Object.assign(T.uk,{dropAdd:'+ дроп',superset:'Суперсет',ssHint:'Додайте наступну вправу — вона увійде в суперсет'});Object.assign(T.en,{dropAdd:'+ drop',superset:'Superset',ssHint:'Add the next exercise — it will join the superset'});
+Object.assign(T.ru,{tStr:'Силовая',video:'видео'});Object.assign(T.uk,{tStr:'Силове',video:'відео'});Object.assign(T.en,{tStr:'Strength',video:'video'});
+Object.assign(T.ru,{woNamePh:'Название: Грудь + трицепс, Бег, Табата…'});Object.assign(T.uk,{woNamePh:'Назва: Груди + трицепс, Біг, Табата…'});Object.assign(T.en,{woNamePh:'Name: Chest + triceps, Running, Tabata…'});
+Object.assign(T.ru,{restTimer:'Таймер отдыха',restPickNote:'Когда время выйдет, прозвучит пружинка и телефон завибрирует.'});Object.assign(T.uk,{restTimer:'Таймер відпочинку',restPickNote:'Коли час вийде, пролунає пружинка і телефон завібрує.'});Object.assign(T.en,{restTimer:'Rest timer',restPickNote:'When time is up you\'ll hear the spring sound and feel a vibration.'});
+Object.assign(T.ru,{tWeight:'Желаемый вес, кг',normNote:'Норма калорий: похудеть — 24 ккал на 1 кг желаемого веса; держать вес — 30 ккал на 1 кг текущего; набрать массу — 35 ккал на 1 кг текущего. БЖУ на 1 кг: похудеть — белки 2 г, жиры 0,7–1 г, углеводы 2 г (от желаемого веса); держать вес — белки 2 г, жиры 1,2 г, углеводы до 3 г; набрать массу — белки 2 г, жиры 1,2 г, углеводы 3–5 г.'});
+Object.assign(T.uk,{tWeight:'Бажана вага, кг',normNote:'Норма калорій: схуднути — 24 ккал на 1 кг бажаної ваги; тримати вагу — 30 ккал на 1 кг поточної; набрати масу — 35 ккал на 1 кг поточної. БЖВ на 1 кг: схуднути — білки 2 г, жири 0,7–1 г, вуглеводи 2 г (від бажаної ваги); тримати вагу — білки 2 г, жири 1,2 г, вуглеводи до 3 г; набрати масу — білки 2 г, жири 1,2 г, вуглеводи 3–5 г.'});
+Object.assign(T.en,{tWeight:'Target weight, kg',normNote:'Calorie target: lose weight — 24 kcal per kg of target weight; maintain — 30 kcal per kg of current weight; build muscle — 35 kcal per kg of current weight. Macros per kg: lose — protein 2 g, fat 0.7–1 g, carbs 2 g (target weight); maintain — protein 2 g, fat 1.2 g, carbs up to 3 g; build — protein 2 g, fat 1.2 g, carbs 3–5 g.'});
+Object.assign(T.ru,{workT:'Работа',restT:'Отдых',finish:'Завершить',woGo:'Начать тренировку',woGoNote:'Время пойдёт само, как только вы запишете первый подход или включите таймер отдыха.',woDone:'Тренировка завершена',totalT:'Общее время',setsN:'Подходов',kcalW:'Калорий потрачено',strL:'Силовые',cardioL:'Кардио'});
+Object.assign(T.uk,{workT:'Робота',restT:'Відпочинок',finish:'Завершити',woGo:'Почати тренування',woGoNote:'Час піде сам, щойно ви запишете перший підхід або ввімкнете таймер відпочинку.',woDone:'Тренування завершено',totalT:'Загальний час',setsN:'Підходів',kcalW:'Калорій витрачено',strL:'Силові',cardioL:'Кардіо'});
+Object.assign(T.en,{workT:'Work',restT:'Rest',finish:'Finish',woGo:'Start workout',woGoNote:'The clock starts by itself as soon as you log your first set or start the rest timer.',woDone:'Workout complete',totalT:'Total time',setsN:'Sets',kcalW:'Calories burned',strL:'Strength',cardioL:'Cardio'});
+Object.assign(T.ru,{tabata:'Табата-таймер',tbWork:'Работа',tbRest:'Отдых',tbRounds:'Раунды',start:'Старт',pause:'Пауза',resume:'Продолжить',resetT:'Сброс',ph_idle:'Готовы?',ph_prep:'Приготовиться',ph_work:'Работа',ph_rest:'Отдых',ph_done:'Готово!',round:'Раунд',tbAdd:'Записать в дневник как HIIT',tbTotal:'Всего'});
+Object.assign(T.uk,{tabata:'Табата-таймер',tbWork:'Робота',tbRest:'Відпочинок',tbRounds:'Раунди',start:'Старт',pause:'Пауза',resume:'Продовжити',resetT:'Скинути',ph_idle:'Готові?',ph_prep:'Приготуйтеся',ph_work:'Робота',ph_rest:'Відпочинок',ph_done:'Готово!',round:'Раунд',tbAdd:'Записати в щоденник як HIIT',tbTotal:'Усього'});
+Object.assign(T.en,{tabata:'Tabata timer',tbWork:'Work',tbRest:'Rest',tbRounds:'Rounds',start:'Start',pause:'Pause',resume:'Resume',resetT:'Reset',ph_idle:'Ready?',ph_prep:'Get ready',ph_work:'Work',ph_rest:'Rest',ph_done:'Done!',round:'Round',tbAdd:'Log as HIIT workout',tbTotal:'Total'});
+const TB={w:20,r:10,n:8,prep:10,phase:'idle',round:0,end:0,rem:0,iv:null,paused:false,wl:null};
+const tbTotal=()=>TB.n*TB.w+(TB.n-1)*TB.r;
+function tbPhase(ph){TB.phase=ph;TB.end=Date.now()+(ph==='prep'?TB.prep:ph==='work'?TB.w:TB.r)*1000}
+function tbStop(){clearInterval(TB.iv);TB.iv=null;TB.paused=false;try{TB.wl&&TB.wl.release()}catch(e){}TB.wl=null}
+function tbNext(){
+ if(TB.phase==='prep'){TB.round=1;tbPhase('work')}
+ else if(TB.phase==='work'){if(TB.round>=TB.n){tbStop();TB.phase='done';boing(0);boing(.45);boing(.9);try{navigator.vibrate&&navigator.vibrate([300,100,300,100,300])}catch(e){}return}tbPhase('rest')}
+ else{TB.round++;tbPhase('work')}
+ boing(0);try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}}
+function tbTick(){if(Date.now()>=TB.end)tbNext();tbDraw()}
+function tbDraw(){const box=$('#tb');if(!box)return;
+ const left=TB.phase==='idle'?tbTotal():TB.phase==='done'?0:Math.max(0,Math.ceil((TB.paused?TB.rem:TB.end-Date.now())/1000));
+ box.className='tb '+TB.phase;$('#tbPh').textContent=t('ph_'+TB.phase);$('#tbT').textContent=mmss(left);
+ $('#tbR').textContent=TB.phase==='idle'?`${t('tbTotal')}: ${mmss(tbTotal())}`:`${t('round')} ${TB.round} / ${TB.n}`;
+ ['w','r','n'].forEach(k=>{$('#tb_'+k).textContent=k==='n'?TB[k]:mmss(TB[k])});
+ $('#tbGo').textContent=TB.iv?t('pause'):TB.paused?t('resume'):t('start');
+ $('#tbAdd').hidden=TB.phase!=='done';document.querySelectorAll('.tbs button').forEach(b=>b.disabled=!!(TB.iv||TB.paused))}
+A.tabata=()=>{Object.assign(TB,S.tabata||{});tbStop();TB.phase='idle';TB.round=0;
+ modal(`<h3>${t('tabata')}</h3><div class="tb" id="tb"><div class="tbph" id="tbPh"></div><div class="tbt" id="tbT"></div><div id="tbR"></div></div>
+ <div class="tbset">${[['w',t('tbWork')],['r',t('tbRest')],['n',t('tbRounds')]].map(([k,l])=>`<div class="tbs"><small class="mute">${l}</small><div><button data-a="tbAdj" data-k="${k}" data-d="-1" aria-label="−">−</button><b id="tb_${k}"></b><button data-a="tbAdj" data-k="${k}" data-d="1" aria-label="+">+</button></div></div>`).join('')}</div>
+ <div class="chips">${['20,10,8','30,15,10','45,15,6','60,30,6','120,60,5','180,60,4','300,60,3'].map(v=>{const[a,b,c]=v.split(',').map(Number);return `<button class="chip" data-a="tbPre" data-v="${v}">${a<60?a:mmss(a)}/${b<60?b:mmss(b)} × ${c}</button>`}).join('')}</div>
+ <div class="row2"><button class="btn red" id="tbGo" data-a="tbGo"></button><button class="btn" data-a="tbReset">${t('resetT')}</button></div>
+ <button class="btn wide" id="tbAdd" data-a="tbAdd" style="margin-top:8px" hidden>${t('tbAdd')}</button>`,()=>{tbStop();TB.phase='idle'});
+ tbDraw()};
+A.tbAdj=ds=>{if(TB.iv||TB.paused)return;const k=ds.k,st=k==='n'?1:5;TB[k]=Math.max(k==='n'?1:5,Math.min(k==='n'?50:300,TB[k]+st*(+ds.d)));S.tabata={w:TB.w,r:TB.r,n:TB.n};save();tbDraw()};
+A.tbPre=ds=>{if(TB.iv||TB.paused)return;const[a,b,c]=ds.v.split(',').map(Number);Object.assign(TB,{w:a,r:b,n:c});S.tabata={w:a,r:b,n:c};save();TB.phase='idle';tbDraw()};
+A.tbGo=()=>{audioUnlock();
+ if(TB.iv){TB.rem=TB.end-Date.now();clearInterval(TB.iv);TB.iv=null;TB.paused=true;tbDraw();return}
+ if(TB.paused){TB.end=Date.now()+TB.rem;TB.paused=false}else{TB.round=0;tbPhase('prep');boing(0)}
+ TB.iv=setInterval(tbTick,200);try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{TB.wl=l}).catch(()=>{})}catch(e){}tbDraw()};
+A.tbReset=()=>{tbStop();TB.phase='idle';TB.round=0;tbDraw()};
+A.tbAdd=()=>{day().wo.push({name:t('tabata').replace(/-?таймер|-?timer/i,'').trim(),t:'hiit',min:Math.max(1,Math.round(tbTotal()/60)),ex:[],rs:(TB.n-1)*TB.r});save();close();S.tab='train';S.tsub='log';render();toast(t('added'))};
+/* ---------- рецепты и спортпит из файлов Pruzhina (recipes.json, sportpit.json) ---------- */
+const TG_URL='https://t.me/tribute/app?startapp=s1dLK';
+const tgBanner=()=>`<a class="tgb" href="${TG_URL}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.5 4.5 2.8 11.7c-1 .4-1 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L23 5.8c.3-1.3-.5-1.9-1.5-1.3Z"/></svg><span><b>${t('tgTitle')}</b><small>${t('tgText')}</small></span><em>→</em></a>`;
+const BASE=/github\.io$/.test(location.hostname)?'./':'https://pruzhinasport-max.github.io/app/';
+const DATA={rec:null,sp:null};
+const num=s=>parseFloat(String(s||'').replace(',','.'))||0;
+const LD=o=>o?(S.lang==='uk'?o.uk:o.ru):null;
+const cleanSvg=s=>String(s||'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi,'').replace(/javascript:/gi,'');
+let recCat='',spQ='',spCatN='';
+fetch(BASE+'recipes.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){DATA.rec=j;if(S.tab==='recipes')render()}}).catch(()=>{});
+fetch(BASE+'sportpit.json').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){DATA.sp=j;if(S.tab==='sport')render()}}).catch(()=>{});
+const V_recipesOld=V.recipes,V_sportOld=V.sport;
+V.recipes=()=>{if(!DATA.rec)return V_recipesOld();
+ const cats=[...new Set(DATA.rec.map(r=>LD(r).cat))];
+ const list=DATA.rec.map((r,i)=>[r,i]).filter(([r])=>!recCat||LD(r).cat===recCat);
+ return `<div class="chips hs"><button class="chip ${!recCat?'on':''}" data-a="recCat" data-c="">${t('all')}</button>${cats.map(c=>`<button class="chip ${recCat===c?'on':''}" data-a="recCat" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+ <div class="grid">${list.map(([r,i])=>{const x=LD(r);return `<button class="rc2" data-a="recipe2" data-i="${i}"><img src="${esc(r.img)}" alt="" loading="lazy"><div><h3>${esc(x.n)}</h3><small class="mute">${esc(x.kcal)} ${t('kcal')} · ${t('pS')} ${Math.round(num(x.m[0]))} · ${t('fS')} ${Math.round(num(x.m[1]))} · ${t('cS')} ${Math.round(num(x.m[2]))}</small></div></button>`}).join('')}</div>${tgBanner()}`};
+let recPor=1;
+function recipe2(i){const r=DATA.rec[i],x=LD(r);
+ modal(`<img class="rhero" src="${esc(r.img)}" alt=""><span class="gchip">${esc(x.cat)}</span><h3 style="margin-top:8px">${esc(x.n)}</h3><p class="mute" style="margin:0 0 8px">${esc(x.d)}</p>
+ <div class="kb">${x.meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>
+ <div class="kb" style="margin:10px 0"><span><b>${esc(x.kcal)}</b> ${t('kcal')}</span><span>${t('pS')} <b>${esc(x.m[0])}</b></span><span>${t('fS')} <b>${esc(x.m[1])}</b></span><span>${t('cS')} <b>${esc(x.m[2])}</b></span><small class="mute">${t('perPortion')}</small></div>
+ ${mealSel()}<div class="seg" id="porSeg">${[0.5,1,1.5,2].map(v=>`<button data-a="recPor" data-v="${v}" class="${v===recPor?'on':''}">${v===0.5?'½':v===1.5?'1½':v} ${t('portionsN')}</button>`).join('')}</div>
+ <button class="btn red wide" data-a="addRecipe2" data-i="${i}">+ ${t('addPortion').replace(/1\s*/,'')}</button>
+ ${x.note.map(n=>`<p class="mute" style="font-size:14px">${esc(n)}</p>`).join('')}
+ <p class="cat">${esc(x.h3[0]||t('ingredients'))}</p>${x.ing.map(g=>`<div class="ing"><span>${esc(g[0])}<small class="mute"> · ${esc(g[1])}</small></span><span class="mute">${esc(g[2])} · ${esc(g[3])} ${t('kcal')}</span></div>`).join('')}
+ <p class="cat">${esc(x.h3[1]||t('cooking'))}</p><ol class="steps">${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ ${x.extra.map(e=>{const [h,...b]=String(e).split('\n');return `<div class="tipb"><b>${esc(h)}</b><p>${esc(b.join(' '))}</p></div>`}).join('')}`)}
+A.recCat=ds=>{recCat=ds.c;render()};
+A.recipe2=ds=>{selMeal=defMeal();recPor=1;recipe2(+ds.i)};
+A.recPor=ds=>{recPor=+ds.v;document.querySelectorAll('#porSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===recPor))};
+A.addRecipe2=ds=>{const r=DATA.rec[+ds.i],ru=r.ru,uk=r.uk;day(cur).food.push({n:[ru.n,uk.n],k:num(ru.kcal),p:num(ru.m[0]),f:num(ru.m[1]),c:num(ru.m[2]),g:recPor,u:1,m:selMeal});save();close();toast(t('added'))};
+const SPCOL=['#e1251b','#3b82f6','#f59e0b','#facc15','#94a3b8','#ec4899'];
+V.sport=()=>{if(!DATA.sp)return V_sportOld();
+ const cats=[...new Set(DATA.sp.map(r=>LD(r).tag))],q=spQ.trim().toLowerCase();
+ const list=DATA.sp.map((r,i)=>[r,i]).filter(([r])=>{const x=LD(r);return (!spCatN||x.tag===spCatN)&&(!q||(x.n+' '+x.sub+' '+r.ru.n+' '+r.uk.n).toLowerCase().includes(q))});
+ return `<input id="spQ" type="search" placeholder="${t('spSearch')}" value="${esc(spQ)}" autocomplete="off" style="margin-bottom:8px">
+ <div class="chips hs"><button class="chip ${!spCatN?'on':''}" data-a="spCat2" data-c="">${t('all')}</button>${cats.map((c,i)=>`<button class="chip ${spCatN===c?'on':''}" data-a="spCat2" data-c="${esc(c)}"><i class="dot" style="background:${SPCOL[i%6]}"></i>${esc(c)}</button>`).join('')}</div>
+ <div class="spg" id="spList">${spCards(list,cats)}</div>${tgBanner()}`};
+const evDots=n=>[1,2,3].map(k=>`<i class="evd${k<=n?' on':''}"></i>`).join('');
+const spCards=(list,cats)=>list.length?list.map(([r,i])=>{const x=LD(r);return `<button class="spc" data-a="sp2" data-i="${i}"><div class="jar">${cleanSvg(r.svg)}</div><span class="sptag" style="color:${SPCOL[cats.indexOf(x.tag)%6]}">${esc(x.tag)}</span><b>${esc(x.n)}</b><small class="mute">${esc(x.sub)}</small><span class="evr">${evDots(x.ev)}</span></button>`}).join(''):`<p class="empty">${t('nothing')}</p>`;
+const SPFOOD=[[/сывороточ|изолят/i,'whey'],[/казеин/i,'casein'],[/гейнер/i,'gainer']];
+function sp2(i){const r=DATA.sp[i],x=LD(r),f=(SPFOOD.find(([re])=>re.test(r.ru.n))||[])[1];
+ modal(`<div class="sptop"><div class="jar big">${cleanSvg(r.svg)}</div><div><span class="gchip">${esc(x.tag)}</span><h3 style="margin:6px 0 4px">${esc(x.n)}</h3><p class="mute" style="margin:0">${esc(x.sub)}</p><p class="evr" style="margin:8px 0 0">${evDots(x.ev)} <small class="mute">${esc(x.evt)}</small></p></div></div>
+ ${x.sec.map(([c,h,p])=>`<div class="sps ${esc(c)}"><b>${esc(h)}</b><p>${esc(p)}</p></div>`).join('')}
+ ${f?`<button class="btn red wide" style="margin-top:12px" data-a="spAdd2" data-f="${f}">${t('addServing')} · ${FB[f].dg} ${t('g')}</button>`:''}
+ <div class="row2"><button class="btn" data-a="sp2" data-i="${(i-1+DATA.sp.length)%DATA.sp.length}">← ${esc(LD(DATA.sp[(i-1+DATA.sp.length)%DATA.sp.length]).n)}</button><button class="btn" data-a="sp2" data-i="${(i+1)%DATA.sp.length}">${esc(LD(DATA.sp[(i+1)%DATA.sp.length]).n)} →</button></div>`)}
+A.spCat2=ds=>{spCatN=ds.c;render()};
+A.sp2=ds=>sp2(+ds.i);
+A.spAdd2=ds=>{selMeal=defMeal();gramsModal(FB[ds.f])};
+Object.assign(T.ru,{spSearch:'Поиск: креатин, магний, сон, суставы…'});Object.assign(T.uk,{spSearch:'Пошук: креатин, магній, сон, суглоби…'});Object.assign(T.en,{spSearch:'Search: creatine, magnesium, sleep, joints…'});
+
+A.rest=()=>{if(woStartAuto())render();startRest(S.rest||90)};
+A.restSet=ds=>startRest(+ds.v);
+A.restStop=()=>stopRest();
+A.restPick=()=>modal(`<h3>${t('restTimer')}</h3><div class="rpick">${[60,90,120,180,300].map(v=>`<button class="btn${v===(S.rest||90)?' red':''}" data-a="restGo" data-v="${v}">${mmss(v)}</button>`).join('')}</div><p class="mute" style="font-size:13px;margin:12px 0 0">${t('restPickNote')}</p>`);
+A.restGo=ds=>{close();if(woStartAuto())render();startRest(+ds.v)};
+A.restAdd=ds=>{if(!TM.iv)return;const left=Math.ceil((TM.end-Date.now())/1000),nl=Math.max(5,Math.min(300,left+(+ds.d)));TM.end=Date.now()+nl*1000;TM.dur=Math.max(TM.dur,nl);S.rest=Math.max(30,Math.min(300,S.rest+(+ds.d)));save();tick()};
+A.delEx=ds=>{day().wo[+ds.i].ex.splice(+ds.j,1);save();render()};
+A.addSet=ds=>{const s=day().wo[+ds.i].ex[+ds.j].s,l=[...s].reverse().find(z=>!z.d)||s[s.length-1];s.push({w:l?l.w:'',r:''});save();render()};
+A.addDrop=ds=>{const s=day().wo[+ds.i].ex[+ds.j].s,l=s[s.length-1],w=l&&+l.w?Math.max(0,Math.round(+l.w*0.8/2.5)*2.5):'';s.push({w:w===''?'':String(w),r:'',d:1});save();render()};
+A.togSS=ds=>{const e=day().wo[+ds.i].ex[+ds.j];e.ss=!e.ss;save();render();if(e.ss&&!day().wo[+ds.i].ex[+ds.j+1])toast(t('ssHint'))};
+A.per=ds=>{S.per=ds.p;save();render()};
+A.pshift=ds=>{const d=+ds.d;if(S.per==='day')cur=addDays(cur,d);else if(S.per==='week')cur=addDays(cur,7*d);
+ else{const x=new Date(cur+'T12:00');cur=ymd(new Date(x.getFullYear(),x.getMonth()+d,1))}render()};
+A.openDay=ds=>{cur=ds.d;S.per='day';save();render();scrollTo(0,0)};
+A.how=()=>modal(`<h3>${t('howCalc')}</h3>${t('howText')}`);
+A.settings=()=>settings();
+A.saveProfile=()=>{const v=id=>$(id).value;const p={sex:v('#pSex'),age:+v('#pAge')||30,height:+v('#pH')||175,weight:+v('#pW')||75,goal:+v('#pG'),tw:+v('#pTW')||0};
+ S.profile=p;if(!S.weights[today()])S.weights[today()]=p.weight;save();close();render()};
+A.export=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`pruzhina-sport-${today()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+A.import=()=>$('#fileIn').click();
+$('#fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j.days!=='object')throw 0;S=Object.assign(S,j);save();close();render();toast(t('imported'))}catch(x){toast(t('badFile'))}};r.readAsText(f);e.target.value=''});
+function settings(first){const p=P();
+ modal(`<h3>${t('profile')}</h3>${first?`<p class="mute">${t('welcome')}</p>`:tgBanner()}<div style="display:grid;gap:10px">
+ <div class="two"><label class="fl">${t('sex')}<select id="pSex"><option value="m"${p.sex!=='f'?' selected':''}>${t('male')}</option><option value="f"${p.sex==='f'?' selected':''}>${t('female')}</option></select></label>
+ <label class="fl">${t('age')}<input id="pAge" type="number" inputmode="numeric" value="${p.age}"></label>
+ <label class="fl">${t('height')}<input id="pH" type="number" inputmode="numeric" value="${p.height}"></label>
+ <label class="fl">${t('weight')}<input id="pW" type="number" inputmode="decimal" step="0.1" value="${wOn(today())}"></label></div>
+ <label class="fl">${t('goalL')}<select id="pG">${t('goals').map((g,i)=>`<option value="${i}"${(p.goal??1)===i?' selected':''}>${g}</option>`).join('')}</select></label>
+ <label class="fl">${t('tWeight')}<input id="pTW" type="number" inputmode="decimal" step="0.1" value="${p.tw||''}" placeholder="${r1(wOn(today()))}"></label>
+ <p class="mute" style="font-size:13px;margin:0">${t('normNote')}</p>
+ <button class="btn red wide" data-a="saveProfile">${t('save')}</button></div>
+ ${first?'':`<p class="cat">${t('backup')}</p><div class="row2" style="margin-top:6px"><button class="btn" data-a="export">${t('export')}</button><button class="btn" data-a="import">${t('import')}</button></div>
+ <p class="cat">${t('howCalc')}</p><div class="mute">${t('howText')}</div>`}`)}
+const C={};
+C.steps=(ds,el)=>{day().steps=Math.max(0,+el.value||0);save();render()};
+C.bf=(ds,el)=>{const v=+el.value;if(v>2&&v<70)S.bf[cur]=v;else delete S.bf[cur];save();render()};
+C.weight=(ds,el)=>{const v=+el.value;if(v>0)S.weights[cur]=v;else delete S.weights[cur];save();render()};
+C.woT=(ds,el)=>{day().wo[+ds.i].t=el.value;save();render()};
+C.woName=(ds,el)=>{const x=day().wo[+ds.i];x.name=el.value.trim();x.t=detectT(x.name,x);save();render()};
+C.woMin=(ds,el)=>{day().wo[+ds.i].min=Math.max(0,+el.value||0);save();render()};
+const upTon=ds=>{const d=day(),w=d.wo[+ds.i],e=w.ex[+ds.j],set=(id,v)=>{const b=document.getElementById(id);if(b)b.textContent=fmt(v)};set('ton-'+ds.i+'-'+ds.j,exTon(e));set('wton-'+ds.i,woTon(w));set('dton',d.wo.reduce((a,x)=>a+woTon(x),0))};
+C.setW=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].w=el.value;save();upTon(ds)};
+C.setR=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].r=el.value;save();upTon(ds);if(el.value&&woStartAuto(+ds.i))render()};
+C.meas=(ds,el)=>{const k=ds.k,v=+el.value;if(k==='w'){if(v>0)S.weights[cur]=v;else delete S.weights[cur]}else if(k==='bf'){if(v>2&&v<70)S.bf[cur]=v;else delete S.bf[cur]}else{const m=S.meas[cur]||(S.meas[cur]={});if(v>0)m[k]=v;else delete m[k];if(!Object.keys(m).length)delete S.meas[cur]}save();render()};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.preventDefault();f(el.dataset,el)}});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(!el||el.tagName==='BUTTON')return;const f=C[el.dataset.c];if(f)f(el.dataset,el)});
+render();
+if(!S.profile)settings(true);
+}
+</script>
+</body>
+</html>
