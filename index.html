@@ -645,7 +645,7 @@ search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l
 
 /* ---------- вкладки ---------- */
 const V={};
-function waterCard(d,w){const base=Math.round(30*w/50)*50,woMin=(d?.wo||[]).filter(x=>!x.t.startsWith('str')||x.st||(x.ex||[]).some(e=>e.s.some(s=>s.r))).reduce((a,x)=>a+woMins(x),0),extra=Math.min(1000,Math.round(woMin*12/50)*50),goal=base+extra,v=d?.water||0,pc=Math.min(100,goal?v/goal*100:0);
+function waterCard(d,w){const base=Math.round(30*w/50)*50,hasWo=(d?.wo||[]).some(x=>!x.t.startsWith('str')||x.st||(x.ex||[]).some(e=>e.s.some(s=>s.r))),extra=hasWo?500:0,goal=base+extra,v=d?.water||0,pc=Math.min(100,goal?v/goal*100:0);
  return `<section class="card water"><div class="mh"><h3>💧 ${t('water')}</h3><span><b class="wv">${fmt(v)}</b> <span class="mute">/ ${fmt(goal)} ${t('ml')}</span></span></div>
  <div class="wbar"><i style="width:${pc}%"></i></div>
  <small class="mute">${t('waterNorm')}: 30 ${t('ml')} × ${r1(w)} ${t('kg')} = ${fmt(base)} ${t('ml')}${extra?` + ${fmt(extra)} ${t('ml')} ${t('waterWo')}`:''}${v>=goal?' · ✓':''}</small>
