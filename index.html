@@ -1269,6 +1269,24 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
 document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(!el||el.tagName==='BUTTON')return;const f=C[el.dataset.c];if(f)f(el.dataset,el)});
 render();
 if(!S.profile)settings(true);
+/* ---------- напоминание: тренировка идёт больше часа ---------- */
+Object.assign(T.ru,{woAskH:'Тренировка ещё идёт?',woAskT:'Таймер тренировки работает уже',woAskQ:'Завершить тренировку?',woAskYes:'Да, завершить',woAskNo:'Нет, продолжить',woAskMin:'Сколько минут засчитать',woAskNote:'Если забыли выключить — поправьте минуты на реальное время тренировки.'});
+Object.assign(T.uk,{woAskH:'Тренування ще триває?',woAskT:'Таймер тренування працює вже',woAskQ:'Завершити тренування?',woAskYes:'Так, завершити',woAskNo:'Ні, продовжити',woAskMin:'Скільки хвилин зарахувати',woAskNote:'Якщо забули вимкнути — виправте хвилини на реальний час тренування.'});
+Object.assign(T.en,{woAskH:'Still training?',woAskT:'The workout timer has been running for',woAskQ:'Finish the workout?',woAskYes:'Yes, finish',woAskNo:'No, continue',woAskMin:'Minutes to count',woAskNote:'If you forgot to stop it, set the real workout time.'});
+let woAskOpen=false;
+function woAskFind(){for(const k of [today(),Object.keys(S.days).sort().slice(-2)[0]]){const d=S.days[k];if(!d)continue;const i=(d.wo||[]).findIndex(x=>x.st&&!x.fin&&!x.gps);if(i>=0)return {k,i,x:d.wo[i]}}return null}
+function woAskCheck(){if(woAskOpen||RUN.on||!$('#ov').hidden)return;const f=woAskFind();if(!f)return;const x=f.x,now=Date.now();
+ const next=x.ask||x.st+60*60e3;if(now<next)return;
+ woAskOpen=true;const el=Math.round((now-x.st)/60000),sug=Math.min(el,Math.max(60,el>180?60:el));
+ try{boing(0);navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+ modal(`<h3>⏰ ${t('woAskH')}</h3><p>${t('woAskT')} <b>${hms(el*60)}</b>. ${t('woAskQ')}</p>
+ <label class="fl">${t('woAskMin')}<input type="number" inputmode="numeric" id="woAskM" value="${sug}" min="1" max="300"></label>
+ <p class="mute" style="font-size:13px;margin:6px 0 12px">${t('woAskNote')}</p>
+ <div class="row2"><button class="btn red" data-a="woAskYes" data-k="${f.k}" data-i="${f.i}">${t('woAskYes')}</button><button class="btn" data-a="woAskNo" data-k="${f.k}" data-i="${f.i}">${t('woAskNo')}</button></div>`,()=>{woAskOpen=false;const z=(S.days[f.k]?.wo||[])[f.i];if(z&&!z.fin&&(!z.ask||z.ask<=Date.now())){z.ask=Date.now()+30*60e3;save()}})}
+A.woAskYes=ds=>{const x=S.days[ds.k].wo[+ds.i];const m=Math.max(1,Math.min(300,Math.round(+($('#woAskM')||{}).value||0)||Math.round((Date.now()-x.st)/60000)));
+ if(TM.iv)stopRest();x.min=m;x.fin=x.st+m*60000;delete x.ask;save();close();render();toast('✓ '+t('finish'))};
+A.woAskNo=ds=>{const x=S.days[ds.k].wo[+ds.i];x.ask=Date.now()+30*60e3;save();close()};
+setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(woAskCheck,800)});setTimeout(woAskCheck,1500);
 }
 </script>
 </body>
