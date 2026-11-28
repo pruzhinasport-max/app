@@ -910,8 +910,12 @@ function render(){
 
 /* ---------- поиск и добавление еды ---------- */
 function allItems(){return [...S.custom.map((x,i)=>({...x,_c:i})),...Object.values(FB)]}
+function searchItems(q){const all=allItems();if(!q)return all.slice(0,40);const ws=q.split(/\s+/).filter(Boolean);const nm=x=>(Array.isArray(x.n)?L(x.n):x.n).toLowerCase();const full=x=>(Array.isArray(x.n)?x.n.join(' '):x.n).toLowerCase();
+ const hit=all.filter(x=>{const f=full(x);return ws.every(w=>f.includes(w))});
+ const sc=x=>{const n=nm(x);return (x._c!=null?-1:0)+(n.startsWith(q)?0:n.split(/[\s(,]+/).some(w=>w.startsWith(ws[0]))?1:2)};
+ return hit.map((x,i)=>[sc(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,150).map(a=>a[2])}
 function showRes(q){q=q.trim().toLowerCase();
- let list=allItems().filter(x=>!q||(Array.isArray(x.n)?x.n.join(' '):x.n).toLowerCase().includes(q)).slice(0,40);
+ let list=searchItems(q);
  $('#res').innerHTML=list.length?list.map(x=>itemBtn(x)).join(''):`<p class="empty">${t('nothing')}</p>`;
  lastList=list}
 let lastList=[],onlineList=[];
@@ -922,7 +926,7 @@ function openSearch(m){if(m>=0)selMeal=m;else selMeal=defMeal();
  <div class="row2"><button class="btn" data-a="online">${ic.search}${t('online')}</button><button class="btn" data-a="newProd">+ ${t('newProd')}</button></div>`);
  const q=$('#q');q.oninput=()=>renderLocal(q.value);renderLocal('')}
 function renderLocal(q){q=q.trim().toLowerCase();
- lastList=allItems().filter(x=>!q||(Array.isArray(x.n)?x.n.join(' '):x.n).toLowerCase().includes(q)).slice(0,40);
+ lastList=searchItems(q);
  $('#res').innerHTML=lastList.length?lastList.map((x,i)=>itemBtn(x,i,'l')).join(''):`<p class="empty">${t('nothing')}</p>`}
 function gramsModal(item,o={}){
  pending=item;const edit=o.edit??-1,u=!!item.u,g=o.g??(u?1:(item.dg||100));
