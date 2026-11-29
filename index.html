@@ -783,10 +783,10 @@ TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
  <div class="two"><button class="btn" data-a="restPick">⏱ ${t('restTimer')}</button><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button></div><button class="btn red wide" style="margin-top:8px" data-a="addWo">${t('startWo')}</button><button class="btn wide" style="margin-top:8px" data-a="runOpen">🏃 ${t('runOut')}</button>
- <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${esc(x.name||typeLbl(x))}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big">${fmt(wk+sk)} <small class="mute">${t('kcal')}</small></div></div>
+ <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${esc(x.name||typeLbl(x))}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big"><span id="dburn">${fmt(wk+sk)}</span> <small class="mute">${t('kcal')}</small></div></div>
  <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
- <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: ${fmt(sk)}</small>
- <label class="fl" style="margin-top:12px">${t('steps')}<input type="number" inputmode="numeric" data-c="steps" value="${d.steps||''}" placeholder="0"></label>
+ <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: <span id="dstk">${fmt(sk)}</span></small>
+ <label class="fl" style="margin-top:12px">${t('steps')}<div style="display:flex;gap:8px"><input id="stepsIn" style="flex:1;min-width:0" type="number" inputmode="numeric" enterkeyhint="done" min="0" data-c="steps" value="${d.steps||''}" placeholder="0"><button class="btn red" type="button" data-a="stepsOk" style="flex:none;padding:0 18px">OK</button></div></label>
  <p class="mute" style="font-size:13px;margin:10px 0 0">${t('stepsNote')}</p></section>`};
 const minTxt=s=>`${Math.round(s/60)} ${t('minutes')}`;
 const hms=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
@@ -1382,6 +1382,11 @@ function settings(first){const p=P();
  <p class="cat">${t('howCalc')}</p><div class="mute">${t('howText')}</div>`}`)}
 const C={};
 C.steps=(ds,el)=>{day().steps=Math.max(0,+el.value||0);save();render()};
+/* шаги: сохраняются сразу при вводе, в любой день, без запуска тренировки */
+function stepsLive(el){const d=day();d.steps=Math.max(0,Math.round(+el.value||0));save();const w=wOn(cur),sk=stepsK(d.steps,w),wk=woKcal(d,w),a=$('#dstk'),b=$('#dburn');if(a)a.textContent=fmt(sk);if(b)b.textContent=fmt(wk+sk)}
+document.addEventListener('input',e=>{if(e.target&&e.target.dataset&&e.target.dataset.c==='steps')stepsLive(e.target)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.dataset&&e.target.dataset.c==='steps'){e.preventDefault();e.target.blur()}});
+A.stepsOk=()=>{const el=$('#stepsIn');if(el){stepsLive(el);el.blur()}render();toast('✓ '+t('steps')+': '+fmt(day().steps||0))};
 C.bf=(ds,el)=>{const v=+el.value;if(v>2&&v<70)S.bf[cur]=v;else delete S.bf[cur];save();render()};
 C.weight=(ds,el)=>{const v=+el.value;if(v>0)S.weights[cur]=v;else delete S.weights[cur];save();render()};
 C.woT=(ds,el)=>{day().wo[+ds.i].t=el.value;save();render()};
