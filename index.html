@@ -239,6 +239,11 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);bo
 .rsp i{display:block;height:10px;border-radius:5px;background:#e53935}
 .rsp b{text-align:right;font-variant-numeric:tabular-nums}
 .runc{margin-top:8px}
+.dvcs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.dvc{background:var(--line);border-radius:999px;padding:5px 11px;font-size:13px}
+.dvh{margin:18px 0 8px;font-size:17px}.dvm{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.dvmh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.dvmh span{color:var(--red2);font-weight:700;white-space:nowrap;font-size:14px}
+.dvi{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.dvi:first-of-type{margin-top:6px}.dvi b{white-space:nowrap}
+.dvtot{border-radius:14px;padding:10px 12px;background:var(--line)}.dvtot>div{display:flex;justify-content:space-between;gap:8px}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pruzhina"></head>
 <body>
@@ -462,6 +467,8 @@ const FOODS15=[["rs1", "Roshen Белочка", "Roshen Білочка", "Roshen
 FOODS15.forEach(a=>{if(!FB[a[0]])FB[a[0]]={id:a[0],n:[a[1],a[2],a[3]],k:a[4],p:a[5],f:a[6],c:a[7],dg:a[8]}});
 const FOODS16=[["fc1", "Дыня в шоколаде (конфета)", "Диня в шоколаді (цукерка)", "Dried melon in chocolate", 430, 3.5, 16, 68, 12], ["fc2", "Грецкий орех в шоколаде (конфета)", "Волоський горіх у шоколаді (цукерка)", "Walnut in chocolate", 572, 9, 40, 44, 12], ["fc3", "Чернослив в шоколаде (конфета)", "Чорнослив у шоколаді (цукерка)", "Prune in chocolate", 403, 3, 15, 64, 12], ["fc4", "Чернослив с грецким орехом в шоколаде", "Чорнослив з волоським горіхом у шоколаді", "Prune with walnut in chocolate", 430, 4.5, 20, 58, 12], ["fc5", "Курага в шоколаде (конфета)", "Курага в шоколаді (цукерка)", "Dried apricot in chocolate", 401, 3.5, 15, 63, 12], ["fc6", "Курага с грецким орехом в шоколаде", "Курага з волоським горіхом у шоколаді", "Dried apricot with walnut in chocolate", 428, 5, 20, 57, 12], ["fc7", "Инжир в шоколаде (конфета)", "Інжир у шоколаді (цукерка)", "Fig in chocolate", 401, 3.5, 15, 63, 12], ["fc8", "Финик в шоколаде (конфета)", "Фінік у шоколаді (цукерка)", "Date in chocolate", 406, 3, 14, 67, 12], ["fc9", "Ананас в шоколаде (конфета)", "Ананас у шоколаді (цукерка)", "Dried pineapple in chocolate", 415, 3, 15, 67, 12], ["fc10", "Вишня вяленая в шоколаде", "Вишня в'ялена в шоколаді", "Dried cherry in chocolate", 414, 3.5, 16, 64, 10], ["fc11", "Клюква в шоколаде", "Журавлина в шоколаді", "Cranberry in chocolate", 429, 3, 17, 66, 10], ["fc12", "Изюм в шоколаде", "Родзинки в шоколаді", "Raisins in chocolate", 428, 4, 16, 67, 20], ["fc13", "Фундук в шоколаде", "Фундук у шоколаді", "Hazelnut in chocolate", 562, 8, 38, 47, 20], ["fc14", "Миндаль в шоколаде", "Мигдаль у шоколаді", "Almond in chocolate", 548, 10, 36, 46, 20], ["fc15", "Арахис в шоколаде", "Арахіс у шоколаді", "Peanut in chocolate", 524, 11, 32, 48, 20], ["fc16", "Кешью в шоколаде", "Кеш'ю в шоколаді", "Cashew in chocolate", 537, 8, 33, 52, 20], ["fc17", "Ассорти: сухофрукты и орехи в шоколаде (коробка, в среднем)", "Асорті: сухофрукти та горіхи в шоколаді (коробка, в середньому)", "Assorted dried fruit & nuts in chocolate (box)", 454, 5, 22, 59, 12]];
 FOODS16.forEach(a=>{if(!FB[a[0]])FB[a[0]]={id:a[0],n:[a[1],a[2],a[3]],k:a[4],p:a[5],f:a[6],c:a[7],dg:a[8]}});
+const FOODS17=[["ic1", "Мороженое пломбир в стаканчике (вафельном)", "Морозиво пломбір у стаканчику (вафельному)", "Ice cream in wafer cup", 252, 3.5, 14, 28, 80], ["ic2", "Мороженое пломбир ванильный (брикет/ведёрко)", "Морозиво пломбір ванільний (брикет/відерце)", "Vanilla plombir ice cream", 233, 3.5, 15, 21, 100], ["ic3", "Мороженое пломбир шоколадный", "Морозиво пломбір шоколадний", "Chocolate plombir ice cream", 242, 3.8, 15, 23, 100], ["ic4", "Мороженое пломбир крем-брюле", "Морозиво пломбір крем-брюле", "Creme brulee plombir", 241, 3.5, 15, 23, 100], ["ic5", "Мороженое пломбир с наполнителем (вишня/клубника)", "Морозиво пломбір з наповнювачем (вишня/полуниця)", "Plombir with fruit filling", 225, 3.2, 12, 26, 100], ["ic6", "Мороженое сливочное", "Морозиво вершкове", "Cream ice cream", 185, 3.7, 10, 20, 100], ["ic7", "Мороженое молочное", "Морозиво молочне", "Milk ice cream", 132, 3.2, 3.5, 22, 100], ["ic8", "Мороженое эскимо (пломбир в шоколадной глазури)", "Морозиво ескімо (пломбір у шоколадній глазурі)", "Eskimo (chocolate-coated)", 312, 3.5, 22, 25, 70], ["ic9", "Мороженое эскимо с орехами", "Морозиво ескімо з горіхами", "Eskimo with nuts", 334, 4.5, 24, 25, 70], ["ic10", "Мороженое в рожке (пломбир, с глазурью)", "Морозиво в ріжку (пломбір, з глазур'ю)", "Ice cream cone with topping", 283, 4, 15, 33, 100], ["ic11", "Мороженое рожок с шоколадом и орехами", "Морозиво ріжок з шоколадом і горіхами", "Cone with chocolate & nuts", 311, 4.5, 17, 35, 110], ["ic12", "Мороженое сэндвич (между печеньем/вафлями)", "Морозиво сендвіч (між печивом/вафлями)", "Ice cream sandwich", 268, 4, 12, 36, 80], ["ic13", "Мороженое Лакомка", "Морозиво Ласунка", "Lakomka ice cream", 307, 3.5, 21, 26, 80], ["ic14", "Мороженое Каштан (в глазури с вафлей)", "Морозиво Каштан (у глазурі з вафлею)", "Kashtan ice cream", 316, 4, 20, 30, 80], ["ic15", "Мороженое Магнум классический", "Морозиво Магнум класичний", "Magnum Classic", 288, 3.5, 18, 28, 86], ["ic16", "Мороженое Магнум миндальный", "Морозиво Магнум мигдальний", "Magnum Almond", 306, 4.5, 20, 27, 86], ["ic17", "Мороженое Snickers (батончик)", "Морозиво Snickers (батончик)", "Snickers ice cream bar", 331, 6, 19, 34, 50], ["ic18", "Мороженое Bounty / Mars / Twix (батончик)", "Морозиво Bounty / Mars / Twix (батончик)", "Bounty/Mars/Twix ice cream bar", 310, 4, 18, 33, 50], ["ic19", "Мороженое фруктовый лёд", "Морозиво фруктовий лід", "Fruit ice pop", 96, 0.1, 0, 24, 70], ["ic20", "Сорбет фруктовый", "Сорбет фруктовий", "Fruit sorbet", 115, 0.3, 0.2, 28, 100], ["ic21", "Джелато (итальянское мороженое)", "Джелато (італійське морозиво)", "Gelato", 188, 4, 8, 25, 100], ["ic22", "Мороженое мягкое (из автомата)", "Морозиво м'яке (з автомата)", "Soft serve ice cream", 164, 3.5, 6, 24, 120], ["ic23", "Мороженое с шоколадной крошкой", "Морозиво з шоколадною крихтою", "Chocolate chip ice cream", 255, 4, 15, 26, 100], ["ic24", "Мороженое фисташковое", "Морозиво фісташкове", "Pistachio ice cream", 245, 4.5, 15, 23, 100], ["ic25", "Мороженое карамельное (солёная карамель)", "Морозиво карамельне (солона карамель)", "Salted caramel ice cream", 243, 3.5, 13, 28, 100], ["ic26", "Мороженое кофейное", "Морозиво кавове", "Coffee ice cream", 220, 3.7, 13, 22, 100], ["ic27", "Мороженое клубничное", "Морозиво полуничне", "Strawberry ice cream", 208, 3.2, 11, 24, 100], ["ic28", "Мороженое банановое", "Морозиво бананове", "Banana ice cream", 212, 3.3, 11, 25, 100], ["ic29", "Мороженое тирамису", "Морозиво тірамісу", "Tiramisu ice cream", 244, 3.6, 14, 26, 100], ["ic30", "Мороженое рулет/торт-мороженое", "Морозиво рулет/торт-морозиво", "Ice cream roll/cake", 261, 4, 13, 32, 100], ["ic31", "Мороженое без сахара", "Морозиво без цукру", "Sugar-free ice cream", 164, 3.5, 10, 15, 100], ["ic32", "Мороженое протеиновое", "Морозиво протеїнове", "Protein ice cream", 136, 10, 4, 15, 100], ["ic33", "Мороженое растительное (на кокосовом/соевом)", "Морозиво рослинне (на кокосовому/соєвому)", "Vegan ice cream", 201, 1.5, 11, 24, 100], ["ic34", "Мороженое с топпингом (шарик + сироп)", "Морозиво з топінгом (кулька + сироп)", "Ice cream with syrup", 243, 3, 11, 33, 120], ["ic35", "Молочный коктейль с мороженым", "Молочний коктейль з морозивом", "Milkshake with ice cream", 118, 3.3, 4.5, 16, 300], ["ic36", "ПП мороженое из банана (без сахара)", "ПП морозиво з банана (без цукру)", "Banana 'nice cream'", 97, 1.3, 0.4, 22, 100], ["ic37", "ПП мороженое из йогурта/творога", "ПП морозиво з йогурту/сиру", "Healthy yogurt/cottage cheese ice cream", 102, 8, 2.5, 12, 100]];
+FOODS17.forEach(a=>{if(!FB[a[0]])FB[a[0]]={id:a[0],n:[a[1],a[2],a[3]],k:a[4],p:a[5],f:a[6],c:a[7],dg:a[8]}});
 
 /* ---------- рецепты ---------- */
 const RECIPES=[
@@ -720,6 +727,7 @@ V.food=()=>{
  ${mb('protein',tot.p,pg)}${mb('fat',tot.f,fg)}${mb('carbs',tot.c,cg)}</div></section>
  ${waterCard(d,w)}
  ${daySummary(d,tot,tg,pg,fg,cg)}
+ ${d&&d.food.length?`<button class="btn wide" style="margin:4px 0 12px" data-a="dvExp" data-d="${cur}">📄 ${t('dv_expFood')}</button>`:''}
  <p class="note">${t('approx')}</p>`};
 
 Object.assign(T.ru,{ts_log:'Дневник',ts_cal:'Календарь',ts_lib:'Упражнения',ts_meas:'Замеры',tonnage:'Тоннаж',rest:'Отдых',restDone:'Отдых окончен — следующий подход!',calWo:'Тренировок за месяц',calMin:'Время тренировок',
@@ -775,10 +783,10 @@ TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
  <div class="two"><button class="btn" data-a="restPick">⏱ ${t('restTimer')}</button><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button></div><button class="btn red wide" style="margin-top:8px" data-a="addWo">${t('startWo')}</button><button class="btn wide" style="margin-top:8px" data-a="runOpen">🏃 ${t('runOut')}</button>
- <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${esc(x.name||typeLbl(x))}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big"><span id="dburn">${fmt(wk+sk)}</span> <small class="mute">${t('kcal')}</small></div></div>
+ <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${esc(x.name||typeLbl(x))}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big">${fmt(wk+sk)} <small class="mute">${t('kcal')}</small></div></div>
  <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
- <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: <span id="dstk">${fmt(sk)}</span></small>
- <label class="fl" style="margin-top:12px">${t('steps')}<div style="display:flex;gap:8px"><input id="stepsIn" style="flex:1;min-width:0" type="number" inputmode="numeric" enterkeyhint="done" min="0" data-c="steps" value="${d.steps||''}" placeholder="0"><button class="btn red" type="button" data-a="stepsOk" style="flex:none;padding:0 18px">OK</button></div></label>
+ <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: ${fmt(sk)}</small>
+ <label class="fl" style="margin-top:12px">${t('steps')}<input type="number" inputmode="numeric" data-c="steps" value="${d.steps||''}" placeholder="0"></label>
  <p class="mute" style="font-size:13px;margin:10px 0 0">${t('stepsNote')}</p></section>`};
 const minTxt=s=>`${Math.round(s/60)} ${t('minutes')}`;
 const hms=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
@@ -1072,6 +1080,98 @@ A.mus=ds=>{libM=ds.m===libM?'':ds.m;render()};
 A.libG=ds=>{libG=+ds.g;render()};
 A.calM=ds=>{const x=new Date(cur+'T12:00');cur=ymd(new Date(x.getFullYear(),x.getMonth()+(+ds.d),1));render()};
 A.calDay=ds=>{cur=ds.d;S.tsub=ds.s||'log';save();render();scrollTo(0,0)};
+/* ---------- день в календаре: питание + тренировки, экспорт PDF ---------- */
+Object.assign(T.ru,{dv_food:'Питание',dv_wo:'Тренировки',dv_noFood:'Питание за этот день не записано',dv_noWo:'Тренировок в этот день не было',dv_openFood:'Открыть питание',dv_openWo:'Открыть тренировку',dv_exp:'Экспорт PDF',dv_expT:'Экспорт меню',dv_share:'Отправить (Telegram, Viber…)',dv_save:'Сохранить на телефон',dv_making:'Готовлю PDF…',dv_saved:'PDF сохранён',dv_total:'Итого за день',dv_out:'Потрачено',dv_bal:'Баланс',dv_steps:'Шаги',dv_menu:'Меню на день',dv_target:'Норма',dv_ex:'упражнения',dv_sets:'подходы',dv_expFood:'Экспорт меню в PDF',dv_noData:'В этот день ничего не записано',dv_withWo:'Добавить тренировки в PDF'});
+Object.assign(T.uk,{dv_food:'Харчування',dv_wo:'Тренування',dv_noFood:'Харчування за цей день не записане',dv_noWo:'Тренувань цього дня не було',dv_openFood:'Відкрити харчування',dv_openWo:'Відкрити тренування',dv_exp:'Експорт PDF',dv_expT:'Експорт меню',dv_share:'Надіслати (Telegram, Viber…)',dv_save:'Зберегти на телефон',dv_making:'Готую PDF…',dv_saved:'PDF збережено',dv_total:'Разом за день',dv_out:'Витрачено',dv_bal:'Баланс',dv_steps:'Кроки',dv_menu:'Меню на день',dv_target:'Норма',dv_ex:'вправи',dv_sets:'підходи',dv_expFood:'Експорт меню в PDF',dv_noData:'Цього дня нічого не записано',dv_withWo:'Додати тренування в PDF'});
+Object.assign(T.en,{dv_food:'Nutrition',dv_wo:'Workouts',dv_noFood:'No food logged this day',dv_noWo:'No workouts this day',dv_openFood:'Open nutrition',dv_openWo:'Open workout',dv_exp:'Export PDF',dv_expT:'Export menu',dv_share:'Send (Telegram, Viber…)',dv_save:'Save to phone',dv_making:'Making PDF…',dv_saved:'PDF saved',dv_total:'Day total',dv_out:'Burned',dv_bal:'Balance',dv_steps:'Steps',dv_menu:'Daily menu',dv_target:'Target',dv_ex:'exercises',dv_sets:'sets',dv_expFood:'Export menu to PDF',dv_noData:'Nothing logged this day',dv_withWo:'Include workouts in PDF'});
+const dvLong=s=>{const z=new Date(s+'T12:00').toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});return z.charAt(0).toUpperCase()+z.slice(1)};
+const dvMeals=D=>MO.map(i=>{const items=(D?.food||[]).filter(x=>x.m===i);const s={k:0,p:0,f:0,c:0};items.forEach(x=>{const m=mult(x);s.k+=x.k*m;s.p+=x.p*m;s.f+=x.f*m;s.c+=x.c*m});return {i,name:t('meals')[i]+(t('mealSub')[i]?' ('+t('mealSub')[i]+')':''),items,s}}).filter(z=>z.items.length);
+const dvAmt=x=>x.u?r1(x.g)+' '+t('portionsN'):fmt(x.g)+' '+t('g');
+const dvSets=e=>(e.s||[]).filter(z=>z.w||z.r).map(z=>(z.d?'↓':'')+(z.w||0)+'×'+(z.r||0)).join(', ');
+function daySheet(s){
+ const D=peek(s)||{food:[],wo:[],steps:0},w=wOn(s),tot=sumFood(D),c=calc(s),bal=c.in-c.out,tg=target(),ms=dvMeals(D);
+ const food=ms.length?ms.map(z=>`<div class="dvm"><div class="dvmh"><b>${esc(z.name)}</b><span>${fmt(z.s.k)} ${t('kcal')}</span></div>
+  ${z.items.map(x=>{const m=mult(x);return `<div class="dvi"><div><div>${esc(L(x.n))}</div><small class="mute">${dvAmt(x)} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</div>`).join('')
+  +`<div class="dvtot"><div><span>${t('dv_total')}</span><b>${fmt(tot.k)} / ${fmt(tg)} ${t('kcal')}</b></div><small class="mute">${t('protein')} ${r1(tot.p)} ${t('g')} · ${t('fat')} ${r1(tot.f)} ${t('g')} · ${t('carbs')} ${r1(tot.c)} ${t('g')}</small></div>`
+  :`<p class="mute">${t('dv_noFood')}</p>`;
+ const wo=(D.wo||[]).length?D.wo.map(x=>{const str=x.t.startsWith('str');return `<div class="dvm"><div class="dvmh"><b>${esc(x.name||typeLbl(x))}</b><span>${fmt(woMins(x))} ${t('minutes')} · ${fmt(woK(x,w))} ${t('kcal')}</span></div>
+  ${x.name?`<small class="mute">${esc(typeLbl(x))}</small>`:''}
+  ${x.gps&&x.km?`<div class="dvi"><div>${r1(x.km)} km</div></div>`:''}
+  ${str?(x.ex||[]).map(e=>`<div class="dvi"><div><div>${e.ss?'🔗 ':''}${esc(L(e.n))}</div><small class="mute">${esc(dvSets(e))||'—'}</small></div><b>${fmt(exTon(e))} ${t('kg')}</b></div>`).join('')+`<small class="mute">${t('tonnage')}: <b>${fmt(woTon(x))} ${t('kg')}</b></small>`:''}</div>`}).join('')
+  :`<p class="mute">${t('dv_noWo')}</p>`;
+ const chips=[`${t('eaten')}: <b>${fmt(tot.k)}</b>`,`${t('dv_out')}: <b>${fmt(c.out)}</b>`,`${t('dv_bal')}: <b class="${bal<=0?'good':'bad'}">${bal<=0?'−':'+'}${fmt(Math.abs(bal))}</b>`,D.water?`💧 <b>${fmt(D.water)}</b> ${t('ml')}`:'',D.steps?`${t('dv_steps')}: <b>${fmt(D.steps)}</b>`:''].filter(Boolean).map(z=>`<span class="dvc">${z}</span>`).join('');
+ modal(`<h3>${esc(dvLong(s))}</h3>
+ <div class="dvcs">${chips}</div>
+ <h4 class="dvh">🍽 ${t('dv_food')}</h4>${food}
+ <h4 class="dvh">🏋️ ${t('dv_wo')}</h4>${wo}
+ <div class="two" style="margin-top:14px"><button class="btn" data-a="dvGo" data-t="food">${t('dv_openFood')}</button><button class="btn" data-a="dvGo" data-t="train">${t('dv_openWo')}</button></div>
+ <button class="btn red wide" style="margin-top:10px" data-a="dvExp" data-d="${s}">📄 ${t('dv_exp')}</button>`)}
+A.calDay=ds=>{cur=ds.d;if(ds.s){S.tsub=ds.s;save();render();scrollTo(0,0);return}save();render();daySheet(ds.d)};
+A.dvGo=ds=>{close();if(ds.t==='food'){S.tab='food'}else{S.tab='train';S.tsub='log'}save();render();scrollTo(0,0)};
+A.dvExp=ds=>{const s=ds.d||cur,hasWo=!!(peek(s)?.wo||[]).length;
+ modal(`<h3>${t('dv_expT')}</h3><p class="mute">${esc(dvLong(s))}</p>
+ ${hasWo?`<label class="fl" style="flex-direction:row;align-items:center;gap:10px;margin:10px 0"><input type="checkbox" id="dvWo" checked style="width:22px;height:22px">${t('dv_withWo')}</label>`:''}
+ <button class="btn red wide" style="margin-top:10px" data-a="dvPdf" data-d="${s}" data-m="share">📤 ${t('dv_share')}</button>
+ <button class="btn wide" style="margin-top:10px" data-a="dvPdf" data-d="${s}" data-m="save">💾 ${t('dv_save')}</button>`)};
+A.dvPdf=async ds=>{const s=ds.d,wo=!!$('#dvWo')?.checked;const D=peek(s);if(!D||(!D.food.length&&!(wo&&D.wo.length))){toast(t('dv_noData'));return}
+ toast(t('dv_making'));let blob;try{blob=await dayPdf(s,wo)}catch(e){toast('PDF error');return}
+ const name=`Pruzhina-Sport-${s}.pdf`,file=new File([blob],name,{type:'application/pdf'});
+ if(ds.m==='share'&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:t('dv_menu')+' '+s});close()}catch(e){}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast(t('dv_saved'));close()};
+/* рисуем страницы на canvas и собираем PDF (картинки JPEG) — кириллица работает без шрифтов */
+async function dayPdf(s,withWo){
+ const W=1240,H=1754,M=80,pages=[];let cv,g,y;
+ const logo=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='icon-192.png'});
+ const F=(sz,b)=>`${b?'700 ':''}${sz}px -apple-system,Segoe UI,Roboto,Arial,sans-serif`;
+ const newPage=()=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  g.fillStyle='#111';g.fillRect(0,0,W,150);g.fillStyle='#e1251b';g.fillRect(0,150,W,8);
+  if(logo)g.drawImage(logo,M,25,100,100);g.fillStyle='#fff';g.font=F(46,1);g.fillText('PRUZHINA SPORT',M+(logo?125:0),88);
+  g.fillStyle='#bbb';g.font=F(26);g.fillText(t('dv_menu'),M+(logo?125:0),124);
+  g.fillStyle='#999';g.font=F(22);g.textAlign='center';g.fillText(String(pages.length+1),W/2,H-40);g.textAlign='left';pages.push(cv);y=210};
+ const need=h=>{if(y+h>H-90)newPage()};
+ const wrap=(txt,font,maxW)=>{g.font=font;const ws=String(txt).split(' ');const out=[];let ln='';ws.forEach(w=>{const tt=ln?ln+' '+w:w;if(g.measureText(tt).width>maxW&&ln){out.push(ln);ln=w}else ln=tt});out.push(ln);return out};
+ const right=(txt,x,yy,font,col)=>{g.font=font;g.fillStyle=col||'#111';g.textAlign='right';g.fillText(txt,x,yy);g.textAlign='left'};
+ newPage();
+ const D=peek(s)||{food:[],wo:[]},tot=sumFood(D),w=wOn(s),ms=dvMeals(D),tg=target();
+ g.fillStyle='#111';g.font=F(40,1);const dl=dvLong(s);g.fillText(dl.charAt(0).toUpperCase()+dl.slice(1),M,y+10);y+=40;
+ if(S.profile&&S.profile.name){g.font=F(26);g.fillStyle='#666';g.fillText(S.profile.name,M,y+16);y+=30}
+ y+=20;
+ // итоговая плашка
+ g.fillStyle='#f4f4f6';g.fillRect(M,y,W-2*M,120);g.fillStyle='#e1251b';g.fillRect(M,y,10,120);
+ g.fillStyle='#111';g.font=F(34,1);g.fillText(`${fmt(tot.k)} ${t('kcal')}`,M+35,y+52);g.font=F(24);g.fillStyle='#666';g.fillText(`${t('dv_target')}: ${fmt(tg)} ${t('kcal')}`,M+35,y+92);
+ g.font=F(28);g.fillStyle='#111';const mt=`${t('pS')} ${r1(tot.p)}  ·  ${t('fS')} ${r1(tot.f)}  ·  ${t('cS')} ${r1(tot.c)} ${t('g')}`;right(mt,W-M-30,y+70,F(28,1));y+=160;
+ if(ms.length){
+  ms.forEach(z=>{need(110);g.fillStyle='#111';g.fillRect(M,y,W-2*M,56);g.fillStyle='#fff';g.font=F(28,1);g.fillText(z.name,M+20,y+38);right(`${fmt(z.s.k)} ${t('kcal')}`,W-M-20,y+38,F(26,1),'#fff');y+=76;
+   z.items.forEach(x=>{const m=mult(x),nl=wrap(L(x.n),F(27),W-2*M-260);need(nl.length*36+50);g.fillStyle='#111';g.font=F(27);nl.forEach((l,k)=>g.fillText(l,M+20,y+28+k*36));
+    right(`${fmt(x.k*m)} ${t('kcal')}`,W-M-20,y+28,F(27,1));
+    g.fillStyle='#777';g.font=F(22);g.fillText(`${dvAmt(x)}   ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}`,M+20,y+28+nl.length*36+2);
+    y+=nl.length*36+30;g.fillStyle='#e6e6ea';g.fillRect(M+20,y,W-2*M-40,2);y+=18});
+   y+=14});
+ }else{g.fillStyle='#777';g.font=F(26);g.fillText(t('dv_noFood'),M,y+30);y+=60}
+ if(withWo&&(D.wo||[]).length){need(120);y+=20;g.fillStyle='#e1251b';g.font=F(34,1);g.fillText(t('dv_wo'),M,y+30);y+=60;
+  D.wo.forEach(x=>{need(110);g.fillStyle='#111';g.fillRect(M,y,W-2*M,56);g.fillStyle='#fff';g.font=F(28,1);g.fillText(x.name||typeLbl(x),M+20,y+38);right(`${fmt(woMins(x))} ${t('minutes')} · ${fmt(woK(x,w))} ${t('kcal')}`,W-M-20,y+38,F(24,1),'#fff');y+=76;
+   if(x.t.startsWith('str')){(x.ex||[]).forEach(e=>{const nl=wrap(L(e.n),F(27),W-2*M-260);need(nl.length*36+50);g.fillStyle='#111';g.font=F(27);nl.forEach((l,k)=>g.fillText(l,M+20,y+28+k*36));
+     right(`${fmt(exTon(e))} ${t('kg')}`,W-M-20,y+28,F(27,1));g.fillStyle='#777';g.font=F(22);g.fillText(dvSets(e)||'—',M+20,y+28+nl.length*36+2);y+=nl.length*36+30;g.fillStyle='#e6e6ea';g.fillRect(M+20,y,W-2*M-40,2);y+=18});
+    need(40);g.fillStyle='#111';g.font=F(24,1);g.fillText(`${t('tonnage')}: ${fmt(woTon(x))} ${t('kg')}`,M+20,y+26);y+=46}
+   y+=10})}
+ need(60);y+=20;g.fillStyle='#999';g.font=F(20);g.fillText('Pruzhina Sport · '+t('approx'),M,y+20);
+ return jpgPdf(pages.map(c=>c.toDataURL('image/jpeg',0.88)),W,H)}
+function jpgPdf(urls,W,H){
+ const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+ const put=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+ const pw=595.28,ph=+(pw*H/W).toFixed(2),n=urls.length,kids=[];
+ put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+ const obj=(id,body)=>{offs[id]=len;put(`${id} 0 obj\n`);body();put('\nendobj\n')};
+ for(let i=0;i<n;i++)kids.push(`${3+i*3} 0 R`);
+ obj(1,()=>put('<< /Type /Catalog /Pages 2 0 R >>'));
+ obj(2,()=>put(`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${n} >>`));
+ urls.forEach((u,i)=>{const p=3+i*3,im=p+1,ct=p+2,bin=atob(u.split(',')[1]),by=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)by[k]=bin.charCodeAt(k);
+  obj(p,()=>put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${ct} 0 R >>`));
+  obj(im,()=>{put(`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${by.length} >>\nstream\n`);put(by);put('\nendstream')});
+  const cs=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;obj(ct,()=>put(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`))});
+ const total=3+n*3,xref=len;let x=`xref\n0 ${total}\n0000000000 65535 f \n`;for(let i=1;i<total;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+ put(x+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'})}
 /* ---------- табата-таймер ---------- */
 Object.assign(T.ru,{water:'Вода',ml:'мл',waterNorm:'Норма',waterWo:'за тренировку'});Object.assign(T.uk,{water:'Вода',ml:'мл',waterNorm:'Норма',waterWo:'за тренування'});Object.assign(T.en,{water:'Water',ml:'ml',waterNorm:'Target',waterWo:'for training'});
 Object.assign(T.ru,{tgTitle:'Мой закрытый канал Pruzhina Sport',tgText:'Программы, разборы техники и питание — оформить доступ в Telegram'});Object.assign(T.uk,{tgTitle:'Мій закритий канал Pruzhina Sport',tgText:'Програми, розбори техніки та харчування — оформити доступ у Telegram'});Object.assign(T.en,{tgTitle:'My private Pruzhina Sport channel',tgText:'Programs, technique breakdowns and nutrition — get access on Telegram'});
@@ -1282,11 +1382,6 @@ function settings(first){const p=P();
  <p class="cat">${t('howCalc')}</p><div class="mute">${t('howText')}</div>`}`)}
 const C={};
 C.steps=(ds,el)=>{day().steps=Math.max(0,+el.value||0);save();render()};
-/* шаги: сохраняются сразу при вводе, в любой день, без запуска тренировки */
-function stepsLive(el){const d=day();d.steps=Math.max(0,Math.round(+el.value||0));save();const w=wOn(cur),sk=stepsK(d.steps,w),wk=woKcal(d,w),a=$('#dstk'),b=$('#dburn');if(a)a.textContent=fmt(sk);if(b)b.textContent=fmt(wk+sk)}
-document.addEventListener('input',e=>{if(e.target&&e.target.dataset&&e.target.dataset.c==='steps')stepsLive(e.target)});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.dataset&&e.target.dataset.c==='steps'){e.preventDefault();e.target.blur()}});
-A.stepsOk=()=>{const el=$('#stepsIn');if(el){stepsLive(el);el.blur()}render();toast('✓ '+t('steps')+': '+fmt(day().steps||0))};
 C.bf=(ds,el)=>{const v=+el.value;if(v>2&&v<70)S.bf[cur]=v;else delete S.bf[cur];save();render()};
 C.weight=(ds,el)=>{const v=+el.value;if(v>0)S.weights[cur]=v;else delete S.weights[cur];save();render()};
 C.woT=(ds,el)=>{day().wo[+ds.i].t=el.value;save();render()};
