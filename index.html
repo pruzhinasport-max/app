@@ -1083,7 +1083,7 @@ A.tsub=ds=>{S.tsub=ds.s;save();render();scrollTo(0,0)};
 A.addEx=ds=>{repEx=null;curWo=+ds.i;
  modal(`<h3>${t('addEx')}</h3><input id="exQ" type="search" placeholder="${t('exSearch')}" autocomplete="off"><div id="exL" class="res"></div>
  <div class="row2"><button class="btn" data-a="newEx" data-add="1">+ ${t('newExT')}</button></div>`);
- const q=$('#exQ'),draw=()=>{const l=filtEx(q.value,-1,'');$('#exL').innerHTML=l.length?l.map(x=>exRow(x,'exPick')).join(''):`<p class="empty">${t('nothing')}</p>`};q.oninput=draw;draw()};
+ const q=$('#exQ'),draw=()=>{const l=filtEx(q.value,-1,'');$('#exL').innerHTML=(l.length?l.map(x=>exRow(x,'exPick')).join(''):`<p class="empty">${t('nothing')}</p>`)+(q.value.trim()&&!l.some(x=>L(x.n).toLowerCase()===q.value.trim().toLowerCase())?`<button class="btn red wide" style="margin-top:8px" data-a="newEx" data-add="1">+ ${t('newExT')}: «${esc(q.value.trim())}»</button>`:'')};q.oninput=draw;draw()};
 function pushEx(x){const pv=prevSets(x.n),d=day();if(repEx){const e=d.wo[repEx.i]&&d.wo[repEx.i].ex[repEx.j];repEx=null;if(e){e.id=x.id;e.n=x.n;save();toast(t('repDone'))}return}let w=d.wo[curWo];
  if(!w||!w.t.startsWith('str')){w=d.wo.slice().reverse().find(z=>z.t.startsWith('str'));if(!w){w={t:'str_mid',min:60,ex:[]};d.wo.push(w)}}
  w.ex.push({id:x.id,n:x.n,s:pv?pv.map(s=>({w:s.w,r:''})):[{w:'',r:''}]});save()}
@@ -1091,12 +1091,12 @@ A.exPick=ds=>{const x=exById(ds.id);if(!x)return;pushEx(x);close();render()};
 A.exInfo=ds=>exInfo(ds.id,S.tsub==='lib');
 A.exAdd=ds=>{const x=exById(ds.id);if(!x)return;curWo=-1;pushEx(x);close();S.tsub='log';render();toast(t('added'))};
 A.delMyEx=ds=>{S.myEx=S.myEx.filter(x=>x.id!==ds.id);save();close();render()};
-A.newEx=ds=>{newMus=[];const add=ds.add?'1':'';
- modal(`<h3>${t('newExT')}</h3><div style="display:grid;gap:10px"><label class="fl">${t('name')}<input id="neN"></label>
+A.newEx=ds=>{newMus=[];const add=ds.add?'1':'';const pre=((ds.add?($('#exQ')||{}).value:($('#libQ')||{}).value)||'').trim();const keepRep=repEx;
+ modal(`<h3>${t('newExT')}</h3><div style="display:grid;gap:10px"><label class="fl">${t('name')}<input id="neN" value="${esc(pre.charAt(0).toUpperCase()+pre.slice(1))}"></label>
  <label class="fl">${t('group')}<select id="neG">${GR.map((g,i)=>`<option value="${i}">${M3(g)}</option>`).join('')}</select></label></div>
  <p class="cat">${t('muscles')}</p><div class="chips">${Object.keys(MUS).map(m=>`<button class="chip" data-a="togM" data-m="${m}">${M3(MUS[m])}</button>`).join('')}</div>
  <label class="fl">${t('technique')}<textarea id="neT" rows="4" placeholder="${t('techPh')}"></textarea></label>
- <div class="row2"><button class="btn red" data-a="saveEx" data-add="${add}">${t('save')}</button></div>`)};
+ <div class="row2"><button class="btn red" data-a="saveEx" data-add="${add}">${t('save')}</button></div>`);repEx=keepRep;if(keepRep)onClose=()=>{repEx=null}};
 A.togM=(ds,el)=>{const i=newMus.indexOf(ds.m);if(i<0)newMus.push(ds.m);else newMus.splice(i,1);el.classList.toggle('on',i<0)};
 A.saveEx=ds=>{const n=$('#neN').value.trim();if(!n){$('#neN').focus();return}
  const x={id:'c'+Date.now(),g:+$('#neG').value,n,p:newMus.slice(0,2),s:newMus.slice(2),t:$('#neT').value.split('\n').map(z=>z.trim()).filter(Boolean).join(' | '),custom:true};
@@ -1245,7 +1245,7 @@ var repEx=null;
 A.repEx=ds=>{const i=+ds.i,j=+ds.j;A.addEx({i});repEx={i,j};const h=$('#sh h3');if(h)h.textContent=t('repEx')+': '+L(day().wo[i].ex[j].n);onClose=()=>{repEx=null}};
 function undoBar(msg,fn){let el=$('#undoBar');if(!el){el=document.createElement('div');el.id='undoBar';document.body.appendChild(el)}
  el.innerHTML=`<span>${esc(msg)}</span><button type="button">${t('undo')}</button>`;el.classList.add('on');
- el.querySelector('button').onclick=()=>{el.classList.remove('on');clearTimeout(undoBar.t);fn()};clearTimeout(undoBar.t);undoBar.t=setTimeout(()=>el.classList.remove('on'),5000)}
+ el.querySelector('button').onclick=()=>{el.classList.remove('on');clearTimeout(undoBar.t);fn()};const hide=()=>{clearTimeout(undoBar.t);undoBar.t=setTimeout(()=>el.classList.remove('on'),10000)};el.onpointerdown=()=>clearTimeout(undoBar.t);el.onpointerup=hide;hide()}
 function swDelete(row){const k=row.dataset.sw;
  if(k==='food'){const d=day(),i=+row.dataset.i,x=d.food[i];if(!x)return;d.food.splice(i,1);save();render();undoBar(t('delFoodD'),()=>{const dd=day();dd.food.splice(Math.min(i,dd.food.length),0,x);save();render()})}
  else if(k==='set'){const d=day(),e=d.wo[+row.dataset.i]&&d.wo[+row.dataset.i].ex[+row.dataset.j],q=+row.dataset.k;if(!e)return;const x=e.s[q];e.s.splice(q,1);save();render();undoBar(t('delSetD'),()=>{e.s.splice(Math.min(q,e.s.length),0,x);save();render()})}}
