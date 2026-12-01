@@ -1513,6 +1513,51 @@ A.woAskYes=ds=>{const x=S.days[ds.k].wo[+ds.i];const m=Math.max(1,Math.min(300,M
  if(TM.iv)stopRest();x.min=m;x.fin=x.st+m*60000;delete x.ask;save();close();render();toast('✓ '+t('finish'))};
 A.woAskNo=ds=>{const x=S.days[ds.k].wo[+ds.i];x.ask=Date.now()+30*60e3;save();close()};
 setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(woAskCheck,800)});setTimeout(woAskCheck,1500);
+/* ---------- голосовой ввод в поиске (упражнения, питание, спортпит) ---------- */
+(function(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return; // браузер не умеет — кнопку не показываем
+ const st=document.createElement('style');
+ st.textContent='.vwrap{position:relative;flex:1;min-width:0;display:block}.vwrap>input{padding-right:48px!important}'+
+ '.vmic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;min-height:0;border:0;border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}'+
+ '.vmic svg{width:22px;height:22px}.vmic.on{background:var(--red);color:#fff;animation:vpulse 1s infinite}'+
+ '@keyframes vpulse{0%{box-shadow:0 0 0 0 rgba(225,37,27,.6)}100%{box-shadow:0 0 0 12px rgba(225,37,27,0)}}';
+ document.head.appendChild(st);
+ const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>';
+ const MSG={ru:{no:'Нет доступа к микрофону',say:'Говорите…',err:'Не расслышал, попробуйте ещё раз'},
+  uk:{no:'Немає доступу до мікрофона',say:'Говоріть…',err:'Не розчув, спробуйте ще раз'},
+  en:{no:'No microphone access',say:'Speak…',err:"Didn't catch that, try again"}};
+ const m=k=>(MSG[S.lang]||MSG.ru)[k];
+ const langCode=()=>S.lang==='uk'?'uk-UA':S.lang==='en'?'en-US':'ru-RU';
+ let rec=null,curBtn=null;
+ function stop(){if(rec){try{rec.stop()}catch(e){}}}
+ function start(inp,btn){
+  if(rec){const same=curBtn===btn;stop();if(same)return}
+  rec=new SR();curBtn=btn;
+  rec.lang=langCode();rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  btn.classList.add('on');toast(m('say'));
+  let gotText=false;
+  rec.onresult=e=>{let s='';for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;
+   s=s.replace(/[.!?。]+$/,'').trim();if(!s)return;gotText=true;
+   inp.value=s;inp.dispatchEvent(new Event('input',{bubbles:true}))};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')toast(m('no'));else if(e.error!=='aborted')toast(m('err'))};
+  rec.onend=()=>{btn.classList.remove('on');if(rec&&curBtn===btn){rec=null;curBtn=null}
+   if(!gotText)return;inp.focus()};
+  try{rec.start()}catch(e){btn.classList.remove('on');rec=null;curBtn=null}
+ }
+ function attach(inp){
+  if(inp.dataset.voice||!inp.isConnected)return;inp.dataset.voice='1';
+  const w=document.createElement('span');w.className='vwrap';
+  if(inp.style.marginBottom){w.style.marginBottom=inp.style.marginBottom;inp.style.marginBottom='0'}
+  inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+  const b=document.createElement('button');b.type='button';b.className='vmic';b.innerHTML=ICON;b.setAttribute('aria-label','voice');
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();start(inp,b)});
+  w.appendChild(b);
+ }
+ const scan=()=>document.querySelectorAll('input[type=search]').forEach(attach);
+ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+ scan();
+})();
 }
 </script>
 </body>
