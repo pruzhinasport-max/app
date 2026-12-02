@@ -1246,8 +1246,8 @@ Object.assign(T.uk,{repEx:'Замінити вправу',repDone:'Вправу 
 Object.assign(T.en,{repEx:'Replace exercise',repDone:'Exercise replaced, sets kept',swSet:'× or swipe a set left to delete. ✎ — replace exercise.',swFood:'← Swipe a food left to delete',swDel:'Delete',undo:'Undo',delSetD:'Set deleted',delFoodD:'Food deleted'});
 var repEx=null;
 A.repEx=ds=>{const i=+ds.i,j=+ds.j;A.addEx({i});repEx={i,j};const h=$('#sh h3');if(h)h.textContent=t('repEx')+': '+L(day().wo[i].ex[j].n);onClose=()=>{repEx=null}};
-function undoBar(msg,fn){let el=$('#undoBar');if(!el){el=document.createElement('div');el.id='undoBar';document.body.appendChild(el)}
- el.innerHTML=`<span>${esc(msg)}</span><button type="button">${t('undo')}</button>`;el.classList.add('on');
+function undoBar(msg,fn,lbl){let el=$('#undoBar');if(!el){el=document.createElement('div');el.id='undoBar';document.body.appendChild(el)}
+ el.innerHTML=`<span>${esc(msg)}</span><button type="button">${lbl||t('undo')}</button>`;el.classList.add('on');
  el.querySelector('button').onclick=()=>{el.classList.remove('on');clearTimeout(undoBar.t);fn()};const hide=()=>{clearTimeout(undoBar.t);undoBar.t=setTimeout(()=>el.classList.remove('on'),10000)};el.onpointerdown=()=>clearTimeout(undoBar.t);el.onpointerup=hide;hide()}
 function swDelete(row){const k=row.dataset.sw;
  if(k==='food'){const d=day(),i=+row.dataset.i,x=d.food[i];if(!x)return;d.food.splice(i,1);save();render();undoBar(t('delFoodD'),()=>{const dd=day();dd.food.splice(Math.min(i,dd.food.length),0,x);save();render()})}
@@ -1513,6 +1513,50 @@ A.woAskYes=ds=>{const x=S.days[ds.k].wo[+ds.i];const m=Math.max(1,Math.min(300,M
  if(TM.iv)stopRest();x.min=m;x.fin=x.st+m*60000;delete x.ask;save();close();render();toast('✓ '+t('finish'))};
 A.woAskNo=ds=>{const x=S.days[ds.k].wo[+ds.i];x.ask=Date.now()+30*60e3;save();close()};
 setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(woAskCheck,800)});setTimeout(woAskCheck,1500);
+/* ---------- свайп влево/вправо — смена дня (вместо стрелок) ---------- */
+(function(){
+ const st=document.createElement('style');
+ st.textContent='#main.dslide{transition:transform .18s ease,opacity .18s ease}#main.dout{opacity:0}';
+ document.head.appendChild(st);
+ let D=null;
+ const scrollX=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+2){const o=getComputedStyle(el).overflowX;if(o==='auto'||o==='scroll')return true}}return false};
+ const on=()=>{const b=$('#datebar');return b&&b.style.display!=='none'&&$('#ov').hidden!==false};
+ document.addEventListener('touchstart',e=>{D=null;if(e.touches.length!==1||!on())return;
+  const t=e.target,x=e.touches[0].clientX;
+  if(!t.closest||!t.closest('#main,#datebar'))return;
+  if(t.closest('[data-sw],input,textarea,select,canvas,.vmic')||scrollX(t))return;
+  if(x<24||x>innerWidth-24)return; // край экрана — системный жест «назад»
+  D={x,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!D)return;const dx=e.touches[0].clientX-D.x,dy=e.touches[0].clientY-D.y;
+  if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx)){D=null;$('#main').style.transform='';return}
+  if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.5)$('#main').style.transform=`translateX(${dx*0.35}px)`},{passive:true});
+ document.addEventListener('touchend',e=>{if(!D)return;const s=D;D=null;const m=$('#main');
+  const dx=e.changedTouches[0].clientX-s.x,dy=e.changedTouches[0].clientY-s.y;
+  const ok=Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-s.t<800&&Date.now()-swBlock>400&&!SW;
+  if(!ok){m.classList.add('dslide');m.style.transform='';setTimeout(()=>m.classList.remove('dslide'),200);return}
+  const a=document.activeElement;if(a&&a.blur&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))a.blur(); // сохранить введённое
+  save();const d=dx<0?1:-1;
+  m.classList.add('dslide','dout');m.style.transform=`translateX(${dx<0?-60:60}px)`;
+  const prev=cur;setTimeout(()=>{cur=addDays(cur,d);render();undoBar($('#dateLbl').textContent,()=>{cur=prev;render()},'← '+(S.lang==='uk'?'Назад':S.lang==='en'?'Back':'Назад'));m.classList.remove('dslide');m.style.transform=`translateX(${dx<0?60:-60}px)`;
+   requestAnimationFrame(()=>{m.classList.add('dslide');m.classList.remove('dout');m.style.transform='';setTimeout(()=>m.classList.remove('dslide'),200)})},180)});
+ document.addEventListener('touchcancel',()=>{if(D){D=null;$('#main').style.transform=''}});
+})();
+/* ---------- системная кнопка «Назад» телефона — навигация внутри приложения ---------- */
+(function(){
+ const snap=()=>({tab:S.tab,ts:S.tsub,d:cur,sp:spCat});
+ const key=s=>[s.tab,s.ts,+s.d||s.d,s.sp].join('|');
+ let last=snap(),stack=[],restoring=false,exitAt=0;
+ const r0=render;
+ render=function(){r0.apply(this,arguments);const s=snap();
+  if(key(s)!==key(last)){if(!restoring){stack.push(last);if(stack.length>50)stack.shift()}last=s}};
+ try{history.replaceState({pz:0},'');history.pushState({pz:1},'')}catch(e){return}
+ addEventListener('popstate',()=>{
+  if(Date.now()-exitAt<2500&&!stack.length&&$('#ov').hidden){history.back();return} // второе нажатие — выход
+  history.pushState({pz:1},'');
+  if(!$('#ov').hidden){close();return}
+  if(stack.length){const s=stack.pop();restoring=true;S.tab=s.tab;S.tsub=s.ts;cur=s.d;spCat=s.sp;save();render();restoring=false;last=snap();scrollTo(0,0);return}
+  exitAt=Date.now();toast(S.lang==='uk'?'Натисніть «Назад» ще раз, щоб вийти':S.lang==='en'?'Press Back again to exit':'Нажмите «Назад» ещё раз, чтобы выйти')});
+})();
 /* ---------- голосовой ввод в поиске (упражнения, питание, спортпит) ---------- */
 (function(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
