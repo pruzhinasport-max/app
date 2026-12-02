@@ -720,10 +720,12 @@ const gTxt=g=>g[0]===g[1]?fmt(g[1]):fmt(g[0])+'–'+fmt(g[1]);
 function macroGoals(){const a=autoMacros();if(!custOn())return a;const c=P().cust,m=(x,d)=>x>0?[x,x]:d;return {p:m(c.p,a.p),f:m(c.f,a.f),c:m(c.c,a.c)}}
 function autoMacros(){const p=P(),g=p.goal??1,w=wOn(cur),b=g===0?(+p.tw||w):w;
  return g===0?{p:[2*b,2*b],c:[2*b,2*b],f:[0.7*b,b]}:g===2?{p:[2*b,2*b],f:[1.2*b,1.2*b],c:[3*b,5*b]}:{p:[2*b,2*b],f:[1.2*b,1.2*b],c:[3*b,3*b]}}
+// белок: перебором считается только больше 3 г на кг веса
+function pLim(){const w=+wOn(cur)||0,g=macroGoals().p[1]||0;return Math.max(g,3*w)}
 function daySummary(d,tot,tg,pg,fg,cg){
  if(!tot.k)return '';
  const kP=tot.p*4,kF=tot.f*9,kC=tot.c*4,kS=(kP+kF+kC)||1,pc=v=>Math.round(v/kS*100);
- const row=(lbl,v,g,u,cls)=>{if(!Array.isArray(g))g=[g,g];const l=g[1]-v,ov=Math.round(v)>Math.round(g[1]);return `<div class="srow ${cls||''}"><span>${lbl}</span><b class="${ov?'bad':''}">${fmt(v)}</b><span class="mute">${gTxt(g)}</span><span class="${ov?'bad':'good'}">${l<0?'−':''}${fmt(Math.abs(l))}${u}</span></div>`};
+ const row=(lbl,v,g,u,cls,lim)=>{if(!Array.isArray(g))g=[g,g];const l=g[1]-v,ov=Math.round(v)>Math.round(lim||g[1]);return `<div class="srow ${cls||''}"><span>${lbl}</span><b class="${ov?'bad':''}">${fmt(v)}</b><span class="mute">${gTxt(g)}</span><span class="${ov?'bad':'good'}">${l<0?'−':''}${fmt(Math.abs(l))}${u}</span></div>`};
  const meals=MO.map(i=>[t('mealsS')[i],i]).map(([mn,i])=>{const s={k:0,p:0,f:0,c:0};(d?.food||[]).filter(x=>x.m===i).forEach(x=>{const m=mult(x);s.k+=x.k*m;s.p+=x.p*m;s.f+=x.f*m;s.c+=x.c*m});return [mn,s]}).filter(([,s])=>s.k>0);
  const c=calc(cur),bal=c.in-c.out;
  return `<section class="card sum"><h3>${t('daySum')}</h3>
@@ -731,14 +733,14 @@ function daySummary(d,tot,tg,pg,fg,cg){
  <div class="mbar"><i style="width:${pc(kP)}%;background:#e1251b"></i><i style="width:${pc(kF)}%;background:#f5b301"></i><i style="width:${pc(kC)}%;background:#3b82f6"></i></div>
  <div class="mleg"><span><i style="background:#e1251b"></i>${t('protein')} <b>${pc(kP)}%</b></span><span><i style="background:#f5b301"></i>${t('fat')} <b>${pc(kF)}%</b></span><span><i style="background:#3b82f6"></i>${t('carbs')} <b>${pc(kC)}%</b></span></div>
  <div class="stab"><div class="srow th"><span></span><span>${t('eatenC')}</span><span>${t('goalC')}</span><span>${t('leftC')}</span></div>
- ${row(t('kcalL'),tot.k,tg,'','big1')}${row(t('protein')+', '+t('g'),tot.p,pg,'')}${row(t('fat')+', '+t('g'),tot.f,fg,'')}${row(t('carbs')+', '+t('g'),tot.c,cg,'')}</div>
+ ${row(t('kcalL'),tot.k,tg,'','big1')}${row(t('protein')+', '+t('g'),tot.p,pg,'','',pLim())}${row(t('fat')+', '+t('g'),tot.f,fg,'')}${row(t('carbs')+', '+t('g'),tot.c,cg,'')}</div>
 
  ${exBlock2(d)}
  <div class="netl"><span>${t('outgo')} ≈ <b>${fmt(c.out)}</b> ${t('kcal')}</span><span class="${bal<=0?'good':'bad'}">${bal<=0?t('deficit'):t('surplus')} <b>${fmt(Math.abs(bal))}</b></span></div></section>`}
 V.food=()=>{
  const d=peek(cur),tot=sumFood(d),tg=target(),w=wOn(cur),rem=tg-tot.k;
  const MG=macroGoals(),pg=MG.p,fg=MG.f,cg=MG.c;
- const mb=(k,v,g)=>`<div class="mb${Math.round(v)>Math.round(g[1])?' over':''}"><div><span>${t(k)}</span><span><b class="mv">${fmt(v)}</b> / ${gTxt(g)} ${t('g')}</span></div><i><b style="width:${Math.min(100,g[1]?v/g[1]*100:0)}%"></b></i></div>`;
+ const mb=(k,v,g,lim)=>`<div class="mb${Math.round(v)>Math.round(lim||g[1])?' over':''}"><div><span>${t(k)}</span><span><b class="mv">${fmt(v)}</b> / ${gTxt(g)} ${t('g')}</span></div><i><b style="width:${Math.min(100,g[1]?v/g[1]*100:0)}%"></b></i></div>`;
  const meals=MO.map(i=>{const mn=t('meals')[i],sub=t('mealSub')[i];const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);
   const k=items.reduce((s,[x])=>s+x.k*mult(x),0);
   return `<section class="card${sub?' snack':''}${sub&&!items.length?' empty':''}"><div class="mh"><h3>${mn}${sub?` <small class="mute">${sub}</small>`:''}</h3><span class="mute">${fmt(k)} ${t('kcal')}</span><button class="icon" data-a="addFood" data-m="${i}" aria-label="${t('add')}">+</button></div>
@@ -747,7 +749,7 @@ V.food=()=>{
  ${meals}${d&&d.food.length?`<p class="mute swh">${t('swFood')}</p>`:''}
  <section class="card hero"><div class="ring" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
  <div><small class="mute">${t('goal')}: ${fmt(tg)} ${t('kcal')}${custOn()?` · <span style="color:var(--red2)">${t('nmOwnTag')}</span>`:''}</small><div class="big ${rem<0?'bad':''}">${rem<0?t('over'):t('left')}: ${fmt(Math.abs(rem))}</div>
- ${mb('protein',tot.p,pg)}${mb('fat',tot.f,fg)}${mb('carbs',tot.c,cg)}</div></section>
+ ${mb('protein',tot.p,pg,pLim())}${mb('fat',tot.f,fg)}${mb('carbs',tot.c,cg)}</div></section>
  ${waterCard(d,w)}
  ${daySummary(d,tot,tg,pg,fg,cg)}
  ${d&&d.food.length?`<button class="btn wide" style="margin:4px 0 12px" data-a="dvExp" data-d="${cur}">📄 ${t('dv_expFood')}</button>`:''}
