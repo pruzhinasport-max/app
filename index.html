@@ -720,8 +720,8 @@ const gTxt=g=>g[0]===g[1]?fmt(g[1]):fmt(g[0])+'–'+fmt(g[1]);
 function macroGoals(){const a=autoMacros();if(!custOn())return a;const c=P().cust,m=(x,d)=>x>0?[x,x]:d;return {p:m(c.p,a.p),f:m(c.f,a.f),c:m(c.c,a.c)}}
 function autoMacros(){const p=P(),g=p.goal??1,w=wOn(cur),b=g===0?(+p.tw||w):w;
  return g===0?{p:[2*b,2*b],c:[2*b,2*b],f:[0.7*b,b]}:g===2?{p:[2*b,2*b],f:[1.2*b,1.2*b],c:[3*b,5*b]}:{p:[2*b,2*b],f:[1.2*b,1.2*b],c:[3*b,3*b]}}
-// белок: перебором считается только больше 3 г на кг веса
-function pLim(){const w=+wOn(cur)||0,g=macroGoals().p[1]||0;return Math.max(g,3*w)}
+// белок: перебором считается только больше 2,5 г на кг веса
+function pLim(){const w=+wOn(cur)||0,g=macroGoals().p[1]||0;return Math.max(g,2.5*w)}
 function daySummary(d,tot,tg,pg,fg,cg){
  if(!tot.k)return '';
  const kP=tot.p*4,kF=tot.f*9,kC=tot.c*4,kS=(kP+kF+kC)||1,pc=v=>Math.round(v/kS*100);
