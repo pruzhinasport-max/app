@@ -723,7 +723,7 @@ function autoMacros(){const p=P(),g=p.goal??1,w=wOn(cur),b=g===0?(+p.tw||w):w;
 function daySummary(d,tot,tg,pg,fg,cg){
  if(!tot.k)return '';
  const kP=tot.p*4,kF=tot.f*9,kC=tot.c*4,kS=(kP+kF+kC)||1,pc=v=>Math.round(v/kS*100);
- const row=(lbl,v,g,u,cls)=>{if(!Array.isArray(g))g=[g,g];const l=g[1]-v,ov=v>g[1]*(cls?1:1.05);return `<div class="srow ${cls||''}"><span>${lbl}</span><b class="${ov?'bad':''}">${fmt(v)}</b><span class="mute">${gTxt(g)}</span><span class="${ov?'bad':'good'}">${l<0?'−':''}${fmt(Math.abs(l))}${u}</span></div>`};
+ const row=(lbl,v,g,u,cls)=>{if(!Array.isArray(g))g=[g,g];const l=g[1]-v,ov=Math.round(v)>Math.round(g[1]);return `<div class="srow ${cls||''}"><span>${lbl}</span><b class="${ov?'bad':''}">${fmt(v)}</b><span class="mute">${gTxt(g)}</span><span class="${ov?'bad':'good'}">${l<0?'−':''}${fmt(Math.abs(l))}${u}</span></div>`};
  const meals=MO.map(i=>[t('mealsS')[i],i]).map(([mn,i])=>{const s={k:0,p:0,f:0,c:0};(d?.food||[]).filter(x=>x.m===i).forEach(x=>{const m=mult(x);s.k+=x.k*m;s.p+=x.p*m;s.f+=x.f*m;s.c+=x.c*m});return [mn,s]}).filter(([,s])=>s.k>0);
  const c=calc(cur),bal=c.in-c.out;
  return `<section class="card sum"><h3>${t('daySum')}</h3>
@@ -738,7 +738,7 @@ function daySummary(d,tot,tg,pg,fg,cg){
 V.food=()=>{
  const d=peek(cur),tot=sumFood(d),tg=target(),w=wOn(cur),rem=tg-tot.k;
  const MG=macroGoals(),pg=MG.p,fg=MG.f,cg=MG.c;
- const mb=(k,v,g)=>`<div class="mb${v>g[1]*1.05?' over':''}"><div><span>${t(k)}</span><span><b class="mv">${fmt(v)}</b> / ${gTxt(g)} ${t('g')}</span></div><i><b style="width:${Math.min(100,g[1]?v/g[1]*100:0)}%"></b></i></div>`;
+ const mb=(k,v,g)=>`<div class="mb${Math.round(v)>Math.round(g[1])?' over':''}"><div><span>${t(k)}</span><span><b class="mv">${fmt(v)}</b> / ${gTxt(g)} ${t('g')}</span></div><i><b style="width:${Math.min(100,g[1]?v/g[1]*100:0)}%"></b></i></div>`;
  const meals=MO.map(i=>{const mn=t('meals')[i],sub=t('mealSub')[i];const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);
   const k=items.reduce((s,[x])=>s+x.k*mult(x),0);
   return `<section class="card${sub?' snack':''}${sub&&!items.length?' empty':''}"><div class="mh"><h3>${mn}${sub?` <small class="mute">${sub}</small>`:''}</h3><span class="mute">${fmt(k)} ${t('kcal')}</span><button class="icon" data-a="addFood" data-m="${i}" aria-label="${t('add')}">+</button></div>
