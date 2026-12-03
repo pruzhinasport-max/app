@@ -1253,9 +1253,9 @@ Object.assign(T.uk,{repEx:'Замінити вправу',repDone:'Вправу 
 Object.assign(T.en,{repEx:'Replace exercise',repDone:'Exercise replaced, sets kept',swSet:'× or swipe a set left to delete. ✎ — replace exercise.',swFood:'← Swipe a food left to delete',swDel:'Delete',undo:'Undo',delSetD:'Set deleted',delFoodD:'Food deleted'});
 var repEx=null;
 A.repEx=ds=>{const i=+ds.i,j=+ds.j;A.addEx({i});repEx={i,j};const h=$('#sh h3');if(h)h.textContent=t('repEx')+': '+L(day().wo[i].ex[j].n);onClose=()=>{repEx=null}};
-function undoBar(msg,fn,lbl){let el=$('#undoBar');if(!el){el=document.createElement('div');el.id='undoBar';document.body.appendChild(el)}
+function undoBar(msg,fn,lbl,ms){let el=$('#undoBar');if(!el){el=document.createElement('div');el.id='undoBar';document.body.appendChild(el)}
  el.innerHTML=`<span>${esc(msg)}</span><button type="button">${lbl||t('undo')}</button>`;el.classList.add('on');
- el.querySelector('button').onclick=()=>{el.classList.remove('on');clearTimeout(undoBar.t);fn()};const hide=()=>{clearTimeout(undoBar.t);undoBar.t=setTimeout(()=>el.classList.remove('on'),10000)};el.onpointerdown=()=>clearTimeout(undoBar.t);el.onpointerup=hide;hide()}
+ el.querySelector('button').onclick=()=>{el.classList.remove('on');clearTimeout(undoBar.t);fn()};const hide=()=>{clearTimeout(undoBar.t);undoBar.t=setTimeout(()=>el.classList.remove('on'),ms||10000)};el.onpointerdown=()=>clearTimeout(undoBar.t);el.onpointerup=hide;hide()}
 function swDelete(row){const k=row.dataset.sw;
  if(k==='food'){const d=day(),i=+row.dataset.i,x=d.food[i];if(!x)return;d.food.splice(i,1);save();render();undoBar(t('delFoodD'),()=>{const dd=day();dd.food.splice(Math.min(i,dd.food.length),0,x);save();render()})}
  else if(k==='set'){const d=day(),e=d.wo[+row.dataset.i]&&d.wo[+row.dataset.i].ex[+row.dataset.j],q=+row.dataset.k;if(!e)return;const x=e.s[q];e.s.splice(q,1);save();render();undoBar(t('delSetD'),()=>{e.s.splice(Math.min(q,e.s.length),0,x);save();render()})}}
@@ -1501,8 +1501,8 @@ document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(
 render();
 /* удаление тренировки прямо из списка «Повторить» и очистка скопированной */
 A.woRepDel=ds=>{const D=S.days[ds.d];if(!D||!D.wo)return;const i=+ds.i,x=D.wo[i];if(!x)return;D.wo.splice(i,1);save();render();A.woRepPick();
- undoBar(L(['Тренировка удалена','Тренування видалено','Workout deleted']),()=>{D.wo.splice(Math.min(i,D.wo.length),0,x);save();render();if(!$('#ov').hidden)A.woRepPick()})};
-A.woClipClr=()=>{const c=S.woClip;delete S.woClip;save();render();undoBar(L(['Скопированная тренировка убрана','Скопійоване тренування прибрано','Copied workout cleared']),()=>{S.woClip=c;save();render()})};
+ undoBar(L(['Тренировка удалена','Тренування видалено','Workout deleted']),()=>{D.wo.splice(Math.min(i,D.wo.length),0,x);save();render();if(!$('#ov').hidden)A.woRepPick()},null,3000)};
+A.woClipClr=()=>{const c=S.woClip;delete S.woClip;save();render();undoBar(L(['Скопированная тренировка убрана','Скопійоване тренування прибрано','Copied workout cleared']),()=>{S.woClip=c;save();render()},null,3000)};
 /* копировать тренировку (с любого дня) и вставлять только в сегодня/будущие дни; PDF только тренировки */
 const woClone=x=>{const c={t:x.t,min:x.min||60,ex:(x.ex||[]).map(e=>{const n=JSON.parse(JSON.stringify(e));n.s=(e.s||[]).map(z=>{const o={w:z.w,r:z.r};if(z.d)o.d=1;return o});return n})};if(x.name)c.name=x.name;return c};
 A.woCopy=ds=>{const x=day().wo[+ds.i];if(!x)return;S.woClip=woClone(x);save();render();
