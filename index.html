@@ -255,6 +255,8 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);bo
 #undoBar{white-space:nowrap;position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#111;color:#fff;border:1px solid #333;border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:14px;align-items:center;z-index:9999;transition:.2s;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:92vw}
 #undoBar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #undoBar button{background:none;border:0;color:#ff4d40;font-weight:800;font-size:15px;padding:6px 4px}
+.exdrag{touch-action:none;cursor:grab;font-size:20px;color:var(--mute)}
+.exw{transition:transform .15s ease}.exw.dragging{transition:none;position:relative;z-index:6;background:var(--card);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 2px var(--red)}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pruzhina"></head>
 <body>
@@ -807,7 +809,7 @@ V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4">${['log','cal',
 TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
- <div class="two"><button class="btn" data-a="restPick">⏱ ${t('restTimer')}</button><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button></div><button class="btn red wide" style="margin-top:8px" data-a="addWo">${t('startWo')}</button><button class="btn wide" style="margin-top:8px" data-a="runOpen">🏃 ${t('runOut')}</button>
+ <div class="two"><button class="btn" data-a="restPick">⏱ ${t('restTimer')}</button><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button></div><button class="btn red wide" style="margin-top:8px" data-a="addWo">${t('startWo')}</button><button class="btn wide" style="margin-top:8px" data-a="woRepPick">🔁 ${L(['Повторить прошлую тренировку','Повторити минуле тренування','Repeat a past workout'])}</button><button class="btn wide" style="margin-top:8px" data-a="runOpen">🏃 ${t('runOut')}</button>
  <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${esc(x.name||typeLbl(x))}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big"><span id="dburn">${fmt(wk+sk)}</span> <small class="mute">${t('kcal')}</small></div></div>
  <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
  <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: <span id="dstk">${fmt(sk)}</span></small>
@@ -830,7 +832,7 @@ function woCard(x,i,w){
  ${str?`<small class="mute">${t('tonnage')}: <span id="wton-${i}">${fmt(woTon(x))}</span> ${t('kg')}</small>`+x.ex.map((e,j)=>`<div class="exw${e.ss&&x.ex[j+1]?' ss-a':''}${j>0&&x.ex[j-1].ss?' ss-b':''}">${e.ss&&x.ex[j+1]&&!(j>0&&x.ex[j-1].ss)?`<span class="sslbl">🔗 ${t('superset')}</span>`:''}${exBlock(e,i,j)}</div>`).join('')+`<button class="btn ghost wide" style="margin-top:12px" data-a="addEx" data-i="${i}">${t('addEx')}</button>${x.ex.some(e=>e.s.length)?`<p class="mute swh">${t('swSet')}</p>`:''}`:''}
  <button class="link" data-a="delWo" data-i="${i}">${t('delWo')}</button></section>`}
 function exBlock(e,i,j){const pv=prevSets(e.n),x=exOf(e);
- return `<div class="ex"><div class="exh">${x?`<button class="exn" data-a="exInfo" data-id="${esc(x.id)}">${miniSvg(x.p,x.s)}<b>${esc(L(e.n))}</b></button>`:`<b>${esc(L(e.n))}</b>`}<span style="display:flex;gap:6px;flex:none"><button class="icon sm" data-a="repEx" data-i="${i}" data-j="${j}" aria-label="${t('repEx')}" title="${t('repEx')}">✎</button><button class="icon sm" data-a="delEx" data-i="${i}" data-j="${j}" aria-label="${t('del')}">×</button></span></div>
+ return `<div class="ex"><div class="exh">${x?`<button class="exn" data-a="exInfo" data-id="${esc(x.id)}">${miniSvg(x.p,x.s)}<b>${esc(L(e.n))}</b></button>`:`<b>${esc(L(e.n))}</b>`}<span style="display:flex;gap:6px;flex:none"><button class="icon sm exdrag" data-i="${i}" data-j="${j}" aria-label="${L(['Перетащить','Перетягнути','Drag'])}" title="${L(['Перетащить вверх/вниз','Перетягнути вгору/вниз','Drag up/down'])}">⠿</button><button class="icon sm" data-a="repEx" data-i="${i}" data-j="${j}" aria-label="${t('repEx')}" title="${t('repEx')}">✎</button><button class="icon sm" data-a="delEx" data-i="${i}" data-j="${j}" aria-label="${t('del')}">×</button></span></div>
  ${pv?`<small class="mute">${t('last')}: ${esc(pv.map(s=>`${s.w||0}×${s.r||0}`).join(', '))}</small>`:''}
  <div class="sets">${e.s.map((s,k)=>`<div class="set${s.d?' drop':''}" data-sw="set" data-del="${t('swDel')}" data-i="${i}" data-j="${j}" data-k="${k}"><span class="mute">${s.d?'↓':e.s.slice(0,k+1).filter(z=>!z.d).length}</span><input type="number" inputmode="decimal" data-c="setW" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.w)}" placeholder="${t('kg')}"><span class="mute">×</span><input type="number" inputmode="numeric" data-c="setR" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.r)}" placeholder="${t('reps')}"><button class="sdel" data-a="delSet" data-i="${i}" data-j="${j}" data-k="${k}" aria-label="${t('del')}">×</button></div>`).join('')}</div>
  <div class="exf"><button class="link" data-a="addSet" data-i="${i}" data-j="${j}">${t('addSet')}</button><button class="link" data-a="addDrop" data-i="${i}" data-j="${j}">${t('dropAdd')}</button><button class="link ssb${e.ss?' on':''}" data-a="togSS" data-i="${i}" data-j="${j}">${e.ss?'✓':'🔗'} ${t('superset')}</button><span class="mute">${t('tonnage')}: <b id="ton-${i}-${j}">${fmt(exTon(e))}</b> ${t('kg')}</span><button class="restb" data-a="rest">⏱ ${mmss(S.rest||90)}</button></div></div>`}
@@ -1494,6 +1496,32 @@ C.meas=(ds,el)=>{const k=ds.k,v=+el.value;if(k==='w'){if(v>0)S.weights[cur]=v;el
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.preventDefault();f(el.dataset,el)}});
 document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(!el||el.tagName==='BUTTON')return;const f=C[el.dataset.c];if(f)f(el.dataset,el)});
 render();
+/* повтор прошлой тренировки: копия упражнений, подходов и весов в выбранный день */
+function woRepList(){const out=[];Object.keys(S.days).filter(k=>k!==cur).sort().reverse().forEach(k=>{(S.days[k].wo||[]).forEach((x,i)=>{if(x.t&&x.t.startsWith('str')&&x.ex&&x.ex.length)out.push([k,i,x])})});return out.slice(0,30)}
+A.woRepPick=()=>{const l=woRepList();
+ modal(`<h3>${L(['Повторить тренировку','Повторити тренування','Repeat workout'])}</h3><p class="mute" style="margin:0 0 6px">${L(['Выберите тренировку — упражнения, подходы и веса скопируются в этот день.','Оберіть тренування — вправи, підходи та ваги скопіюються в цей день.','Pick a workout — exercises, sets and weights will be copied to this day.'])}</p>`+
+ (l.length?l.map(([k,i,x])=>`<div class="fi" data-a="woRep" data-d="${k}" data-i="${i}"><div><strong>${esc(x.name||typeLbl(x))}</strong><br><small class="mute">${esc(fmtDate(k))} · ${x.ex.length} ${L(['упр.','впр.','ex.'])} · ${fmt(woTon(x))} ${t('kg')}</small><br><small class="mute">${esc(x.ex.slice(0,4).map(e=>L(e.n)).join(', '))}${x.ex.length>4?'…':''}</small></div><b>›</b></div>`).join(''):`<p class="empty">${L(['Пока нет прошлых силовых тренировок.','Поки немає минулих силових тренувань.','No past strength workouts yet.'])}</p>`))};
+A.woRep=ds=>{const x=((S.days[ds.d]||{}).wo||[])[+ds.i];if(!x)return;
+ const c={t:x.t,min:x.min||60,ex:x.ex.map(e=>{const n=JSON.parse(JSON.stringify(e));n.s=(e.s||[]).map(z=>{const o={w:z.w,r:z.r};if(z.d)o.d=1;return o});return n})};
+ if(x.name)c.name=x.name;day().wo.push(c);save();close();render();toast(L(['Тренировка скопирована','Тренування скопійовано','Workout copied']))};
+/* перетаскивание упражнений вверх/вниз за ручку ⠿ */
+let DG=null;
+document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.exdrag');if(!h||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();
+ const card=h.closest('.wo'),el=h.closest('.exw');if(!card||!el)return;const items=[...card.querySelectorAll('.exw')],j=items.indexOf(el);
+ const rects=items.map(x=>{const r=x.getBoundingClientRect();return {top:r.top,h:r.height}});
+ const gap=rects.length>1?Math.max(0,rects[1].top-rects[0].top-rects[0].h):0;
+ DG={el,items,rects,gap,i:+h.dataset.i,j,to:j,y0:e.clientY,sy:scrollY,id:e.pointerId};
+ const a=document.activeElement;if(a&&a.blur)a.blur();
+ try{h.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('dragging');if(navigator.vibrate)navigator.vibrate(12)});
+document.addEventListener('pointermove',e=>{if(!DG||e.pointerId!==DG.id)return;e.preventDefault();
+ if(e.clientY<90)scrollBy(0,-14);else if(e.clientY>innerHeight-140)scrollBy(0,14);
+ const dy=e.clientY-DG.y0+(scrollY-DG.sy),r=DG.rects[DG.j],c=r.top+r.h/2+dy,sh=r.h+DG.gap;
+ let to=0;DG.rects.forEach((q,k)=>{if(k!==DG.j&&c>q.top+q.h/2)to++});DG.to=to;
+ DG.el.style.transform=`translateY(${dy}px)`;
+ DG.items.forEach((x,k)=>{if(k===DG.j)return;let s=0;if(k>DG.j&&k<=to)s=-sh;else if(k<DG.j&&k>=to)s=sh;x.style.transform=s?`translateY(${s}px)`:''})},{passive:false});
+function dgEnd(e){if(!DG||(e&&e.pointerId!==DG.id))return;const g=DG;DG=null;g.items.forEach(x=>{x.style.transform='';x.classList.remove('dragging')});
+ if(e&&e.type==='pointerup'&&g.to!==g.j){const ex=day().wo[g.i]&&day().wo[g.i].ex;if(ex){const m=ex.splice(g.j,1)[0];ex.splice(g.to,0,m);save()}}render()}
+document.addEventListener('pointerup',dgEnd);document.addEventListener('pointercancel',dgEnd);
 if(!S.profile)settings(true);
 
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1526,7 +1554,7 @@ setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{
  document.addEventListener('touchstart',e=>{D=null;if(e.touches.length!==1||!on())return;
   const t=e.target,x=e.touches[0].clientX;
   if(!t.closest||!t.closest('#main,#datebar'))return;
-  if(t.closest('[data-sw],input,textarea,select,canvas,.vmic')||scrollX(t))return;
+  if(t.closest('[data-sw],.exdrag,input,textarea,select,canvas,.vmic')||scrollX(t))return;
   if(x<24||x>innerWidth-24)return; // край экрана — системный жест «назад»
   D={x,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
  document.addEventListener('touchmove',e=>{if(!D)return;const dx=e.touches[0].clientX-D.x,dy=e.touches[0].clientY-D.y;
