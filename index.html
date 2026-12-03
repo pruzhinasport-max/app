@@ -809,7 +809,7 @@ V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4">${['log','cal',
 TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
- <div class="two"><button class="btn" data-a="restPick">⏱ ${t('restTimer')}</button><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button></div><button class="btn red wide" style="margin-top:8px" data-a="addWo">${t('startWo')}</button><button class="btn wide" style="margin-top:8px" data-a="woRepPick">🔁 ${L(['Повторить прошлую тренировку','Повторити минуле тренування','Repeat a past workout'])}</button><button class="btn wide" style="margin-top:8px" data-a="runOpen">🏃 ${t('runOut')}</button>
+ <div class="two"><button class="btn" data-a="restPick">⏱ ${t('restTimer')}</button><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button></div><button class="btn red wide" style="margin-top:8px" data-a="addWo">${t('startWo')}</button>${cur>=today()?`<button class="btn wide" style="margin-top:8px" data-a="woRepPick">🔁 ${L(['Повторить прошлую тренировку','Повторити минуле тренування','Repeat a past workout'])}</button>${S.woClip?`<button class="btn wide" style="margin-top:8px" data-a="woPaste">📋 ${L(['Вставить','Вставити','Paste'])}: ${esc(S.woClip.name||L(['тренировка','тренування','workout']))}</button>`:''}`:''}${d.wo.length?`<button class="btn wide" style="margin-top:8px" data-a="woPdf" data-d="${cur}">📄 ${L(['Тренировка в PDF','Тренування в PDF','Workout to PDF'])}</button>`:''}<button class="btn wide" style="margin-top:8px" data-a="runOpen">🏃 ${t('runOut')}</button>
  <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${esc(x.name||typeLbl(x))}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big"><span id="dburn">${fmt(wk+sk)}</span> <small class="mute">${t('kcal')}</small></div></div>
  <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
  <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: <span id="dstk">${fmt(sk)}</span></small>
@@ -830,6 +830,7 @@ function woCard(x,i,w){
  <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${Math.round(woMins(x))}"${woLive(x)?' disabled':''} aria-label="${t('minutes')}">${t('minutes')}</label><b class="red">${fmt(woK(x,w))} ${t('kcal')}</b></div>
  ${x.gps?runBlock(x,i):''}
  ${str?`<small class="mute">${t('tonnage')}: <span id="wton-${i}">${fmt(woTon(x))}</span> ${t('kg')}</small>`+x.ex.map((e,j)=>`<div class="exw${e.ss&&x.ex[j+1]?' ss-a':''}${j>0&&x.ex[j-1].ss?' ss-b':''}">${e.ss&&x.ex[j+1]&&!(j>0&&x.ex[j-1].ss)?`<span class="sslbl">🔗 ${t('superset')}</span>`:''}${exBlock(e,i,j)}</div>`).join('')+`<button class="btn ghost wide" style="margin-top:12px" data-a="addEx" data-i="${i}">${t('addEx')}</button>${x.ex.some(e=>e.s.length)?`<p class="mute swh">${t('swSet')}</p>`:''}`:''}
+ ${str&&x.ex.length?`<button class="btn ghost wide" style="margin-top:12px" data-a="woCopy" data-i="${i}">📋 ${L(['Скопировать тренировку','Скопіювати тренування','Copy workout'])}</button>`:''}
  <button class="link" data-a="delWo" data-i="${i}">${t('delWo')}</button></section>`}
 function exBlock(e,i,j){const pv=prevSets(e.n),x=exOf(e);
  return `<div class="ex"><div class="exh">${x?`<button class="exn" data-a="exInfo" data-id="${esc(x.id)}">${miniSvg(x.p,x.s)}<b>${esc(L(e.n))}</b></button>`:`<b>${esc(L(e.n))}</b>`}<span style="display:flex;gap:6px;flex:none"><button class="icon sm exdrag" data-i="${i}" data-j="${j}" aria-label="${L(['Перетащить','Перетягнути','Drag'])}" title="${L(['Перетащить вверх/вниз','Перетягнути вгору/вниз','Drag up/down'])}">⠿</button><button class="icon sm" data-a="repEx" data-i="${i}" data-j="${j}" aria-label="${t('repEx')}" title="${t('repEx')}">✎</button><button class="icon sm" data-a="delEx" data-i="${i}" data-j="${j}" aria-label="${t('del')}">×</button></span></div>
@@ -1145,20 +1146,20 @@ A.dvExp=ds=>{const s=ds.d||cur,hasWo=!!(peek(s)?.wo||[]).length;
  ${hasWo?`<label class="fl" style="flex-direction:row;align-items:center;gap:10px;margin:10px 0"><input type="checkbox" id="dvWo" checked style="width:22px;height:22px">${t('dv_withWo')}</label>`:''}
  <button class="btn red wide" style="margin-top:10px" data-a="dvPdf" data-d="${s}" data-m="share">📤 ${t('dv_share')}</button>
  <button class="btn wide" style="margin-top:10px" data-a="dvPdf" data-d="${s}" data-m="save">💾 ${t('dv_save')}</button>`)};
-A.dvPdf=async ds=>{const s=ds.d,wo=!!$('#dvWo')?.checked;const D=peek(s);if(!D||(!D.food.length&&!(wo&&D.wo.length))){toast(t('dv_noData'));return}
- toast(t('dv_making'));let blob;try{blob=await dayPdf(s,wo)}catch(e){toast('PDF error');return}
- const name=`Pruzhina-Sport-${s}.pdf`,file=new File([blob],name,{type:'application/pdf'});
+A.dvPdf=async ds=>{const s=ds.d,only=ds.wo==='only',wo=only||!!$('#dvWo')?.checked;const D=peek(s);if(!D||(only?!D.wo.length:(!D.food.length&&!(wo&&D.wo.length)))){toast(t('dv_noData'));return}
+ toast(t('dv_making'));let blob;try{blob=await dayPdf(s,wo,only)}catch(e){toast('PDF error');return}
+ const name=`Pruzhina-Sport-${only?'workout-':''}${s}.pdf`,file=new File([blob],name,{type:'application/pdf'});
  if(ds.m==='share'&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:t('dv_menu')+' '+s});close()}catch(e){}return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast(t('dv_saved'));close()};
 /* рисуем страницы на canvas и собираем PDF (картинки JPEG) — кириллица работает без шрифтов */
-async function dayPdf(s,withWo){
+async function dayPdf(s,withWo,woOnly){
  const W=1240,H=1754,M=80,pages=[];let cv,g,y;
  const logo=await new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='icon-192.png'});
  const F=(sz,b)=>`${b?'700 ':''}${sz}px -apple-system,Segoe UI,Roboto,Arial,sans-serif`;
  const newPage=()=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.fillStyle='#111';g.fillRect(0,0,W,150);g.fillStyle='#e1251b';g.fillRect(0,150,W,8);
   if(logo)g.drawImage(logo,M,25,100,100);g.fillStyle='#fff';g.font=F(46,1);g.fillText('PRUZHINA SPORT',M+(logo?125:0),88);
-  g.fillStyle='#bbb';g.font=F(26);g.fillText(t('dv_menu'),M+(logo?125:0),124);
+  g.fillStyle='#bbb';g.font=F(26);g.fillText(woOnly?t('dv_wo'):t('dv_menu'),M+(logo?125:0),124);
   g.fillStyle='#999';g.font=F(22);g.textAlign='center';g.fillText(String(pages.length+1),W/2,H-40);g.textAlign='left';pages.push(cv);y=210};
  const need=h=>{if(y+h>H-90)newPage()};
  const wrap=(txt,font,maxW)=>{g.font=font;const ws=String(txt).split(' ');const out=[];let ln='';ws.forEach(w=>{const tt=ln?ln+' '+w:w;if(g.measureText(tt).width>maxW&&ln){out.push(ln);ln=w}else ln=tt});out.push(ln);return out};
@@ -1168,6 +1169,7 @@ async function dayPdf(s,withWo){
  g.fillStyle='#111';g.font=F(40,1);const dl=dvLong(s);g.fillText(dl.charAt(0).toUpperCase()+dl.slice(1),M,y+10);y+=40;
  if(S.profile&&S.profile.name){g.font=F(26);g.fillStyle='#666';g.fillText(S.profile.name,M,y+16);y+=30}
  y+=20;
+ if(!woOnly){
  // итоговая плашка
  g.fillStyle='#f4f4f6';g.fillRect(M,y,W-2*M,120);g.fillStyle='#e1251b';g.fillRect(M,y,10,120);
  g.fillStyle='#111';g.font=F(34,1);g.fillText(`${fmt(tot.k)} ${t('kcal')}`,M+35,y+52);g.font=F(24);g.fillStyle='#666';g.fillText(`${t('dv_target')}: ${fmt(tg)} ${t('kcal')}`,M+35,y+92);
@@ -1181,7 +1183,8 @@ async function dayPdf(s,withWo){
     y+=nl.length*36+30;g.fillStyle='#e6e6ea';g.fillRect(M+20,y,W-2*M-40,2);y+=18});
    y+=14});
  }else{g.fillStyle='#777';g.font=F(26);g.fillText(t('dv_noFood'),M,y+30);y+=60}
- if(withWo&&(D.wo||[]).length){need(120);y+=20;g.fillStyle='#e1251b';g.font=F(34,1);g.fillText(t('dv_wo'),M,y+30);y+=60;
+ }
+ if((withWo||woOnly)&&(D.wo||[]).length){need(120);y+=20;g.fillStyle='#e1251b';g.font=F(34,1);g.fillText(t('dv_wo'),M,y+30);y+=60;
   D.wo.forEach(x=>{need(110);g.fillStyle='#111';g.fillRect(M,y,W-2*M,56);g.fillStyle='#fff';g.font=F(28,1);g.fillText(x.name||typeLbl(x),M+20,y+38);right(`${fmt(woMins(x))} ${t('minutes')} · ${fmt(woK(x,w))} ${t('kcal')}`,W-M-20,y+38,F(24,1),'#fff');y+=76;
    if(x.t.startsWith('str')){(x.ex||[]).forEach(e=>{const nl=wrap(L(e.n),F(27),W-2*M-260);need(nl.length*36+50);g.fillStyle='#111';g.font=F(27);nl.forEach((l,k)=>g.fillText(l,M+20,y+28+k*36));
      right(`${fmt(exTon(e))} ${t('kg')}`,W-M-20,y+28,F(27,1));g.fillStyle='#777';g.font=F(22);g.fillText(dvSets(e)||'—',M+20,y+28+nl.length*36+2);y+=nl.length*36+30;g.fillStyle='#e6e6ea';g.fillRect(M+20,y,W-2*M-40,2);y+=18});
@@ -1496,12 +1499,21 @@ C.meas=(ds,el)=>{const k=ds.k,v=+el.value;if(k==='w'){if(v>0)S.weights[cur]=v;el
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.preventDefault();f(el.dataset,el)}});
 document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(!el||el.tagName==='BUTTON')return;const f=C[el.dataset.c];if(f)f(el.dataset,el)});
 render();
+/* копировать тренировку (с любого дня) и вставлять только в сегодня/будущие дни; PDF только тренировки */
+const woClone=x=>{const c={t:x.t,min:x.min||60,ex:(x.ex||[]).map(e=>{const n=JSON.parse(JSON.stringify(e));n.s=(e.s||[]).map(z=>{const o={w:z.w,r:z.r};if(z.d)o.d=1;return o});return n})};if(x.name)c.name=x.name;return c};
+A.woCopy=ds=>{const x=day().wo[+ds.i];if(!x)return;S.woClip=woClone(x);save();render();
+ toast(cur>=today()?L(['Тренировка скопирована','Тренування скопійовано','Workout copied']):L(['Скопировано — вставьте на сегодня или будущий день','Скопійовано — вставте на сьогодні або майбутній день','Copied — paste it on today or a future day']))};
+A.woPaste=()=>{if(!S.woClip)return;if(cur<today()){toast(L(['В прошедший день вставить нельзя','У минулий день вставити не можна','Can’t paste into a past day']));return}
+ day().wo.push(woClone(S.woClip));save();render();toast(L(['Тренировка вставлена','Тренування вставлено','Workout pasted']))};
+A.woPdf=ds=>{const s=ds.d||cur;modal(`<h3>📄 ${L(['Тренировка в PDF','Тренування в PDF','Workout to PDF'])}</h3><p class="mute">${esc(dvLong(s))}</p>
+ <button class="btn red wide" style="margin-top:10px" data-a="dvPdf" data-d="${s}" data-wo="only" data-m="share">📤 ${t('dv_share')}</button>
+ <button class="btn wide" style="margin-top:10px" data-a="dvPdf" data-d="${s}" data-wo="only" data-m="save">💾 ${t('dv_save')}</button>`)};
 /* повтор прошлой тренировки: копия упражнений, подходов и весов в выбранный день */
 function woRepList(){const out=[];Object.keys(S.days).filter(k=>k!==cur).sort().reverse().forEach(k=>{(S.days[k].wo||[]).forEach((x,i)=>{if(x.t&&x.t.startsWith('str')&&x.ex&&x.ex.length)out.push([k,i,x])})});return out.slice(0,30)}
 A.woRepPick=()=>{const l=woRepList();
  modal(`<h3>${L(['Повторить тренировку','Повторити тренування','Repeat workout'])}</h3><p class="mute" style="margin:0 0 6px">${L(['Выберите тренировку — упражнения, подходы и веса скопируются в этот день.','Оберіть тренування — вправи, підходи та ваги скопіюються в цей день.','Pick a workout — exercises, sets and weights will be copied to this day.'])}</p>`+
  (l.length?l.map(([k,i,x])=>`<div class="fi" data-a="woRep" data-d="${k}" data-i="${i}"><div><strong>${esc(x.name||typeLbl(x))}</strong><br><small class="mute">${esc(fmtDate(k))} · ${x.ex.length} ${L(['упр.','впр.','ex.'])} · ${fmt(woTon(x))} ${t('kg')}</small><br><small class="mute">${esc(x.ex.slice(0,4).map(e=>L(e.n)).join(', '))}${x.ex.length>4?'…':''}</small></div><b>›</b></div>`).join(''):`<p class="empty">${L(['Пока нет прошлых силовых тренировок.','Поки немає минулих силових тренувань.','No past strength workouts yet.'])}</p>`))};
-A.woRep=ds=>{const x=((S.days[ds.d]||{}).wo||[])[+ds.i];if(!x)return;
+A.woRep=ds=>{if(cur<today()){close();toast(L(['В прошедший день вставить нельзя','У минулий день вставити не можна','Can’t paste into a past day']));return}const x=((S.days[ds.d]||{}).wo||[])[+ds.i];if(!x)return;
  const c={t:x.t,min:x.min||60,ex:x.ex.map(e=>{const n=JSON.parse(JSON.stringify(e));n.s=(e.s||[]).map(z=>{const o={w:z.w,r:z.r};if(z.d)o.d=1;return o});return n})};
  if(x.name)c.name=x.name;day().wo.push(c);save();close();render();toast(L(['Тренировка скопирована','Тренування скопійовано','Workout copied']))};
 /* перетаскивание упражнений вверх/вниз за ручку ⠿ */
