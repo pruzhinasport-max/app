@@ -996,9 +996,9 @@ function gramsModal(item,o={}){
  <div class="prev" id="gPrev"></div><div class="row2">${edit>=0?`<button class="btn ghost" data-a="delFood" data-i="${edit}">${t('del')}</button>`:''}<button class="btn red" data-a="saveFood" data-i="${edit}">${edit>=0?t('save'):t('add')}</button></div>`);
  const gi=$('#gIn'),up=()=>{const m=(+gi.value||0)/(u?1:100);$('#gPrev').innerHTML=`<b>${fmt(item.k*m)}</b> ${t('kcal')} · ${t('pS')} ${r1(item.p*m)} · ${t('fS')} ${r1(item.f*m)} · ${t('cS')} ${r1(item.c*m)}`};
  gi.oninput=up;up()}
-function newProd(bc,msg){
+function newProd(bc,msg,nm){
  modal(`<h3>${t('newProd')}</h3>${msg?`<p class="mute">${esc(msg)}</p>`:''}<div style="display:grid;gap:10px">
- <label class="fl">${t('name')}<input id="npN"></label>${bc?`<label class="fl">${t('barcode')}<input id="npB" value="${esc(bc)}" inputmode="numeric"></label>`:''}
+ <label class="fl">${t('name')}<input id="npN" data-mic="1" value="${esc(nm||'')}" autocomplete="off"></label>${bc?`<label class="fl">${t('barcode')}<input id="npB" value="${esc(bc)}" inputmode="numeric"></label>`:''}
  <p class="mute" style="margin:4px 0 0">${t('per100')}:</p><div class="two"><label class="fl">${t('kcal')}<input id="npK" type="number" inputmode="decimal"></label><label class="fl">${t('protein')}, ${t('g')}<input id="npP" type="number" inputmode="decimal"></label>
  <label class="fl">${t('fat')}, ${t('g')}<input id="npF" type="number" inputmode="decimal"></label><label class="fl">${t('carbs')}, ${t('g')}<input id="npC" type="number" inputmode="decimal"></label></div></div>
  <div class="row2"><button class="btn red" data-a="saveProd">${t('save')}</button></div>`)}
@@ -1065,7 +1065,7 @@ A.online=async()=>{const q=($('#q')?.value||'').trim();if(q.length<2){$('#q').fo
   const j=await r.json();onlineList=(j.hits||j.products||[]).map(p=>offItem(p,p.code)).filter(Boolean);
   $('#res').innerHTML=onlineList.length?onlineList.map((x,i)=>itemBtn(x,i,'o')).join(''):`<p class="empty">${t('nothing')}</p>`}
  catch(e){$('#res').innerHTML=`<p class="empty">${t('netErr')}</p>`}};
-A.newProd=()=>newProd('');
+A.newProd=()=>{const q=$('#q');newProd('',null,q?q.value.trim():'')};
 A.saveProd=()=>{const n=$('#npN').value.trim(),k=+$('#npK').value;if(!n){$('#npN').focus();return}if(!(k>=0)||$('#npK').value===''){$('#npK').focus();return}
  const it={n,k,p:+$('#npP').value||0,f:+$('#npF').value||0,c:+$('#npC').value||0};const b=$('#npB');if(b&&b.value.trim())it.bc=b.value.replace(/\D/g,'');
  S.custom.unshift(it);save();gramsModal(it)};
@@ -1666,7 +1666,7 @@ setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{
   b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();start(inp,b)});
   w.appendChild(b);
  }
- const scan=()=>document.querySelectorAll('input[type=search]').forEach(attach);
+ const scan=()=>document.querySelectorAll('input[type=search],input[data-mic]').forEach(attach);
  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
  scan();
 })();
