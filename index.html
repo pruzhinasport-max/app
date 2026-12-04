@@ -822,7 +822,7 @@ function woSplit(x,i){const tot=woMins(x)*60,rs=Math.min(x.rs||0,tot),ws=Math.ma
  if(!x.st&&!x.fin&&cur===today()&&x.t.startsWith('str'))return `<button class="btn wide" style="margin-top:10px" data-a="woStart" data-i="${i}">▶ ${t('woGo')}</button><p class="mute" style="font-size:13px;margin:6px 0 0">${t('woGoNote')}</p>`;
  return `${live?`<div class="wr"><span class="woel" data-st="${x.st}">⏱ ${hms(tot)}</span><button class="restb" data-a="woFin" data-i="${i}">${t('finish')}</button></div>`:''}
  ${tot?`<div class="split"><i style="width:${ws/tot*100}%"></i><em style="width:${rs/tot*100}%"></em></div><div class="splt"><span><i class="cw"></i>${t('workT')}: <b>${minTxt(ws)}</b></span><span><i class="cr"></i>${t('restT')}: <b>${minTxt(rs)}</b></span></div>`:''}`}
-const TYPE_RE=[['run',/бег|біг|пробіж|пробеж|run|jog/],['bike',/вело|bike|cycl|спин/],['ellip',/эллипс|еліпс|ellip|орбітр|орбитр/],['walk',/ходьб|walk|прогул|степпер|кроков/],['swim',/плав|swim|бассейн|басейн/],['box',/бокс|единобор|єдинобор|mma|кікбокс|кикбокс|box/],['yoga',/йог|yoga|растяж|розтяж|stretch|пилат|пілат|мобильн|мобільн/],['hiit',/hiit|табат|tabata|кругов|колов|кросфит|кросфіт|crossfit|интервал|інтервал|кардио|кардіо|cardio|скакал|функционал|функціонал/]];
+const TYPE_RE=[['run',/бег|біг|пробіж|пробеж|\brun|jog/],['bike',/вело|bike|cycl|спиннинг|спінінг|сайкл/],['ellip',/эллипс|еліпс|ellip|орбітр|орбитр/],['walk',/ходьб|walk|прогул|степпер|кроков/],['swim',/плав|swim|бассейн|басейн/],['box',/бокс|единобор|єдинобор|mma|кікбокс|кикбокс|box/],['yoga',/йог|yoga|растяж|розтяж|stretch|пилат|пілат|мобильн|мобільн/],['hiit',/hiit|табат|tabata|кругов|колов|кросфит|кросфіт|crossfit|интервал|інтервал|кардио|кардіо|cardio|скакал|функционал|функціонал/]];
 const detectT=(name,x)=>{const n=String(name||'').toLowerCase();for(const [k,re] of TYPE_RE)if(re.test(n))return k;return 'str_mid'};
 const typeLbl=x=>{const m=MET.find(a=>a[0]===x.t)||MET[0];return x.t.startsWith('str')?t('tStr'):t('cardioL')+(x.t==='hiit'?' · HIIT':' · '+L([m[1],m[2]]))};
 function woCard(x,i,w){
@@ -1504,7 +1504,7 @@ A.stepsOk=()=>{const el=$('#stepsIn');if(el){stepsLive(el);el.blur()}render();to
 C.bf=(ds,el)=>{const v=+el.value;if(v>2&&v<70)S.bf[cur]=v;else delete S.bf[cur];save();render()};
 C.weight=(ds,el)=>{const v=+el.value;if(v>0)S.weights[cur]=v;else delete S.weights[cur];save();render()};
 C.woT=(ds,el)=>{day().wo[+ds.i].t=el.value;save();render()};
-C.woName=(ds,el)=>{const x=day().wo[+ds.i];x.name=el.value.trim();x.t=detectT(x.name,x);save();render()};
+C.woName=(ds,el)=>{const x=day().wo[+ds.i];x.name=el.value.trim();const nt=(x.ex&&x.ex.length&&x.t.startsWith('str'))?x.t:detectT(x.name,x);const ch=nt.startsWith('str')!==x.t.startsWith('str')||nt!==x.t;x.t=nt;save();if(ch)render()};
 C.woMin=(ds,el)=>{day().wo[+ds.i].min=Math.max(0,+el.value||0);save();render()};
 const upTon=ds=>{const d=day(),w=d.wo[+ds.i],e=w.ex[+ds.j],set=(id,v)=>{const b=document.getElementById(id);if(b)b.textContent=fmt(v)};set('ton-'+ds.i+'-'+ds.j,exTon(e));set('wton-'+ds.i,woTon(w));set('dton',d.wo.reduce((a,x)=>a+woTon(x),0))};
 C.setW=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].w=el.value;save();upTon(ds)};
@@ -1519,6 +1519,8 @@ render();
 {let ch=0;const NN=['Подъём гантелей на бицепс стоя с супинацией', 'Підйом гантелей на біцепс стоячи з супінацією', 'Standing dumbbell curl with supination'];const fx=e=>{if(e.n&&e.n[0]!==NN[0]&&(e.id==='db_curl'||e.n[0]==='Подъём гантелей на бицепс')){e.n=NN.slice();ch=1}};Object.values(S.days||{}).forEach(d=>(d.wo||[]).forEach(w=>(w.ex||[]).forEach(fx)));if(S.woClip)(S.woClip.ex||[]).forEach(fx);if(ch){save();render()}}
 /* переименование: протяжка штанги на средние дельты (обновляем сохранённые тренировки) */
 {let ch=0;const NN=['Протяжка штанги на средние дельты', 'Протяжка штанги на середні дельти', 'Barbell upright row (side delts)'];const fx=e=>{if(e.n&&e.n[0]!==NN[0]&&(e.id==='upright_row'||e.n[0]==='Тяга штанги к подбородку')){e.n=NN.slice();ch=1}};Object.values(S.days||{}).forEach(d=>(d.wo||[]).forEach(w=>(w.ex||[]).forEach(fx)));if(S.woClip)(S.woClip.ex||[]).forEach(fx);if(ch){save();render()}}
+/* исправление: тренировки «Спина…» ошибочно стали кардио (велосипед) — возвращаем силовую */
+{let ch=0;Object.values(S.days||{}).forEach(d=>(d.wo||[]).forEach(x=>{if(x.name&&!x.gps&&(x.t==='bike'||x.t==='run')&&detectT(x.name,x)==='str_mid'){x.t='str_mid';if(!x.ex)x.ex=[];ch=1}}));if(ch){save();render()}}
 /* удаление тренировки прямо из списка «Повторить» и очистка скопированной */
 A.woRepDel=ds=>{const D=S.days[ds.d];if(!D||!D.wo)return;const i=+ds.i,x=D.wo[i];if(!x)return;D.wo.splice(i,1);save();render();A.woRepPick();
  undoBar(L(['Тренировка удалена','Тренування видалено','Workout deleted']),()=>{D.wo.splice(Math.min(i,D.wo.length),0,x);save();render();if(!$('#ov').hidden)A.woRepPick()},null,3000)};
