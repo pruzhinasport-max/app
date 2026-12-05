@@ -1417,8 +1417,8 @@ function runSummary(i){const x=day().wo[i];if(!x||!x.gps)return;const w=wOn(cur)
 A.runShow=ds=>runSummary(+ds.i);
 const runBlock=(x,i)=>`<div class="runc" data-a="runShow" data-i="${i}" role="button">${routeSvg(x.route)}<div class="two" style="margin-top:6px"><div><small class="mute">${t('runKm')}</small><div class="big">${(+x.km).toFixed(2)}</div></div><div><small class="mute">${t('runAvg')}</small><div class="big">${paceTxt(x.sec,x.km)} <small class="mute">${t('runPaceU')}</small></div></div></div><small class="mute">${t('runTime')}: ${hms(x.sec)} · ${t('runMap')} ›</small></div>`;
 /* ---------- рецепты и спортпит из файлов Pruzhina (recipes.json, sportpit.json) ---------- */
-const TG_URL='https://t.me/tribute/app?startapp=s1dLK';
-const tgBanner=()=>`<a class="tgb" href="${TG_URL}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.5 4.5 2.8 11.7c-1 .4-1 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L23 5.8c.3-1.3-.5-1.9-1.5-1.3Z"/></svg><span><b>${t('tgTitle')}</b><small>${t('tgText')}</small></span><em>→</em></a>`;
+const TG_URL='';
+const tgBanner=()=>'';
 const BASE=/github\.io$/.test(location.hostname)?'./':'https://pruzhinasport-max.github.io/app/';
 const DATA={rec:null,sp:null};
 const num=s=>parseFloat(String(s||'').replace(',','.'))||0;
