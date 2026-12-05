@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pruzhina Sport — персональный тренер Алексей</title>
+<meta name="description" content="Персональный тренер Алексей, Pruzhina Sport: тренировки в зале, программы, питание, приложение Pruzhina Sport.">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta property="og:title" content="Pruzhina Sport — персональный тренер">
+<meta property="og:image" content="https://pruzhinasport-max.github.io/app/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e8141e;--red2:#ff3b3b;--bg:#0a0a0b;--card:#141416;--line:#26262a;--txt:#f2f2f2;--mut:#a3a3aa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Russo One',Inter,sans-serif;font-weight:400;letter-spacing:.3px;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:58px}
+nav img{width:38px;height:38px;border-radius:9px}
+nav b{font-family:'Russo One';font-weight:400;font-size:17px}
+nav b span{color:var(--red)}
+.links{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--mut)}
+.links a:hover{color:#fff}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:10px}
+.lang button{background:none;border:0;color:var(--mut);font:600 13px Inter;padding:6px 10px;cursor:pointer}
+.lang button.on{background:var(--red);color:#fff}
+@media(max-width:760px){.links{display:none}.lang{margin-left:auto}}
+.hero{position:relative;overflow:hidden;padding:56px 0 40px}
+.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:640px;height:640px;background:radial-gradient(circle,rgba(232,20,30,.35),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.tag{display:inline-block;border:1px solid var(--red);color:var(--red2);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,6vw,58px)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{color:var(--mut);font-size:18px;margin:16px 0 26px;max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:800;padding:14px 22px;border-radius:12px;box-shadow:0 8px 28px rgba(232,20,30,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px);background:var(--red2)}
+.btn.o{background:transparent;border:1.5px solid #3a3a40;box-shadow:none}
+.btn.o:hover{border-color:var(--red)}
+.hero .logo{width:100%;max-width:420px;border-radius:28px;justify-self:center;filter:drop-shadow(0 20px 50px rgba(232,20,30,.35))}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .logo{max-width:260px;order:-1}.hero{padding-top:28px}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stats b{display:block;font-family:'Russo One';font-weight:400;font-size:22px;color:var(--red)}
+.stats span{font-size:13px;color:var(--mut)}
+section{padding:64px 0}
+.sh{margin-bottom:28px}
+.sh small{color:var(--red);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+.sh h2{font-size:clamp(26px,4vw,38px);margin-top:6px}
+.sh p{color:var(--mut);margin-top:8px;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;transition:.2s}
+.card:hover{border-color:#3d1215;transform:translateY(-3px)}
+.card .ic{font-size:28px;margin-bottom:12px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:15px}
+.card .pr{margin-top:14px;font-weight:800;color:var(--red2)}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center}
+.about img{width:100%;max-width:340px;justify-self:center}
+.about ul{list-style:none;margin-top:16px}
+.about li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line)}
+.about li:before{content:"";position:absolute;left:0;top:17px;width:14px;height:14px;border-radius:4px;background:var(--red);box-shadow:0 0 12px var(--red)}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about img{max-width:220px}}
+.app{background:linear-gradient(135deg,#1a0607,#0a0a0b 60%);border:1px solid #3d1215;border-radius:24px;padding:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.app ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:18px 0 24px}
+.app li{font-size:15px}
+.app img{width:100%;max-width:260px;justify-self:center}
+@media(max-width:760px){.app{grid-template-columns:1fr;padding:24px}.app ul{grid-template-columns:1fr}.app img{max-width:180px;order:-1}}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+.seg{display:flex;background:#0d0d0f;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;background:none;border:0;color:var(--mut);font:600 14px Inter;padding:10px 6px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--red);color:#fff}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 6px}
+input{width:100%;background:#0d0d0f;border:1px solid var(--line);color:#fff;font:600 18px Inter;padding:12px 14px;border-radius:12px;outline:none}
+input:focus{border-color:var(--red)}
+.res{display:flex;flex-direction:column;justify-content:center}
+.kc{font-family:'Russo One';font-size:54px;color:var(--red);line-height:1}
+.kc small{font-size:18px;color:var(--mut);font-family:Inter}
+.bju{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.bju div{background:#0d0d0f;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.bju b{display:block;font-size:22px}
+.bju span{font-size:12px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tg a.card{display:block}
+.tg .go{margin-top:14px;font-weight:800;color:var(--red2)}
+.book{display:flex;gap:22px;align-items:center}
+.cover{flex:0 0 150px;height:210px;border-radius:10px;background:linear-gradient(160deg,#e8141e,#5a0508);display:flex;flex-direction:column;justify-content:space-between;padding:16px;box-shadow:0 18px 40px rgba(232,20,30,.3)}
+.cover b{font-family:'Russo One';font-weight:400;font-size:40px;line-height:1}
+.cover span{font-size:12px;font-weight:600;opacity:.9}
+@media(max-width:560px){.book{flex-direction:column;align-items:flex-start}}
+.contact{text-align:center;background:radial-gradient(circle at 50% 0,rgba(232,20,30,.25),transparent 60%);border-top:1px solid var(--line)}
+.contact .btns{justify-content:center;margin-top:24px}
+footer{padding:26px 0;color:#6b6b72;font-size:13px;text-align:center;border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <img src="../icon-192.png" alt="">
+ <b>PRUZHINA <span>SPORT</span></b>
+ <div class="links">
+  <a href="#about" data-t="Обо мне|Про мене">Обо мне</a>
+  <a href="#services" data-t="Услуги|Послуги">Услуги</a>
+  <a href="#app" data-t="Приложение|Застосунок">Приложение</a>
+  <a href="#calc" data-t="Калькулятор|Калькулятор">Калькулятор</a>
+  <a href="#contact" data-t="Контакты|Контакти">Контакты</a>
+ </div>
+ <div class="lang"><button data-l="0" class="on">RU</button><button data-l="1">UA</button></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <div>
+  <span class="tag" data-t="Майстер тренер + · персональные тренировки|Майстер тренер + · персональні тренування">Майстер тренер + · персональные тренировки</span>
+  <h1 data-h="Тело, которым <em>гордишься</em>. Без лени и отговорок|Тіло, яким <em>пишаєшся</em>. Без ліні та відмовок">Тело, которым <em>гордишься</em>. Без лени и отговорок</h1>
+  <p data-t="Я Алексей — персональный тренер Pruzhina Sport. Тренировки в зале, программы, питание по моей системе и своё приложение, чтобы результат не терялся.|Я Олексій — персональний тренер Pruzhina Sport. Тренування в залі, програми, харчування за моєю системою і власний застосунок, щоб результат не губився.">Я Алексей — персональный тренер Pruzhina Sport. Тренировки в зале, программы, питание по моей системе и своё приложение, чтобы результат не терялся.</p>
+  <div class="btns">
+   <a class="btn" href="#contact" data-t="Записаться на тренировку|Записатися на тренування">Записаться на тренировку</a>
+   <a class="btn o" href="../" data-t="Открыть приложение|Відкрити застосунок">Открыть приложение</a>
+  </div>
+  <div class="stats">
+   <div><b>12</b><span data-t="программ тренировок|програм тренувань">программ тренировок</span></div>
+   <div><b>3</b><span data-t="языка в приложении|мови в застосунку">языка в приложении</span></div>
+   <div><b>1</b><span data-t="книга о дисциплине|книга про дисципліну">книга о дисциплине</span></div>
+  </div>
+ </div>
+ <img class="logo" src="../icon-512.png" alt="Pruzhina Sport">
+</div></header>
+
+<section id="about"><div class="wrap about reveal">
+ <img src="../img/body_front_r.webp" alt="">
+ <div>
+  <div class="sh"><small data-t="Обо мне|Про мене">Обо мне</small><h2 data-t="Тренирую на результат, а не для галочки|Треную на результат, а не для галочки">Тренирую на результат, а не для галочки</h2></div>
+  <ul>
+   <li data-t="Персональный тренер в зале, категория «Майстер тренер +»|Персональний тренер у залі, категорія «Майстер тренер +»">Персональный тренер в зале, категория «Майстер тренер +»</li>
+   <li data-t="Свои программы тренировок для девушек и парней|Власні програми тренувань для дівчат і хлопців">Свои программы тренировок для девушек и парней</li>
+   <li data-t="Своя система расчёта калорий и БЖУ под цель|Власна система розрахунку калорій і БЖВ під ціль">Своя система расчёта калорий и БЖУ под цель</li>
+   <li data-t="Контроль питания и тренировок через приложение|Контроль харчування і тренувань через застосунок">Контроль питания и тренировок через приложение</li>
+  </ul>
+ </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <div class="sh reveal"><small data-t="Услуги|Послуги">Услуги</small><h2 data-t="Чем могу помочь|Чим можу допомогти">Чем могу помочь</h2></div>
+ <div class="grid">
+  <div class="card reveal"><div class="ic">🏋️</div><h3 data-t="Персональные тренировки|Персональні тренування">Персональные тренировки</h3><p data-t="Занятия в зале один на один: техника, нагрузка, прогресс под контролем.|Заняття в залі один на один: техніка, навантаження, прогрес під контролем.">Занятия в зале один на один: техника, нагрузка, прогресс под контролем.</p><div class="pr" data-t="Цена — по запросу|Ціна — за запитом">Цена — по запросу</div></div>
+  <div class="card reveal"><div class="ic">📋</div><h3 data-t="Программа тренировок|Програма тренувань">Программа тренировок</h3><p data-t="Индивидуальный план под твою цель, уровень и график.|Індивідуальний план під твою ціль, рівень і графік.">Индивидуальный план под твою цель, уровень и график.</p><div class="pr" data-t="Цена — по запросу|Ціна — за запитом">Цена — по запросу</div></div>
+  <div class="card reveal"><div class="ic">🥗</div><h3 data-t="План питания|План харчування">План питания</h3><p data-t="Норма калорий и БЖУ, меню и подбор продуктов — похудение, поддержание или набор.|Норма калорій і БЖВ, меню та підбір продуктів — схуднення, підтримка або набір.">Норма калорий и БЖУ, меню и подбор продуктов — похудение, поддержание или набор.</p><div class="pr" data-t="Цена — по запросу|Ціна — за запитом">Цена — по запросу</div></div>
+  <div class="card reveal"><div class="ic">📱</div><h3 data-t="Онлайн-сопровождение|Онлайн-супровід">Онлайн-сопровождение</h3><p data-t="Ведёшь питание и тренировки в приложении, присылаешь отчёт — я корректирую.|Ведеш харчування і тренування в застосунку, надсилаєш звіт — я коригую.">Ведёшь питание и тренировки в приложении, присылаешь отчёт — я корректирую.</p><div class="pr" data-t="Цена — по запросу|Ціна — за запитом">Цена — по запросу</div></div>
+ </div>
+</div></section>
+
+<section id="app"><div class="wrap">
+ <div class="app reveal">
+  <div>
+   <div class="sh" style="margin:0"><small data-t="Приложение|Застосунок">Приложение</small><h2>Pruzhina Sport</h2><p data-t="Всё для результата в одном приложении — на телефоне, без лишнего.|Все для результату в одному застосунку — на телефоні, без зайвого.">Всё для результата в одном приложении — на телефоне, без лишнего.</p></div>
+   <ul>
+    <li data-t="📒 Дневник тренировок с подходами|📒 Щоденник тренувань із підходами">📒 Дневник тренировок с подходами</li>
+    <li data-t="🔥 Счётчик калорий и штрих-код|🔥 Лічильник калорій і штрих-код">🔥 Счётчик калорий и штрих-код</li>
+    <li data-t="🥑 ПП-рецепты с КБЖУ|🥑 ПП-рецепти з КБЖВ">🥑 ПП-рецепты с КБЖУ</li>
+    <li data-t="💊 Справочник спортпита|💊 Довідник спортпиту">💊 Справочник спортпита</li>
+    <li data-t="🎥 Видео техники упражнений|🎥 Відео техніки вправ">🎥 Видео техники упражнений</li>
+    <li data-t="💪 Карта работы мышц|💪 Карта роботи м'язів">💪 Карта работы мышц</li>
+    <li data-t="📄 Отчёты в PDF|📄 Звіти в PDF">📄 Отчёты в PDF</li>
+    <li data-t="🌍 Русский, украинский, английский|🌍 Українська, російська, англійська">🌍 Русский, украинский, английский</li>
+   </ul>
+   <a class="btn" href="../" data-t="Открыть приложение →|Відкрити застосунок →">Открыть приложение →</a>
+  </div>
+  <img src="../img/body_back_r.webp" alt="">
+ </div>
+</div></section>
+
+<section id="calc"><div class="wrap">
+ <div class="sh reveal"><small data-t="Калькулятор|Калькулятор">Калькулятор</small><h2 data-t="Твоя норма калорий по моей системе|Твоя норма калорій за моєю системою">Твоя норма калорий по моей системе</h2></div>
+ <div class="calc reveal">
+  <div>
+   <div class="seg" id="goal">
+    <button data-g="cut" class="on" data-t="Похудеть|Схуднути">Похудеть</button>
+    <button data-g="keep" data-t="Держать вес|Тримати вагу">Держать вес</button>
+    <button data-g="bulk" data-t="Набрать|Набрати">Набрать</button>
+   </div>
+   <label data-t="Текущий вес, кг|Поточна вага, кг">Текущий вес, кг</label>
+   <input id="w" type="number" inputmode="decimal" value="80" min="30" max="250">
+   <div id="dwBox"><label data-t="Желаемый вес, кг|Бажана вага, кг">Желаемый вес, кг</label>
+   <input id="dw" type="number" inputmode="decimal" value="72" min="30" max="250"></div>
+  </div>
+  <div class="res">
+   <div class="kc"><span id="kc">0</span> <small data-t="ккал в день|ккал на день">ккал в день</small></div>
+   <div class="bju">
+    <div><b id="b">0</b><span data-t="белки, г|білки, г">белки, г</span></div>
+    <div><b id="j">0</b><span data-t="жиры, г|жири, г">жиры, г</span></div>
+    <div><b id="u">0</b><span data-t="углеводы, г|вуглеводи, г">углеводы, г</span></div>
+   </div>
+   <p class="note" data-t="Это ориентир. Точную норму под тебя подберу лично — и её удобно вести в приложении.|Це орієнтир. Точну норму під тебе підберу особисто — і її зручно вести в застосунку.">Это ориентир. Точную норму под тебя подберу лично — и её удобно вести в приложении.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="extra"><div class="wrap">
+ <div class="sh reveal"><small data-t="Больше пользы|Більше користі">Больше пользы</small><h2 data-t="Книга и закрытые каналы|Книга та закриті канали">Книга и закрытые каналы</h2></div>
+ <div class="card book reveal" style="margin-bottom:14px">
+  <div class="cover"><span>PRUZHINA SPORT</span><b data-t="NBLZ|NBLD">NBLZ</b><span data-t="Не будь ленивой задницей|Не будь лінивою дупою">Не будь ленивой задницей</span></div>
+  <div><h3 data-t="Книга «Не будь ленивой задницей»|Книга «Не будь лінивою дупою»">Книга «Не будь ленивой задницей»</h3><p data-t="Моя книга о тренировках, питании и дисциплине — на русском и украинском. Доступна в закрытом Telegram-канале, а в конце — подарок от автора.|Моя книга про тренування, харчування і дисципліну — українською та російською. Доступна в закритому Telegram-каналі, а в кінці — подарунок від автора.">Моя книга о тренировках, питании и дисциплине — на русском и украинском. Доступна в закрытом Telegram-канале, а в конце — подарок от автора.</p></div>
+ </div>
+ <div class="tg">
+  <a class="card reveal" href="https://t.me/tribute/app?startapp=s1efV" target="_blank" rel="noopener"><div class="ic">👑</div><h3 data-t="Премиум-канал|Преміум-канал">Премиум-канал</h3><p data-t="Максимум материалов: программы, питание, разборы и поддержка.|Максимум матеріалів: програми, харчування, розбори та підтримка.">Максимум материалов: программы, питание, разборы и поддержка.</p><div class="go" data-t="Оформить доступ →|Оформити доступ →">Оформить доступ →</div></a>
+  <a class="card reveal" href="https://t.me/tribute/app?startapp=s1dgX" target="_blank" rel="noopener"><div class="ic">🔒</div><h3 data-t="Закрытый канал|Закритий канал">Закрытый канал</h3><p data-t="12 программ тренировок в PDF, книга и навигация по хештегам.|12 програм тренувань у PDF, книга та навігація за хештегами.">12 программ тренировок в PDF, книга и навигация по хештегам.</p><div class="go" data-t="Оформить доступ →|Оформити доступ →">Оформить доступ →</div></a>
+ </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap reveal">
+ <div class="sh" style="margin:0 auto"><small data-t="Контакты|Контакти">Контакты</small><h2 data-t="Готов начать? Пиши|Готовий почати? Пиши">Готов начать? Пиши</h2><p style="margin:10px auto 0" data-t="Расскажи о цели — подберу формат тренировок и питания.|Розкажи про ціль — підберу формат тренувань і харчування.">Расскажи о цели — подберу формат тренировок и питания.</p></div>
+ <div class="btns">
+  <a class="btn" href="https://t.me/tribute/app?startapp=s1dgX" target="_blank" rel="noopener">✈️ Telegram</a>
+  <a class="btn o" href="mailto:pruzhinasport@gmail.com">✉️ pruzhinasport@gmail.com</a>
+ </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Pruzhina Sport · <a href="../privacy.html" data-t="Конфиденциальность|Конфіденційність">Конфиденциальность</a></footer>
+
+<script>
+let L=0;try{L=+localStorage.getItem('ps-site-lang')||0}catch(e){}
+function setL(l){L=l;try{localStorage.setItem('ps-site-lang',l)}catch(e){}
+ document.documentElement.lang=l?'uk':'ru';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=e.dataset.t.split('|')[l]);
+ document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=e.dataset.h.split('|')[l]);
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',+b.dataset.l===l));
+ document.title=l?'Pruzhina Sport — персональний тренер Олексій':'Pruzhina Sport — персональный тренер Алексей'}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setL(+b.dataset.l));
+setL(L);
+let G='cut';const $=id=>document.getElementById(id);
+function calc(){const w=+$('w').value||0,dw=+$('dw').value||0;$('dwBox').style.display=G==='cut'?'':'none';
+ let k,b,j,u;
+ if(G==='cut'){const x=dw||w;k=24*x;b=2*x;u=2*x;j=0.85*x}
+ else if(G==='keep'){k=30*w;b=2*w;u=3*w;j=1.2*w}
+ else{k=35*w;b=2*w;j=1.2*w;u=Math.max(3*w,(k-b*4-j*9)/4)}
+ $('kc').textContent=Math.round(k);$('b').textContent=Math.round(b);$('j').textContent=Math.round(j);$('u').textContent=Math.round(u)}
+document.querySelectorAll('#goal button').forEach(b=>b.onclick=()=>{G=b.dataset.g;document.querySelectorAll('#goal button').forEach(x=>x.classList.toggle('on',x===b));calc()});
+['w','dw'].forEach(i=>$(i).oninput=calc);calc();
+$('yr').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
