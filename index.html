@@ -1580,7 +1580,7 @@ function phSec(){phLoad(cur);const n=phDates().length;
    `<div style="aspect-ratio:3/4;border-radius:12px;border:1px dashed var(--line);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:6px">
     <label class="btn" style="padding:8px 4px;font-size:13px;cursor:pointer">📷 ${L(['Камера','Камера','Camera'])}<input type="file" accept="image/*" capture="user" data-c="phFile" data-p="${k}" hidden></label>
     <label class="btn" style="padding:8px 4px;font-size:13px;cursor:pointer">🖼 ${L(['Галерея','Галерея','Gallery'])}<input type="file" accept="image/*" data-c="phFile" data-p="${k}" hidden></label></div>`}</div>`}).join('')}</div>
- ${n>=2?`<button class="btn wide" style="margin-top:10px" data-a="phCmp">↔️ ${L(['Сравнить: было / стало','Порівняти: було / стало','Compare: before / after'])}</button>`:''}
+ <button class="btn red wide" style="margin-top:10px" data-a="shareProg">📤 ${L(['Поделиться замерами и фото','Поділитися замірами та фото','Share measurements & photos'])}</button>${n>=2?`<button class="btn wide" style="margin-top:10px" data-a="phCmp">↔️ ${L(['Сравнить: было / стало','Порівняти: було / стало','Compare: before / after'])}</button>`:''}
  <p class="mute" style="font-size:12px;margin:8px 0 0">${L(['Фото хранятся только на твоём телефоне и никуда не отправляются.','Фото зберігаються лише на твоєму телефоні й нікуди не надсилаються.','Photos are stored only on your phone and are never uploaded.'])}</p></section>`}
 function phShrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1000,sc=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};im.src=u})}
 C.phFile=(ds,el)=>{const f=el.files&&el.files[0];if(!f)return;const d=cur,k=ds.p,id=d+'|'+k;
@@ -1596,6 +1596,61 @@ A.phCmp=()=>{const ds=phDates();if(ds.length<2)return;const a=ds[0],b=ds[ds.leng
  const rows=PHP.map(([k,l])=>{const da=ds.find(d=>phHas(d,k)),db=[...ds].reverse().find(d=>phHas(d,k));return da&&db&&da!==db?{k,l,da,db}:null}).filter(Boolean);
  if(!rows.length){toast(L(['Нужны фото одного ракурса за разные дни','Потрібні фото одного ракурсу за різні дні','Need photos of the same pose on different days']));return}
  Promise.all(rows.flatMap(r=>[get(r.da+'|'+r.k),get(r.db+'|'+r.k)])).then(()=>modal(`<h3>↔️ ${L(['Было / стало','Було / стало','Before / after'])}</h3>${rows.map(r=>`<div style="margin-top:12px"><b>${L(r.l)}</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">${[r.da,r.db].map(d=>`<div><img src="${PHC[d+'|'+r.k]}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block" alt=""><div class="mute" style="font-size:12px;text-align:center;margin-top:4px">${fmtDate(d)}</div></div>`).join('')}</div></div>`).join('')}`))};
+
+
+/* ---------- поделиться замерами и фото — только с согласия человека ---------- */
+A.shareProg=()=>{const md=mDates(),pd=phDates(),hasProg=[...new Set([...md,...pd])].length>=2;
+ modal(`<h3>📤 ${L(['Поделиться прогрессом','Поділитися прогресом','Share your progress'])}</h3>
+ <p class="mute" style="margin-top:-4px">${L(['Соберу картинку с замерами и фото — отправишь её тренеру в Telegram, Viber или куда захочешь.','Зберу картинку із замірами та фото — надішлеш її тренеру в Telegram, Viber або куди захочеш.','I’ll make an image with your measurements and photos to send to your coach.'])}</p>
+ <div style="display:grid;gap:10px;margin-top:10px">
+  <label class="fl">${L(['Что показать','Що показати','What to show'])}<select id="shMode"><option value="day">${L(['Только','Лише','Only'])} ${fmtDate(cur)}</option>${hasProg?`<option value="prog" selected>${L(['Прогресс: было → стало','Прогрес: було → стало','Progress: before → after'])}</option>`:''}</select></label>
+  <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="shM" checked style="width:22px;height:22px"> ${L(['Замеры (вес, % жира, объёмы)','Заміри (вага, % жиру, об’єми)','Measurements'])}</label>
+  <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="shP" ${pd.length?'checked':''} style="width:22px;height:22px"> ${L(['Фото прогресса','Фото прогресу','Progress photos'])}</label>
+  <label style="display:flex;gap:10px;align-items:flex-start;background:rgba(232,20,30,.08);border:1px solid rgba(232,20,30,.35);border-radius:12px;padding:12px"><input type="checkbox" id="shOk" style="width:22px;height:22px;flex:none;margin-top:2px" onchange="document.getElementById('shGo').disabled=!this.checked"> <span>${L(['Я разрешаю отправить мои замеры и фото. Я сам выбираю, кому их отправить.','Я дозволяю надіслати мої заміри та фото. Я сам обираю, кому їх надіслати.','I allow sharing my measurements and photos. I choose who to send them to.'])}</span></label>
+  <style>#shGo:disabled{opacity:.35;filter:grayscale(1)}</style><button class="btn red wide" id="shGo" data-a="shareGo" disabled>📤 ${L(['Поделиться','Поділитися','Share'])}</button>
+ </div>`)};
+const shImg=src=>new Promise(ok=>{if(!src)return ok(null);const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
+const phGet=id=>PHC[id]?Promise.resolve(PHC[id]):phTx('readonly',st=>st.get(id)).then(v=>(PHC[id]=v||'')).catch(()=>'');
+A.shareGo=async()=>{const ok=$('#shOk');if(!ok||!ok.checked){toast(L(['Сначала поставь галочку согласия','Спочатку постав галочку згоди','Tick the consent box first']));return}
+ const mode=$('#shMode').value,wantM=$('#shM').checked,wantP=$('#shP').checked;
+ if(!wantM&&!wantP){toast(L(['Выбери замеры или фото','Обери заміри або фото','Choose measurements or photos']));return}
+ const all=[...new Set([...mDates(),...phDates()])].sort();
+ const A0=mode==='prog'?all[0]:cur,B0=mode==='prog'?all[all.length-1]:cur;
+ // measurements rows
+ const rows=[];if(wantM){MF.forEach(k=>{if(mode==='prog'){const v=mDates().filter(d=>mv(d,k)!=null);if(!v.length)return;const a=mv(v[0],k),b=mv(v[v.length-1],k);rows.push([mLbl(k),v.length>1?`${r1(a)} → ${r1(b)}`:`${r1(b)}`,v.length>1?b-a:null,k])}
+  else{const x=mv(cur,k);if(x!=null)rows.push([mLbl(k),r1(x),null,k])}})}
+ // photos
+ const ph=[];if(wantP){for(const [k,l] of PHP){if(mode==='prog'){const pd=phDates(),da=pd.find(d=>phHas(d,k)),db=[...pd].reverse().find(d=>phHas(d,k));if(!da)continue;
+   const ims=[await shImg(await phGet(da+'|'+k))];const ds=[da];if(db&&db!==da){ims.push(await shImg(await phGet(db+'|'+k)));ds.push(db)}ph.push({l:L(l),ims,ds})}
+  else if(phHas(cur,k))ph.push({l:L(l),ims:[await shImg(await phGet(cur+'|'+k))],ds:[cur]})}}
+ if(!rows.length&&!ph.length){toast(L(['Нет данных для отправки','Немає даних для надсилання','Nothing to share']));return}
+ // draw
+ const W=1080,pad=56,c=document.createElement('canvas'),g=c.getContext('2d');
+ const rowH=58,photoH=520;let H=pad+150+(rows.length?70+rows.length*rowH+30:0);
+ const pairs=mode==='prog'&&ph.some(p=>p.ims.length>1);
+ if(ph.length)H+=40+(pairs?ph.length*(photoH+90):Math.ceil(ph.length/3)*(Math.round((W-2*pad-40)/3*4/3)+70));
+ H+=90;c.width=W;c.height=H;
+ const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#2a0709');gr.addColorStop(.35,'#0e0e10');gr.addColorStop(1,'#0a0a0b');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.textBaseline='top';const F=(w,sz)=>`${w} ${sz}px Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif`;
+ g.fillStyle='#fff';g.font=F(800,44);g.fillText('PRUZHINA',pad,pad);const pw=g.measureText('PRUZHINA ').width;g.fillStyle='#e8141e';g.fillText('SPORT',pad+pw,pad);
+ g.fillStyle='#fff';g.font=F(800,54);g.fillText(mode==='prog'?L(['Мой прогресс','Мій прогрес','My progress']):L(['Мои замеры','Мої заміри','My measurements']),pad,pad+62);
+ g.fillStyle='#a3a3aa';g.font=F(500,32);g.fillText(mode==='prog'&&A0!==B0?`${fDateS(A0)} → ${fDateS(B0)}`:fDateS(B0),pad,pad+130);
+ let y=pad+190;
+ if(rows.length){g.fillStyle='#e8141e';g.font=F(800,34);g.fillText(L(['ЗАМЕРЫ','ЗАМІРИ','MEASUREMENTS']),pad,y);y+=60;
+  rows.forEach(([lb,val,dd,k],i)=>{if(i%2===0){g.fillStyle='rgba(255,255,255,.04)';g.fillRect(pad-12,y-10,W-2*pad+24,rowH)}
+   g.fillStyle='#d8d8dc';g.font=F(500,32);g.fillText(lb,pad,y);g.font=F(800,34);
+   let tx=val;g.fillStyle='#fff';const vw=g.measureText(tx).width;let x=W-pad-vw;
+   if(dd!=null&&Math.abs(dd)>=0.05){const ds=` (${dd>0?'+':'−'}${r1(Math.abs(Math.round(dd*10)/10))})`;g.font=F(700,30);const dw=g.measureText(ds).width;x-=dw;
+    const good=(k==='w'||k==='bf'||k==='waist'||k==='belly')?dd<0:dd>0;g.fillStyle=good?'#3ddc84':'#ff6b6b';g.fillText(ds,W-pad-dw,y+3);g.font=F(800,34)}
+   g.fillStyle='#fff';g.fillText(tx,x,y);y+=rowH});y+=30}
+ if(ph.length){g.fillStyle='#e8141e';g.font=F(800,34);g.fillText(L(['ФОТО','ФОТО','PHOTOS']),pad,y);y+=56;
+  const cover=(im,x,yy,w,h)=>{g.save();g.beginPath();g.roundRect?g.roundRect(x,yy,w,h,22):g.rect(x,yy,w,h);g.clip();g.fillStyle='#111';g.fillRect(x,yy,w,h);if(im){const r=Math.max(w/im.width,h/im.height),iw=im.width*r,ih=im.height*r;g.drawImage(im,x+(w-iw)/2,yy+(h-ih)/2,iw,ih)}g.restore()};
+  if(pairs){const w=(W-2*pad-24)/2;ph.forEach(p=>{g.fillStyle='#fff';g.font=F(700,32);g.fillText(p.l,pad,y);y+=46;p.ims.forEach((im,j)=>{const x=pad+j*(w+24);cover(im,x,y,w,photoH);g.fillStyle='rgba(0,0,0,.6)';g.fillRect(x,y+photoH-50,w,50);g.fillStyle='#fff';g.font=F(600,26);g.fillText((p.ims.length>1?(j?L(['Стало','Стало','After']):L(['Было','Було','Before']))+' · ':'')+fDateS(p.ds[j]),x+16,y+photoH-40)});y+=photoH+44})}
+  else{const w=(W-2*pad-40)/3,h=Math.round(w*4/3);ph.forEach((p,i)=>{const x=pad+(i%3)*(w+20),yy=y+Math.floor(i/3)*(h+70);g.fillStyle='#fff';g.font=F(700,28);g.fillText(p.l,x,yy);cover(p.ims[0],x,yy+42,w,h)});y+=Math.ceil(ph.length/3)*(h+70)}}
+ g.fillStyle='#6b6b72';g.font=F(500,26);g.fillText('Pruzhina Sport',pad,H-60);
+ c.toBlob(async b=>{if(!b)return;const f=new File([b],'pruzhina-progress.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Pruzhina Sport',text:L(['Мой прогресс в Pruzhina Sport','Мій прогрес у Pruzhina Sport','My progress in Pruzhina Sport'])});close();return}}catch(e){if(e&&e.name==='AbortError')return}
+  const u=URL.createObjectURL(b);modal(`<h3>📤 ${L(['Картинка готова','Картинка готова','Image ready'])}</h3><img src="${u}" style="width:100%;border-radius:12px;display:block"><a class="btn red wide" style="margin-top:10px;display:block;text-align:center" href="${u}" download="pruzhina-progress.png">⬇️ ${L(['Сохранить картинку','Зберегти картинку','Save image'])}</a><p class="mute" style="font-size:13px">${L(['Сохрани и отправь её тренеру в мессенджере.','Збережи та надішли її тренеру в месенджері.','Save it and send it to your coach.'])}</p>`)},'image/png')};
 
 render();
 /* переименование: отведение на задние дельты — гантели сидя в наклоне (обновляем и сохранённые тренировки) */
