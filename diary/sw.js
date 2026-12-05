@@ -1,5 +1,5 @@
 /* Pruzhina Sport — старый дневник: офлайн-режим */
-const C='pruzhina-diary-v2';
+const C='pruzhina-diary-v3';
 const CORE=['./','./index.html','./manifest.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pruzhina-diary')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
