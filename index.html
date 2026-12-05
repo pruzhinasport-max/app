@@ -795,7 +795,7 @@ const HELM=(side,k)=>{const f=side==='front',cx=f?215:222,cy=f?72:62,rx=35,ry=f?
  else g+=`<path d="M${cx-5} ${cy-ry+2} Q${cx} ${cy-ry} ${cx+5} ${cy-ry+2} L${cx+5} ${cy+ry-6} Q${cx} ${cy+ry-3} ${cx-5} ${cy+ry-6} Z" fill="url(#hv${k})" opacity=".95"/>`+coil(cx,cy+6,.8,'#fff');
  return g+`<ellipse cx="${cx-12}" cy="${cy-28}" rx="12" ry="7" fill="#fff" opacity=".10" transform="rotate(-25 ${cx-12} ${cy-28})"/></g>`};
 function figI(side,list,p,s,click,sel){const k=++BK,id='bz'+k,w=460;
- return `<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="${w}" height="1000"><image href="${BASE}img/body_${side}_r.webp?v=7" width="${w}" height="1000"/></pattern></defs><image href="${BASE}img/body_${side}_g.webp?v=7" width="${w}" height="1000"/>`+
+ return `<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="${w}" height="1000"><image href="${BASE}img/body_${side}_r.webp?v=8" width="${w}" height="1000"/></pattern></defs><image href="${BASE}img/body_${side}_g.webp?v=8" width="${w}" height="1000"/>`+
  list.map(([m,d])=>{const o=p.includes(m)?1:s.includes(m)?.55:0;return `<path d="${d}" fill="url(#${id})" fill-opacity="${o}"${sel===m?' stroke="#fff" stroke-width="4"':''}${click?` data-a="mus" data-m="${m}" class="mh"`:''}/>`}).join('')}
 const bodySvg=(p,s,click,sel)=>`<svg viewBox="0 0 940 1000" class="body" role="img" aria-label="muscles">${figI('front',BZ.F,p,s,click,sel)}<g transform="translate(480 0)">${figI('back',BZ.B,p,s,click,sel)}</g></svg>`;
 const miniSvg=(p,s)=>{const back=p[0]&&BACKM.includes(p[0]);return `<svg viewBox="0 0 460 1000" class="mini-body" aria-hidden="true">${figI(back?'back':'front',back?BZ.B:BZ.F,p,s)}</svg>`};
