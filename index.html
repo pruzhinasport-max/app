@@ -750,7 +750,7 @@ V.food=()=>{
  const meals=MO.map(i=>{const mn=t('meals')[i],sub=t('mealSub')[i];const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);
   const k=items.reduce((s,[x])=>s+x.k*mult(x),0);
   return `<section class="card${sub?' snack':''}${sub&&!items.length?' empty':''}"><div class="mh"><h3>${mn}${sub?` <small class="mute">${sub}</small>`:''}</h3><span class="mute">${fmt(k)} ${t('kcal')}</span><button class="icon" data-a="addFood" data-m="${i}" aria-label="${t('add')}">+</button></div>
-  ${items.map(([x,j])=>{const m=mult(x);return `<div class="fi" data-a="editFood" data-i="${j}" data-sw="food" data-del="${t('swDel')}"><div><div>${esc(L(x.n))}</div><small class="mute">${x.u?r1(x.g)+' '+t('portionsN'):fmt(x.g)+' '+t('g')} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</section>`}).join('');
+  ${items.map(([x,j])=>{const m=mult(x);return `<div class="fi" data-a="editFood" data-i="${j}" data-sw="food" data-del="${t('swDel')}"><div><div>${esc(L(x.n))}</div><small class="mute">${x.u?r1(x.g)+' '+t('portionsN'):(x.pc?r1(x.pc)+' '+pcU(x)+' · ':'')+fmt(x.g)+' '+t('g')} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</section>`}).join('');
  return `<div class="actions"><button class="btn red" data-a="scan">${ic.scan}${t('scan')}</button><button class="btn" data-a="addFood" data-m="-1">${ic.search}${t('search')}</button><button class="btn" data-a="tab" data-t="recipes">${t('fromRecipe')}</button></div>
  ${meals}${d&&d.food.length?`<p class="mute swh">${t('swFood')}</p>`:''}
  <section class="card hero"><div class="ring" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
@@ -1003,11 +1003,13 @@ function renderLocal(q){q=q.trim().toLowerCase();
  lastList=searchItems(q);
  $('#res').innerHTML=lastList.length?lastList.map((x,i)=>itemBtn(x,i,'l')).join(''):`<p class="empty">${t('nothing')}</p>`}
 function gramsModal(item,o={}){
- pending=item;const edit=o.edit??-1,u=!!item.u,g=o.g??(u?1:(item.dg||100));
+ pending=item;const edit=o.edit??-1,u=!!item.u,pw=u?0:pcW(item);let g=o.g??(u?1:(pw||item.dg||100));
+ if(pw){setTimeout(()=>pcInit(item,pw,o.edit>=0?(item.pc!=null):true),0)}
  const chips=u?[0.5,1,1.5,2]:[...new Set([item.dg,50,100,150,200].filter(Boolean))].sort((a,b)=>a-b);
  modal(`<h3>${esc(L(item.n))}</h3><p class="mute" style="margin-top:-4px">${u?t('perPortion'):t('per100')}: ${fmt(item.k)} ${t('kcal')} · ${t('pS')} ${r1(item.p)} · ${t('fS')} ${r1(item.f)} · ${t('cS')} ${r1(item.c)}</p>
- ${mealSel()}<label class="fl">${u?t('portionsL'):t('grams')}<input id="gIn" type="number" inputmode="decimal" step="${u?0.5:1}" value="${g}"></label>
- <div class="chips">${chips.map(v=>`<button class="chip" data-a="setG" data-v="${v}">${r1(v)}${u?'':(item.id==='egg'&&v===55?' = 1 '+t('pc'):' '+t('g'))}</button>`).join('')}</div>
+ ${mealSel()}${pw?`<div class="seg" id="pcSeg" style="display:flex;gap:6px;margin:6px 0 10px"><button class="chip" data-a="pcMode" data-v="g" style="flex:1">${L(['Граммы','Грами','Grams'])}</button><button class="chip" data-a="pcMode" data-v="pc" style="flex:1">${L(['Штуки','Штуки','Pieces'])} · 1 ${pcU(item)} ≈ ${pw} ${t('g')}</button></div>
+ <div id="pcBox" style="display:none"><label class="fl">${L(['Количество','Кількість','Quantity'])}, ${pcU(item)}<input id="pcIn" type="number" inputmode="decimal" step="0.5" min="0.5" value="1"></label><div class="chips">${[1,2,3,4,5].map(v=>`<button class="chip" data-a="pcSet" data-v="${v}">${v} ${pcU(item)}</button>`).join('')}</div></div>`:''}<label class="fl" id="gLbl">${u?t('portionsL'):t('grams')}<input id="gIn" type="number" inputmode="decimal" step="${u?0.5:1}" value="${g}"></label>
+ <div class="chips" id="gChips">${chips.map(v=>`<button class="chip" data-a="setG" data-v="${v}">${r1(v)}${u?'':(item.id==='egg'&&v===55?' = 1 '+t('pc'):' '+t('g'))}</button>`).join('')}</div>
  <div class="prev" id="gPrev"></div><div class="row2">${edit>=0?`<button class="btn ghost" data-a="delFood" data-i="${edit}">${t('del')}</button>`:''}<button class="btn red" data-a="saveFood" data-i="${edit}">${edit>=0?t('save'):t('add')}</button></div>`);
  const gi=$('#gIn'),up=()=>{const m=(+gi.value||0)/(u?1:100);$('#gPrev').innerHTML=`<b>${fmt(item.k*m)}</b> ${t('kcal')} · ${t('pS')} ${r1(item.p*m)} · ${t('fS')} ${r1(item.f*m)} · ${t('cS')} ${r1(item.c*m)}`};
  gi.oninput=up;up()}
@@ -1070,7 +1072,7 @@ A.bcGo=()=>{const v=$('#bcIn').value.replace(/\D/g,'');if(v.length>=6)gotCode(v)
 A.pick=ds=>{const x=(ds.src==='o'?onlineList:lastList)[+ds.i];if(!x)return;if(ds.src==='o'){S.custom.unshift(x);save()}const{_c,...it}=x;gramsModal(it)};
 A.setG=ds=>{const g=$('#gIn');g.value=ds.v;g.dispatchEvent(new Event('input'))};
 A.saveFood=ds=>{const g=+$('#gIn').value;if(!(g>0))return;const x=pending,i=+ds.i,d=day();
- const e={n:x.n,k:x.k,p:x.p,f:x.f,c:x.c,g,m:selMeal};if(x.u)e.u=1;['su','fi','na'].forEach(q=>{if(x[q]!=null)e[q]=x[q]});if(x.id)e.id=x.id;if(x.dg)e.dg=x.dg;
+ const e={n:x.n,k:x.k,p:x.p,f:x.f,c:x.c,g,m:selMeal};if(x.u)e.u=1;if(PCM&&$('#pcIn')){const pc=+$('#pcIn').value;if(pc>0)e.pc=pc}['su','fi','na'].forEach(q=>{if(x[q]!=null)e[q]=x[q]});if(x.id)e.id=x.id;if(x.dg)e.dg=x.dg;
  if(i>=0)d.food[i]=e;else d.food.push(e);save();close();if(S.tab!=='food'&&i<0){toast(t('added'))}else{render();toast(i>=0?'✓':t('added'))}};
 A.editFood=ds=>{const x=day().food[+ds.i];selMeal=x.m;gramsModal(x,{g:x.g,edit:+ds.i})};
 A.delFood=ds=>{day().food.splice(+ds.i,1);save();close();render()};
@@ -1651,6 +1653,24 @@ A.shareGo=async()=>{const ok=$('#shOk');if(!ok||!ok.checked){toast(L(['Снач�
  c.toBlob(async b=>{if(!b)return;const f=new File([b],'pruzhina-progress.png',{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Pruzhina Sport',text:L(['Мой прогресс в Pruzhina Sport','Мій прогрес у Pruzhina Sport','My progress in Pruzhina Sport'])});close();return}}catch(e){if(e&&e.name==='AbortError')return}
   const u=URL.createObjectURL(b);modal(`<h3>📤 ${L(['Картинка готова','Картинка готова','Image ready'])}</h3><img src="${u}" style="width:100%;border-radius:12px;display:block"><a class="btn red wide" style="margin-top:10px;display:block;text-align:center" href="${u}" download="pruzhina-progress.png">⬇️ ${L(['Сохранить картинку','Зберегти картинку','Save image'])}</a><p class="mute" style="font-size:13px">${L(['Сохрани и отправь её тренеру в мессенджере.','Збережи та надішли її тренеру в месенджері.','Save it and send it to your coach.'])}</p>`)},'image/png')};
+
+
+/* ---------- штуки для стандартных продуктов ---------- */
+const PCS={egg:55,eggw:33,qegg:10,crisp:10,bread:30,bwhite:30,brye:30,banana:120,apple:180,orange:150,pear:170,kiwi:75,mandarin:80,peach:150,apricot:40,plum:40,persim:150,dates:8,tomato:100,cucumber:100,pepper:150,carrot:80,onion:80,potato:150,batat:200,avocado:140,cherryt:15,franks:50,bun:60,tortilla:60,croiss:60,donut:60,glazed:45,bar:60,cbar:25,cookies:15,oatcook:15,candy:15,blini:50,syrfr:50,cutlet:100,kiev:150,varpot:20,varcurd:20,pelmeni:12,golub:125,zefir:30,sushi:30,pizza:150,burger:220,shawarma:350,lemon:60,grapefr:300,mango:300,pomegr:250,walnut:5};
+const PCR=[[/перепел/i,10],[/яйц|яєць|яйце|яйця/i,55],[/хлебц|хлібц/i,10],[/банан/i,120],[/яблок|яблук/i,180],[/сосиск/i,50],[/мандарин/i,80],[/киви|ківі/i,75],[/батончик/i,50]];
+const pcW=x=>{if(!x||x.u)return 0;if(x.id&&PCS[x.id])return PCS[x.id];const n=(Array.isArray(x.n)?x.n.join(' '):String(x.n||''));for(const [r,w] of PCR)if(r.test(n))return w;return 0};
+const pcU=x=>['bread','bwhite','brye','pizza'].includes(x&&x.id)?L(['кус.','шм.','slice']):L(['шт','шт','pc']);
+let PCM=false;
+function pcInit(item,pw,usePc){const gi=$('#gIn'),pi=$('#pcIn');if(!gi||!pi)return;
+ if(item.pc!=null)pi.value=item.pc;else if(item.g&&usePc&&pending===item&&item.g%pw===0)pi.value=item.g/pw;
+ pi.oninput=()=>{gi.value=Math.round((+pi.value||0)*pw);gi.dispatchEvent(new Event('input'))};
+ pcMode(usePc?'pc':'g',pw)}
+function pcMode(m,pw){PCM=m==='pc';const box=$('#pcBox'),gl=$('#gLbl'),gc=$('#gChips');if(!box)return;
+ box.style.display=PCM?'':'none';if(gl)gl.style.display=PCM?'none':'';if(gc)gc.style.display=PCM?'none':'';
+ document.querySelectorAll('#pcSeg .chip').forEach(b=>b.classList.toggle('on',b.dataset.v===m));
+ if(PCM){const pi=$('#pcIn');pi.dispatchEvent(new Event('input'))}}
+A.pcMode=ds=>pcMode(ds.v,pcW(pending));
+A.pcSet=ds=>{const pi=$('#pcIn');pi.value=ds.v;pi.dispatchEvent(new Event('input'))};
 
 render();
 /* переименование: отведение на задние дельты — гантели сидя в наклоне (обновляем и сохранённые тренировки) */
