@@ -883,11 +883,11 @@ TV.meas=()=>{
  const form=`<section class="card"><h3 style="margin-bottom:10px">${t('body')} · ${fmtDate(cur)}</h3><div class="two mgrid">${MF.map(k=>`<label class="fl">${mLbl(k)}<input type="number" inputmode="decimal" step="0.1" data-c="meas" data-k="${k}" value="${mv(cur,k)??''}" placeholder="${k==='w'?r1(w):'—'}"></label>`).join('')}</div>
  ${S.bf[cur]?`<p style="margin:12px 0 0">${t('fatMass')}: <b>${r1(w*S.bf[cur]/100)} ${t('kg')}</b> · ${t('leanMass')}: <b>${r1(w-w*S.bf[cur]/100)} ${t('kg')}</b></p>`:''}
  <p class="mute" style="font-size:13px;margin:10px 0 0">${t('measNote')}</p></section>`;
- if(!ds.length)return form+`<p class="empty">${t('noMeas')}</p>`;
+ if(!ds.length)return form+phSec()+`<p class="empty">${t('noMeas')}</p>`;
  const ch=MF.map(k=>{const v=ds.filter(d=>mv(d,k)!=null);if(v.length<2)return'';const a=mv(v[0],k),b=mv(v[v.length-1],k),dd=b-a;
   return `<tr><td>${mLbl(k).split(',')[0]}</td><td>${r1(a)} → ${r1(b)} <span class="${mCls(k,dd)}">(${dd>0?'+':dd<0?'−':''}${r1(Math.abs(Math.round(dd*10)/10))})</span></td></tr>`}).join('');
  const hist=[...ds].reverse().map(d=>`<button class="hrow" data-a="calDay" data-d="${d}" data-s="meas"><b>${fDateS(d)}</b><span class="mute">${MF.filter(k=>mv(d,k)!=null).map(k=>`${mLbl(k).split(',')[0]} ${r1(mv(d,k))}`).join(' · ')}</span></button>`).join('');
- return form+(ch?`<section class="card"><h3>${t('changes')}</h3><table class="tbl" style="margin-top:8px">${ch}</table></section>`:'')+`<section class="card"><h3>${t('history')}</h3>${hist}</section>`};
+ return form+phSec()+(ch?`<section class="card"><h3>${t('changes')}</h3><table class="tbl" style="margin-top:8px">${ch}</table></section>`:'')+`<section class="card"><h3>${t('history')}</h3>${hist}</section>`};
 function exInfo(id,canAdd){const x=exById(id);if(!x)return;const tech=typeof x.t==='string'?x.t:M3(x.t),hist=exHist(x);
  modal(`<h3>${esc(nm(x))}</h3>${x.v?`<video class="exvid" src="${BASE}videos/${x.v}.mp4" controls playsinline loop muted autoplay preload="metadata"></video>`:x.ph?`<img class="exvid" style="object-fit:contain" src="${BASE}videos/${x.ph}.jpg" alt="${esc(nm(x))}">`:''}<div class="bodyc">${bodySvg(x.p,x.s)}</div>
  <p class="cat">${t('primary')}</p><p style="margin:2px 0">${x.p.map(m=>M3(MUS[m])).join(', ')||'—'}</p>
@@ -1561,6 +1561,41 @@ A.howto=()=>{const o=document.createElement('div');o.id='howto';o.style.cssText=
  o.innerHTML=`<video src="${BASE}videos/instrukciya.mp4" controls playsinline autoplay style="width:100%;height:100%;object-fit:contain;background:transparent"></video><button aria-label="close" style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:26px;line-height:44px;cursor:pointer">×</button>`;
  const shut=()=>{const v=o.querySelector('video');if(v)v.pause();o.remove();window.removeEventListener('popstate',shut)};
  o.querySelector('button').onclick=()=>{shut()};document.body.appendChild(o);close();const v=o.querySelector('video');if(v)v.play().catch(()=>{})};
+
+
+/* ---------- фото прогресса (спереди / сбоку / сзади), хранятся только на телефоне ---------- */
+const PHP=[['f',['Спереди','Спереду','Front']],['s',['Сбоку','Збоку','Side']],['b',['Сзади','Ззаду','Back']]];
+const PHC={};let PHDB=null;
+const phDb=()=>PHDB||(PHDB=new Promise((ok,no)=>{try{const r=indexedDB.open('pruzhina-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+const phTx=(mode,fn)=>phDb().then(db=>new Promise((ok,no)=>{const tx=db.transaction('p',mode),st=tx.objectStore('p');const r=fn(st);tx.oncomplete=()=>ok(r&&r.result);tx.onerror=()=>no(tx.error)}));
+const phIdx=()=>S.ph||(S.ph={});
+const phHas=(d,k)=>(phIdx()[d]||[]).includes(k);
+const phDates=()=>Object.keys(phIdx()).filter(d=>(S.ph[d]||[]).length).sort();
+function phLoad(d){(phIdx()[d]||[]).forEach(k=>{const id=d+'|'+k;if(PHC[id]!==undefined)return;PHC[id]=null;phTx('readonly',st=>st.get(id)).then(v=>{PHC[id]=v||'';if(v&&S.tab==='train'&&S.tsub==='meas')render()}).catch(()=>{PHC[id]=''})})}
+function phSec(){phLoad(cur);const n=phDates().length;
+ return `<section class="card"><h3>📸 ${L(['Фото прогресса','Фото прогресу','Progress photos'])} · ${fmtDate(cur)}</h3>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">${PHP.map(([k,l])=>{const id=cur+'|'+k,src=PHC[id];
+  return `<div style="text-align:center"><div class="mute" style="font-size:12px;margin-bottom:4px">${L(l)}</div>${phHas(cur,k)?
+   `<button data-a="phView" data-d="${cur}" data-p="${k}" style="display:block;width:100%;aspect-ratio:3/4;border-radius:12px;border:1px solid var(--line);background:#111 center/cover no-repeat${src?` url('${src}')`:''};padding:0"></button>`:
+   `<div style="aspect-ratio:3/4;border-radius:12px;border:1px dashed var(--line);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:6px">
+    <label class="btn" style="padding:8px 4px;font-size:13px;cursor:pointer">📷 ${L(['Камера','Камера','Camera'])}<input type="file" accept="image/*" capture="user" data-c="phFile" data-p="${k}" hidden></label>
+    <label class="btn" style="padding:8px 4px;font-size:13px;cursor:pointer">🖼 ${L(['Галерея','Галерея','Gallery'])}<input type="file" accept="image/*" data-c="phFile" data-p="${k}" hidden></label></div>`}</div>`}).join('')}</div>
+ ${n>=2?`<button class="btn wide" style="margin-top:10px" data-a="phCmp">↔️ ${L(['Сравнить: было / стало','Порівняти: було / стало','Compare: before / after'])}</button>`:''}
+ <p class="mute" style="font-size:12px;margin:8px 0 0">${L(['Фото хранятся только на твоём телефоне и никуда не отправляются.','Фото зберігаються лише на твоєму телефоні й нікуди не надсилаються.','Photos are stored only on your phone and are never uploaded.'])}</p></section>`}
+function phShrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1000,sc=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};im.src=u})}
+C.phFile=(ds,el)=>{const f=el.files&&el.files[0];if(!f)return;const d=cur,k=ds.p,id=d+'|'+k;
+ phShrink(f).then(src=>phTx('readwrite',st=>st.put(src,id)).then(()=>{PHC[id]=src;const a=phIdx()[d]||(S.ph[d]=[]);if(!a.includes(k))a.push(k);save();render();toast(L(['Фото сохранено','Фото збережено','Photo saved']))}))
+ .catch(()=>toast(L(['Не удалось сохранить фото','Не вдалося зберегти фото','Could not save the photo'])))};
+A.phView=ds=>{const d=ds.d,k=ds.p,id=d+'|'+k,l=(PHP.find(x=>x[0]===k)||[])[1];
+ const show=src=>modal(`<h3>${L(l)} · ${fmtDate(d)}</h3><img src="${src}" style="width:100%;border-radius:12px;display:block" alt="">
+  <div class="two" style="margin-top:10px"><label class="btn" style="cursor:pointer;text-align:center">🔄 ${L(['Переснять','Перезняти','Retake'])}<input type="file" accept="image/*" data-c="phFile" data-p="${k}" hidden></label><button class="btn" data-a="phDel" data-d="${d}" data-p="${k}">🗑 ${L(['Удалить','Видалити','Delete'])}</button></div>`);
+ if(PHC[id])show(PHC[id]);else phTx('readonly',st=>st.get(id)).then(v=>{PHC[id]=v||'';if(v)show(v)})};
+A.phDel=ds=>{const d=ds.d,k=ds.p,id=d+'|'+k;phTx('readwrite',st=>st.delete(id)).then(()=>{delete PHC[id];S.ph[d]=(S.ph[d]||[]).filter(x=>x!==k);if(!S.ph[d].length)delete S.ph[d];save();close();render()})};
+A.phCmp=()=>{const ds=phDates();if(ds.length<2)return;const a=ds[0],b=ds[ds.length-1];
+ const get=id=>PHC[id]?Promise.resolve(PHC[id]):phTx('readonly',st=>st.get(id)).then(v=>(PHC[id]=v||''));
+ const rows=PHP.map(([k,l])=>{const da=ds.find(d=>phHas(d,k)),db=[...ds].reverse().find(d=>phHas(d,k));return da&&db&&da!==db?{k,l,da,db}:null}).filter(Boolean);
+ if(!rows.length){toast(L(['Нужны фото одного ракурса за разные дни','Потрібні фото одного ракурсу за різні дні','Need photos of the same pose on different days']));return}
+ Promise.all(rows.flatMap(r=>[get(r.da+'|'+r.k),get(r.db+'|'+r.k)])).then(()=>modal(`<h3>↔️ ${L(['Было / стало','Було / стало','Before / after'])}</h3>${rows.map(r=>`<div style="margin-top:12px"><b>${L(r.l)}</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">${[r.da,r.db].map(d=>`<div><img src="${PHC[d+'|'+r.k]}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block" alt=""><div class="mute" style="font-size:12px;text-align:center;margin-top:4px">${fmtDate(d)}</div></div>`).join('')}</div></div>`).join('')}`))};
 
 render();
 /* переименование: отведение на задние дельты — гантели сидя в наклоне (обновляем и сохранённые тренировки) */
