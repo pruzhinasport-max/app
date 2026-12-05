@@ -1557,7 +1557,10 @@ A.progAdd=ds=>{if(cur<today()){toast(L(['В прошедший день вста
 
 
 /* ---------- видеоинструкция ---------- */
-A.howto=()=>{modal(`<h3>🎬 ${L(['Инструкция по пользованию приложением','Інструкція з користування застосунком','How to use the app'])}</h3><video class="exvid" style="max-height:72vh" src="${BASE}videos/instrukciya.mp4" controls playsinline preload="metadata"></video><p class="mute" style="font-size:13px">${L(['Видео на украинском, 2 мин 17 с','Відео українською, 2 хв 17 с','Video in Ukrainian, 2 min 17 s'])}</p>`);const v=document.querySelector('#ov video');if(v)v.play().catch(()=>{})};
+A.howto=()=>{const o=document.createElement('div');o.id='howto';o.style.cssText='position:fixed;inset:0;z-index:9999;background:linear-gradient(#330f0c 0%,#330f0c 9%,#14090a 45%,#0c0c0e 100%);display:flex;align-items:center;justify-content:center';
+ o.innerHTML=`<video src="${BASE}videos/instrukciya.mp4" controls playsinline autoplay style="width:100%;height:100%;object-fit:contain;background:transparent"></video><button aria-label="close" style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:26px;line-height:44px;cursor:pointer">×</button>`;
+ const shut=()=>{const v=o.querySelector('video');if(v)v.pause();o.remove();window.removeEventListener('popstate',shut)};
+ o.querySelector('button').onclick=()=>{shut()};document.body.appendChild(o);close();const v=o.querySelector('video');if(v)v.play().catch(()=>{})};
 
 render();
 /* переименование: отведение на задние дельты — гантели сидя в наклоне (обновляем и сохранённые тренировки) */
