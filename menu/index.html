@@ -105,6 +105,8 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--red)}
 .mac div{background:var(--box);border-radius:8px;text-align:center;padding:6px 2px}
 .mac i{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spacing:1px}
 .mac b{font-size:15px;font-weight:800}
+.mac em{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--mut)}
+.bar .pc{font-size:11px;font-weight:800;color:#fff;background:#ffffff1f;border-radius:5px;padding:1px 4px;margin-left:4px;vertical-align:3px}
 .ck{color:var(--kc)}.cp{color:var(--pr)}.cf{color:var(--fa)}.cc{color:var(--cb)}
 .sum{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
 .sumin{max-width:800px;margin:0 auto;background:#1a0002f2;border:2px solid var(--red);border-radius:14px;padding:12px 14px;backdrop-filter:blur(6px)}
@@ -260,6 +262,7 @@ function renderCal(){const L=T[S.lang],[y,m]=S.cm;
   if(S.fav.length)sb+=`<div class="row" style="align-items:center"><span>${L.putFav}</span></div><div class="row chips">${S.fav.map(f=>{const[a,b]=f.split('-').map(Number);return `<button data-put="${f}" class="${S.over[S.sel]===f?'on':''}">${dname(a,b)}</button>`}).join('')}</div>`;
   sb+=`<div class="row">${S.over[S.sel]?`<button data-reset="1">${L.reset}</button>`:''}<button data-start="1">${L.startHere}</button></div>`}
  $('selbox').innerHTML=sb}
+const shr=(p,f,c)=>{const s=p*4+f*9+c*4||1;return[p*4/s,f*9/s,c*4/s].map(x=>Math.round(x*100))};
 function render(){
  const L=T[S.lang],tg=targets();document.documentElement.lang=S.lang==='ua'?'uk':'ru';
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
@@ -272,7 +275,7 @@ function render(){
  $('goals').innerHTML=(S.mode?L.ngoals:L.goals).map((g,i)=>`<button data-g="${i}" class="${i===S.goal?'on':''}">${g[0]}<small>${g[1]}</small></button>`).join('');
  $('cur').value=S.cur;$('des').value=S.des;
  const w=W(),pk=v=>(v/w).toFixed(1).replace('.',','),pc=v=>Math.round(v/tg.K*100)+L.pct;
- $('norms').innerHTML=[['K',tg.K,L.kcal,'ck',(GOALS[S.goal].k)+' '+L.kcal],['P',Math.round(tg.P),L.g,'cp',pk(tg.P)+' '+L.g+L.perkg],['F',Math.round(tg.F),L.g,'cf',S.mode?pc(tg.F*9):pk(tg.F)+' '+L.g+L.perkg],['C',Math.round(tg.C),L.g,'cc',S.mode?pc(tg.C*4):pk(tg.C)+' '+L.g+L.perkg]]
+ $('norms').innerHTML=[['K',tg.K,L.kcal,'ck',(GOALS[S.goal].k)+' '+L.kcal],['P',Math.round(tg.P),L.g,'cp',pk(tg.P)+' '+L.g+L.perkg],['F',Math.round(tg.F),L.g,'cf',S.mode?pc(tg.F*9):pk(tg.F)+' '+L.g+L.perkg],['C',Math.round(tg.C),L.g,'cc',S.mode?pc(tg.C*4):pk(tg.C)+' '+L.g+L.perkg]].map((r,i)=>{if(i&&!(S.mode&&i>1)){const s=shr(tg.P,tg.F,tg.C);r[4]+=' · '+s[i-1]+'%'}return r})
   .map(([k,v,u,c,s])=>`<div><i class="${c}">${L[k].toUpperCase()}</i><b>${v}</b> <small>${s}</small></div>`).join('');
  $('t-note').textContent=S.mode?L.noteN.replace('{p}','1,2'):L.note.replace('{f}',String(GOALS[S.goal].f).replace('.',',')).replace('{p}',String(GOALS[S.goal].p).replace('.',','));
  $('days').innerHTML=L.sd.map((d,i)=>`<button data-d="${i}" class="${i===S.day?'on':''}">${i+1}<small>${d}</small></button>`).join('');
@@ -284,14 +287,14 @@ function render(){
   return `<article class="meal"><div class="mh">${L.meals[mi]}<span>${t[0]} ${L.kcal}</span></div><div class="mb">
   <img class="ph" alt="" src="${IMG[x.m.img]}">
   <div class="mt"><h3>${S.lang==='ua'?x.m.ua:x.m.ru}</h3><div class="ings">${x.items.map(it=>`<div class="ing"><span>${ING[it.key][S.lang]}</span><b>${it.g} ${L.g}${it.key==='eggs'?` <small>(${it.g/55} ${L.pcs})</small>`:''}</b></div>`).join('')}</div></div>
-  <div class="mac"><div><i class="ck">${L.K.toUpperCase()}</i><b>${t[0]}</b></div><div><i class="cp">${L.P.toUpperCase()}</i><b>${t[1]} ${L.g}</b></div><div><i class="cf">${L.F.toUpperCase()}</i><b>${t[2]} ${L.g}</b></div><div><i class="cc">${L.C.toUpperCase()}</i><b>${t[3]} ${L.g}</b></div></div>
+  <div class="mac"><div><i class="ck">${L.K.toUpperCase()}</i><b>${t[0]}</b></div>${(()=>{const s=shr(x.tot[1],x.tot[2],x.tot[3]);return `<div><i class="cp">${L.P.toUpperCase()}</i><b>${t[1]} ${L.g}</b><em>${s[0]}%</em></div><div><i class="cf">${L.F.toUpperCase()}</i><b>${t[2]} ${L.g}</b><em>${s[1]}%</em></div><div><i class="cc">${L.C.toUpperCase()}</i><b>${t[3]} ${L.g}</b><em>${s[2]}%</em></div></div>`})()}
   </div></article>`}).join('');
  $('t-total').textContent=L.total;$('t-ofday').textContent=`${L.weekS} ${S.week+1} · ${L.sd[S.day]}`;
- const tv=[tg.K,tg.P,tg.F,DAYC],cols=['--kc','--pr','--fa','--cb'],nm=['Kf','Pf','Ff','Cf'];
+ const ds=shr(dt[1],dt[2],dt[3]),tv=[tg.K,tg.P,tg.F,DAYC],cols=['--kc','--pr','--fa','--cb'],nm=['Kf','Pf','Ff','Cf'];
  // allowed: kcal ±5%, protein goal..2.5 g/kg, fat 0.7–1.2 g/kg, carbs 1.5–4 g/kg
  const lo=S.mode?[tg.K*.95,.83*w*.95,tg.K*.15/9,tg.K*.45/4]:[tg.K*.95,tg.P*.95,0.7*w*.95,1.5*w*.95],lim=S.mode?[tg.K*1.05,2*w,tg.K*.3/9*1.05,tg.K*.75/4]:[tg.K*1.05,2.5*w*1.05,1.2*w*1.05,4*w*1.05];
  $('bars').innerHTML=dt.map((v,j)=>{const vr=Math.round(v),tr=Math.round(tv[j]),scale=1.15,f=Math.min(100,v/(tv[j]*scale)*100),m=100/scale;
-  return `<div class="bar"><i style="color:var(${cols[j]})">${L[nm[j]]}</i><div class="v ${(v>lim[j]||v<lo[j])?'over':''}">${vr}${j?' '+L.g:''} <small>${L.of} ${tr}</small></div>
+  return `<div class="bar"><i style="color:var(${cols[j]})">${L[nm[j]]}</i><div class="v ${(v>lim[j]||v<lo[j])?'over':''}">${vr}${j?' '+L.g:''}${j?`<span class="pc">${ds[j-1]}%</span>`:''} <small>${L.of} ${tr}</small></div>
   <div class="tr"><div class="f" style="width:${f}%;background:var(${cols[j]})"></div><div class="m" style="left:${m}%"></div></div></div>`}).join('');
  save()}
 function setW(key,v){v=Math.round(Number(v));if(!isFinite(v))return;v=Math.min(130,Math.max(40,v));S[key]=v;
