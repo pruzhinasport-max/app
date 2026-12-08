@@ -125,7 +125,12 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--red)}
 .tr{position:relative;height:7px;background:#2e2e2e;border-radius:4px}
 .tr .f{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
 .tr .m{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;border-radius:1px}
-.tools{display:flex;gap:8px;margin:4px 0 14px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+.tools #share{grid-column:1/-1}
+.tools .pri{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important;font-size:14px!important;padding:14px!important}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--box);padding:4px;border-radius:12px}
+.seg button{background:none;border:0;color:#bbb;border-radius:9px;padding:10px 6px;font:800 12.5px Montserrat,sans-serif;cursor:pointer}
+.seg button.on{background:#333;color:#fff}
 .tools button{flex:1;background:var(--card);border:1px solid var(--line);color:#ddd;border-radius:10px;padding:10px;font:700 12px Montserrat,sans-serif;cursor:pointer}
 @media (max-width:620px){
  .brand{position:static;text-align:left;margin-top:10px;display:flex;justify-content:space-between;align-items:center}
@@ -185,7 +190,12 @@ input[type=range]{width:100%;margin-top:12px;accent-color:var(--red)}
  <div class="weeks" id="weeks"></div>
  <div class="days" id="days"></div>
  <div id="meals"></div>
- <div class="tools"><button id="print"></button></div>
+ <section class="panel exp">
+  <div class="lbl" id="t-exp"></div>
+  <div class="seg" id="expwhat"></div>
+  <div class="tools"><button id="share" class="pri"></button><button id="save"></button><button id="print"></button></div>
+  <div class="note" id="expmsg"></div>
+ </section>
 </main>
 </div>
 <div class="sum"><div class="sumin"><h4><b id="t-total"></b><span id="t-ofday"></span></h4><div class="bars" id="bars"></div></div></div>
@@ -198,14 +208,14 @@ ua:{title:'МЕНЮ НА 4 ТИЖНІ',mon:['січень','лютий','бер�
  goals:[['Знизити % підшкірного жиру','24 ккал × бажана вага'],['Рекомпозиція','30 ккал × поточна вага'],['Набрати якісну мʼязову масу','35 ккал × бажана вага']],
  wDesired:'Бажана вага',wCurrent:'Поточна вага',kg:'кг',kcal:'ккал',g:'г',pcs:'шт',
  K:'Ккал',P:'Білки',F:'Жири',C:'Вугл.',Kf:'Калорії',Pf:'Білки',Ff:'Жири',Cf:'Вуглеводи',of:'з',perkg:'/кг',
- total:'Підсумок дня',print:'Зберегти меню в PDF / друк',
+ total:'Підсумок дня',print:'Друк',exp:'Меню в PDF',expDay:'Цей день',expWeek:'Весь тиждень',share:'Надіслати PDF (Telegram, Viber…)',save:'Зберегти на телефон',making:'Готую PDF…',saved:'PDF збережено',noShare:'Надсилання тут недоступне — файл збережено, надішли його з галереї чи завантажень.',ingT:'Продукти',
  note:'Методика PRUZHINA SPORT: білки {p} г/кг (від 2,5 на зниженні до 2 на наборі), жири {f} г/кг (допустимо 0,7–1,2), вуглеводи — решта калорійності (допустимо 1,5–4 г/кг). Порції всіх страв перераховуються під твою норму, овочі залишаються як є. Формула — це стартова точка: дивись на результат і коригуй.'},
 ru:{title:'МЕНЮ НА 4 НЕДЕЛИ',mon:['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],monG:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],favs:'Любимые дни',noFav:'Отметь день сердечком — и он появится здесь, чтобы поставить его на любую дату.',putFav:'Поставить на эту дату любимое меню:',reset:'Вернуть меню по плану',startHere:'Начать цикл с этой недели',planNote:'По плану: {x}',ovNote:'Выбранное тобой меню: {x}',day:'ДЕНЬ',week:'Неделя',weekS:'Нед.',days:['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'],sd:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
  meals:['Завтрак','Обед','Перекус','Ужин'],goal:'Твоя цель',modes:['Я тренируюсь','Обычный образ жизни'],ngoals:[['Похудеть','24 ккал × желаемый вес'],['Поддерживать вес','30 ккал × текущий вес'],['Набрать вес','35 ккал × желаемый вес']],wcur:'Текущий вес',wdes:'Желаемый вес',warn:'Желаемый вес — не больше ±10 кг от текущего, чтобы не загнать себя в слишком большой дефицит или профицит.',pct:'% ккал',noteN:'Нормы ВОЗ для человека без тренировок: белки {p} г/кг (минимум по ВОЗ — 0,83), жиры 25% калорийности (допустимо 15–30%), углеводы — остаток (допустимо 45–75%). Порции пересчитываются под твою норму, овощи остаются как есть. Формула — стартовая точка: смотри на результат и корректируй.',
  goals:[['Снизить % подкожного жира','24 ккал × желаемый вес'],['Рекомпозиция','30 ккал × текущий вес'],['Набрать качественную мышечную массу','35 ккал × желаемый вес']],
  wDesired:'Желаемый вес',wCurrent:'Текущий вес',kg:'кг',kcal:'ккал',g:'г',pcs:'шт',
  K:'Ккал',P:'Белки',F:'Жиры',C:'Угл.',Kf:'Калории',Pf:'Белки',Ff:'Жиры',Cf:'Углеводы',of:'из',perkg:'/кг',
- total:'Итог дня',print:'Сохранить меню в PDF / печать',
+ total:'Итог дня',print:'Печать',exp:'Меню в PDF',expDay:'Этот день',expWeek:'Вся неделя',share:'Отправить PDF (Telegram, Viber…)',save:'Сохранить на телефон',making:'Готовлю PDF…',saved:'PDF сохранён',noShare:'Отправка здесь недоступна — файл сохранён, отправь его из загрузок.',ingT:'Продукты',
  note:'Методика PRUZHINA SPORT: белки {p} г/кг (от 2,5 при снижении до 2 при наборе), жиры {f} г/кг (допустимо 0,7–1,2), углеводы — остаток калорийности (допустимо 1,5–4 г/кг). Порции всех блюд пересчитываются под твою норму, овощи остаются как есть. Формула — это стартовая точка: смотри на результат и корректируй.'}};
 // goal: kcal per kg, fat g/kg
 const GOALS=[{k:24,f:0.7,p:2.5},{k:30,f:1.2,p:2.2},{k:35,f:1.2,p:2}];
@@ -269,6 +279,74 @@ function renderCal(){const L=T[S.lang],[y,m]=S.cm;
   if(S.fav.length)sb+=`<div class="row" style="align-items:center"><span>${L.putFav}</span></div><div class="row chips">${S.fav.map(f=>{const[a,b]=f.split('-').map(Number);return `<button data-put="${f}" class="${S.over[S.sel]===f?'on':''}">${dname(a,b)}</button>`}).join('')}</div>`;
   sb+=`<div class="row">${S.over[S.sel]?`<button data-reset="1">${L.reset}</button>`:''}<button data-start="1">${L.startHere}</button></div>`}
  $('selbox').innerHTML=sb}
+function jpgPdf(urls,W,H){
+ const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+ const put=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+ const pw=595.28,ph=+(pw*H/W).toFixed(2),n=urls.length,kids=[];
+ put('%PDF-1.4\n');
+ const obj=(id,body)=>{offs[id]=len;put(`${id} 0 obj\n`);body();put('\nendobj\n')};
+ for(let i=0;i<n;i++)kids.push(`${3+i*3} 0 R`);
+ obj(1,()=>put('<< /Type /Catalog /Pages 2 0 R >>'));
+ obj(2,()=>put(`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${n} >>`));
+ urls.forEach((u,i)=>{const p=3+i*3,im=p+1,ct=p+2,bin=atob(u.split(',')[1]),by=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)by[k]=bin.charCodeAt(k);
+  obj(p,()=>put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${im} 0 R >> >> /Contents ${ct} 0 R >>`));
+  obj(im,()=>{put(`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${by.length} >>\nstream\n`);put(by);put('\nendstream')});
+  const cs=`q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;obj(ct,()=>put(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`))});
+ const total=3+n*3,xref=len;let x=`xref\n0 ${total}\n0000000000 65535 f \n`;for(let i=1;i<total;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+ put(x+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'})}
+const loadImg=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+async function dayPage(wk,di){
+ const L=T[S.lang],W=1240,H=1754,M=60,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ const F=(sz,w)=>`${w||500} ${sz}px Montserrat,-apple-system,Segoe UI,Roboto,Arial,sans-serif`;
+ const sw=S.week;S.week=wk;const meals=scaleDay(di),dc=DAYC;S.week=sw;const tg=targets();
+ g.fillStyle='#0b0b0b';g.fillRect(0,0,W,H);
+ const gr=g.createLinearGradient(0,0,W,180);gr.addColorStop(0,'#f0101c');gr.addColorStop(1,'#b8000b');g.fillStyle=gr;g.fillRect(0,0,W,180);
+ g.fillStyle='#fff';g.font=F(56,800);g.fillText(L.title,M,82);g.font=F(28,700);g.fillStyle='#ffd7d7';g.fillText(`${L.week} ${wk+1} · ${L.day} ${di+1} · ${L.days[di]}`.toUpperCase(),M,130);
+ g.textAlign='right';g.fillStyle='#fff';g.font=F(26,800);g.fillText('PRUZHINA SPORT',W-M,72);g.font=F(22,700);g.fillStyle='#ffd7d7';g.fillText(`${tg.K} ${L.kcal.toUpperCase()} · ${W_()} ${L.kg}`,W-M,108);
+ const gl=(S.mode?L.ngoals:L.goals)[S.goal][0];g.font=F(20,600);g.fillText(gl,W-M,140);g.textAlign='left';
+ let y=200;const bh=316;
+ for(let mi=0;mi<4;mi++){const x=meals[mi],tt=x.tot.map(Math.round),s=shr(x.tot[1],x.tot[2],x.tot[3]);
+  g.fillStyle='#1b1b1b';g.beginPath();g.roundRect?g.roundRect(M,y,W-2*M,bh,18):g.rect(M,y,W-2*M,bh);g.fill();
+  g.save();g.beginPath();g.roundRect?g.roundRect(M,y,W-2*M,52,[18,18,0,0]):g.rect(M,y,W-2*M,52);g.fillStyle='#e3000f';g.fill();g.restore();
+  g.fillStyle='#fff';g.font=F(26,800);g.fillText(L.meals[mi].toUpperCase(),M+22,y+36);g.textAlign='right';g.font=F(24,800);g.fillText(`${tt[0]} ${L.kcal}`,W-M-22,y+36);g.textAlign='left';
+  const im=await loadImg(IMG[x.m.img]),cx=M+115,cy=y+52+(bh-52)/2,r=92;
+  if(im){g.save();g.beginPath();g.arc(cx,cy,r,0,7);g.clip();g.drawImage(im,cx-r,cy-r,2*r,2*r);g.restore()}
+  g.strokeStyle='#e3000f';g.lineWidth=6;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();
+  const tx=M+240,tw=W-M-22-tx;g.fillStyle='#fff';g.font=F(30,800);
+  let nm=S.lang==='ua'?x.m.ua:x.m.ru;while(g.measureText(nm).width>tw&&nm.length>10)nm=nm.slice(0,-2);if(nm!==(S.lang==='ua'?x.m.ua:x.m.ru))nm=nm.trim()+'…';
+  g.fillText(nm,tx,y+98);
+  const its=x.items,half=Math.ceil(its.length/2),cw=(tw-30)/2,lh=its.length>8?29:33;
+  its.forEach((it,k)=>{const col=k<half?0:1,row=k<half?k:k-half,ix=tx+col*(cw+30),iy=y+140+row*lh;
+   g.font=F(21,500);g.fillStyle='#cfcfcf';let n=ING[it.key][S.lang];while(g.measureText(n).width>cw-110&&n.length>6)n=n.slice(0,-2);g.fillText(n,ix,iy);
+   g.textAlign='right';g.font=F(21,800);g.fillStyle='#fff';g.fillText(`${it.g} ${L.g}`+(it.key==='eggs'?` (${it.g/55})`:''),ix+cw,iy);g.textAlign='left';
+   g.fillStyle='#2a2a2a';g.fillRect(ix,iy+9,cw,1.5)});
+  const my=y+bh-26;g.font=F(22,800);let mx=tx;
+  [[L.P,tt[1],s[0],'#ff8a3d'],[L.F,tt[2],s[1],'#ffd23f'],[L.C,tt[3],s[2],'#4aa8ff']].forEach(([lb,v,p,c])=>{g.fillStyle=c;const a=`${lb} `;g.fillText(a,mx,my);mx+=g.measureText(a).width;g.fillStyle='#fff';const b=`${v} ${L.g} · ${p}%`;g.fillText(b,mx,my);mx+=g.measureText(b).width+34});
+  y+=bh+16}
+ // totals
+ const dt=[0,0,0,0];meals.forEach(x=>x.tot.forEach((v,j)=>dt[j]+=v));const ds=shr(dt[1],dt[2],dt[3]);
+ g.strokeStyle='#e3000f';g.lineWidth=3;g.fillStyle='#1a0002';g.beginPath();g.roundRect?g.roundRect(M,y+4,W-2*M,170,18):g.rect(M,y+4,W-2*M,170);g.fill();g.stroke();
+ g.fillStyle='#ff4a4a';g.font=F(26,800);g.fillText(L.total.toUpperCase(),M+26,y+46);
+ const tv=[tg.K,tg.P,tg.F,dc],nm2=['Kf','Pf','Ff','Cf'],cols=['#ff5a5a','#ff8a3d','#ffd23f','#4aa8ff'],cw2=(W-2*M-52)/4;
+ dt.forEach((v,j)=>{const bx=M+26+j*cw2;g.fillStyle=cols[j];g.font=F(18,800);g.fillText(L[nm2[j]].toUpperCase(),bx,y+82);
+  g.fillStyle='#fff';g.font=F(34,800);const vs=`${Math.round(v)}${j?' '+L.g:''}`;g.fillText(vs,bx,y+122);
+  g.font=F(18,600);g.fillStyle='#aaa';g.fillText(`${L.of} ${Math.round(tv[j])}`+(j?` · ${ds[j-1]}%`:''),bx,y+150);
+  g.fillStyle='#2e2e2e';g.fillRect(bx,y+158,cw2-24,6);g.fillStyle=cols[j];g.fillRect(bx,y+158,Math.min(1,v/(tv[j]*1.15))*(cw2-24),6)});
+ // watermark + copyright
+ g.save();g.globalAlpha=.06;g.fillStyle='#fff';g.font=F(44,800);for(let yy=120;yy<H;yy+=260)for(let xx=-100;xx<W+200;xx+=520){g.save();g.translate(xx,yy);g.rotate(-.5);g.fillText('© PRUZHINA SPORT',0,0);g.restore()}g.restore();
+ g.fillStyle='#777';g.font=F(16,600);g.textAlign='center';g.fillText('© 2026 PRUZHINA SPORT · Олексій Пружина. Усі права захищено. pruzhinasport-max.github.io/app/menu',W/2,H-14);g.textAlign='left';
+ return cv.toDataURL('image/jpeg',.86)}
+const W_=()=>W();
+let busy=false;
+async function exportPdf(share){if(busy)return;busy=true;const L=T[S.lang],msg=$('expmsg');msg.textContent=L.making;
+ try{const days=(S.ew||0)===1?[0,1,2,3,4,5,6]:[S.day],urls=[];for(const d of days)urls.push(await dayPage(S.week,d));
+  const blob=jpgPdf(urls,1240,1754),name=`PRUZHINA-menu-${(S.ew||0)===1?'week'+(S.week+1):'w'+(S.week+1)+'-d'+(S.day+1)}.pdf`,file=new File([blob],name,{type:'application/pdf'});
+  if(share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'PRUZHINA SPORT'});msg.textContent='';busy=false;return}catch(e){if(e&&e.name==='AbortError'){msg.textContent='';busy=false;return}}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+  msg.textContent=share?L.noShare:L.saved}
+ catch(e){msg.textContent='Error: '+e.message}
+ busy=false}
 const shr=(p,f,c)=>{const s=p*4+f*9+c*4||1;return[p*4/s,f*9/s,c*4/s].map(x=>Math.round(x*100))};
 function render(){
  const L=T[S.lang],tg=targets();document.documentElement.lang=S.lang==='ua'?'uk':'ru';
@@ -286,7 +364,8 @@ function render(){
   .map(([k,v,u,c,s])=>`<div><i class="${c}">${L[k].toUpperCase()}</i><b>${v}</b> <small>${s}</small></div>`).join('');
  $('t-note').textContent=S.mode?L.noteN.replace('{p}','1,2'):L.note.replace('{f}',String(GOALS[S.goal].f).replace('.',',')).replace('{p}',String(GOALS[S.goal].p).replace('.',','));
  $('days').innerHTML=L.sd.map((d,i)=>`<button data-d="${i}" class="${i===S.day?'on':''}">${i+1}<small>${d}</small></button>`).join('');
- $('print').textContent=L.print;
+ $('print').textContent=L.print;$('share').textContent=L.share;$('save').textContent=L.save;$('t-exp').textContent=L.exp;
+ $('expwhat').innerHTML=[L.expDay,L.expWeek].map((x,i)=>`<button data-ew="${i}" class="${(S.ew||0)===i?'on':''}">${x}</button>`).join('');
  $('dh').textContent=(S.sel?(()=>{const d=pk2(S.sel);return `${d.getDate()} ${L.monG[d.getMonth()]} · `})():'')+dname(S.week,S.day);
  $('heart').classList.toggle('on',isFav(S.week,S.day));renderCal();
  const meals=scaleDay(S.day),dt=[0,0,0,0];meals.forEach(x=>x.tot.forEach((v,j)=>dt[j]+=v));
@@ -321,10 +400,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.dataset.w){S.week=+b.dataset.w;S.sel=null;render()}
  else if(b.dataset.d){S.day=+b.dataset.d;S.sel=null;render();window.scrollTo({top:$('days').offsetTop-8,behavior:'smooth'})}
  else if(b.dataset.l){S.lang=b.dataset.l;render()}
+ else if(b.dataset.ew){S.ew=+b.dataset.ew;render()}
+ else if(b.id==='share')exportPdf(true);else if(b.id==='save')exportPdf(false);
  else if(b.id==='print')window.print()});
 $('cur').addEventListener('change',e=>setW('cur',e.target.value));
 $('des').addEventListener('change',e=>setW('des',e.target.value));
-if(window.self!==window.top)$('print').parentNode.style.display='none';
+if(window.self!==window.top)document.querySelector('.exp').style.display='none';
 render();
 </script>
 <!-- PRUZHINA-PROTECT -->
