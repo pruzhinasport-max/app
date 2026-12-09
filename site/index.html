@@ -16,6 +16,7 @@
 <meta property="og:image" content="https://pruzhinasport-max.github.io/app/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('pz-theme')==='light')document.documentElement.classList.add('lt')}catch(e){}</script>
 <style>
 :root{--red:#e8141e;--red2:#ff3b3b;--bg:#0a0a0b;--card:#141416;--line:#26262a;--txt:#f2f2f2;--mut:#a3a3aa}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -105,6 +106,19 @@ input:focus{border-color:var(--red)}
 footer{padding:26px 0;color:#6b6b72;font-size:13px;text-align:center;border-top:1px solid var(--line)}
 .reveal{opacity:0;transform:translateY(18px);transition:.6s}
 .reveal.in{opacity:1;transform:none}
+
+/* ---- light theme ---- */
+html.lt{--bg:#f4f4f6;--card:#fff;--line:#dedee4;--txt:#141416;--mut:#64646d;color-scheme:light}
+html.lt nav{background:rgba(244,244,246,.9)}
+html.lt .links a:hover{color:#000}
+html.lt .btn.o{border-color:#c9c9d0;color:#141416}
+html.lt .card:hover{border-color:#f0b4b7}
+html.lt .app{background:linear-gradient(135deg,#ffecec,#fff 60%);border-color:#f3c5c7}
+html.lt .seg,html.lt input,html.lt .bju div{background:#f0f0f3}
+html.lt input{color:#141416}
+html.lt footer{color:#7a7a82}
+html.lt .card[style*='#2a0709']{background:linear-gradient(160deg,#ffe9ea,#fff 70%)!important}
+.thm{background:none;border:1px solid var(--line);border-radius:10px;font-size:15px;line-height:1;padding:5px 8px;margin-left:6px;cursor:pointer}
 </style>
 <meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <meta name="copyright" content="© 2026 PRUZHINA SPORT. Усі права захищено.">
@@ -119,7 +133,7 @@ footer{padding:26px 0;color:#6b6b72;font-size:13px;text-align:center;border-top:
   <a href="#app" data-t="Приложение|Застосунок">Приложение</a>
   <a href="#contact" data-t="Контакты|Контакти">Контакты</a>
  </div>
- <div class="lang"><button data-l="0" class="on">RU</button><button data-l="1">UA</button></div>
+ <div class="lang"><button data-l="0" class="on">RU</button><button data-l="1">UA</button></div><button class="thm" id="thm" aria-label="Theme">☀️</button>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -240,5 +254,6 @@ input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:tex
  try{console.log('%c© PRUZHINA SPORT','font:700 16px sans-serif;color:#e3000f','\nАвтор: Олексій Пружина. Код, дизайн, тексти, меню та методика захищені авторським правом. Копіювання без дозволу заборонено.')}catch(_){}
 }</script>
 <!-- /PRUZHINA-PROTECT -->
+<script>(function(){const b=document.getElementById('thm'),h=document.documentElement;const ic=()=>b.textContent=h.classList.contains('lt')?'🌙':'☀️';ic();b.onclick=()=>{const lt=h.classList.toggle('lt');try{localStorage.setItem('pz-theme',lt?'light':'dark')}catch(e){}ic()}})()</script>
 </body>
 </html>

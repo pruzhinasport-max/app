@@ -15,6 +15,7 @@
 <title>Pruzhina Sport</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('pz-theme')==='light'){document.documentElement.classList.add('lt');document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content='#f3f3f5')})}}catch(e){}</script>
 <style>
 /* VOICE: спортивный, уверенный, по-тренерски прямой
    IDEA: табло в зале — крупные цифры на чёрном, красный акцент
@@ -285,6 +286,25 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);bo
 .mn-mac .chip{margin-left:auto;color:var(--ink)}
 .mn-pick{display:grid;gap:10px}
 .mn-pick input{width:100%}
+
+/* ---- light theme ---- */
+html.lt{--bg:#f3f3f5;--card:#fff;--card2:#f0f0f3;--line:#dcdce2;--ink:#151517;--mute:#6a6a73;--red2:#d4271d;--good:#1f9d52;color-scheme:light}
+html.lt header{background:rgba(243,243,245,.94)}
+html.lt nav{background:rgba(255,255,255,.97)}
+html.lt .wbar,html.lt .mbar,html.lt .split,html.lt .mb i{background:#e4e4ea}
+html.lt .ring{background:conic-gradient(var(--red) calc(var(--p)*1%),#e4e4ea 0)}
+html.lt .evd{background:#d6d6dc}
+html.lt .ev.m{background:rgba(0,0,0,.06)}
+html.lt .ov{background:rgba(0,0,0,.45)}
+html.lt .toast{color:#fff}
+html.lt .tb.prep{background:#d6d6dc}
+html.lt .tb.done{background:#fff}
+html.lt #undoBar{background:#fff;color:#151517;border-color:#dcdce2;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+html.lt .exw.dragging{box-shadow:0 10px 30px rgba(0,0,0,.2),0 0 0 2px var(--red)}
+html.lt .wv{color:#1f74d6}
+#thmBtn{min-width:40px;padding:0 6px;font-size:17px}
+@media (max-width:420px){.logo{font-size:19px;white-space:nowrap}.top{gap:6px}}
+html.lt .gchip.tcar{color:#2f6fd0}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pruzhina"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <meta name="copyright" content="© 2026 PRUZHINA SPORT. Усі права захищено.">
@@ -293,6 +313,7 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);bo
 <header>
   <div class="top">
     <div class="logo"><svg viewBox="0 0 24 24"><path d="M5 3l14 3-14 3 14 3-14 3 14 3-14 3"/></svg><span>PRUZHINA <b>SPORT</b></span></div>
+    <button class="hbtn" id="thmBtn" data-a="theme" aria-label="Theme">☀️</button>
     <button class="hbtn" id="langBtn" data-a="lang">RU</button>
     <button class="hbtn" data-a="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
   </div>
@@ -1092,6 +1113,9 @@ function offItem(p,code){if(!p||!p.nutriments)return null;const n=p.nutriments;
 /* ---------- действия ---------- */
 const A={};
 A.tab=ds=>{S.tab=ds.t;save();close();render();scrollTo(0,0)};
+A.theme=()=>{const lt=document.documentElement.classList.toggle('lt');try{localStorage.setItem('pz-theme',lt?'light':'dark')}catch(e){}document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=lt?'#f3f3f5':'#0e0e0f');thmIco()};
+function thmIco(){const b=document.getElementById('thmBtn');if(b)b.textContent=document.documentElement.classList.contains('lt')?'🌙':'☀️'}
+try{thmIco()}catch(e){}
 A.lang=()=>{S.lang=({ru:'uk',uk:'en',en:'ru'})[S.lang]||'ru';save();render()};
 A.day=ds=>{cur=addDays(cur,+ds.d);render()};
 A.close=()=>close();
