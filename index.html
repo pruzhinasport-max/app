@@ -276,6 +276,7 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);bo
 .mn-meal{padding:0;overflow:hidden}
 .mn-mh{display:flex;justify-content:space-between;align-items:center;background:var(--red);color:#fff;padding:9px 14px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;font-size:14px}
 .mn-mh span{text-transform:none;letter-spacing:0}
+.mn-raw{margin-top:10px;background:#2a2000;border:1.5px solid #ffd23f;color:#ffe9a0;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:700;line-height:1.4}.mn-mb{cursor:pointer}.mn-rec{margin:0 14px 8px;border-top:1px solid var(--line,#2a2a2a);padding-top:8px}.mn-rec summary{cursor:pointer;font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--red);list-style:none}.mn-rec summary::-webkit-details-marker{display:none}.mn-rec summary::after{content:' ▾'}.mn-rec[open] summary::after{content:' ▴'}.mn-rec ol{margin:8px 0 4px 20px;font-size:13px;line-height:1.5}.mn-rec li{margin:3px 0}
 .mn-mb{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:12px 14px 6px;align-items:start}
 .mn-mb img{width:86px;height:86px;border-radius:50%;border:3px solid var(--red);object-fit:cover}
 .mn-mb h3{font-size:16px;margin-bottom:6px;line-height:1.25}
@@ -1623,6 +1624,8 @@ const MN_TX={
  other:['Другая дата','Інша дата','Another date'],add:['Добавить','Додати','Add'],
  done:['Добавлено в дневник','Додано у щоденник','Added to the diary'],already:['Уже есть в дневнике на этот день','Вже є у щоденнику на цей день','Already in the diary for that day'],
  open:['Открыть дневник','Відкрити щоденник','Open diary'],loading:['Загружаю меню…','Завантажую меню…','Loading the menu…'],
+ raw:['⚠️ Вес всех продуктов указан в СЫРОМ / СУХОМ виде — до приготовления. Взвешивай крупы, макароны, мясо, рыбу и картофель до варки или жарки. Например, 50 г сухого риса ≈ 150 г варёного.','⚠️ Вага всіх продуктів вказана в СИРОМУ / СУХОМУ вигляді — до приготування. Зважуй крупи, макарони, м’ясо, рибу й картоплю до варіння чи смаження. Наприклад, 50 г сухого рису ≈ 150 г вареного.','⚠️ All weights are for RAW / DRY products, before cooking. Weigh grains, pasta, meat, fish and potatoes before boiling or frying. E.g. 50 g dry rice ≈ 150 g cooked.'],
+ cook:['Как готовить','Як готувати','How to cook'],
  note:['Овощи остаются как в меню, остальные порции пересчитываются под калории и БЖУ из твоего профиля. Блюдо добавляется в дневник одной порцией с уже посчитанными КБЖУ.','Овочі залишаються як у меню, решта порцій перераховується під калорії та БЖВ з твого профілю. Страва додається у щоденник однією порцією з уже порахованими КБЖВ.','Vegetables stay as in the plan; all other portions are recalculated for the calories and macros in your profile. A dish is added to the diary as one portion with its macros already counted.']};
 const mt=k=>mnT(MN_TX[k]);
 function mnIngName(k){return mnT(MN.d.ing[k].n)}
@@ -1632,14 +1635,15 @@ function V_menu4(){
  const sd=mt('sd'),ml=mt('meals');
  return `<section class="card mn-top"><div class="mute" style="margin-bottom:6px">${mt('calc')}:</div>
  <div class="mn-tg"><div><b>${fmt(tg.K)}</b><small>${t('kcal')}</small></div><div><b>${fmt(tg.P)}</b><small>${t('pS')}, ${t('g')}</small></div><div><b>${fmt(tg.F)}</b><small>${t('fS')}, ${t('g')}</small></div><div><b>${fmt(tg.C)}</b><small>${t('cS')}, ${t('g')}</small></div></div>
- <button class="chip" data-a="settings" style="margin-top:10px">${mt('change')}</button></section>
+ <button class="chip" data-a="settings" style="margin-top:10px">${mt('change')}</button><div class="mn-raw">${mt('raw')}</div></section>
  <div class="seg">${[0,1,2,3].map(i=>`<button data-a="mnW" data-w="${i}" class="${i===wi?'on':''}">${mt('week')} ${i+1}</button>`).join('')}</div>
  <div class="mn-days">${sd.map((d,i)=>`<button data-a="mnD" data-d="${i}" class="${i===di?'on':''}">${d}</button>`).join('')}</div>
  <h2 class="mn-h">${mt('week')} ${wi+1} · ${esc(mt('days')[di])}</h2>
  ${meals.map(x=>{const tt=x.tot.map(Math.round),s=mnShr(x.tot[1],x.tot[2],x.tot[3]);return `<section class="card mn-meal">
   <div class="mn-mh"><b>${esc(ml[x.mi])}</b><span>${fmt(tt[0])} ${t('kcal')}</span></div>
-  <div class="mn-mb"><img src="${BASE}menu/img/${esc(x.m.img)}.jpg" alt="" loading="lazy"><div><h3>${esc(mnT(x.m.n))}</h3>
+  <div class="mn-mb" data-a="mnRec"><img src="${BASE}menu/img/${esc(x.m.img)}.jpg" alt="" loading="lazy"><div><h3>${esc(mnT(x.m.n))}</h3>
   ${x.items.map(it=>`<div class="mn-ing"><span>${esc(mnIngName(it.key))}</span><b>${it.g} ${t('g')}${it.key==='eggs'?` <small class="mute">(${it.g/55})</small>`:''}</b></div>`).join('')}</div></div>
+  ${x.m.r?`<details class="mn-rec"><summary>${mt('cook')}</summary><ol>${mnT(x.m.r).map(z=>`<li>${esc(z)}</li>`).join('')}</ol></details>`:''}
   <div class="mn-mac"><span>${t('pS')} <b>${fmt(tt[1])}</b> · ${s[0]}%</span><span>${t('fS')} <b>${fmt(tt[2])}</b> · ${s[1]}%</span><span>${t('cS')} <b>${fmt(tt[3])}</b> · ${s[2]}%</span>
   <button class="chip" data-a="mnAdd" data-m="${x.mi}">+ ${mt('addMeal')}</button></div></section>`}).join('')}
  <section class="card"><div class="mn-mh" style="background:none;padding:0 0 8px"><b style="color:var(--red)">${mt('total')}</b><span></span></div>
@@ -1660,6 +1664,7 @@ A.mnW=ds=>{MN.w=+ds.w;render()};
 A.mnD=ds=>{MN.day=+ds.d;render()};
 A.recV=ds=>{S.recV=ds.v;save();render();window.scrollTo(0,0)};
 A.mnAdd=ds=>mnAsk(+ds.m);
+A.mnRec=(ds,el)=>{const r=el&&el.parentElement&&el.parentElement.querySelector('details.mn-rec');if(r)r.open=!r.open};
 A.mnAddDay=()=>mnAsk(-1);
 A.mnGo=ds=>{const p=MN.pend;if(!p)return;const date=ds.date||($('#mnDate')&&$('#mnDate').value);if(!date)return;
  const meals=mnScale(p.wi,p.di),list=(p.mi<0?meals:[meals[p.mi]]).map(x=>mnEntry(x,p.wi,p.di));const r=mnPush(date,list);
