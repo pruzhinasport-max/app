@@ -1625,7 +1625,16 @@ const MN_SLOT=[0,1,5,2];
 function mnTarget(){const K=target(),mg=macroGoals(),P=mg.p[1],F=(mg.f[0]+mg.f[1])/2,C=Math.max(0,(K-4*P-9*F)/4);return{K,P,F,C}}
 function mnDet(a){return a[0][0]*(a[1][1]*a[2][2]-a[1][2]*a[2][1])-a[0][1]*(a[1][0]*a[2][2]-a[1][2]*a[2][0])+a[0][2]*(a[1][0]*a[2][1]-a[1][1]*a[2][0])}
 function mnRound(k,g,grp){if(k==='eggs')return Math.max(55,Math.round(g/55)*55);if(k==='oil')return Math.max(2,Math.round(g));if(grp==='F'&&g<40)return Math.max(5,Math.round(g));if(g<20)return Math.max(5,Math.round(g/5)*5);return Math.round(g/5)*5}
-function mnScale(wi,di){
+function mnScale(wi,di){const[a,b]=mnSub(wi,di);return mnRaw(a,b)}
+// рекомпозиция: только дни, которые попадают в норму (±5% ккал) при жирах 0,6 г/кг
+let MN_RG=null;const mnRecOn=()=>(P().goal??1)===1&&!custOn();
+function mnGood(){const tg=mnTarget(),key=tg.K+'|'+Math.round(tg.F);if(MN_RG&&MN_RG.key===key)return MN_RG.g;const g=new Set();
+ for(let w=0;w<4;w++)for(let d=0;d<7;d++){const k=mnRaw(w,d).reduce((a,x)=>a+x.tot[0],0);if(Math.abs(k-tg.K)<=tg.K*.05)g.add(w+'-'+d)}
+ if(!g.size)for(let w=0;w<4;w++)for(let d=0;d<7;d++)g.add(w+'-'+d);MN_RG={key,g};return g}
+function mnSub(w,d){if(!MN.d||!mnRecOn())return[w,d];const g=mnGood();if(g.has(w+'-'+d))return[w,d];
+ for(let k=1;k<4;k++){const x=(w+k)%4;if(g.has(x+'-'+d))return[x,d]}
+ for(let k=1;k<28;k++){const i=(w*7+d+k)%28,x=Math.floor(i/7),y=i%7;if(g.has(x+'-'+y))return[x,y]}return[w,d]}
+function mnRaw(wi,di){
  const J=MN.d,tg=mnTarget(),day=J.weeks[wi][di],G={P:[0,0,0],F:[0,0,0],C:[0,0,0],M:[0,0,0],V:[0,0,0],R:[0,0,0],Q:[0,0,0]};let base=0;
  const con=(k,g,r)=>J.ing[k].v.map((x,q)=>x*g/100*r[q]);
  day.forEach((m,mi)=>{base+=m.t[0];m.i.forEach(([k,g])=>{const c=con(k,g,MN.RAT[wi][di][mi]);for(let q=0;q<3;q++)G[J.ing[k].g][q]+=c[q+1]})});
@@ -1651,6 +1660,7 @@ const MN_TX={
  other:['Другая дата','Інша дата','Another date'],add:['Добавить','Додати','Add'],
  done:['Добавлено в дневник','Додано у щоденник','Added to the diary'],already:['Уже есть в дневнике на этот день','Вже є у щоденнику на цей день','Already in the diary for that day'],
  open:['Открыть дневник','Відкрити щоденник','Open diary'],loading:['Загружаю меню…','Завантажую меню…','Loading the menu…'],
+ subn:['На рекомпозиции этот день заменён на «{x}»: в нём слишком много жирных продуктов для нормы жиров 0,6 г/кг.','На рекомпозиції цей день замінено на «{x}»: у ньому забагато жирних продуктів для норми жирів 0,6 г/кг.','On recomposition this day is replaced with “{x}”: it has too many fatty foods for the 0.6 g/kg fat target.'],
  raw:['⚠️ Вес всех продуктов указан в СЫРОМ / СУХОМ виде — до приготовления. Взвешивай крупы, макароны, мясо, рыбу и картофель до варки или жарки. Например, 50 г сухого риса ≈ 150 г варёного.','⚠️ Вага всіх продуктів вказана в СИРОМУ / СУХОМУ вигляді — до приготування. Зважуй крупи, макарони, м’ясо, рибу й картоплю до варіння чи смаження. Наприклад, 50 г сухого рису ≈ 150 г вареного.','⚠️ All weights are for RAW / DRY products, before cooking. Weigh grains, pasta, meat, fish and potatoes before boiling or frying. E.g. 50 g dry rice ≈ 150 g cooked.'],
  cook:['Как готовить','Як готувати','How to cook'],
  note:['Овощи остаются как в меню, остальные порции пересчитываются под калории и БЖУ из твоего профиля. Блюдо добавляется в дневник одной порцией с уже посчитанными КБЖУ.','Овочі залишаються як у меню, решта порцій перераховується під калорії та БЖВ з твого профілю. Страва додається у щоденник однією порцією з уже порахованими КБЖВ.','Vegetables stay as in the plan; all other portions are recalculated for the calories and macros in your profile. A dish is added to the diary as one portion with its macros already counted.']};
@@ -1665,7 +1675,7 @@ function V_menu4(){
  <button class="chip" data-a="settings" style="margin-top:10px">${mt('change')}</button><div class="mn-raw">${mt('raw')}</div></section>
  <div class="seg">${[0,1,2,3].map(i=>`<button data-a="mnW" data-w="${i}" class="${i===wi?'on':''}">${mt('week')} ${i+1}</button>`).join('')}</div>
  <div class="mn-days">${sd.map((d,i)=>`<button data-a="mnD" data-d="${i}" class="${i===di?'on':''}">${d}</button>`).join('')}</div>
- <h2 class="mn-h">${mt('week')} ${wi+1} · ${esc(mt('days')[di])}</h2>
+ <h2 class="mn-h">${mt('week')} ${wi+1} · ${esc(mt('days')[di])}</h2>${(()=>{const[a,b]=mnSub(wi,di);return a!==wi||b!==di?`<div class="mn-raw" style="background:#00251a;border-color:#2ecc8f;color:#b9f5dc;margin:0 0 12px">${esc(mt('subn').replace('{x}',mt('week')+' '+(a+1)+' · '+mt('days')[b]))}</div>`:''})()}
  ${meals.map(x=>{const tt=x.tot.map(Math.round),s=mnShr(x.tot[1],x.tot[2],x.tot[3]);return `<section class="card mn-meal">
   <div class="mn-mh"><b>${esc(ml[x.mi])}</b><span>${fmt(tt[0])} ${t('kcal')}</span></div>
   <div class="mn-mb" data-a="mnRec"><img src="${BASE}menu/img/${esc(x.m.img)}.jpg" alt="" loading="lazy"><div><h3>${esc(mnT(x.m.n))}</h3>
