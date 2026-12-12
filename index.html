@@ -1642,7 +1642,7 @@ const mnT=a=>a[S.lang==='uk'?1:S.lang==='en'?2:0];
 const MN_SLOT=[0,1,5,2];const mnSl=x=>x.m.s??x.mi;
 function mnTarget(){const K=target(),mg=macroGoals(),P=mg.p[1],F=(mg.f[0]+mg.f[1])/2,C=Math.max(0,(K-4*P-9*F)/4);return{K,P,F,C}}
 function mnDet(a){return a[0][0]*(a[1][1]*a[2][2]-a[1][2]*a[2][1])-a[0][1]*(a[1][0]*a[2][2]-a[1][2]*a[2][0])+a[0][2]*(a[1][0]*a[2][1]-a[1][1]*a[2][0])}
-function mnRound(k,g,grp){if(k==='eggs')return Math.max(55,Math.round(g/55)*55);if(k==='oil')return Math.max(2,Math.round(g));if(grp==='F'&&g<40)return Math.max(5,Math.round(g));if(g<20)return Math.max(5,Math.round(g/5)*5);return Math.round(g/5)*5}
+function mnRound(k,g,grp){if(k==='whey')return 30*Math.min(2,Math.max(1,Math.round(g/30)));if(k==='eggs')return Math.max(55,Math.round(g/55)*55);if(k==='oil')return Math.max(2,Math.round(g));if(grp==='F'&&g<40)return Math.max(5,Math.round(g));if(g<20)return Math.max(5,Math.round(g/5)*5);return Math.round(g/5)*5}
 function mnScale(wi,di){const[a,b]=mnSub(wi,di);return mnRaw(a,b)}
 // рекомпозиция: только дни, которые попадают в норму (±5% ккал) при жирах 0,6 г/кг
 let MN_RG=null;const mnRecOn=()=>(P().goal??1)===1&&!custOn();
@@ -1653,7 +1653,7 @@ function mnSub(w,d){if(!MN.d||!mnRecOn())return[w,d];const g=mnGood();if(g.has(w
  for(let k=1;k<4;k++){const x=(w+k)%4;if(g.has(x+'-'+d))return[x,d]}
  for(let k=1;k<28;k++){const i=(w*7+d+k)%28,x=Math.floor(i/7),y=i%7;if(g.has(x+'-'+y))return[x,y]}return[w,d]}
 function mnUnit(k){return({f_whey:[30,2,'p'],whey:[30,2,'p'],f_zeroone:[50,2,'b'],f_pp_nosugar:[60,2,'b'],f_pp_coconutbar:[50,2,'s'],f_amix:[40,2,'b'],f_nutrend:[40,2,'b'],f_pp_cherry:[40,2,'b'],f_pp_coconut:[40,2,'b'],f_pp_mix:[40,2,'b']})[k]}
-function mnUL(k,g){const u=MN.k==='fs'&&mnUnit(k);if(!u)return'';const n=Math.round(g/u[0]),L=S.lang==='uk'?'ua':S.lang==='en'?'en':'ru';
+function mnUL(k,g){const u=(MN.k==='fs'||k==='whey')&&mnUnit(k);if(!u)return'';const n=Math.round(g/u[0]),L=S.lang==='uk'?'ua':S.lang==='en'?'en':'ru';
  const W={p:{ua:['порція порошку','порції порошку'],ru:['порция порошка','порции порошка'],en:['scoop','scoops']},b:{ua:['батончик','батончики'],ru:['батончик','батончика'],en:['bar','bars']},s:{ua:['батончик','батончики'],ru:['батончик','батончика'],en:['bar','bars']}}[u[2]][L];
  return ` <small class="mute">(${n} ${n>1?W[1]:W[0]})</small>`}
 function mnLim(k){if(k==='eggs')return 275;const n=MN.d.ing[k]?MN.d.ing[k].n[0]:'';if(/яблок|зефир/i.test(n))return 160;if(/яйц|яйце/i.test(n)&&!/бел/i.test(n))return 250;if(/конфет|печень|multi cake|вафл|мармелад|паста сирков|сиркова паста|джем|варень/i.test(n)&&!/протеин/i.test(n))return 100;return 0}
