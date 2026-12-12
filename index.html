@@ -1637,7 +1637,32 @@ function mnGood(){const tg=mnTarget(),key=MN.k+'|'+tg.K+'|'+Math.round(tg.F);if(
 function mnSub(w,d){if(!MN.d||!mnRecOn())return[w,d];const g=mnGood();if(g.has(w+'-'+d))return[w,d];
  for(let k=1;k<4;k++){const x=(w+k)%4;if(g.has(x+'-'+d))return[x,d]}
  for(let k=1;k<28;k++){const i=(w*7+d+k)%28,x=Math.floor(i/7),y=i%7;if(g.has(x+'-'+y))return[x,y]}return[w,d]}
-function mnRaw(wi,di){
+function mnUnit(k){return({f_whey:[30,2,'p'],whey:[30,2,'p'],f_zeroone:[50,2,'b'],f_pp_nosugar:[60,2,'b'],f_pp_coconutbar:[50,2,'s'],f_amix:[40,2,'b'],f_nutrend:[40,2,'b'],f_pp_cherry:[40,2,'b'],f_pp_coconut:[40,2,'b'],f_pp_mix:[40,2,'b']})[k]}
+function mnUL(k,g){const u=mnUnit(k);if(!u)return'';const n=Math.round(g/u[0]),L=S.lang==='uk'?'ua':S.lang==='en'?'en':'ru';
+ const W={p:{ua:['порція порошку','порції порошку'],ru:['порция порошка','порции порошка'],en:['scoop','scoops']},b:{ua:['батончик','батончики'],ru:['батончик','батончика'],en:['bar','bars']},s:{ua:['батончик','батончики'],ru:['батончик','батончика'],en:['bar','bars']}}[u[2]][L];
+ return ` <small class="mute">(${n} ${n>1?W[1]:W[0]})</small>`}
+function mnLim(k){if(k==='eggs')return 275;const n=MN.d.ing[k]?MN.d.ing[k].n[0]:'';if(/яблок|зефир/i.test(n))return 160;if(/яйц|яйце/i.test(n)&&!/бел/i.test(n))return 250;if(/конфет|печень|multi cake|вафл|мармелад|паста сирков|сиркова паста|джем|варень/i.test(n)&&!/протеин/i.test(n))return 100;return 0}
+function mnMinG(k){const x=MN.d.ing[k],n=x?x.n[0]+' '+x.n[2]:'';if(/печенье|паштет|колбас|сосис|ветчин|салат|плов|ролл|бульон|суп/i.test(n))return 0;if(/баранин|свин|говядин|телятин|индейк|кур|бедр|шашлык|отбивн|котлет|хек|тунец|лосос|минтай|карп|рыб|печень|lamb|pork|beef|turkey|chicken|fish|hake|tuna|salmon|liver/i.test(n))return 100;if(/жарен.*яйц|варен.*яйц|fried egg|boiled egg/i.test(n))return 45;return 0}
+function mnRG(k,g,grp){if(k==='milk1')return 250;const u=mnUnit(k);if(u)return u[0]*Math.min(u[1],Math.max(1,Math.round(g/u[0])));return mnRound(k,g,grp)}
+function mnFs(wi,di){const J=MN.d,tg=mnTarget(),W=((P().goal??1)===2&&J.gain)?J.gain:J.weeks,day=W[wi][di],T=[tg.K,tg.P,tg.F,tg.C],Wt=[15,3,2,3],mu=.05,sf=Math.max(1,tg.K/2000);
+ const con=(k,g)=>J.ing[k].v.map(x=>x*g/100),V=[];
+ day.forEach((m,mi)=>m.i.forEach(([k,g],ii)=>{const c=con(k,g),veg=J.ing[k].g==='V',lim=mnLim(k);
+  if(k==='milk1'){V.push({mi,ii,k,g,c,lo:250/g,hi:250/g,x:250/g});return}
+  const nm=(J.ing[k].n[0]+' '+J.ing[k].n[2]).toLowerCase(),liq=/молок|кефир|йогурт|milk|kefir|yogurt/.test(nm),gMax=(liq?500:veg?400:/варён|варен|отварн|boiled|макарон/.test(nm)?250:/хлопь|oat/.test(nm)?120:400)*sf,kg=c[0]/g;
+  let hi=veg?1.6:Math.min(5,gMax/g,kg>0?850*sf/(kg*g):5),lo=veg?.6:.5;if(lim)hi=Math.min(hi,lim/g);{const mn=mnMinG(k)*(tg.K<1600&&mnMinG(k)>50?.8:1);if(mn){lo=Math.max(lo,mn/g);hi=Math.max(hi,lo)}}if(hi<lo)lo=hi;
+  V.push({mi,ii,k,g,c,lo,hi,x:Math.min(hi,Math.max(lo,1))})}));
+ const tot=()=>{const t=[0,0,0,0];V.forEach(v=>{for(let j=0;j<4;j++)t[j]+=v.c[j]*v.x});return t};
+ const s0=tg.K/Math.max(1,tot()[0]);V.forEach(v=>v.x=Math.min(v.hi,Math.max(v.lo,s0)));
+ const DROP=new Set();let pass=0;for(;;){for(let it=0;it<400;it++){const t=tot(),nv=V.filter(v=>J.ing[v.k].g!=='V'),m=nv.reduce((a,v)=>a+v.x,0)/Math.max(1,nv.length);
+   V.forEach(v=>{let num=0,den=0;for(let j=0;j<4;j++){const a=t[j]-v.c[j]*v.x-T[j];num+=Wt[j]*a*v.c[j]/(T[j]*T[j]);den+=Wt[j]*v.c[j]*v.c[j]/(T[j]*T[j])}
+    const mm=J.ing[v.k].g==='V'?1:m,nx=Math.min(v.hi,Math.max(v.lo,(-num+mu*mm)/(den+mu)));for(let j=0;j<4;j++)t[j]+=v.c[j]*(nx-v.x);v.x=nx})}
+  if(pass===0&&V.some(v=>mnUnit(v.k))){const UV=V.filter(v=>mnUnit(v.k));UV.forEach(v=>{const u=mnUnit(v.k);v.n=Math.min(u[1],Math.max(1,Math.round(v.g*v.x/u[0])))});
+   const PV=UV.filter(v=>mnUnit(v.k)[2]!=='s'),sum=()=>PV.reduce((a,v)=>a+v.n,0);
+   while(sum()>2){const big=PV.filter(v=>v.n>1).sort((a,b)=>b.n-a.n)[0];if(big)big.n--;else{const last=PV.filter(v=>v.n>0).pop();last.n=0;DROP.add(last.mi)}}
+   UV.forEach(v=>{const u=mnUnit(v.k);v.x=v.n*u[0]/v.g;v.lo=v.hi=v.x});V.forEach(v=>{if(DROP.has(v.mi)){v.x=v.lo=v.hi=0;v.n=0}});pass=1;continue}break}
+ return day.map((m,mi)=>{const items=m.i.map(([key,g],ii)=>{const v=V.find(q=>q.mi===mi&&q.ii===ii);let ng=(mnUnit(key)&&v.n!==undefined)?v.n*mnUnit(key)[0]:mnRG(key,g*v.x,J.ing[key].g);const lim=mnLim(key);if(lim&&ng>lim)ng=lim;return{key,g:ng,c:con(key,ng)}}).filter(it=>it.g>0&&!DROP.has(mi));
+  const t=[0,0,0,0];items.forEach(it=>it.c.forEach((q,j)=>t[j]+=q));return{m,items,tot:t,mi}}).filter(x=>x.items.length)}
+function mnRaw(wi,di){if(MN.k==='fs')return mnFs(wi,di);
  const J=MN.d,tg=mnTarget(),day=J.weeks[wi][di],G={P:[0,0,0],F:[0,0,0],C:[0,0,0],M:[0,0,0],V:[0,0,0],R:[0,0,0],Q:[0,0,0]};let base=0;
  const con=(k,g,r)=>J.ing[k].v.map((x,q)=>x*g/100*r[q]);
  day.forEach((m,mi)=>{base+=m.t[0];m.i.forEach(([k,g])=>{const c=con(k,g,MN.RAT[wi][di][mi]);for(let q=0;q<3;q++)G[J.ing[k].g][q]+=c[q+1]})});
@@ -1689,7 +1714,7 @@ function V_menu4(){
  ${meals.map(x=>{const tt=x.tot.map(Math.round),s=mnShr(x.tot[1],x.tot[2],x.tot[3]);return `<section class="card mn-meal">
   <div class="mn-mh"><b>${esc(ml[mnSl(x)])}</b><span>${fmt(tt[0])} ${t('kcal')}</span></div>
   <div class="mn-mb${x.m.img?'':' noimg'}" data-a="mnRec">${x.m.img?`<img src="${BASE}menu/img/${esc(x.m.img)}.jpg" alt="" loading="lazy">`:''}<div><h3>${esc(mnT(x.m.n))}</h3>
-  ${x.items.map(it=>`<div class="mn-ing"><span>${esc(mnIngName(it.key))}</span><b>${it.g} ${t('g')}${it.key==='eggs'?` <small class="mute">(${it.g/55})</small>`:''}</b></div>`).join('')}</div></div>
+  ${x.items.map(it=>`<div class="mn-ing"><span>${esc(mnIngName(it.key))}</span><b>${it.g} ${t('g')}${mnUL(it.key,it.g)}${it.key==='eggs'?` <small class="mute">(${it.g/55})</small>`:''}</b></div>`).join('')}</div></div>
   ${x.m.r?`<details class="mn-rec"><summary>${mt('cook')}</summary><ol>${mnT(x.m.r).map(z=>`<li>${esc(z)}</li>`).join('')}</ol></details>`:''}
   <div class="mn-mac"><span>${t('pS')} <b>${fmt(tt[1])}</b> · ${s[0]}%</span><span>${t('fS')} <b>${fmt(tt[2])}</b> · ${s[1]}%</span><span>${t('cS')} <b>${fmt(tt[3])}</b> · ${s[2]}%</span>
   <button class="chip" data-a="mnAdd" data-m="${x.mi}">+ ${mt('addMeal')}</button></div></section>`}).join('')}
