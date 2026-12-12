@@ -1653,7 +1653,7 @@ function mnSub(w,d){if(!MN.d||!mnRecOn())return[w,d];const g=mnGood();if(g.has(w
  for(let k=1;k<4;k++){const x=(w+k)%4;if(g.has(x+'-'+d))return[x,d]}
  for(let k=1;k<28;k++){const i=(w*7+d+k)%28,x=Math.floor(i/7),y=i%7;if(g.has(x+'-'+y))return[x,y]}return[w,d]}
 function mnUnit(k){return({f_whey:[30,2,'p'],whey:[30,2,'p'],f_zeroone:[50,2,'b'],f_pp_nosugar:[60,2,'b'],f_pp_coconutbar:[50,2,'s'],f_amix:[40,2,'b'],f_nutrend:[40,2,'b'],f_pp_cherry:[40,2,'b'],f_pp_coconut:[40,2,'b'],f_pp_mix:[40,2,'b']})[k]}
-function mnUL(k,g){const u=mnUnit(k);if(!u)return'';const n=Math.round(g/u[0]),L=S.lang==='uk'?'ua':S.lang==='en'?'en':'ru';
+function mnUL(k,g){const u=MN.k==='fs'&&mnUnit(k);if(!u)return'';const n=Math.round(g/u[0]),L=S.lang==='uk'?'ua':S.lang==='en'?'en':'ru';
  const W={p:{ua:['порція порошку','порції порошку'],ru:['порция порошка','порции порошка'],en:['scoop','scoops']},b:{ua:['батончик','батончики'],ru:['батончик','батончика'],en:['bar','bars']},s:{ua:['батончик','батончики'],ru:['батончик','батончика'],en:['bar','bars']}}[u[2]][L];
  return ` <small class="mute">(${n} ${n>1?W[1]:W[0]})</small>`}
 function mnLim(k){if(k==='eggs')return 275;const n=MN.d.ing[k]?MN.d.ing[k].n[0]:'';if(/яблок|зефир/i.test(n))return 160;if(/яйц|яйце/i.test(n)&&!/бел/i.test(n))return 250;if(/конфет|печень|multi cake|вафл|мармелад|паста сирков|сиркова паста|джем|варень/i.test(n)&&!/протеин/i.test(n))return 100;return 0}
