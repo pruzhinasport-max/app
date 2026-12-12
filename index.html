@@ -196,6 +196,21 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);bo
 .p5b{display:block;margin:8px 0 2px;border:1px dashed var(--red2);background:transparent;color:var(--red2);border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;width:100%;text-align:left}.p5b.on{border-style:solid;color:var(--mute);border-color:var(--line)}
 .p5all{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--red2);border-radius:14px;padding:10px 12px;margin:12px 0 4px;font-size:14px;font-weight:700}.p5all .btn{flex:none;padding:10px 14px;min-height:40px}
 .ormr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.ormr b{display:block;font-size:20px}.ormr .btn{flex:none;min-height:40px;padding:8px 14px}
+.seg.t5{grid-auto-flow:row;grid-template-columns:repeat(4,1fr) 46px}.t5 button{font-size:12px;padding:0 1px;letter-spacing:-.2px}.t5 button[data-s=music]{font-size:18px}
+a.btn{text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.mp{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:7;max-width:704px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;gap:4px;padding:6px 6px 8px;box-shadow:0 6px 24px rgba(0,0,0,.35);overflow:hidden}
+body:has(#timer:not([hidden])) .mp{bottom:calc(150px + env(safe-area-inset-bottom))}
+body.mpOn{padding-bottom:calc(146px + env(safe-area-inset-bottom))}
+.mp button{border:0;background:none;color:var(--ink);font-size:19px;min-width:40px;min-height:40px;border-radius:10px;flex:none}
+.mp .pp{background:var(--red);color:#fff}.mp .mpx{color:var(--mute);font-size:22px}
+.mpt{flex:1;min-width:0;padding:0 6px}.mpt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.mpt small{color:var(--mute);font-size:12px}
+.mpr{position:absolute;left:0;bottom:0;height:3px;background:var(--red);width:0}
+.mtr{display:flex;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}.mtr:last-child{border-bottom:0}
+.mtr .n{width:26px;text-align:center;color:var(--mute);font-weight:800;flex:none}.mtr b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.mtr.on b,.mtr.on .n{color:var(--red2)}.mtr button{border:0;background:none;color:var(--mute);font-size:18px;min-width:34px;min-height:34px;flex:none}
+.mtg{display:flex;gap:8px;margin:12px 0 4px}.mtg button{flex:1;border:1px solid var(--line);background:var(--card2);color:var(--mute);border-radius:12px;min-height:40px;font-weight:800}.mtg button.on{border-color:var(--red);color:var(--ink)}
+.mem{width:100%;border:0;border-radius:12px;margin-top:10px;background:var(--card2)}
+.msrc{display:flex;gap:8px;margin-top:10px}.msrc input{flex:1;min-width:0}
 .restb{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:6px 12px;font-weight:800;min-height:36px}
 .hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hs .chip{flex:none}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
@@ -821,15 +836,15 @@ V.food=()=>{
  ${d&&d.food.length?`<button class="btn wide" style="margin:4px 0 12px" data-a="dvExp" data-d="${cur}">📄 ${t('dv_expFood')}</button>`:''}
  <p class="note">${t('approx')}</p>`};
 
-Object.assign(T.ru,{ts_log:'Дневник',ts_cal:'Календарь',ts_lib:'Упражнения',ts_meas:'Замеры',tonnage:'Тоннаж',rest:'Отдых',restDone:'Отдых окончен — следующий подход!',calWo:'Тренировок за месяц',calMin:'Время тренировок',
+Object.assign(T.ru,{ts_music:'Музыка',ts_log:'Дневник',ts_cal:'Календарь',ts_lib:'Упражнения',ts_meas:'Замеры',tonnage:'Тоннаж',rest:'Отдых',restDone:'Отдых окончен — следующий подход!',calWo:'Тренировок за месяц',calMin:'Время тренировок',
 tapMuscle:'Нажмите на мышцу, чтобы найти упражнения на неё',reset:'сбросить',own:'Своё',primary:'Основные мышцы',secondary:'Вспомогательные',technique:'Техника',history:'История',addToWo:'Добавить в тренировку',
 group:'Группа',muscles:'Работающие мышцы',techPh:'Шаги техники, каждый с новой строки',newExT:'Своё упражнение',changes:'Изменения с первого замера',noMeas:'Замеров пока нет. Внесите вес, % жира и объёмы — здесь появится история и прогресс.',
 m_neck:'Шея',m_chest:'Грудь',m_waist:'Талия',m_belly:'Живот',m_hips:'Ягодицы (обхват)',m_arm:'Бицепс',m_thigh:'Бедро',m_calf:'Голень',cm:'см',measNote:'Объёмы в сантиметрах. Меряйте утром, в одних и тех же точках.',ownMark:'своё'});
-Object.assign(T.uk,{ts_log:'Щоденник',ts_cal:'Календар',ts_lib:'Вправи',ts_meas:'Заміри',tonnage:'Тоннаж',rest:'Відпочинок',restDone:'Відпочинок закінчено — наступний підхід!',calWo:'Тренувань за місяць',calMin:'Час тренувань',
+Object.assign(T.uk,{ts_music:'Музика',ts_log:'Щоденник',ts_cal:'Календар',ts_lib:'Вправи',ts_meas:'Заміри',tonnage:'Тоннаж',rest:'Відпочинок',restDone:'Відпочинок закінчено — наступний підхід!',calWo:'Тренувань за місяць',calMin:'Час тренувань',
 tapMuscle:'Натисніть на м\'яз, щоб знайти вправи на нього',reset:'скинути',own:'Своя',primary:'Основні м\'язи',secondary:'Допоміжні',technique:'Техніка',history:'Історія',addToWo:'Додати в тренування',
 group:'Група',muscles:'Робочі м\'язи',techPh:'Кроки техніки, кожен з нового рядка',newExT:'Своя вправа',changes:'Зміни з першого заміру',noMeas:'Замірів поки немає. Внесіть вагу, % жиру та об\'єми — тут з\'явиться історія і прогрес.',
 m_neck:'Шия',m_chest:'Груди',m_waist:'Талія',m_belly:'Живіт',m_hips:'Сідниці (обхват)',m_arm:'Біцепс',m_thigh:'Стегно',m_calf:'Гомілка',cm:'см',measNote:'Об\'єми в сантиметрах. Міряйте вранці, в тих самих точках.',ownMark:'своя'});
-Object.assign(T.en,{ts_log:'Log',ts_cal:'Calendar',ts_lib:'Exercises',ts_meas:'Body',tonnage:'Volume',rest:'Rest',restDone:'Rest over — next set!',calWo:'Workouts this month',calMin:'Training time',
+Object.assign(T.en,{ts_music:'Music',ts_log:'Log',ts_cal:'Calendar',ts_lib:'Exercises',ts_meas:'Body',tonnage:'Volume',rest:'Rest',restDone:'Rest over — next set!',calWo:'Workouts this month',calMin:'Training time',
 tapMuscle:'Tap a muscle to find exercises for it',reset:'reset',own:'Custom',primary:'Primary muscles',secondary:'Secondary',technique:'Technique',history:'History',addToWo:'Add to workout',
 group:'Group',muscles:'Muscles worked',techPh:'Technique steps, one per line',newExT:'Custom exercise',changes:'Change since first measurement',noMeas:'No measurements yet. Log weight, body fat % and sizes to see your history and progress.',
 m_neck:'Neck',m_chest:'Chest',m_waist:'Waist',m_belly:'Belly',m_hips:'Hips',m_arm:'Biceps',m_thigh:'Thigh',m_calf:'Calf',cm:'cm',measNote:'Sizes in centimetres. Measure in the morning at the same spots.',ownMark:'custom'});
@@ -881,7 +896,7 @@ let libQ='',libG=-1,libM='',newMus=[];
 const filtEx=(q,g,m)=>{q=(q||'').trim().toLowerCase();return allEx().filter(x=>(g<0||x.g===g)&&(!m||x.p.includes(m)||x.s.includes(m))&&(!q||(Array.isArray(x.n)?x.n.join(' '):x.n).toLowerCase().includes(q)))};
 /* ---------- вкладка тренировок ---------- */
 const TV={};
-V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4">${['log','cal','lib','meas'].map(k=>`<button data-a="tsub" data-s="${k}" class="${sub===k?'on':''}">${t('ts_'+k)}</button>`).join('')}</div>`+TV[sub]()};
+V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4 t5">${['log','cal','lib','meas','music'].map(k=>`<button data-a="tsub" data-s="${k}" class="${sub===k?'on':''}"${k==='music'?` aria-label="${t('ts_music')}"`:''}>${k==='music'?'🎵':t('ts_'+k)}</button>`).join('')}</div>`+TV[sub]()};
 TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
@@ -1936,6 +1951,67 @@ document.addEventListener('pointermove',e=>{if(!DG||e.pointerId!==DG.id)return;e
 function dgEnd(e){if(!DG||(e&&e.pointerId!==DG.id))return;const g=DG;DG=null;g.items.forEach(x=>{x.style.transform='';x.classList.remove('dragging')});
  if(e&&e.type==='pointerup'&&g.to!==g.j){const ex=day().wo[g.i]&&day().wo[g.i].ex;if(ex){const m=ex.splice(g.j,1)[0];ex.splice(g.to,0,m);save()}}render()}
 document.addEventListener('pointerup',dgEnd);document.addEventListener('pointercancel',dgEnd);
+/* ---------- музыка: свой плейлист из треков телефона + Spotify / Apple Music ---------- */
+let MDB=null;const mDb=()=>MDB||(MDB=new Promise((ok,no)=>{try{const r=indexedDB.open('pruzhina-music',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+const mTx=(m,f)=>mDb().then(db=>new Promise((ok,no)=>{const tx=db.transaction('t',m),q=f(tx.objectStore('t'));tx.oncomplete=()=>ok(q&&q.result);tx.onerror=()=>no(tx.error)}));
+const MU=()=>{const m=S.mus||(S.mus={});m.list=m.list||[];if(m.rp===undefined)m.rp=1;return m};
+const mA=document.createElement('audio');mA.preload='auto';mA.setAttribute('playsinline','');document.body.appendChild(mA);
+const mpEl=document.createElement('div');mpEl.className='mp';mpEl.hidden=true;document.body.appendChild(mpEl);
+let mCur=null,mUrl=null;
+const muLbl={add:['Добавить треки с телефона','Додати треки з телефону','Add tracks from phone'],none:['Плейлист пуст — добавьте свои треки (mp3, m4a…) из памяти телефона','Плейлист порожній — додайте свої треки (mp3, m4a…) з памʼяті телефону','Playlist is empty — add your tracks (mp3, m4a…) from phone storage'],
+ miss:['Файл трека не найден на этом устройстве — добавьте его снова','Файл треку не знайдено на цьому пристрої — додайте його знову','Track file not found on this device — add it again']};
+function mSess(x){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:x.name,artist:'Pruzhina Sport',artwork:[{src:BASE+'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}
+ [['play',()=>mA.play()],['pause',()=>mA.pause()],['previoustrack',()=>mNext(-1)],['nexttrack',()=>mNext(1)]].forEach(([a,f])=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}})}
+function mPlay(id){const x=MU().list.find(z=>z.id===id);if(!x)return;
+ mTx('readonly',st=>st.get(id)).then(b=>{if(!b){toast(L(muLbl.miss));return}if(mUrl)URL.revokeObjectURL(mUrl);mUrl=URL.createObjectURL(b);mA.src=mUrl;mCur=id;mA.play().catch(()=>{});mSess(x);mBar();if(S.tab==='train'&&S.tsub==='music')render()}).catch(()=>toast(L(muLbl.miss)))}
+function mNext(d){const Ls=MU().list;if(!Ls.length)return;let i=Ls.findIndex(z=>z.id===mCur);
+ if(MU().sh&&Ls.length>1){let j;do j=Math.floor(Math.random()*Ls.length);while(j===i);i=j}else i=(i+d+Ls.length)%Ls.length;mPlay(Ls[i].id)}
+mA.addEventListener('ended',()=>{const m=MU(),i=m.list.findIndex(z=>z.id===mCur);if(m.rp===2)return mPlay(mCur);if(!m.rp&&!m.sh&&i===m.list.length-1){mBar();return}mNext(1)});
+['play','pause'].forEach(ev=>mA.addEventListener(ev,()=>{mBar();if(S.tab==='train'&&S.tsub==='music'){const b=$('#mTogBig');if(b)b.textContent=mA.paused?L(['▶ Играть','▶ Грати','▶ Play']):L(['❚❚ Пауза','❚❚ Пауза','❚❚ Pause'])}}));
+mA.addEventListener('timeupdate',()=>{const r=mpEl.querySelector('.mpr');if(r&&mA.duration)r.style.width=(mA.currentTime/mA.duration*100)+'%'});
+function mBar(){const x=MU().list.find(z=>z.id===mCur);if(!x){mpEl.hidden=true;document.body.classList.remove('mpOn');return}
+ mpEl.hidden=false;document.body.classList.add('mpOn');
+ mpEl.innerHTML=`<button data-a="mPrev" aria-label="prev">⏮</button><button class="pp" data-a="mTog" aria-label="play">${mA.paused?'▶':'⏸'}</button><button data-a="mNext" aria-label="next">⏭</button>
+ <div class="mpt" data-a="mGo"><b>${esc(x.name)}</b><small>🎵 ${L(['Мой плейлист','Мій плейлист','My playlist'])}</small></div><button class="mpx" data-a="mStop" aria-label="stop">×</button><i class="mpr"></i>`}
+A.mTog=()=>{if(!mCur){const f=MU().list[0];if(f)mPlay(f.id);return}mA.paused?mA.play().catch(()=>{}):mA.pause()};
+A.mPrev=()=>{if(mA.currentTime>4){mA.currentTime=0;return}mNext(-1)};A.mNext=()=>mNext(1);
+A.mStop=()=>{mA.pause();mCur=null;mBar();if(S.tab==='train'&&S.tsub==='music')render()};
+A.mGo=()=>{S.tab='train';S.tsub='music';save();close();render();scrollTo(0,0)};
+A.mPick=ds=>{if(ds.id===mCur){A.mTog();return}mPlay(ds.id)};
+A.mSh=()=>{const m=MU();m.sh=m.sh?0:1;save();render()};
+A.mRp=()=>{const m=MU();m.rp=((m.rp||0)+1)%3;save();render()};
+A.mUp=(ds,el)=>{const Ls=MU().list,i=Ls.findIndex(z=>z.id===ds.id);if(i>0){[Ls[i-1],Ls[i]]=[Ls[i],Ls[i-1]];save();render()}};
+A.mDel=ds=>{const m=MU(),x=m.list.find(z=>z.id===ds.id);if(!x||!confirm(L(['Удалить трек «','Видалити трек «','Delete track “'])+x.name+L(['» из плейлиста?','» з плейлиста?','” from the playlist?'])))return;
+ if(mCur===x.id)A.mStop();m.list=m.list.filter(z=>z.id!==x.id);mTx('readwrite',st=>st.delete(x.id)).catch(()=>{});save();render()};
+A.mAdd=()=>{const inp=document.createElement('input');inp.type='file';inp.accept='audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac';inp.multiple=true;
+ inp.onchange=async()=>{const fs=[...inp.files].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|aac|wav|ogg|oga|flac|opus)$/i.test(f.name));if(!fs.length)return;
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  let n=0;for(const f of fs){const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+   try{await mTx('readwrite',st=>st.put(f,id));MU().list.push({id,name:f.name.replace(/\.[^.]+$/,'').replace(/_/g,' ')});n++}catch(e){toast(L(['Не хватает памяти для трека','Не вистачає памʼяті для треку','Not enough storage for the track']));break}}
+  save();render();if(n)toast(L(['Добавлено треков: ','Додано треків: ','Tracks added: '])+n)};
+ inp.click()};
+/* Spotify и Apple Music: ссылка на свой плейлист → встроенный плеер и кнопка «Открыть в приложении» */
+const mSrc={sp:{nm:'Spotify',re:/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|track|artist|show|episode)\/([A-Za-z0-9]+)/,emb:m=>`https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0`,h:352},
+ am:{nm:'Apple Music',re:/music\.apple\.com\/([^?#\s]+)/,emb:m=>`https://embed.music.apple.com/${m[1]}`,h:450}};
+C.mLink=(ds,el)=>{const k=ds.k,v=el.value.trim();if(v&&!mSrc[k].re.test(v)){toast(L(['Это не ссылка ','Це не посилання ','Not a link to '])+mSrc[k].nm);return}MU()[k]=v;save();render()};
+A.mUnlink=ds=>{MU()[ds.k]='';save();render()};
+function mSrcCard(k){const o=mSrc[k],v=MU()[k]||'',m=v&&v.match(o.re);
+ return `<div class="card"><h3>${k==='sp'?'🟢':'🍎'} ${o.nm}</h3>
+ ${m?`<iframe class="mem" style="height:${o.h}px" src="${esc(o.emb(m))}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  <div class="row2" style="margin-top:10px"><a class="btn red" href="${esc(v)}" target="_blank" rel="noopener">▶ ${L(['Открыть в ','Відкрити в ','Open in '])}${o.nm}</a><button class="btn" data-a="mUnlink" data-k="${k}">${L(['Сменить ссылку','Змінити посилання','Change link'])}</button></div>`
+ :`<p class="mute">${L(['Вставьте ссылку на свой плейлист: в ','Вставте посилання на свій плейлист: у ','Paste a link to your playlist: in '])}${o.nm} → «${L(['Поделиться','Поділитися','Share'])}» → «${L(['Скопировать ссылку','Копіювати посилання','Copy link'])}».</p>
+  <div class="msrc"><input data-c="mLink" data-k="${k}" type="url" inputmode="url" placeholder="${k==='sp'?'https://open.spotify.com/playlist/…':'https://music.apple.com/…'}"></div>`}</div>`}
+TV.music=()=>{const m=MU(),Ls=m.list;
+ return `<div class="card"><h3>🎵 ${L(['Мой плейлист','Мій плейлист','My playlist'])}</h3>
+ <p class="mute">${L(['Свои треки из памяти телефона — хранятся в приложении и играют без интернета.','Свої треки з памʼяті телефону — зберігаються в застосунку і грають без інтернету.','Your own tracks from phone storage — kept in the app and play offline.'])}</p>
+ <button class="btn red wide" data-a="mAdd">＋ ${L(muLbl.add)}</button>
+ ${Ls.length?`<div class="mtg"><button id="mTogBig" class="on" data-a="mTog">${mCur&&!mA.paused?L(['❚❚ Пауза','❚❚ Пауза','❚❚ Pause']):L(['▶ Играть','▶ Грати','▶ Play'])}</button><button class="${m.sh?'on':''}" data-a="mSh">🔀 ${L(['Вперемешку','Впереміш','Shuffle'])}</button><button class="${m.rp?'on':''}" data-a="mRp">${m.rp===2?'🔂':'🔁'} ${m.rp===2?L(['Один трек','Один трек','One']):m.rp?L(['По кругу','По колу','Repeat']):L(['Без повтора','Без повтору','No repeat'])}</button></div>
+  <div>${Ls.map((x,i)=>`<div class="mtr${x.id===mCur?' on':''}" data-a="mPick" data-id="${x.id}"><span class="n">${x.id===mCur?(mA.paused?'❚❚':'♪'):i+1}</span><b>${esc(x.name)}</b>${i?`<button data-a="mUp" data-id="${x.id}" aria-label="up">↑</button>`:''}<button data-a="mDel" data-id="${x.id}" aria-label="delete">×</button></div>`).join('')}</div>`
+ :`<p class="mute" style="margin-top:12px">${L(muLbl.none)}</p>`}</div>
+ ${mSrcCard('sp')}${mSrcCard('am')}
+ <p class="mute" style="font-size:13px">${L(['Spotify и Apple Music играют здесь полностью, если вы вошли в свой аккаунт в этом браузере, иначе — 30-секундные отрывки. Кнопка «Открыть» запускает плейлист в самом приложении Spotify / Apple Music — музыка продолжит играть, пока вы ведёте дневник.','Spotify і Apple Music грають тут повністю, якщо ви увійшли у свій акаунт у цьому браузері, інакше — 30-секундні фрагменти. Кнопка «Відкрити» запускає плейлист у самому застосунку Spotify / Apple Music — музика гратиме, поки ви ведете щоденник.','Spotify and Apple Music play in full here if you are signed in in this browser, otherwise 30-second previews. “Open” starts the playlist in the Spotify / Apple Music app itself — it keeps playing while you log your workout.'])}</p>`};
+/* клики внутри мини-плеера (он вне основного экрана) */
+mpEl.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;e.stopPropagation();const f=A[el.dataset.a];if(f)f(el.dataset,el)});
 if(!S.profile)settings(true);
 
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
