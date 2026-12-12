@@ -1710,7 +1710,7 @@ function mnAsk(mi){const wi=MN.w,di=MN.day,td=today(),tm=addDays(td,1);
 A.mnW=ds=>{MN.w=+ds.w;render()};
 A.mnSrc=ds=>{S.mnSrc=ds.v==='fs'?'fs':'menu4';save();mnUse();render()};
 A.mnD=ds=>{MN.day=+ds.d;render()};
-A.recV=ds=>{S.recV=ds.v;save();render();window.scrollTo(0,0)};
+A.recV=ds=>{S.recV=ds.v;if(ds.v==='menu')S.mnSrc='menu4';save();render();window.scrollTo(0,0)}; // кнопка «Меню на 4 недели» всегда открывает меню из книги
 A.mnAdd=ds=>mnAsk(+ds.m);
 A.mnRec=(ds,el)=>{const r=el&&el.parentElement&&el.parentElement.querySelector('details.mn-rec');if(r)r.open=!r.open};
 A.mnAddDay=()=>mnAsk(-1);
