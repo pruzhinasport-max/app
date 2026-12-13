@@ -69,7 +69,7 @@ footer b{font-family:Oswald,sans-serif;color:var(--gold);letter-spacing:.06em;fo
 .hero{position:relative;margin:0 -16px;padding:30px 20px 40px;background:radial-gradient(110% 80% at 50% 0%,#5a0d09 0%,#1a0a09 45%,#0e0e0f 75%);color:#f5f5f6;text-align:center;overflow:hidden}
 .hero h1{font-size:clamp(30px,6.4vw,54px);color:#fff;text-shadow:0 4px 24px rgb(225 37 27/.35)}.hero h1 span{color:#e1251b;white-space:nowrap;letter-spacing:.01em}
 .hero p{font:600 clamp(17px,2.6vw,21px) Oswald,sans-serif;color:#d9d9de;margin:12px 0 0;font-style:normal;letter-spacing:.06em}
-.hero .lg{display:block;margin:0 auto 10px;width:min(190px,48vw);height:auto;mix-blend-mode:lighten}
+.hero{min-height:clamp(380px,64vh,600px);display:flex;flex-direction:column;justify-content:flex-end}.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.15) 0%,rgb(0 0 0/0) 35%,rgb(10 8 8/.78) 72%,#0e0e0f 100%)}.hero .hc{position:relative;z-index:1}:root[data-theme=light] .hero::after{background:linear-gradient(180deg,rgb(0 0 0/.15) 0%,rgb(0 0 0/0) 35%,rgb(10 8 8/.78) 80%,rgb(10 8 8/.9) 100%)}
 .sec{margin-top:26px}
 .sec>h3,.h3{font-size:22px;margin-bottom:12px;color:var(--gold)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -311,8 +311,8 @@ const banner=s=>`<div class="banner"><img src="${esc(tileSrc(s))}" alt=""><butto
 const V={};
 V.home=()=>{const st=stats();const u=upcoming();const d=one('day-'+today());const dw=d&&d.wishId?one(d.wishId):null;
  return`<section class="hero">
- <img class="lg" src="../icon-512.png" alt="PRUZHINA SPORT">
- <h1>МОЯ ЖИЗНЬ — <span>МОЯ МЕЧТА</span></h1><p>Всё начинается с желания!</p></section>
+ <img class="bg" src="img/hero.jpg" alt=""><div class="hc">
+ <h1>МОЯ ЖИЗНЬ — <span>МОЯ МЕЧТА</span></h1><p>Всё начинается с желания!</p></div></section>
  <div class="sec kpis"><div class="kpi"><b>${st.total}</b><span>всего желаний</span></div><div class="kpi"><b>${st.done}</b><span>исполнено</span></div><div class="kpi"><b>${st.prog}</b><span>в процессе</span></div><div class="kpi"><b>${st.pct}%</b><span>исполнения</span><div class="bar" style="margin-top:6px"><i style="width:${st.pct}%"></i></div></div></div>
  ${u.length?`<div class="sec alert"><b>Приближаются сроки</b><ul style="margin:6px 0 0;padding-left:20px">${u.map(w=>`<li>${esc(w.title)} — ${days(w.date)<0?'срок прошёл '+fmt(w.date):days(w.date)===0?'сегодня':'через '+days(w.date)+' дн. ('+fmt(w.date)+')'}</li>`).join('')}</ul><button style="margin-top:8px" data-a="notify">Включить напоминания</button></div>`:''}
  <div class="sec panel"><h3 class="h3" style="margin:0">Желание дня</h3>${d&&(dw||d.text)?`<div style="font:700 20px Oswald,sans-serif">${esc(dw?dw.title:d.text)}</div>${d.action?`<div class="steps"><label class="${d.done?'ok':''}"><input type="checkbox" data-a="daydone" ${d.done?'checked':''}><span>${esc(d.action)}</span></label></div>`:''}`:'<p class="txt">Выбери главное желание на сегодня и одно действие к нему.</p>'}<div><button class="gold" data-go="today">${d?'Открыть':'Выбрать желание дня'}</button></div></div>
