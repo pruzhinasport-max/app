@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Моя жизнь — моя мечта</title>
-<meta name="claude:search" content="Дневник желаний: мои желания, карта желаний с фото, цели с шагами, финансовые цели и накопления, путешествия мечты, дневник благодарности, письма себе в будущее, достижения, желание дня, колесо баланса и статистика. Премиальный дизайн в тёмно-зелёных, золотых и кремовых тонах с плитками-картинками разделов. Похоже на планер целей, вишлист и vision board.">
+<title>Dream</title>
+<meta name="claude:search" content="Dream — дневник желаний: мои желания, карта желаний с фото, цели с шагами, финансовые цели и накопления, путешествия мечты, дневник благодарности, письма себе в будущее, достижения, желание дня, колесо баланса и статистика. Премиальный дизайн в тёмно-зелёных, золотых и кремовых тонах с плитками-картинками разделов. Похоже на планер целей, вишлист и vision board.">
 <meta name="theme-color" content="#0b1c15">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Мечта"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dream"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap">
 <style>
@@ -45,7 +45,7 @@ main{padding:0 16px 120px;max-width:1240px;width:100%;margin:0 auto}
 .toast[hidden]{display:none}
 </style>
 <div class="app">
-<aside id="side" aria-label="Разделы"><div class="brand">Дневник желаний</div><nav id="nav"></nav></aside>
+<aside id="side" aria-label="Разделы"><div class="brand">Dream</div><nav id="nav"></nav></aside>
 <div class="shade" id="shade" hidden></div>
 <div>
 <div class="topbar">
@@ -287,7 +287,7 @@ function party(t){const p=$('party');p.innerHTML=`<div>Мечта сбылась
 
 /* ========== уведомления о сроках ========== */
 function upcoming(){return all('wish').filter(w=>w.status!=='done'&&!w.postponed&&w.date&&days(w.date)<=7).sort((a,b)=>a.date>b.date?1:-1)}
-function notifyOnce(){const u=upcoming();if(!u.length)return;try{if('Notification'in window&&Notification.permission==='granted'){const k='wishLife.notified.'+today();if(!localStorage.getItem(k)){const body=u.slice(0,3).map(w=>w.title+' — '+(days(w.date)<0?'срок прошёл':days(w.date)===0?'сегодня':'через '+days(w.date)+' дн.')).join('\n');const o={body,icon:'icon-192.png',badge:'icon-192.png'};(navigator.serviceWorker&&navigator.serviceWorker.getRegistration?navigator.serviceWorker.getRegistration():Promise.resolve(null)).then(r=>r?r.showNotification('Моя жизнь — моя мечта',o):new Notification('Моя жизнь — моя мечта',o)).catch(()=>{});localStorage.setItem(k,'1')}}}catch(e){}}
+function notifyOnce(){const u=upcoming();if(!u.length)return;try{if('Notification'in window&&Notification.permission==='granted'){const k='wishLife.notified.'+today();if(!localStorage.getItem(k)){const body=u.slice(0,3).map(w=>w.title+' — '+(days(w.date)<0?'срок прошёл':days(w.date)===0?'сегодня':'через '+days(w.date)+' дн.')).join('\n');const o={body,icon:'icon-192.png',badge:'icon-192.png'};(navigator.serviceWorker&&navigator.serviceWorker.getRegistration?navigator.serviceWorker.getRegistration():Promise.resolve(null)).then(r=>r?r.showNotification('Dream',o):new Notification('Dream',o)).catch(()=>{});localStorage.setItem(k,'1')}}}catch(e){}}
 async function askNotify(){try{const r=await Notification.requestPermission();toast(r==='granted'?'Напоминания включены':'Браузер не разрешил уведомления — сроки всё равно видны на главной');notifyOnce()}catch(e){toast('Здесь браузер не даёт уведомления — сроки видны на главной и в меню')}}
 
 /* ========== разделы ========== */
