@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dream</title>
 <meta name="claude:search" content="Dream — дневник желаний: мои желания, карта желаний с фото, цели с шагами, финансовые цели и накопления, путешествия мечты, дневник благодарности, письма себе в будущее, достижения, желание дня, колесо баланса и статистика. Премиальный дизайн в тёмно-зелёных, золотых и кремовых тонах с плитками-картинками разделов. Похоже на планер целей, вишлист и vision board.">
-<meta name="theme-color" content="#0b1c15">
+<meta name="theme-color" content="#0e0e0f">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dream"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;600;700;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0b1c15;--bg2:#0f261d;--card:#133026;--ink:#f3ead6;--mut:#a9b8a9;--gold:#d9b765;--gold2:#f1d996;--line:#25493a;--red:#e0816f;--ok:#7fc59a;--sh:0 8px 30px rgb(0 0 0/.35)}
-:root[data-theme=light]{color-scheme:light;--bg:#f6efe0;--bg2:#efe5cf;--card:#fffcf4;--ink:#1a2b23;--mut:#66705f;--gold:#9a7425;--gold2:#7d5d17;--line:#e2d4b4;--red:#b54a3a;--ok:#2f7a4f;--sh:0 6px 24px rgb(60 45 10/.12)}
+:root{color-scheme:dark;--bg:#0e0e0f;--bg2:#202024;--card:#18181b;--ink:#f5f5f6;--mut:#9b9ba4;--gold:#e1251b;--gold2:#ff5144;--line:#2c2c31;--red:#ff7a45;--ok:#34c66a;--sh:0 8px 30px rgb(0 0 0/.45)}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f3f5;--bg2:#f0f0f3;--card:#ffffff;--ink:#151517;--mut:#6a6a73;--gold:#d4271d;--gold2:#e1251b;--line:#dcdce2;--red:#c2410c;--ok:#1f9d52;--sh:0 6px 24px rgb(0 0 0/.08)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0;font-weight:700}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;line-height:1.1;margin:0;font-weight:700;letter-spacing:.01em}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);padding:0 16px;background:var(--card)}
 input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg2);font-size:16px}
 textarea{resize:vertical;min-height:90px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1b1606;border:0;font-weight:800}
+.gold{background:linear-gradient(180deg,#ff5144,#e1251b);color:#fff;border:0;font-weight:800}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -32,7 +32,7 @@ aside{position:fixed;inset:0 auto 0 0;width:280px;max-width:86vw;background:var(
 aside.open{transform:none}
 @media(min-width:1000px){aside{position:sticky;top:0;height:100vh;transform:none;width:auto}#menuBtn,.shade{display:none!important}}
 .shade{position:fixed;inset:0;background:rgb(0 0 0/.5);z-index:35}
-.brand{font:700 20px "Playfair Display",serif;color:var(--gold);padding:6px 10px 14px}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:6px 10px 14px}.brand img{width:44px;height:44px;border-radius:10px}.brand small{display:block;font:700 11px Oswald,sans-serif;color:var(--gold);letter-spacing:.12em;margin-top:3px}
 aside a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 aside a img{width:34px;height:34px;border-radius:8px;object-fit:cover;flex:none}
 aside a[aria-current=page]{background:var(--card);color:var(--gold)}
@@ -41,11 +41,11 @@ aside a .bd{margin-left:auto;background:var(--red);color:#fff;border-radius:99px
 .topbar h2{font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #menuBtn,#themeBtn,#homeBtn{width:44px;padding:0;flex:none}
 main{padding:0 16px 120px;max-width:1240px;width:100%;margin:0 auto}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#1b1606;font-weight:700;padding:12px 18px;border-radius:12px;z-index:90;box-shadow:var(--sh);max-width:92vw}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#e1251b;color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;z-index:90;box-shadow:var(--sh);max-width:92vw}
 .toast[hidden]{display:none}
 </style>
 <div class="app">
-<aside id="side" aria-label="Разделы"><div class="brand">Dream</div><nav id="nav"></nav></aside>
+<aside id="side" aria-label="Разделы"><div class="brand"><img src="../icon-192.png" alt=""><div>Dream<small>PRUZHINA SPORT</small></div></div><nav id="nav"></nav></aside>
 <div class="shade" id="shade" hidden></div>
 <div>
 <div class="topbar">
@@ -57,7 +57,7 @@ main{padding:0 16px 120px;max-width:1240px;width:100%;margin:0 auto}
 <main id="view"></main>
 <style>
 footer{border-top:1px solid var(--line);padding:18px 16px 30px;text-align:center;color:var(--mut);font-size:13px}
-footer b{font-family:"Playfair Display",serif;color:var(--gold);letter-spacing:.04em;font-size:14px}
+footer b{font-family:Oswald,sans-serif;color:var(--gold);letter-spacing:.06em;font-size:15px}
 </style>
 <footer><b>© PRUZHINA SPORT</b><div id="syncInfo" style="margin-top:4px">Записи сохраняются на этом устройстве</div></footer>
 </div>
@@ -66,27 +66,27 @@ footer b{font-family:"Playfair Display",serif;color:var(--gold);letter-spacing:.
 
 <style>
 /* общие компоненты */
-.hero{position:relative;margin:0 -16px;padding:46px 20px 40px;background:radial-gradient(120% 90% at 50% 0%,#1d4a37 0%,#0b1c15 70%);color:#f3ead6;text-align:center;overflow:hidden}
-.hero h1{font-size:clamp(30px,6.4vw,54px)}.hero h1 span{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(180deg,#fff1c4,#d9b765 60%,#a8812f);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.01em}
-.hero p{font:600 clamp(17px,2.6vw,21px) "Playfair Display",serif;color:#e9dcb8;margin:12px 0 0;font-style:italic}
-.hero svg{display:block;margin:0 auto 14px;width:min(240px,60vw);height:auto}
+.hero{position:relative;margin:0 -16px;padding:30px 20px 40px;background:radial-gradient(110% 80% at 50% 0%,#5a0d09 0%,#1a0a09 45%,#0e0e0f 75%);color:#f5f5f6;text-align:center;overflow:hidden}
+.hero h1{font-size:clamp(30px,6.4vw,54px);color:#fff;text-shadow:0 4px 24px rgb(225 37 27/.35)}.hero h1 span{color:#e1251b;white-space:nowrap;letter-spacing:.01em}
+.hero p{font:600 clamp(17px,2.6vw,21px) Oswald,sans-serif;color:#d9d9de;margin:12px 0 0;font-style:normal;letter-spacing:.06em}
+.hero .lg{display:block;margin:0 auto 10px;width:min(190px,48vw);height:auto;mix-blend-mode:lighten}
 .sec{margin-top:26px}
 .sec>h3,.h3{font-size:22px;margin-bottom:12px;color:var(--gold)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 @media(min-width:700px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.tile{display:block;border-radius:16px;overflow:hidden;aspect-ratio:300/330;box-shadow:var(--sh);border:1px solid rgb(217 183 101/.35);position:relative;background:#000;transition:transform .2s}
+.tile{display:block;border-radius:16px;overflow:hidden;aspect-ratio:300/330;box-shadow:var(--sh);border:1px solid rgb(225 37 27/.45);position:relative;background:#000;transition:transform .2s}
 .tile img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);display:block}
 .tile:hover{transform:translateY(-3px)}
 .tile .bd{position:absolute;top:8px;right:8px;background:var(--red);color:#fff;border-radius:99px;font:800 12px Manrope;padding:2px 8px}
-.banner{margin:16px 0 6px;border-radius:18px;overflow:hidden;height:clamp(120px,24vw,200px);position:relative;border:1px solid rgb(217 183 101/.35)}
+.banner{margin:16px 0 6px;border-radius:18px;overflow:hidden;height:clamp(120px,24vw,200px);position:relative;border:1px solid rgb(225 37 27/.45)}
 .banner img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(5 15 10/.85),rgb(5 15 10/.1))}
-.banner div{position:absolute;left:20px;bottom:16px;z-index:1;color:#f3ead6;max-width:80%}
-.banner h1{font-size:clamp(26px,5vw,40px);color:#f1d996}
-.banner p{margin:4px 0 0;font-size:15px;color:#e8dfc8}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(8 8 9/.88),rgb(8 8 9/.1))}
+.banner div{position:absolute;left:20px;bottom:16px;z-index:1;color:#f5f5f6;border-left:4px solid #e1251b;padding-left:12px;max-width:80%}
+.banner h1{font-size:clamp(26px,5vw,40px);color:#fff;text-transform:uppercase;letter-spacing:.02em}
+.banner p{margin:4px 0 0;font-size:15px;color:#d9d9de}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.kpi b{display:block;font:700 30px "Playfair Display",serif;color:var(--gold)}
+.kpi b{display:block;font:700 30px Oswald,sans-serif;color:var(--gold)}
 .kpi span{font-size:13px;color:var(--mut)}
 .bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:9px}
@@ -107,7 +107,7 @@ footer b{font-family:"Playfair Display",serif;color:var(--gold);letter-spacing:.
 .txt{margin:0;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .acts button,.acts select{min-height:40px;font-size:14px;width:auto;padding:0 12px}
-.done-btn{background:linear-gradient(180deg,#f6dc8e,#c99a35);color:#1b1606;border:0;font-weight:800;letter-spacing:.04em}
+.done-btn{background:linear-gradient(180deg,#ff5144,#c41c13);color:#fff;border:0;font-weight:800;letter-spacing:.04em}
 .del{color:var(--red)}
 .del.sure{background:var(--red);color:#fff;border-color:var(--red)}
 .steps{display:grid;gap:2px}
@@ -122,7 +122,7 @@ footer b{font-family:"Playfair Display",serif;color:var(--gold);letter-spacing:.
 .grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{min-height:38px;border-radius:99px;font-size:14px;padding:0 14px}
-.chip[aria-pressed=true]{background:var(--gold);color:#1b1606;border-color:var(--gold);font-weight:700}
+.chip[aria-pressed=true]{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:700}
 </style>
 
 <style>
@@ -139,7 +139,7 @@ footer b{font-family:"Playfair Display",serif;color:var(--gold);letter-spacing:.
 .boxacts{display:flex;gap:8px;position:sticky;bottom:-24px;background:var(--bg);padding:10px 0 4px}.boxacts button{flex:1}
 .party{position:fixed;inset:0;z-index:80;display:grid;place-items:center;pointer-events:none}
 .party[hidden]{display:none}
-.party>div{background:radial-gradient(#1d4a37,#0b1c15);border:2px solid #d9b765;border-radius:24px;padding:24px 34px;text-align:center;font:700 30px "Playfair Display",serif;color:#f1d996;animation:pop 2.2s ease forwards}
+.party>div{background:radial-gradient(#3a0b08,#0e0e0f);border:2px solid #e1251b;border-radius:24px;padding:24px 34px;text-align:center;font:700 32px Oswald,sans-serif;text-transform:uppercase;color:#fff;animation:pop 2.2s ease forwards}
 .party i{position:fixed;width:9px;height:14px;border-radius:2px;top:-20px;animation:fall 2.2s ease-in forwards}
 @keyframes pop{0%{transform:scale(.6);opacity:0}15%{transform:scale(1.06);opacity:1}80%{opacity:1}100%{opacity:0}}
 @keyframes fall{to{transform:translateY(110vh) rotate(600deg)}}
@@ -150,10 +150,10 @@ footer b{font-family:"Playfair Display",serif;color:var(--gold);letter-spacing:.
 .lb{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
 .lb[hidden]{display:none}
 .lb img{max-width:100vw;max-height:100vh;max-height:100dvh;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
-.lb .lbc{position:absolute;left:0;right:0;bottom:0;padding:18px 70px calc(18px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgb(0 0 0/.75));color:#f3ead6}
-.lb .lbc b{display:block;font:700 22px "Playfair Display",serif;color:#f1d996}
-.lb .lbc span{font-size:14px;color:#cfc6b0}
-.lb button{position:absolute;background:rgb(0 0 0/.45);color:#f1d996;border:1px solid rgb(217 183 101/.5);width:48px;height:48px;padding:0;border-radius:50%;font-size:20px}
+.lb .lbc{position:absolute;left:0;right:0;bottom:0;padding:18px 70px calc(18px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgb(0 0 0/.75));color:#f5f5f6}
+.lb .lbc b{display:block;font:700 24px Oswald,sans-serif;color:#fff;text-transform:uppercase}
+.lb .lbc span{font-size:14px;color:#bdbdc4}
+.lb button{position:absolute;background:rgb(0 0 0/.45);color:#fff;border:1px solid rgb(225 37 27/.7);width:48px;height:48px;padding:0;border-radius:50%;font-size:20px}
 .lb .x{top:calc(12px + env(safe-area-inset-top));right:12px}
 .lb .pv{left:10px;top:50%;transform:translateY(-50%)}.lb .nx{right:10px;top:50%;transform:translateY(-50%)}
 .lb .pl{top:calc(12px + env(safe-area-inset-top));left:12px}
@@ -296,7 +296,7 @@ function markDone(id){const w=one(id);if(!w)return;
  {doneAt:w.doneAt||today(),resPhoto:w.resPhoto,emotion:w.emotion,comment:w.comment},v=>{
   const it={...w,...v,status:'done',postponed:false};if(!it.doneAt)it.doneAt=today();if(it.sec==='fin'&&Number(it.saved)<Number(it.target))it.saved=it.target;put(it);party(it.title);
   if(cur!=='achievements')setTimeout(()=>go('achievements'),1400)},'Сохранить в достижения')}
-function party(t){const p=$('party');p.innerHTML=`<div>Мечта сбылась!<div style="font:600 16px Manrope;color:#e9dcb8;margin-top:6px">${esc(t)}</div></div>`+Array.from({length:50},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#f1d996','#d9b765','#fff4cf','#7fc59a','#b8892f'][i%5]};animation-delay:${Math.random()*.6}s"></i>`).join('');p.hidden=false;clearTimeout(p._t);p._t=setTimeout(()=>p.hidden=true,2300)}
+function party(t){const p=$('party');p.innerHTML=`<div>Мечта сбылась!<div style="font:600 16px Manrope;color:#d9d9de;margin-top:6px;text-transform:none">${esc(t)}</div></div>`+Array.from({length:50},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#e1251b','#ff5144','#ffffff','#9b9ba4','#c41c13'][i%5]};animation-delay:${Math.random()*.6}s"></i>`).join('');p.hidden=false;clearTimeout(p._t);p._t=setTimeout(()=>p.hidden=true,2300)}
 
 /* ========== уведомления о сроках ========== */
 function upcoming(){return all('wish').filter(w=>w.status!=='done'&&!w.postponed&&w.date&&days(w.date)<=7).sort((a,b)=>a.date>b.date?1:-1)}
@@ -308,13 +308,11 @@ const banner=s=>`<div class="banner"><img src="img/${s}.jpg" alt=""><div><h1>${e
 const V={};
 V.home=()=>{const st=stats();const u=upcoming();const d=one('day-'+today());const dw=d&&d.wishId?one(d.wishId):null;
  return`<section class="hero">
- <svg viewBox="0 0 240 120" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset="1" stop-color="#b8892f"/></linearGradient></defs>
- <circle cx="120" cy="86" r="34" fill="none" stroke="url(#gg)" stroke-width="2"/><g stroke="url(#gg)" stroke-width="2" stroke-linecap="round">${Array.from({length:9},(_,i)=>{const a=Math.PI*(i/8);return`<line x1="${120-Math.cos(a)*44}" y1="${86-Math.sin(a)*44}" x2="${120-Math.cos(a)*58}" y2="${86-Math.sin(a)*58}"/>`}).join('')}</g>
- <path d="M10 112 L70 62 L98 84 L130 52 L170 88 L196 70 L232 112Z" fill="#0f2a20" stroke="url(#gg)" stroke-width="2" stroke-linejoin="round"/><path d="M120 112 C118 100 126 96 122 86" stroke="#d9b765" stroke-width="2" fill="none" stroke-dasharray="3 4"/><path d="M130 30l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="url(#gg)"/></svg>
- <h1><span>МОЯ ЖИЗНЬ — МОЯ МЕЧТА</span></h1><p>Всё начинается с желания!</p></section>
+ <img class="lg" src="../icon-512.png" alt="PRUZHINA SPORT">
+ <h1>МОЯ ЖИЗНЬ — <span>МОЯ МЕЧТА</span></h1><p>Всё начинается с желания!</p></section>
  <div class="sec kpis"><div class="kpi"><b>${st.total}</b><span>всего желаний</span></div><div class="kpi"><b>${st.done}</b><span>исполнено</span></div><div class="kpi"><b>${st.prog}</b><span>в процессе</span></div><div class="kpi"><b>${st.pct}%</b><span>исполнения</span><div class="bar" style="margin-top:6px"><i style="width:${st.pct}%"></i></div></div></div>
  ${u.length?`<div class="sec alert"><b>Приближаются сроки</b><ul style="margin:6px 0 0;padding-left:20px">${u.map(w=>`<li>${esc(w.title)} — ${days(w.date)<0?'срок прошёл '+fmt(w.date):days(w.date)===0?'сегодня':'через '+days(w.date)+' дн. ('+fmt(w.date)+')'}</li>`).join('')}</ul><button style="margin-top:8px" data-a="notify">Включить напоминания</button></div>`:''}
- <div class="sec panel"><h3 class="h3" style="margin:0">Желание дня</h3>${d&&(dw||d.text)?`<div style="font:700 20px 'Playfair Display',serif">${esc(dw?dw.title:d.text)}</div>${d.action?`<div class="steps"><label class="${d.done?'ok':''}"><input type="checkbox" data-a="daydone" ${d.done?'checked':''}><span>${esc(d.action)}</span></label></div>`:''}`:'<p class="txt">Выбери главное желание на сегодня и одно действие к нему.</p>'}<div><button class="gold" data-go="today">${d?'Открыть':'Выбрать желание дня'}</button></div></div>
+ <div class="sec panel"><h3 class="h3" style="margin:0">Желание дня</h3>${d&&(dw||d.text)?`<div style="font:700 20px Oswald,sans-serif">${esc(dw?dw.title:d.text)}</div>${d.action?`<div class="steps"><label class="${d.done?'ok':''}"><input type="checkbox" data-a="daydone" ${d.done?'checked':''}><span>${esc(d.action)}</span></label></div>`:''}`:'<p class="txt">Выбери главное желание на сегодня и одно действие к нему.</p>'}<div><button class="gold" data-go="today">${d?'Открыть':'Выбрать желание дня'}</button></div></div>
  <div class="sec"><h3>Разделы</h3><div class="tiles">${SECS.slice(1,16).map(s=>`<a class="tile" href="#${s[0]}" aria-label="${esc(s[1])}"><img src="img/${s[0]}.jpg" alt="${esc(s[1])}">${s[0]==='wishes'&&u.length?`<span class="bd">${u.length}</span>`:''}</a>`).join('')}</div></div>
  <div class="sec" style="display:flex;gap:8px;flex-wrap:wrap">${installed()?'':`<button class="gold" data-a="install">Установить на телефон</button>`}<button data-go="backup">Резервная копия</button></div><p class="txt" id="instHelp" hidden style="margin-top:10px"></p>`};
 
@@ -400,12 +398,12 @@ V.dreams=()=>{const d=all('dream').sort((a,b)=>(b.created||'')>(a.created||'')?1
 V.balance=()=>{const b=one('balance')||{v:{}};const v=k=>b.v[k]??5;
  return banner('balance')+`<div class="grid2"><div class="panel" style="place-items:center"><svg id="wheel" viewBox="-170 -170 340 340" style="width:100%;max-width:420px" role="img" aria-label="Колесо баланса">${wheel(b.v,b.prev)}</svg>
  ${b.prev?'<div class="txt" style="font-size:13px">Пунктир — прошлая оценка</div>':''}</div>
- <form class="panel" id="balForm">${BAL.map(([k,l])=>`<div class="fld"><label for="b_${k}">${l}: <b id="bv_${k}" style="color:var(--gold)">${v(k)}</b></label><input type="range" min="1" max="10" id="b_${k}" value="${v(k)}" style="padding:0;min-height:36px;accent-color:#d9b765"></div>`).join('')}
+ <form class="panel" id="balForm">${BAL.map(([k,l])=>`<div class="fld"><label for="b_${k}">${l}: <b id="bv_${k}" style="color:var(--gold)">${v(k)}</b></label><input type="range" min="1" max="10" id="b_${k}" value="${v(k)}" style="padding:0;min-height:36px;accent-color:#e1251b"></div>`).join('')}
  <button class="gold">Сохранить оценку</button>${b.date?`<span class="txt" style="font-size:13px">Последняя оценка: ${fmt(b.date)}. Самая слабая сфера: <b>${esc(BAL.reduce((m,x)=>v(x[0])<v(m[0])?x:m)[1])}</b> — подумай, какое желание поможет её поднять.</span>`:''}</form></div>`};
 function wheel(vals,prev){const n=BAL.length,R=120,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[Math.cos(a)*r,Math.sin(a)*r]};
  const ring=[2,4,6,8,10].map(k=>`<polygon points="${BAL.map((_,i)=>pt(i,R*k/10).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`).join('');
  const poly=(o,st)=>`<polygon points="${BAL.map(([k],i)=>pt(i,R*(o[k]??5)/10).join(',')).join(' ')}" ${st}/>`;
- return ring+BAL.map((_,i)=>`<line x1="0" y1="0" x2="${pt(i,R)[0]}" y2="${pt(i,R)[1]}" stroke="var(--line)"/>`).join('')+(prev?poly(prev,'fill="none" stroke="var(--mut)" stroke-dasharray="4 4"'):'')+poly(vals||{},'fill="rgb(217 183 101/.3)" stroke="#d9b765" stroke-width="2.5"')+
+ return ring+BAL.map((_,i)=>`<line x1="0" y1="0" x2="${pt(i,R)[0]}" y2="${pt(i,R)[1]}" stroke="var(--line)"/>`).join('')+(prev?poly(prev,'fill="none" stroke="var(--mut)" stroke-dasharray="4 4"'):'')+poly(vals||{},'fill="rgb(225 37 27/.28)" stroke="#e1251b" stroke-width="2.5"')+
  BAL.map(([k,l],i)=>{const[x,y]=pt(i,R+26);return`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" fill="var(--ink)" font-size="13" font-weight="700">${l} ${(vals||{})[k]??5}</text>`}).join('')}
 
 function stats(){const w=all('wish');const done=w.filter(x=>x.status==='done').length,prog=w.filter(x=>x.status==='progress').length;return{total:w.length,done,prog,left:w.length-done,pct:w.length?Math.round(done/w.length*100):0,w}}
@@ -534,7 +532,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.claude)nav
 
 /* ========== тема ========== */
 const root=document.documentElement;let th='dark';try{th=localStorage.getItem('wishLife.theme')||'dark'}catch(e){}
-function applyTh(){root.dataset.theme=th;$('themeBtn').textContent=th==='dark'?'☀':'☾';document.querySelector('meta[name=theme-color]').content=th==='dark'?'#0b1c15':'#f6efe0'}
+function applyTh(){root.dataset.theme=th;$('themeBtn').textContent=th==='dark'?'☀':'☾';document.querySelector('meta[name=theme-color]').content=th==='dark'?'#0e0e0f':'#f3f3f5'}
 $('themeBtn').onclick=()=>{th=th==='dark'?'light':'dark';try{localStorage.setItem('wishLife.theme',th)}catch(e){}applyTh()};applyTh();
 
 /* ========== запуск ========== */

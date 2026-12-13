@@ -1,10 +1,10 @@
 /* Моя жизнь — моя мечта: офлайн-режим и уведомления */
-const C='mechta-v3';
-const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png',...['wishes','board','goals','finance','travel','ideal','gratitude','letters','achievements','today','dreams','family','later','balance','stats'].map(n=>'./img/'+n+'.jpg')];
+const C='mechta-v4';
+const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','../icon-192.png','../icon-512.png',...['wishes','board','goals','finance','travel','ideal','gratitude','letters','achievements','today','dreams','family','later','balance','stats'].map(n=>'./img/'+n+'.jpg')];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mechta')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
  const font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
- if(!font&&(u.origin!==location.origin||!u.pathname.startsWith('/app/mechta/')))return;
+ if(!font&&(u.origin!==location.origin||!(u.pathname.startsWith('/app/mechta/')||/^\/app\/icon-(192|512)\.png$/.test(u.pathname))))return;
  e.respondWith(fetch(r).then(res=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r).then(m=>m||(r.mode==='navigate'?caches.match('./index.html'):Response.error()))))});
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window'}).then(l=>l.length?l[0].focus():clients.openWindow('./')))});

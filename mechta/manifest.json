@@ -7,8 +7,8 @@
   "scope": "/app/mechta/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1c15",
-  "theme_color": "#0b1c15",
+  "background_color": "#0e0e0f",
+  "theme_color": "#0e0e0f",
   "lang": "ru",
   "icons": [
     {
