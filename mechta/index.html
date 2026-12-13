@@ -77,6 +77,8 @@ footer b{font-family:Oswald,sans-serif;color:var(--gold);letter-spacing:.06em;fo
 .tile{display:block;border-radius:16px;overflow:hidden;aspect-ratio:300/330;box-shadow:var(--sh);border:1px solid rgb(225 37 27/.45);position:relative;background:#000;transition:transform .2s}
 .tile img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);display:block}
 .tile:hover{transform:translateY(-3px)}
+.tile .tl{position:absolute;left:0;right:0;bottom:0;padding:40px 8px 12px;background:linear-gradient(transparent,rgb(0 0 0/.88));color:#f1d996;font:700 clamp(15px,2.2vw,19px)/1.1 Oswald,sans-serif;text-transform:uppercase;text-align:center;letter-spacing:.02em}
+.banner .chg{position:absolute;top:10px;right:10px;z-index:2;min-height:36px;font-size:13px;font-weight:700;background:rgb(0 0 0/.55);color:#fff;border:1px solid rgb(255 255 255/.35)}
 .tile .bd{position:absolute;top:8px;right:8px;background:var(--red);color:#fff;border-radius:99px;font:800 12px Manrope;padding:2px 8px}
 .banner{margin:16px 0 6px;border-radius:18px;overflow:hidden;height:clamp(120px,24vw,200px);position:relative;border:1px solid rgb(225 37 27/.45)}
 .banner img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
@@ -304,7 +306,8 @@ function notifyOnce(){const u=upcoming();if(!u.length)return;try{if('Notificatio
 async function askNotify(){try{const r=await Notification.requestPermission();toast(r==='granted'?'Напоминания включены':'Браузер не разрешил уведомления — сроки всё равно видны на главной');notifyOnce()}catch(e){toast('Здесь браузер не даёт уведомления — сроки видны на главной и в меню')}}
 
 /* ========== разделы ========== */
-const banner=s=>`<div class="banner"><img src="img/${s}.jpg" alt=""><div><h1>${esc(SEC[s][1])}</h1><p>${esc(SEC[s][2]||'')}</p></div></div>`;
+const tileSrc=s=>{const t=one('tile-'+s);return t&&t.photo&&safeSrc(t.photo.u)?safeSrc(t.photo.u):'img/'+s+'.jpg'};
+const banner=s=>`<div class="banner"><img src="${esc(tileSrc(s))}" alt=""><button class="chg" data-a="tile" data-s="${s}">Сменить картинку</button><div><h1>${esc(SEC[s][1])}</h1><p>${esc(SEC[s][2]||'')}</p></div></div>`;
 const V={};
 V.home=()=>{const st=stats();const u=upcoming();const d=one('day-'+today());const dw=d&&d.wishId?one(d.wishId):null;
  return`<section class="hero">
@@ -313,7 +316,7 @@ V.home=()=>{const st=stats();const u=upcoming();const d=one('day-'+today());cons
  <div class="sec kpis"><div class="kpi"><b>${st.total}</b><span>всего желаний</span></div><div class="kpi"><b>${st.done}</b><span>исполнено</span></div><div class="kpi"><b>${st.prog}</b><span>в процессе</span></div><div class="kpi"><b>${st.pct}%</b><span>исполнения</span><div class="bar" style="margin-top:6px"><i style="width:${st.pct}%"></i></div></div></div>
  ${u.length?`<div class="sec alert"><b>Приближаются сроки</b><ul style="margin:6px 0 0;padding-left:20px">${u.map(w=>`<li>${esc(w.title)} — ${days(w.date)<0?'срок прошёл '+fmt(w.date):days(w.date)===0?'сегодня':'через '+days(w.date)+' дн. ('+fmt(w.date)+')'}</li>`).join('')}</ul><button style="margin-top:8px" data-a="notify">Включить напоминания</button></div>`:''}
  <div class="sec panel"><h3 class="h3" style="margin:0">Желание дня</h3>${d&&(dw||d.text)?`<div style="font:700 20px Oswald,sans-serif">${esc(dw?dw.title:d.text)}</div>${d.action?`<div class="steps"><label class="${d.done?'ok':''}"><input type="checkbox" data-a="daydone" ${d.done?'checked':''}><span>${esc(d.action)}</span></label></div>`:''}`:'<p class="txt">Выбери главное желание на сегодня и одно действие к нему.</p>'}<div><button class="gold" data-go="today">${d?'Открыть':'Выбрать желание дня'}</button></div></div>
- <div class="sec"><h3>Разделы</h3><div class="tiles">${SECS.slice(1,16).map(s=>`<a class="tile" href="#${s[0]}" aria-label="${esc(s[1])}"><img src="img/${s[0]}.jpg" alt="${esc(s[1])}">${s[0]==='wishes'&&u.length?`<span class="bd">${u.length}</span>`:''}</a>`).join('')}</div></div>
+ <div class="sec"><h3>Разделы</h3><div class="tiles">${SECS.slice(1,16).map(s=>`<a class="tile" href="#${s[0]}" aria-label="${esc(s[1])}"><img src="${esc(tileSrc(s[0]))}" alt="${esc(s[1])}">${one('tile-'+s[0])?`<span class="tl">${esc(s[1])}</span>`:''}${s[0]==='wishes'&&u.length?`<span class="bd">${u.length}</span>`:''}</a>`).join('')}</div></div>
  <div class="sec" style="display:flex;gap:8px;flex-wrap:wrap">${installed()?'':`<button class="gold" data-a="install">Установить на телефон</button>`}<button data-go="backup">Резервная копия</button></div><p class="txt" id="instHelp" hidden style="margin-top:10px"></p>`};
 
 let fl={q:'',sec:'all',st:'active',pr:'all',cat:'all',sort:'date'};
@@ -426,7 +429,7 @@ function go(s){location.hash=s==='home'?'':s;if(s==='home')route()}
 function route(){const h=location.hash.slice(1);cur=SEC[h]?h:'home';delArm=null;closeMenu();render();window.scrollTo(0,0)}
 function render(){
  $('pageTitle').textContent=SEC[cur][1];const u=upcoming().length;
- $('nav').innerHTML=SECS.map(s=>`<a href="#${s[0]==='home'?'':s[0]}" ${s[0]===cur?'aria-current="page"':''}>${s[0]==='home'||s[0]==='backup'?`<span style="width:34px;text-align:center;font-size:20px;color:var(--gold)">${s[0]==='home'?'⌂':'⇩'}</span>`:`<img src="img/${s[0]}.jpg" alt="">`}<span>${esc(s[1])}</span>${s[0]==='wishes'&&u?`<span class="bd">${u}</span>`:''}</a>`).join('');
+ $('nav').innerHTML=SECS.map(s=>`<a href="#${s[0]==='home'?'':s[0]}" ${s[0]===cur?'aria-current="page"':''}>${s[0]==='home'||s[0]==='backup'?`<span style="width:34px;text-align:center;font-size:20px;color:var(--gold)">${s[0]==='home'?'⌂':'⇩'}</span>`:`<img src="${esc(tileSrc(s[0]))}" alt="">`}<span>${esc(s[1])}</span>${s[0]==='wishes'&&u?`<span class="bd">${u}</span>`:''}</a>`).join('');
  const ae=document.activeElement,fid=ae&&ae.dataset&&ae.dataset.f==='q';
  $('view').innerHTML=V[cur]();
  if(fid){const s=document.querySelector('[data-f="q"]');if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length)}}
@@ -459,6 +462,7 @@ view.addEventListener('click',async e=>{
  case'daydone':{const d=one('day-'+today());if(d)put({...d,done:b.checked});break}
  case'bnew':editBoard();return;
  case'bedit':editBoard(id);return;
+ case'tile':{const s=b.dataset.s,t=one('tile-'+s);openForm('Картинка раздела «'+SEC[s][1]+'»',[{k:'photo',l:'Своё фото (чтобы вернуть стандартную картинку — нажми «Убрать фото» и «Сохранить»)',t:'photo'}],t||{},v=>{if(v.photo)put({id:'tile-'+s,kind:'tile',photo:v.photo});else if(t)del(t.id);toast(v.photo?'Картинка раздела изменена':'Вернул стандартную картинку')});return}
  case'view':openLB(id);return;
  case'bmv':moveBoard(id,+b.dataset.d);break;
  case'gedit':{openForm('Изменить запись',[{k:'date',l:'Дата',t:'date'},{k:'a1',l:'1',t:'text'},{k:'a2',l:'2',t:'text'},{k:'a3',l:'3',t:'text'}],w,v=>put({...w,...v}));return}
