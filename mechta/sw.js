@@ -1,5 +1,5 @@
 /* Моя жизнь — моя мечта: офлайн-режим и уведомления */
-const C='mechta-v2';
+const C='mechta-v3';
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png',...['wishes','board','goals','finance','travel','ideal','gratitude','letters','achievements','today','dreams','family','later','balance','stats'].map(n=>'./img/'+n+'.jpg')];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mechta')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

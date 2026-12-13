@@ -146,6 +146,19 @@ footer b{font-family:"Playfair Display",serif;color:var(--gold);letter-spacing:.
 </style>
 <div class="dlg" id="dlg" hidden><form class="box" id="form" novalidate></form></div>
 <div class="party" id="party" hidden></div>
+<style>
+.lb{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.lb[hidden]{display:none}
+.lb img{max-width:100vw;max-height:100vh;max-height:100dvh;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.lb .lbc{position:absolute;left:0;right:0;bottom:0;padding:18px 70px calc(18px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgb(0 0 0/.75));color:#f3ead6}
+.lb .lbc b{display:block;font:700 22px "Playfair Display",serif;color:#f1d996}
+.lb .lbc span{font-size:14px;color:#cfc6b0}
+.lb button{position:absolute;background:rgb(0 0 0/.45);color:#f1d996;border:1px solid rgb(217 183 101/.5);width:48px;height:48px;padding:0;border-radius:50%;font-size:20px}
+.lb .x{top:calc(12px + env(safe-area-inset-top));right:12px}
+.lb .pv{left:10px;top:50%;transform:translateY(-50%)}.lb .nx{right:10px;top:50%;transform:translateY(-50%)}
+.lb .pl{top:calc(12px + env(safe-area-inset-top));left:12px}
+</style>
+<div class="lb" id="lb" hidden role="dialog" aria-label="Карта желаний на весь экран"><img id="lbImg" alt=""><div class="lbc"><b id="lbCap"></b><span id="lbCnt"></span></div><button class="pl" id="lbPlay" aria-label="Слайд-шоу">▶</button><button class="x" id="lbX" aria-label="Закрыть">✕</button><button class="pv" id="lbP" aria-label="Предыдущее">◀</button><button class="nx" id="lbN" aria-label="Следующее">▶</button></div>
 
 <script>
 {
@@ -347,9 +360,9 @@ V.achievements=()=>{const ws=all('wish').filter(w=>w.status==='done').sort((a,b)
  return banner('achievements')+`<div class="kpis" style="margin-bottom:14px"><div class="kpi"><b>${ws.length}</b><span>исполненных желаний</span></div><div class="kpi"><b>${ws.filter(w=>(w.doneAt||'').startsWith(String(new Date().getFullYear()))).length}</b><span>в этом году</span></div></div><div class="list">${ws.length?ws.map(acard).join(''):'<div class="empty">Здесь появятся твои сбывшиеся мечты. Нажми «ИСПОЛНЕНО!» на любом желании.</div>'}</div>`};
 
 V.board=()=>{const b=all('board').sort((a,c)=>(a.ord||0)-(c.ord||0));const cats=bf==='all'?BOARD_CATS:[bf];
- return banner('board')+`<div class="toolbar"><button class="gold add" data-a="bnew">+ Добавить фото</button></div><div class="chips" style="margin-bottom:10px">${['all',...BOARD_CATS].map(c=>`<button class="chip" data-bf="${c}" aria-pressed="${bf===c}">${c==='all'?'Все':c}</button>`).join('')}</div>
- <p class="txt" style="font-size:13px">На компьютере фото можно перетаскивать мышкой, на телефоне — стрелками.</p>
- ${cats.map(c=>{const x=b.filter(i=>i.cat===c);if(!x.length&&bf==='all')return'';return`<div class="sec"><h3>${esc(c)}</h3><div class="vb">${x.length?x.map((i,n)=>`<figure class="vi" draggable="true" data-bid="${i.id}">${pimg(i.photo,i.cap)}${i.cap?`<figcaption>${esc(i.cap)}</figcaption>`:''}<div class="vt"><button data-a="bmv" data-id="${i.id}" data-d="-1" aria-label="Левее" ${n===0?'disabled':''}>◀</button><button data-a="bmv" data-id="${i.id}" data-d="1" aria-label="Правее" ${n===x.length-1?'disabled':''}>▶</button><button data-a="bedit" data-id="${i.id}">✎</button>${delBtn(i.id)}</div></figure>`).join(''):'<div class="empty">Нет фото в этой категории</div>'}</div></div>`}).join('')||'<div class="empty">Собери карту желаний: добавь фото дома, машины, мест, о которых мечтаешь</div>'}`};
+ return banner('board')+`<div class="toolbar"><button class="gold add" data-a="bnew">+ Добавить фото</button>${b.length?'<button class="add" data-a="view" style="border-color:var(--gold);color:var(--gold);font-weight:700">▶ Смотреть на весь экран</button>':''}</div><div class="chips" style="margin-bottom:10px">${['all',...BOARD_CATS].map(c=>`<button class="chip" data-bf="${c}" aria-pressed="${bf===c}">${c==='all'?'Все':c}</button>`).join('')}</div>
+ <p class="txt" style="font-size:13px">Нажми на фото — откроется на весь экран. На компьютере фото можно перетаскивать мышкой, на телефоне — стрелками.</p>
+ ${cats.map(c=>{const x=b.filter(i=>i.cat===c);if(!x.length&&bf==='all')return'';return`<div class="sec"><h3>${esc(c)}</h3><div class="vb">${x.length?x.map((i,n)=>`<figure class="vi" draggable="true" data-bid="${i.id}"><div data-a="view" data-id="${i.id}" role="button" tabindex="0" aria-label="Открыть на весь экран" style="cursor:zoom-in">${pimg(i.photo,i.cap)}</div>${i.cap?`<figcaption>${esc(i.cap)}</figcaption>`:''}<div class="vt"><button data-a="bmv" data-id="${i.id}" data-d="-1" aria-label="Левее" ${n===0?'disabled':''}>◀</button><button data-a="bmv" data-id="${i.id}" data-d="1" aria-label="Правее" ${n===x.length-1?'disabled':''}>▶</button><button data-a="bedit" data-id="${i.id}">✎</button>${delBtn(i.id)}</div></figure>`).join(''):'<div class="empty">Нет фото в этой категории</div>'}</div></div>`}).join('')||'<div class="empty">Собери карту желаний: добавь фото дома, машины, мест, о которых мечтаешь</div>'}`};
 let bf='all';
 function editBoard(id){const i=id?one(id):null;openForm(i?'Изменить фото':'Фото в карту желаний',[{k:'photo',l:'Фото',t:'photo'},{k:'cat',l:'Категория',t:'sel',o:BOARD_CATS,d:bf!=='all'?bf:'Дом'},{k:'cap',l:'Подпись',t:'text',ph:'Мой дом у моря'}],i||{},v=>{if(!v.photo){toast('Добавь фото');return}const it=i?{...i,...v}:{id:uid(),kind:'board',ord:Date.now(),...v};put(it);toast('Добавлено в карту желаний')})}
 
@@ -448,6 +461,7 @@ view.addEventListener('click',async e=>{
  case'daydone':{const d=one('day-'+today());if(d)put({...d,done:b.checked});break}
  case'bnew':editBoard();return;
  case'bedit':editBoard(id);return;
+ case'view':openLB(id);return;
  case'bmv':moveBoard(id,+b.dataset.d);break;
  case'gedit':{openForm('Изменить запись',[{k:'date',l:'Дата',t:'date'},{k:'a1',l:'1',t:'text'},{k:'a2',l:'2',t:'text'},{k:'a3',l:'3',t:'text'}],w,v=>put({...w,...v}));return}
  case'lnew':editLetter(null,+b.dataset.y);return;
@@ -490,6 +504,23 @@ const dump=()=>JSON.stringify({app:'wish-diary-pruzhina',v:1,date:today(),items:
 async function exportData(){const fn='dnevnik-zhelaniy-'+today()+'.json';if(!window.claude||!claude.use){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Копия сохранена в «Загрузки»');return}catch(e){copyData(true);return}}try{const dl=await claude.use('downloads');if(!dl)throw 0;await dl.save({filename:fn,data:dump()});toast('Копия сохранена')}catch(e){copyData(true)}}
 async function copyData(fb){try{await navigator.clipboard.writeText(dump());toast(fb?'Скачать не вышло — копия скопирована как текст. Сохрани её в заметках или Telegram.':'Копия скопирована. Сохрани её в заметках или Telegram.')}catch(e){$('impTxt').value=dump();$('impTxt').select();toast('Выдели текст в поле и скопируй вручную')}}
 function importData(t){try{const d=JSON.parse(t);if(!d||!Array.isArray(d.items))throw 0;let n=0;for(const it of d.items){if(it&&it.id&&it.kind){put({...it});n++}}toast('Восстановлено записей: '+n);render()}catch(e){toast('Это не похоже на копию дневника')}}
+
+/* ========== карта желаний на весь экран ========== */
+let lbL=[],lbI=0,lbT=null;
+function lbList(){const b=all('board').filter(i=>i.photo&&(bf==='all'||i.cat===bf));return BOARD_CATS.flatMap(c=>b.filter(i=>i.cat===c).sort((a,x)=>(a.ord||0)-(x.ord||0)))}
+function lbShow(){const i=lbL[lbI];if(!i)return;$('lbImg').src=safeSrc(i.photo.u);$('lbCap').textContent=i.cap||i.cat;$('lbCnt').textContent=(i.cap?i.cat+' · ':'')+(lbI+1)+' из '+lbL.length;$('lbP').hidden=$('lbN').hidden=lbL.length<2}
+function openLB(id){lbL=lbList();if(!lbL.length){toast('Добавь фото в карту желаний');return}lbI=Math.max(0,lbL.findIndex(i=>i.id===id));lbShow();$('lb').hidden=false;try{const el=$('lb');(el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el)?.catch?.(()=>{})}catch(e){}}
+function closeLB(){$('lb').hidden=true;lbStop();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+function lbGo(d){lbI=(lbI+d+lbL.length)%lbL.length;lbShow()}
+function lbStop(){clearInterval(lbT);lbT=null;$('lbPlay').textContent='▶'}
+$('lbX').onclick=closeLB;$('lbP').onclick=()=>{lbStop();lbGo(-1)};$('lbN').onclick=()=>{lbStop();lbGo(1)};
+$('lbPlay').onclick=()=>{if(lbT){lbStop();return}$('lbPlay').textContent='❚❚';lbT=setInterval(()=>lbGo(1),4000)};
+$('lbImg').onclick=()=>{lbStop();lbGo(1)};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!$('lb').hidden)closeLB()});
+document.addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')closeLB();if(e.key==='ArrowRight'){lbStop();lbGo(1)}if(e.key==='ArrowLeft'){lbStop();lbGo(-1)}});
+let tx=null,ty=null;$('lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('lb').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){lbStop();lbGo(dx<0?1:-1)}else if(dy>90&&Math.abs(dy)>Math.abs(dx))closeLB()});
+view.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.a==='view'){e.preventDefault();openLB(e.target.dataset.id)}});
 
 /* ========== установка на телефон ========== */
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
