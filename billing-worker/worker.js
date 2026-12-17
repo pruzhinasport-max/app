@@ -44,7 +44,7 @@ async function accessToken(env) {
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${jwt}`,
   });
-  if (!r.ok) throw new Error('oauth ' + r.status);
+  if (!r.ok) throw new Error('oauth ' + r.status + ' ' + (await r.text()).slice(0, 80));
   const j = await r.json();
   cachedToken = { value: j.access_token, exp: Date.now() + j.expires_in * 1000 };
   return cachedToken.value;
@@ -57,7 +57,7 @@ async function verify(env, token, sku) {
     headers: { Authorization: `Bearer ${at}` },
   });
   if (r.status === 404 || r.status === 400 || r.status === 410) return { active: false };
-  if (!r.ok) throw new Error('play ' + r.status);
+  if (!r.ok) throw new Error('play ' + r.status + ' ' + (await r.text()).slice(0, 80));
   const s = await r.json();
   const item = (s.lineItems || []).find((li) => li.productId === sku);
   const active = !!item && ['SUBSCRIPTION_STATE_ACTIVE', 'SUBSCRIPTION_STATE_IN_GRACE_PERIOD'].includes(s.subscriptionState);
@@ -87,7 +87,7 @@ export default {
     try {
       return json(await verify(env, token, sku), 200, origin);
     } catch (e) {
-      return json({ error: 'verify failed' }, 502, origin);
+      return json({ error: 'verify failed', detail: String(e && e.message || e).slice(0, 120) }, 502, origin);
     }
   },
 };
