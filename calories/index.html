@@ -622,6 +622,13 @@ FOODS20.forEach(a=>{if(!FB[a[0]])FB[a[0]]={id:a[0],n:[a[1],a[2],a[3]],k:a[4],p:a
 const FOODS21=[["monblan","Конфеты Roshen «Монблан» (пралине)","Цукерки Roshen «Монблан» (праліне)","Roshen Mont Blanc candies (praline)",593,7.5,42.4,43.4,10],
  ["novcarch","Салат морковный с сыром и чесноком (Novus)","Салат морквяний з сиром і часником (Novus)","Carrot salad with cheese and garlic (Novus)",180,5.5,14,8,150]];
 FOODS21.forEach(a=>{if(!FB[a[0]])FB[a[0]]={id:a[0],n:[a[1],a[2],a[3]],k:a[4],p:a[5],f:a[6],c:a[7],dg:a[8]}});
+// копчёная птица (дек 2026)
+const FOODS22=[["smgoose","Гусь копчёный (с кожей)","Гуска копчена (зі шкірою)","Smoked goose (with skin)",338,17,30,0,100],
+ ["smgooseb","Гусиная грудка копчёная","Гусяча грудка копчена","Smoked goose breast",296,20,24,0,80],
+ ["smduck","Утка копчёная (с кожей)","Качка копчена (зі шкірою)","Smoked duck (with skin)",332,19,28.4,0,100],
+ ["smduckb","Утиная грудка копчёная","Качина грудка копчена","Smoked duck breast",240,19,18,0.5,80],
+ ["smleg","Окорочка куриные копчёные","Курячі окорочка копчені","Smoked chicken legs",216,19,15.5,0,150]];
+FOODS22.forEach(a=>{if(!FB[a[0]])FB[a[0]]={id:a[0],n:[a[1],a[2],a[3]],k:a[4],p:a[5],f:a[6],c:a[7],dg:a[8]}});
 
 /* ---------- рецепты ---------- */
 const RECIPES=[
@@ -2183,6 +2190,102 @@ setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{
  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
  scan();
 })();
+/* ---------- PRUZHINA PREMIUM (підписка Google Play) ---------- */
+const PREM={sku:'pruzhina_premium_monthly',pkg:'com.pruzhinasport.app',
+ api:'https://pruzhina-billing.pruzhinasport.workers.dev',
+ ok:false,svc:null,price:'800 ₴',busy:false};
+try{const c=JSON.parse(localStorage.getItem('pz-prem')||'null');if(c&&c.until>Date.now())PREM.ok=true}catch(e){}
+const isPrem=()=>PREM.ok;
+// Поки false — замок діє лише в застосунку з Google Play; true — і на сайті
+const PREM_WEB_LOCK=false;
+// Поки false — замок вимкнено і в застосунку (йде тестування); увімкнути перед запуском
+const PREM_APP_LOCK=false;
+const premLocked=()=>!PREM.ok&&((!!PREM.svc&&PREM_APP_LOCK)||PREM_WEB_LOCK);
+const premT={
+ title:['Pruzhina Premium','Pruzhina Premium','Pruzhina Premium'],
+ sub:['Авторские программы и меню тренера Pruzhina Sport','Авторські програми та меню тренера Pruzhina Sport','Coach-made programs and meal plans by Pruzhina Sport'],
+ f1:['Готовые программы тренировок для девушек и парней','Готові програми тренувань для дівчат і хлопців','Ready-made workout programs for women and men'],
+ f2:['Меню на 4 недели из ПП-рецептов — под твой вес и цель','Меню на 4 тижні з ПП-рецептів — під твою вагу та ціль','4-week meal plan from healthy recipes — for your weight and goal'],
+ f3:['Меню в готовом виде на 28 дней','Меню в готовому вигляді на 28 днів','28-day ready-weight menu'],
+ f4:['Меню из книги «Не будь ленивой задницей»','Меню з книги «Не будь лінивою дупою»','Menu from the book'],
+ mo:['в месяц','на місяць','per month'],
+ buy:['Оформить подписку','Оформити підписку','Subscribe'],
+ restore:['Восстановить покупку','Відновити покупку','Restore purchase'],
+ cancel:['Отменить можно в любой момент в Google Play','Скасувати можна будь-коли в Google Play','Cancel anytime in Google Play'],
+ web:['Премиум оформляется в приложении Pruzhina Sport из Google Play (Android).','Преміум оформлюється в застосунку Pruzhina Sport з Google Play (Android).','Premium is available in the Pruzhina Sport app on Google Play (Android).'],
+ open:['Открыть в Google Play','Відкрити в Google Play','Open in Google Play'],
+ thanks:['Готово! Премиум активирован 💪','Готово! Преміум активовано 💪','Done! Premium is active 💪'],
+ fail:['Не удалось подтвердить оплату. Если деньги списались — нажми «Восстановить покупку».','Не вдалося підтвердити оплату. Якщо гроші списалися — натисни «Відновити покупку».','Could not confirm the payment. If you were charged, tap “Restore purchase”.'],
+ none:['Активной подписки не найдено','Активної підписки не знайдено','No active subscription found'],
+ active:['Премиум активен','Преміум активний','Premium is active'],
+ manage:['Управлять подпиской','Керувати підпискою','Manage subscription']};
+const pt=k=>L(premT[k]);
+function premSave(until){PREM.ok=true;try{localStorage.setItem('pz-prem',JSON.stringify({until}))}catch(e){}}
+function premDrop(){PREM.ok=false;try{localStorage.removeItem('pz-prem')}catch(e){}}
+async function premService(){
+ if(PREM.svc!==null)return PREM.svc;
+ PREM.svc=false;
+ if('getDigitalGoodsService' in window){try{PREM.svc=await window.getDigitalGoodsService('https://play.google.com/billing')||false}catch(e){PREM.svc=false}}
+ return PREM.svc}
+// сервер Cloudflare перевіряє покупку в Google і підтверджує її (інакше Google поверне гроші через 3 дні)
+async function premVerify(token){
+ try{const r=await fetch(PREM.api+'/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,sku:PREM.sku})});
+  if(!r.ok)return null;return await r.json()}catch(e){return null}}
+async function premCheck(manual){
+ const s=await premService();if(!s){if(manual)toast(pt('web'));return}
+ render();
+ try{const d=await s.getDetails([PREM.sku]);if(d&&d[0]&&d[0].price){const p=d[0].price;
+  PREM.price=new Intl.NumberFormat(loc(),{style:'currency',currency:p.currency,maximumFractionDigits:0}).format(+p.value)}}catch(e){}
+ let found=false;
+ try{const list=await s.listPurchases();
+  for(const p of list||[]){if(p.itemId!==PREM.sku)continue;found=true;
+   const v=await premVerify(p.purchaseToken);
+   if(v&&v.active===false){continue}
+   // сервер недоступний — віримо Google Play, але ненадовго
+   premSave(v&&v.expiry?Math.min(+v.expiry,Date.now()+35*864e5):Date.now()+2*864e5)}}catch(e){return}
+ if(!found)premDrop();
+ if(!PREM.ok&&manual)toast(pt('none'));
+ render()}
+async function premBuy(){
+ if(PREM.busy)return;const s=await premService();if(!s){premModal();return}
+ PREM.busy=true;
+ try{const req=new PaymentRequest([{supportedMethods:'https://play.google.com/billing',data:{sku:PREM.sku}}],{total:{label:'Total',amount:{currency:'UAH',value:'0'}}});
+  const res=await req.show();const tok=res.details&&(res.details.purchaseToken||res.details.token);
+  const v=tok?await premVerify(tok):null;
+  if(v&&v.active){await res.complete('success');premSave(Math.min(+v.expiry||0,Date.now()+35*864e5)||Date.now()+31*864e5);close();render();toast(pt('thanks'))}
+  else{await res.complete('fail');toast(pt('fail'))}
+ }catch(e){/* користувач закрив вікно оплати */}
+ PREM.busy=false}
+function premWall(){
+ const inApp=!!PREM.svc;
+ return `<section class="card pz-prem"><div class="pz-lock">🔒</div><h2>${pt('title')}</h2><p class="mute">${pt('sub')}</p>
+ <ul>${['f1','f2','f3','f4'].map(k=>`<li>✓ ${pt(k)}</li>`).join('')}</ul>
+ <div class="pz-price"><b>${esc(PREM.price)}</b> <span>${pt('mo')}</span></div>
+ ${inApp?`<button class="btn red wide" data-a="premBuy">${pt('buy')}</button><p class="mute" style="font-size:12px;text-align:center;margin:8px 0 0">${pt('cancel')}</p>`
+  :`<p class="note">${pt('web')}</p><a class="btn red wide" href="https://play.google.com/store/apps/details?id=${PREM.pkg}" target="_blank" rel="noopener">${pt('open')}</a>`}
+ ${inApp?`<button class="link" data-a="premRestore" style="margin-top:10px;width:100%">${pt('restore')}</button>`:''}</section>`}
+function premModal(){modal(premWall())}
+A.premBuy=()=>premBuy();
+A.premRestore=()=>premCheck(true);
+A.premManage=()=>{window.open(`https://play.google.com/store/account/subscriptions?sku=${PREM.sku}&package=${PREM.pkg}`,'_blank')};
+// замки: готові програми і всі меню на 4 тижні
+{const VR=V.recipes;V.recipes=()=>{if(S.recV==='menu'&&premLocked()){const h=VR();const i=h.indexOf('</div>');return h.slice(0,i+6)+premWall()}return VR()}}
+{const PO=A.progOpen;A.progOpen=ds=>premLocked()?premModal():PO(ds)}
+{const PS=A.progs;A.progs=()=>{PS();if(premLocked()){const h=$('#sh');if(h)h.insertAdjacentHTML('afterbegin',`<button class="btn red wide" data-a="premShow" style="margin:0 48px 10px 0;width:calc(100% - 48px)">🔒 ${pt('title')} · ${esc(PREM.price)} ${pt('mo')}</button>`)}}}
+A.premShow=()=>premModal();
+// статус у налаштуваннях
+{const ST=A.settings;A.settings=()=>{ST();const h=$('#sh');if(!h)return;
+ h.insertAdjacentHTML('afterbegin',isPrem()?`<div class="pz-prem-row" style="margin-right:48px">⭐ <b>${pt('active')}</b>${PREM.svc?` <button class="link" data-a="premManage">${pt('manage')}</button>`:''}</div>`
+  :!premLocked()?'':`<button class="btn wide" data-a="premShow" style="margin:0 48px 10px 0;width:calc(100% - 48px)">⭐ ${pt('title')}</button>`)}}
+{const st=document.createElement('style');st.textContent=
+ '.pz-prem{text-align:center;padding:22px 18px}.pz-prem h2{margin:6px 0 4px;color:var(--red)}.pz-lock{font-size:40px}'+
+ '.pz-prem ul{list-style:none;padding:0;margin:14px 0;text-align:left;display:grid;gap:8px}.pz-prem li{font-size:15px}'+
+ '.pz-price{margin:14px 0}.pz-price b{font-size:30px}.pz-price span{color:var(--mute,#999)}'+
+ '.pz-prem-row{display:flex;gap:8px;align-items:center;margin-bottom:10px;padding:10px 12px;border-radius:12px;background:rgba(46,204,143,.12)}';
+ document.head.appendChild(st)}
+premCheck(false);
+PREM.last=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-PREM.last>36e5){PREM.last=Date.now();premCheck(false)}});
+
 /* ================= СЧЁТЧИК КАЛОРИЙ PRUZHINA SPORT (отдельное приложение) ================= */
 Object.assign(T.ru,{kc_sub:'CALORIE DIARY',kc_body:'Вес и шаги',kc_w:'Вес сегодня, кг',kc_bf:'% жира с весов',kc_st:'Шаги за день',kc_stK:'Шаги сожгли',
  kc_tgSend:'Отправить PDF в Telegram',kc_tgNote:'PDF придёт в чат с ботом PRUZHINA SPORT — оттуда его можно переслать тренеру.',kc_sending:'Отправляю PDF…',kc_sent:'PDF отправлен в чат с ботом',kc_bkSent:'Копия отправлена в чат с ботом',kc_sendErr:'Не получилось отправить PDF. Проверьте интернет и попробуйте ещё раз.'});
@@ -2266,6 +2369,7 @@ Object.assign(T.en,{kc_inst:'Install on phone',kc_instN:'The counter will get it
 render();
 
 }
+
 </script>
 <!-- PRUZHINA-PROTECT -->
 <style id="pz-protect-css">
