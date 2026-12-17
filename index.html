@@ -2181,7 +2181,9 @@ try{const c=JSON.parse(localStorage.getItem('pz-prem')||'null');if(c&&c.until>Da
 const isPrem=()=>PREM.ok;
 // Поки false — замок діє лише в застосунку з Google Play; true — і на сайті
 const PREM_WEB_LOCK=false;
-const premLocked=()=>!PREM.ok&&(!!PREM.svc||PREM_WEB_LOCK);
+// Поки false — замок вимкнено і в застосунку (йде тестування); увімкнути перед запуском
+const PREM_APP_LOCK=false;
+const premLocked=()=>!PREM.ok&&((!!PREM.svc&&PREM_APP_LOCK)||PREM_WEB_LOCK);
 const premT={
  title:['Pruzhina Premium','Pruzhina Premium','Pruzhina Premium'],
  sub:['Авторские программы и меню тренера Pruzhina Sport','Авторські програми та меню тренера Pruzhina Sport','Coach-made programs and meal plans by Pruzhina Sport'],
