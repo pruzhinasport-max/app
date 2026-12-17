@@ -1616,7 +1616,7 @@ A.delSet=ds=>{const e=day().wo[+ds.i].ex[+ds.j],k=+ds.k,x=e.s.splice(k,1)[0];sav
 const rw=v=>Math.round(v*2)/2;
 function p5Apply(e){const pv=prevSets(e.n);if(!pv||e.p5)return 0;const W=k=>(pv[Math.min(k,pv.length-1)]||{}).w;
  if(!e.s.length||e.s.every(z=>!z.w&&!z.r))e.s=pv.map(z=>{const o={w:z.w,r:''};if(z.d)o.d=1;return o});
- e.p5=e.s.map(z=>z.w);e.s.forEach((z,k)=>{const b=+String(W(k)??z.w).replace(',','.')||+z.w||0;if(b>0)z.w=String(rw(b*1.05))});return 1}
+ e.p5=e.s.map(z=>z.w);e.s.forEach((z,k)=>{const num=v=>+String(v??'').replace(',','.')||0;const b=num(z.w)||num(W(k));if(b>0)z.w=String(rw(b*1.05))});return 1}
 A.p5=ds=>{const e=day().wo[+ds.i].ex[+ds.j];if(e.p5){e.s.forEach((z,k)=>{if(e.p5[k]!==undefined)z.w=e.p5[k]});delete e.p5;save();render();return}
  if(p5Apply(e)){save();render();toast(L(['Веса увеличены на 5%','Ваги збільшено на 5%','Weights increased by 5%']))}};
 A.p5all=ds=>{let n=0;day().wo[+ds.i].ex.forEach(e=>{n+=p5Apply(e)});save();render();toast(L(['+5% добавлено в упражнениях: ','+5% додано у вправах: ','+5% added to exercises: '])+n)};
