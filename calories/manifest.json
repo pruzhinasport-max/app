@@ -1,0 +1,39 @@
+{
+ "name": "Pruzhina Sport Calorie Diary",
+ "short_name": "Calories",
+ "description": "Pruzhina Sport Calorie Diary",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0e0e0f",
+ "theme_color": "#0e0e0f",
+ "lang": "ru",
+ "icons": [
+  {
+   "src": "../kcal/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../kcal/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../kcal/maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "../kcal/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
