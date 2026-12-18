@@ -525,6 +525,24 @@ const WTE={str_mid:'💪',str_hi:'🏋️',str_cf:'🔥',str_core:'🧱',run_tm:
 const WTEN={run_tm:'Treadmill',trail:'Trail running',walk_out:'Walking',nordic:'Nordic walking',hike:'Hiking',bike_out:'Outdoor cycling',spin:'Spinning / indoor cycling',row:'Rowing machine',stairs:'Stair climber',rope:'Jump rope',str_cf:'CrossFit / functional',str_core:'Core / abs',tabata:'Tabata',aero:'Aerobics',step:'Step aerobics',dance:'Dance',zumba:'Zumba',pilates:'Pilates',stretch:'Stretching',gym:'Gymnastics',tramp:'Trampoline',kick:'Kickboxing',mma:'MMA / wrestling',karate:'Karate / judo',swim_open:'Open-water swimming',aqua:'Aqua aerobics',sup:'SUP / kayak / rowing',football:'Football',basket:'Basketball',volley:'Volleyball',tennis:'Tennis',ttennis:'Table tennis',badm:'Badminton',squash:'Squash',hockey:'Hockey',golf:'Golf',ski:'Alpine skiing',xcski:'Cross-country skiing',snowb:'Snowboarding',skate:'Ice skating',roller:'Roller skating',climb:'Climbing',skateb:'Skateboarding',horse:'Horse riding',other:'Other'};
 const wtIco=(id,c)=>id==='other'||!WTE[id]?`<i class="${c||'wti'} wtie">${WTE[id]||'➕'}</i>`:`<img class="${c||'wti'}" src="${BASE}img/wt/${id}.jpg" alt="" loading="lazy">`;
 const wtName=id=>{const m=MET.find(a=>a[0]===id)||MET[0];return S.lang==='en'&&WTEN[m[0]]?WTEN[m[0]]:L([m[1],m[2]])};
+const HRM={dev:null,ch:null,bpm:0,x:null,tSave:0};
+const hrZone=b=>{const mx=220-(+P().age||30),p=b/mx;return p<.6?1:p<.7?2:p<.8?3:p<.9?4:5};
+const hrCol=['#8a8a93','#5b9bf0','#27ae60','#f2994a','#e1251b'];
+{const st=document.createElement('style');st.textContent=`.gchip.wtb{cursor:pointer;font:inherit;font-size:12px;font-weight:700}
+#wtL .wtg h4{margin:10px 4px 4px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.wtwrap{position:relative;margin-top:8px}
+.wtwheel{height:min(58vh,460px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;padding:calc(min(58vh,460px)/2 - 32px) 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.wtwheel::-webkit-scrollbar{display:none}
+.wtfr{position:absolute;left:0;right:0;top:50%;height:64px;margin-top:-32px;border:2px solid var(--red2);border-radius:20px;pointer-events:none;box-shadow:0 0 18px rgba(225,37,27,.35)}
+.wtr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:18px;padding:6px 14px;height:64px;color:var(--ink);scroll-snap-align:center;opacity:.45;transform:scale(.92);transition:opacity .15s,transform .15s}
+.wtr.mid{opacity:1;transform:scale(1)}
+.wtr b{font-size:17px;font-weight:700;line-height:1.2}
+.wti{width:46px;height:46px;border-radius:23%;object-fit:cover;flex:none;border:0;background:#000;box-shadow:0 0 0 .5px rgba(255,255,255,.18),0 3px 8px rgba(0,0,0,.55)}html.lt .wti{box-shadow:0 0 0 .5px rgba(0,0,0,.15),0 3px 8px rgba(0,0,0,.25)}
+.sheet.wtsheet{background:#000}html.lt .sheet.wtsheet{background:var(--card)}.wtsheet #wtQ{background:#0b0b0c}html.lt .wtsheet #wtQ{background:inherit}
+.wtie{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px}
+.wtc{width:20px;height:20px;border-radius:23%;object-fit:cover;vertical-align:-5px;margin-right:6px}
+i.wtc{display:inline-flex;font-size:13px}
+#wtQ{width:100%}`;document.head.appendChild(st)}
 /* ---------- английский: перевод по русскому тексту ---------- */
 const EN={
 'Куриное филе':'Chicken breast','Куриное филе варёное':'Chicken breast, boiled','Яйцо куриное':'Egg','Яичный белок':'Egg white','Гречка сухая':'Buckwheat, dry','Гречка варёная':'Buckwheat, cooked',
@@ -1656,9 +1674,6 @@ document.addEventListener('input',e=>{const el=e.target;if(!el.matches||!el.matc
  x.min=Math.max(0,Math.min(600,+el.value||0));save();const w=wOn(cur),b=document.getElementById('wk-'+i);if(b)b.textContent=fmt(woK(x,w))+' '+t('kcal');const bt=document.getElementById('wkt-'+i);if(bt)bt.textContent=fmt(woK(x,w)+BMR(w)/1440*woMins(x));
  const d=peek(cur),db=document.getElementById('dburn');if(d&&db)db.textContent=fmt(woKcal(d,w)+stepsK(d.steps,w))});
 /* ---------- браслет / пульсометр по Bluetooth (стандартный профиль Heart Rate) ---------- */
-const HRM={dev:null,ch:null,bpm:0,x:null,tSave:0};
-const hrZone=b=>{const mx=220-(+P().age||30),p=b/mx;return p<.6?1:p<.7?2:p<.8?3:p<.9?4:5};
-const hrCol=['#8a8a93','#5b9bf0','#27ae60','#f2994a','#e1251b'];
 function hrBlock(x,i){const on=HRM.ch&&HRM.x===x,h=x.hr;
  return `<div class="hrb">${on?`<span class="hrnow" style="color:${hrCol[hrZone(HRM.bpm||0)-1]}">❤️ <b>${HRM.bpm||'—'}</b> <small>${L(['уд/мин','уд/хв','bpm'])}${HRM.bpm?' · '+L(['зона','зона','zone'])+' '+hrZone(HRM.bpm):''}</small></span><button class="restb" data-a="hrOff">${L(['Отключить','Відключити','Disconnect'])}</button>`:`<button class="btn wide" data-a="hrConn" data-i="${i}">⌚ ${L(['Подключить браслет / пульсометр','Підключити браслет / пульсометр','Connect band / HR monitor'])}</button><button class="link" data-a="hrHelp">${L(['Как подключить?','Як підключити?','How to connect?'])}</button>`}</div>${h&&h.n?`<small class="mute">${L(['Средний пульс','Середній пульс','Avg HR'])}: ${Math.round(h.sum/h.n)} · ${L(['макс.','макс.','max'])} ${h.max}${h.n>=60?' · '+L(['калории считаются по пульсу','калорії рахуються за пульсом','calories from heart rate']):''}</small>`:''}`}
 function hrHelp(extra){modal(`<h3>⌚ ${L(['Браслет или пульсометр','Браслет або пульсометр','Band or HR monitor'])}</h3>${extra?`<p class="red">${extra}</p>`:''}
@@ -1683,21 +1698,7 @@ A.hrConn=ds=>{const x=day().wo[+ds.i];if(!x)return;
  .catch(e=>{hrStop();if(e&&e.name==='NotFoundError')return;hrHelp(L(['Не удалось подключиться. Проверьте, что трансляция пульса включена и браслет рядом.','Не вдалося підключитися. Перевірте, що трансляцію пульсу увімкнено і браслет поруч.','Could not connect. Check that heart rate broadcast is on and the band is nearby.']))})};
 {const _wf=A.woFin;A.woFin=ds=>{const x=day().wo[+ds.i];if(x&&HRM.x===x)hrStop();_wf(ds);if(x&&!x.t.startsWith('str')){const r=document.querySelectorAll('#sh .tbl tr');[r[2],r[3]].forEach(z=>z&&z.remove())}if(x&&x.hr&&x.hr.n){const tb=document.querySelector('#sh .tbl');if(tb)tb.insertAdjacentHTML('beforeend',`<tr><td>❤️ ${L(['Средний пульс','Середній пульс','Avg HR'])}</td><td>${Math.round(x.hr.sum/x.hr.n)}</td></tr><tr><td>❤️ ${L(['Макс. пульс','Макс. пульс','Max HR'])}</td><td>${x.hr.max}</td></tr>`)}}}
 {const _dw=A.delWo;A.delWo=ds=>{const x=day().wo[+ds.i];if(x&&HRM.x===x)hrStop();_dw(ds)}}
-{const st=document.createElement('style');st.textContent=`.gchip.wtb{cursor:pointer;font:inherit;font-size:12px;font-weight:700}
-#wtL .wtg h4{margin:10px 4px 4px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
-.wtwrap{position:relative;margin-top:8px}
-.wtwheel{height:min(58vh,460px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;padding:calc(min(58vh,460px)/2 - 32px) 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
-.wtwheel::-webkit-scrollbar{display:none}
-.wtfr{position:absolute;left:0;right:0;top:50%;height:64px;margin-top:-32px;border:2px solid var(--red2);border-radius:20px;pointer-events:none;box-shadow:0 0 18px rgba(225,37,27,.35)}
-.wtr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:18px;padding:6px 14px;height:64px;color:var(--ink);scroll-snap-align:center;opacity:.45;transform:scale(.92);transition:opacity .15s,transform .15s}
-.wtr.mid{opacity:1;transform:scale(1)}
-.wtr b{font-size:17px;font-weight:700;line-height:1.2}
-.wti{width:46px;height:46px;border-radius:23%;object-fit:cover;flex:none;border:0;background:#000;box-shadow:0 0 0 .5px rgba(255,255,255,.18),0 3px 8px rgba(0,0,0,.55)}html.lt .wti{box-shadow:0 0 0 .5px rgba(0,0,0,.15),0 3px 8px rgba(0,0,0,.25)}
-.sheet.wtsheet{background:#000}html.lt .sheet.wtsheet{background:var(--card)}.wtsheet #wtQ{background:#0b0b0c}html.lt .wtsheet #wtQ{background:inherit}
-.wtie{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px}
-.wtc{width:20px;height:20px;border-radius:23%;object-fit:cover;vertical-align:-5px;margin-right:6px}
-i.wtc{display:inline-flex;font-size:13px}
-#wtQ{width:100%}`;document.head.appendChild(st)}
+
 /* ---------- напоминание: тренировка идёт больше часа ---------- */
 Object.assign(T.ru,{woAskH:'Тренировка ещё идёт?',woAskT:'Таймер тренировки работает уже',woAskQ:'Завершить тренировку?',woAskYes:'Да, завершить',woAskNo:'Нет, продолжить',woAskMin:'Сколько минут засчитать',woAskNote:'Если забыли выключить — поправьте минуты на реальное время тренировки.'});
 Object.assign(T.uk,{woAskH:'Тренування ще триває?',woAskT:'Таймер тренування працює вже',woAskQ:'Завершити тренування?',woAskYes:'Так, завершити',woAskNo:'Ні, продовжити',woAskMin:'Скільки хвилин зарахувати',woAskNote:'Якщо забули вимкнути — виправте хвилини на реальний час тренування.'});
