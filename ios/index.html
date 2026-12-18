@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pruzhina Sport</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pruzhina Sport">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="apple-touch-icon" href="../icon-512.png">
+<style>html,body{margin:0;background:#0b0b0b;color:#fff;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.b{max-width:440px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px 22px;box-sizing:border-box;text-align:center}
+.b img{width:150px;height:150px;border-radius:32px;margin:0 auto 18px;display:block}
+h1{font-size:24px;margin:0 0 8px}p{color:#bbb;margin:8px 0 18px}
+a,button{display:block;width:100%;box-sizing:border-box;background:#e3000f;color:#fff;text-decoration:none;font:800 16px system-ui,sans-serif;border:0;border-radius:12px;padding:14px;margin-top:10px;cursor:pointer}
+a.g,button.g{background:#222;border:1px solid #444}
+.sp{width:38px;height:38px;border:4px solid #333;border-top-color:#e3000f;border-radius:50%;margin:10px auto;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+small{display:block;color:#777;margin-top:22px;font-size:11px}</style></head>
+<body><div class="b" id="box"><img src="../icon-512.png" alt=""><h1>Pruzhina Sport</h1><div class="sp"></div><p>Проверяю доступ…</p></div>
+<script>
+(()=>{
+const GATE='https://pruzhina-app.pruzhinasport.workers.dev';
+const APP_BASE='https://pruzhinasport-max.github.io/app/';
+const uk=/^uk/.test(navigator.language||'');
+const T=(ru,ua)=>uk?ua:ru;
+const K=new URLSearchParams(location.search).get('k')||'';
+const CK='pz-ios-cache-t',CN='pz-ios',CU='/app/ios/__app';
+function screen(text,retry){
+ document.getElementById('box').innerHTML=`<img src="../icon-512.png" alt=""><h1>Pruzhina Sport</h1><p>${text}</p>
+ ${retry?`<button onclick="pzGo()">${T('Проверить ещё раз','Перевірити ще раз')}</button>`:''}
+ <a href="https://t.me/Pruzhinasportbot/app">${T('Открыть в Telegram','Відкрити в Telegram')}</a>
+ <a class="g" href="https://t.me/tribute/app?startapp=s1efV">${T('Оформить доступ — Pruzhina Sport Premium','Оформити доступ — Pruzhina Sport Premium')}</a>
+ <small>© 2026 PRUZHINA SPORT · Олексій Пружина. Усі права захищено.</small>`}
+function hint(){
+ const ios=/iP(hone|ad|od)/.test(navigator.userAgent),st=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ if(!ios||st)return;try{if(localStorage.getItem('pz-ios-hint'))return}catch(e){}
+ const d=document.createElement('div');
+ d.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147483000;background:#e3000f;color:#fff;border-radius:14px;padding:12px 40px 12px 14px;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';
+ d.innerHTML=T('📲 Чтобы добавить иконку: нажмите «Поделиться» <b>⬆️</b> внизу Safari → «На экран „Домой“».','📲 Щоб додати іконку: натисніть «Поділитися» <b>⬆️</b> внизу Safari → «На екран „Додому“».')+'<span style="position:absolute;right:12px;top:8px;font-size:20px;cursor:pointer">×</span>';
+ d.querySelector('span').onclick=()=>{d.remove();try{localStorage.setItem('pz-ios-hint','1')}catch(e){}};
+ document.body.appendChild(d)}
+function show(html){
+ html=html.replace(/<link[^>]*rel=["']manifest["'][^>]*>/ig,'').replace(/<head([^>]*)>/i,`<head$1><base href="${APP_BASE}">`);
+ document.open();document.write(html);document.close();setTimeout(hint,1500)}
+async function cached(){try{const t=+localStorage.getItem(CK)||0;if(Date.now()-t>14*864e5)return null;const c=await caches.open(CN);const r=await c.match(CU);return r?await r.text():null}catch(e){return null}}
+async function keep(html){try{const c=await caches.open(CN);await c.put(CU,new Response(html,{headers:{'Content-Type':'text/html'}}));localStorage.setItem(CK,String(Date.now()))}catch(e){}}
+function go(){
+ if(!K){screen(T('Это личная ссылка для иконки на iPhone. Откройте приложение в Telegram по ссылке из канала и нажмите «📲 Иконка на iPhone».','Це особисте посилання для іконки на iPhone. Відкрийте застосунок у Telegram за посиланням із каналу й натисніть «📲 Іконка на iPhone».'));return}
+ fetch(GATE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:K})})
+ .then(r=>r.json().catch(()=>({reason:'http'+r.status}))).then(j=>{
+  if(j&&j.ok&&j.html){keep(j.html);show(j.html);return}
+  if(j&&j.reason==='member')screen(T('Приложение доступно подписчикам канала Pruzhina Sport Premium. Оформите доступ и откройте снова.','Застосунок доступний підписникам каналу Pruzhina Sport Premium. Оформіть доступ і відкрийте знову.'),true);
+  else if(j&&j.reason==='auth')screen(T('Ссылка недействительна. Возьмите новую в Telegram: кнопка «📲 Иконка на iPhone».','Посилання недійсне. Візьміть нове в Telegram: кнопка «📲 Іконка на iPhone».'));
+  else screen(T('Не удалось проверить доступ. Попробуйте ещё раз.','Не вдалося перевірити доступ. Спробуйте ще раз.')+'<br><small style="color:#666">код: '+((j&&j.reason)||'?')+'</small>',true)})
+ .catch(async()=>{const h=await cached();if(h){show(h);return}screen(T('Нет связи. Проверьте интернет и попробуйте ещё раз.','Немає зв’язку. Перевірте інтернет і спробуйте ще раз.'),true)})}
+go();
+window.pzGo=go;
+})();
+</script></body></html>

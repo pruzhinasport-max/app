@@ -37,6 +37,16 @@ async function checkInit(initData, token) {
   try { return JSON.parse(p.get('user') || 'null'); } catch { return null; }
 }
 
+// Особистий пропуск для іконки на iPhone: id користувача + підпис (ключ виводиться з токена бота)
+async function passKey(token) { return hmac('pz-pass', token); }
+async function makePass(token, id) { return `${id}.${hex(await hmac(await passKey(token), String(id))).slice(0, 40)}`; }
+async function checkPass(k, token) {
+  const m = /^(\d{1,15})\.([0-9a-f]{40})$/.exec(String(k || ''));
+  if (!m) return null;
+  if ((await makePass(token, m[1])) !== k) return null;
+  return { id: Number(m[1]) };
+}
+
 async function isMember(token, chat, uid) {
   const r = await fetch(`https://api.telegram.org/bot${token}/getChatMember?chat_id=${encodeURIComponent(chat)}&user_id=${uid}`);
   const j = await r.json().catch(() => null);
@@ -50,7 +60,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     if (req.method !== 'POST') return new Response('Pruzhina Sport', { status: 200 });
     const body = await req.json().catch(() => ({}));
-    const user = await checkInit(body.initData, env.BOT_TOKEN);
+    const user = body.k ? await checkPass(body.k, env.BOT_TOKEN) : await checkInit(body.initData, env.BOT_TOKEN);
     if (!user || !user.id) return json({ ok: false, reason: 'auth' }, 401);
 
     const owners = String(env.OWNER_IDS || '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -63,6 +73,6 @@ export default {
 
     const r = await fetch(APP, { cf: { cacheTtl: 60 } });
     if (!r.ok) return json({ ok: false, reason: 'app' }, 502);
-    return json({ ok: true, html: await r.text() });
+    return json({ ok: true, html: await r.text(), pass: await makePass(env.BOT_TOKEN, user.id) });
   },
 };
