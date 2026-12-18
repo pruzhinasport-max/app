@@ -1246,7 +1246,7 @@ const fetchT=async(u,tries=2)=>{for(let i=0;i<tries;i++){try{const c=new AbortCo
 function offItem(p,code){if(!p||!p.nutriments)return null;const n=p.nutriments;
  let k=n['energy-kcal_100g'];if(k==null&&n['energy_100g']!=null)k=n['energy_100g']/4.184;if(k==null)return null;
  const nm=(p['product_name_'+S.lang]||p.product_name_ru||p.product_name_uk||p.product_name||'').trim();if(!nm)return null;
- const br=(Array.isArray(p.brands)?p.brands.join(','):String(p.brands||'')).split(',')[0].trim();
+ const br=(Array.isArray(p.brands)?p.brands.join(','):String(p.brands||'')).split(',')[0].trim().replace(/^[a-z]{2}:/i,'');
  const o={n:nm+(br&&!nm.includes(br)?' · '+br:''),k:+k||0,p:+n.proteins_100g||0,f:+n.fat_100g||0,c:+n.carbohydrates_100g||0,bc:code||p.code||''};
  if(n.sugars_100g!=null)o.su=+n.sugars_100g||0;if(n.fiber_100g!=null)o.fi=+n.fiber_100g||0;if(n.sodium_100g!=null)o.na=Math.round((+n.sodium_100g||0)*1000);else if(n.salt_100g!=null)o.na=Math.round((+n.salt_100g||0)*400);
  return o}
@@ -1272,8 +1272,9 @@ A.editFood=ds=>{const x=day().food[+ds.i];selMeal=x.m;gramsModal(x,{g:x.g,edit:+
 A.delFood=ds=>{day().food.splice(+ds.i,1);save();close();render()};
 A.online=async()=>{const q=($('#q')?.value||'').trim();if(q.length<2){$('#q').focus();return}
  $('#res').innerHTML=`<p class="empty">${t('loading')}</p>`;
- try{const r=await fetchT(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=30&langs=${S.lang==='uk'?'uk,ru':'ru,uk'},en&fields=code,product_name,product_name_ru,product_name_uk,brands,nutriments`);
-  const j=await r.json();onlineList=(j.hits||j.products||[]).map(p=>offItem(p,p.code)).filter(Boolean);
+ try{let j;try{const r=await fetchT(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=30&langs=${S.lang==='uk'?'uk,ru':'ru,uk'},en&fields=code,product_name,product_name_ru,product_name_uk,brands,nutriments`);j=await r.json();if(!((j.hits||[]).length))throw 0}
+  catch(e1){const r=await fetchT(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=30&fields=code,product_name,product_name_ru,product_name_uk,brands,nutriments`);j=await r.json()}
+  onlineList=(j.hits||j.products||[]).map(p=>offItem(p,p.code)).filter(Boolean);
   $('#res').innerHTML=onlineList.length?onlineList.map((x,i)=>itemBtn(x,i,'o')).join(''):`<p class="empty">${t('nothing')}</p>`}
  catch(e){$('#res').innerHTML=`<p class="empty">${t('netErr')}</p>`}};
 A.newProd=()=>{const q=$('#q');newProd('',null,q?q.value.trim():'')};
