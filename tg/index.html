@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pruzhina Sport</title>
+<meta name="robots" content="noindex">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>html,body{margin:0;background:#0b0b0b;color:#fff;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.b{max-width:440px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px 22px;box-sizing:border-box;text-align:center}
+.b img{width:150px;height:150px;border-radius:32px;margin:0 auto 18px;display:block}
+h1{font-size:24px;margin:0 0 8px}p{color:#bbb;margin:8px 0 18px}
+a,button{display:block;width:100%;box-sizing:border-box;background:#e3000f;color:#fff;text-decoration:none;font:800 16px system-ui,sans-serif;border:0;border-radius:12px;padding:14px;margin-top:10px;cursor:pointer}
+a.g,button.g{background:#222;border:1px solid #444}
+.sp{width:38px;height:38px;border:4px solid #333;border-top-color:#e3000f;border-radius:50%;margin:10px auto;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+small{display:block;color:#777;margin-top:22px;font-size:11px}</style></head>
+<body><div class="b" id="box"><img src="../icon-512.png" alt=""><h1>Pruzhina Sport</h1><div class="sp"></div><p id="msg">Проверяю доступ…</p></div>
+<script>
+const GATE='https://pruzhina-app.pruzhinasport.workers.dev';
+const APP_BASE='https://pruzhinasport-max.github.io/app/';
+const TG=window.Telegram&&Telegram.WebApp;
+const uk=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user&&/^uk/.test(TG.initDataUnsafe.user.language_code||'');
+const T=(ru,ua)=>uk?ua:ru;
+function screen(text,retry){
+ document.getElementById('box').innerHTML=`<img src="../icon-512.png" alt=""><h1>Pruzhina Sport</h1><p>${text}</p>
+ ${retry?`<button onclick="go()">${T('Проверить ещё раз','Перевірити ще раз')}</button>`:''}
+ <a href="https://t.me/tribute/app?startapp=s1dLK">${T('Оформить доступ — Pruzhina Sport','Оформити доступ — Pruzhina Sport')}</a>
+ <a class="g" href="https://t.me/tribute/app?startapp=s1efV">${T('Оформить доступ — Pruzhina Sport Premium','Оформити доступ — Pruzhina Sport Premium')}</a>
+ <small>© 2026 PRUZHINA SPORT · Олексій Пружина. Усі права захищено.</small>`}
+function show(html){
+ html=html.replace(/<head([^>]*)>/i,`<head$1><base href="${APP_BASE}">`);
+ document.open();document.write(html);document.close()}
+function go(){
+ if(!TG||!TG.initData){screen(T('Приложение открывается только через бота Pruzhina Sport в Telegram — для подписчиков канала.','Застосунок відкривається лише через бота Pruzhina Sport у Telegram — для підписників каналу.')+'<br><br><a href="https://t.me/Pruzhinasportbot/app">'+T('Открыть в Telegram','Відкрити в Telegram')+'</a>');return}
+ try{TG.ready();TG.expand()}catch(e){}
+ fetch(GATE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData})})
+ .then(r=>r.json()).then(j=>{
+  if(j&&j.ok&&j.html){show(j.html);return}
+  if(j&&j.reason==='member')screen(T('Приложение доступно подписчикам канала Pruzhina Sport. Оформите доступ и откройте снова.','Застосунок доступний підписникам каналу Pruzhina Sport. Оформіть доступ і відкрийте знову.'),true);
+  else screen(T('Не удалось проверить доступ. Попробуйте ещё раз.','Не вдалося перевірити доступ. Спробуйте ще раз.'),true)})
+ .catch(()=>screen(T('Нет связи. Проверьте интернет и попробуйте ещё раз.','Немає зв’язку. Перевірте інтернет і спробуйте ще раз.'),true))}
+go();
+</script></body></html>
