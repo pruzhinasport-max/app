@@ -379,6 +379,9 @@ html.lt .ring{filter:drop-shadow(0 0 2px rgba(225,37,27,.6))}
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 
 <script>
+window.__pzErr=(m,l,c)=>{try{let b=document.getElementById('pzErr');if(!b){b=document.createElement('div');b.id='pzErr';b.style.cssText='position:fixed;left:8px;right:8px;top:70px;z-index:2147483646;background:#300;color:#fff;border:2px solid #e1251b;border-radius:12px;padding:10px;font:13px/1.4 monospace;white-space:pre-wrap;word-break:break-all';(document.body||document.documentElement).appendChild(b)}b.textContent+='⚠ '+m+' @'+l+':'+c+'\n'}catch(_){}};
+window.addEventListener('error',e=>window.__pzErr(e.message,e.lineno,e.colno));
+
 {
 /* ---------- тексты ---------- */
 const T={
