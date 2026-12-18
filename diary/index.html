@@ -501,7 +501,29 @@ EXL.forEach(x=>{if(VID[x.id])x.v=VID[x.id]});
 const PIC={bridge:'bridge',kickback:'cable_kickback',step_squat:'step_squat'};EXL.forEach(x=>{if(!x.v&&PIC[x.id])x.ph=PIC[x.id]});
 
 const MET=[['str_mid','Силовая (умеренно)','Силове (помірно)',3.5],['str_hi','Силовая (интенсивно)','Силове (інтенсивно)',6],['run','Бег','Біг',9.8],['bike','Велотренажёр','Велотренажер',7],
-['ellip','Эллипс','Еліпс',5],['walk','Быстрая ходьба','Швидка ходьба',4.3],['hiit','HIIT / круговая','HIIT / колова',8],['swim','Плавание','Плавання',7],['box','Бокс / единоборства','Бокс / єдиноборства',7.8],['yoga','Растяжка / йога','Розтяжка / йога',2.5]];
+['ellip','Эллипс','Еліпс',5],['walk','Быстрая ходьба','Швидка ходьба',4.3],['hiit','HIIT / круговая','HIIT / колова',8],['swim','Плавание','Плавання',7],['box','Бокс / единоборства','Бокс / єдиноборства',7.8],['yoga','Растяжка / йога','Розтяжка / йога',2.5],
+['run_tm','Беговая дорожка','Бігова доріжка',9],['trail','Трейл / бег по пересечённой','Трейл / біг пересіченою місцевістю',9],['walk_out','Ходьба / прогулка','Ходьба / прогулянка',3.5],['nordic','Скандинавская ходьба','Скандинавська ходьба',4.8],['hike','Поход / хайкинг','Похід / хайкінг',6],
+['bike_out','Велосипед (улица)','Велосипед (вулиця)',7.5],['spin','Сайкл / спиннинг','Сайкл / спінінг',8.5],['row','Гребной тренажёр','Гребний тренажер',7],['stairs','Степпер / лестница','Степер / сходи',9],['rope','Скакалка','Скакалка',11],
+['str_cf','Кроссфит / функциональная','Кросфіт / функціональне',8],['str_core','Тренировка пресса / кор','Тренування преса / кор',3.8],['tabata','Табата','Табата',8],
+['aero','Аэробика','Аеробіка',6.5],['step','Степ-аэробика','Степ-аеробіка',7],['dance','Танцы','Танці',5.5],['zumba','Зумба','Зумба',6.5],['pilates','Пилатес','Пілатес',3],['stretch','Растяжка','Розтяжка',2.3],['gym','Гимнастика','Гімнастика',3.8],['tramp','Батут','Батут',3.5],
+['kick','Кикбоксинг','Кікбоксинг',7.8],['mma','ММА / борьба','ММА / боротьба',6],['karate','Карате / дзюдо','Карате / дзюдо',5.3],
+['swim_open','Плавание в открытой воде','Плавання у відкритій воді',6],['aqua','Аквааэробика','Аквааеробіка',5.3],['sup','Сап / каяк / гребля','Сап / каяк / веслування',5],
+['football','Футбол','Футбол',7],['basket','Баскетбол','Баскетбол',6.5],['volley','Волейбол','Волейбол',4],['tennis','Теннис','Теніс',7.3],['ttennis','Настольный теннис','Настільний теніс',4],['badm','Бадминтон','Бадмінтон',5.5],['squash','Сквош','Сквош',7.3],['hockey','Хоккей','Хокей',8],['golf','Гольф','Гольф',4.8],
+['ski','Горные лыжи','Гірські лижі',7],['xcski','Беговые лыжи','Бігові лижі',9],['snowb','Сноуборд','Сноуборд',5.3],['skate','Коньки','Ковзани',7],['roller','Ролики','Ролики',7.5],['climb','Скалолазание','Скелелазіння',8],['skateb','Скейтборд','Скейтборд',5],['horse','Верховая езда','Верхова їзда',5.5],
+['other','Другое','Інше',4]];
+/* ---------- виды тренировок: группы, значки, английский ---------- */
+const WTG=[['str','💪','Силовые','Силові','Strength',['str_mid','str_hi','str_cf','str_core']],
+['card','❤️','Кардио в зале','Кардіо в залі','Gym cardio',['run_tm','bike','spin','ellip','row','stairs','rope','hiit','tabata']],
+['out','🏃','На улице','На вулиці','Outdoor',['run','trail','walk','walk_out','nordic','hike','bike_out']],
+['fit','🧘','Фитнес и гибкость','Фітнес і гнучкість','Fitness & flexibility',['aero','step','dance','zumba','pilates','yoga','stretch','gym','tramp']],
+['fight','🥊','Единоборства','Єдиноборства','Combat sports',['box','kick','mma','karate']],
+['water','🏊','Вода','Вода','Water',['swim','swim_open','aqua','sup']],
+['team','⚽','Игровые','Ігрові','Ball & racket sports',['football','basket','volley','tennis','ttennis','badm','squash','hockey','golf']],
+['win','⛷️','Зима и экстрим','Зима та екстрим','Winter & extreme',['ski','xcski','snowb','skate','roller','climb','skateb','horse']],
+['oth','➕','Другое','Інше','Other',['other']]];
+const WTE={str_mid:'💪',str_hi:'🏋️',str_cf:'🔥',str_core:'🧱',run_tm:'🏃',bike:'🚴',spin:'🚴',ellip:'〰️',row:'🚣',stairs:'🪜',rope:'➰',hiit:'⚡',tabata:'⏱️',run:'🏃',trail:'⛰️',walk:'🚶',walk_out:'🚶',nordic:'🥢',hike:'🥾',bike_out:'🚵',aero:'🤸',step:'📶',dance:'💃',zumba:'💃',pilates:'🧘',yoga:'🧘',stretch:'🤸',gym:'🤸',tramp:'🦘',box:'🥊',kick:'🦵',mma:'🤼',karate:'🥋',swim:'🏊',swim_open:'🌊',aqua:'💦',sup:'🛶',football:'⚽',basket:'🏀',volley:'🏐',tennis:'🎾',ttennis:'🏓',badm:'🏸',squash:'🎾',hockey:'🏒',golf:'⛳',ski:'⛷️',xcski:'🎿',snowb:'🏂',skate:'⛸️',roller:'🛼',climb:'🧗',skateb:'🛹',horse:'🐎',other:'➕'};
+const WTEN={run_tm:'Treadmill',trail:'Trail running',walk_out:'Walking',nordic:'Nordic walking',hike:'Hiking',bike_out:'Outdoor cycling',spin:'Spinning / indoor cycling',row:'Rowing machine',stairs:'Stair climber',rope:'Jump rope',str_cf:'CrossFit / functional',str_core:'Core / abs',tabata:'Tabata',aero:'Aerobics',step:'Step aerobics',dance:'Dance',zumba:'Zumba',pilates:'Pilates',stretch:'Stretching',gym:'Gymnastics',tramp:'Trampoline',kick:'Kickboxing',mma:'MMA / wrestling',karate:'Karate / judo',swim_open:'Open-water swimming',aqua:'Aqua aerobics',sup:'SUP / kayak / rowing',football:'Football',basket:'Basketball',volley:'Volleyball',tennis:'Tennis',ttennis:'Table tennis',badm:'Badminton',squash:'Squash',hockey:'Hockey',golf:'Golf',ski:'Alpine skiing',xcski:'Cross-country skiing',snowb:'Snowboarding',skate:'Ice skating',roller:'Roller skating',climb:'Climbing',skateb:'Skateboarding',horse:'Horse riding',other:'Other'};
+const wtName=id=>{const m=MET.find(a=>a[0]===id)||MET[0];return S.lang==='en'&&WTEN[m[0]]?WTEN[m[0]]:L([m[1],m[2]])};
 /* ---------- английский: перевод по русскому тексту ---------- */
 const EN={
 'Куриное филе':'Chicken breast','Куриное филе варёное':'Chicken breast, boiled','Яйцо куриное':'Egg','Яичный белок':'Egg white','Гречка сухая':'Buckwheat, dry','Гречка варёная':'Buckwheat, cooked',
@@ -577,7 +599,7 @@ function BMR(w){const p=P();return 10*w+6.25*p.height-5*p.age+(p.sex==='f'?-161:
 const stepsK=(st,w)=>(st||0)*w*0.0005;
 const woLive=x=>!!(x.st&&!x.fin&&x.st>Date.now()-12*3600e3);
 const woMins=x=>woLive(x)?Math.min(180,(Date.now()-x.st)/60000):Math.min(300,+x.min||0);
-const woK=(x,w)=>{if(x.gps&&x.km)return (w||70)*x.km;const m=MET.find(a=>a[0]===x.t)||MET[0];return Math.max(0,m[3]-1)*w*woMins(x)/60};
+const woK=(x,w)=>{if(x.gps&&x.km)return (w||70)*x.km;if(x.hr&&x.hr.n>=60){const p=P(),a=+p.age||30,h=x.hr.sum/x.hr.n,g=p.sex==='f'?(-20.4022+0.4472*h-0.1263*w+0.074*a)/4.184:(-55.0969+0.6309*h+0.1988*w+0.2017*a)/4.184;return Math.max(0,g-BMR(w)/1440)*woMins(x)}const m=MET.find(a=>a[0]===x.t)||MET[0];return Math.max(0,m[3]-1)*w*woMins(x)/60};
 const woKcal=(d,w)=>(d?.wo||[]).reduce((s,x)=>s+woK(x,w),0);
 function calc(s){const d=peek(s),w=wOn(s),f=sumFood(d),bmr=BMR(w),tef=f.k*.1,st=stepsK(d?.steps,w),wo=woKcal(d,w);
  return {date:s,has:!!(d&&d.food.length),in:f.k,p:f.p,bmr,tef,st,wo,out:bmr+tef+st+wo}}
@@ -718,15 +740,15 @@ TV.log=()=>{
 const minTxt=s=>`${Math.round(s/60)} ${t('minutes')}`;
 const hms=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
 function woSplit(x,i){const tot=woMins(x)*60,rs=Math.min(x.rs||0,tot),ws=Math.max(0,tot-rs),live=woLive(x);
- if(!x.st&&!x.fin&&cur===today()&&x.t.startsWith('str'))return `<button class="btn wide" style="margin-top:10px" data-a="woStart" data-i="${i}">▶ ${t('woGo')}</button><p class="mute" style="font-size:13px;margin:6px 0 0">${t('woGoNote')}</p>`;
- return `${live?`<div class="wr"><span class="woel" data-st="${x.st}">⏱ ${hms(tot)}</span><button class="restb" data-a="woFin" data-i="${i}">${t('finish')}</button></div>`:''}
+ if(!x.st&&!x.fin&&!x.gps&&cur===today())return `<button class="btn wide" style="margin-top:10px" data-a="woStart" data-i="${i}">▶ ${t('woGo')}</button><p class="mute" style="font-size:13px;margin:6px 0 0">${x.t.startsWith('str')?t('woGoNote'):L(['Время пойдёт после нажатия «Начать». Можно подключить браслет или пульсометр — калории посчитаются по пульсу.','Час піде після натискання «Почати». Можна підключити браслет або пульсометр — калорії порахуються за пульсом.','The clock starts when you tap Start. You can connect a band or heart-rate strap so calories are counted from your heart rate.'])}</p>`;
+ return `${live?`<div class="wr"><span class="woel" data-st="${x.st}">⏱ ${hms(tot)}</span><button class="restb" data-a="woFin" data-i="${i}">${t('finish')}</button></div>${hrBlock(x,i)}`:(x.hr&&x.hr.n?`<small class="mute">❤️ ${L(['Пульс','Пульс','Heart rate'])}: ${L(['средний','середній','avg'])} ${Math.round(x.hr.sum/x.hr.n)} · ${L(['макс.','макс.','max'])} ${x.hr.max}</small>`:'')}
  ${tot?`<div class="split"><i style="width:${ws/tot*100}%"></i><em style="width:${rs/tot*100}%"></em></div><div class="splt"><span><i class="cw"></i>${t('workT')}: <b>${minTxt(ws)}</b></span><span><i class="cr"></i>${t('restT')}: <b>${minTxt(rs)}</b></span></div>`:''}`}
 const TYPE_RE=[['run',/бег|біг|пробіж|пробеж|\brun|jog/],['bike',/вело|bike|cycl|спиннинг|спінінг|сайкл/],['ellip',/эллипс|еліпс|ellip|орбітр|орбитр/],['walk',/ходьб|walk|прогул|степпер|кроков/],['swim',/плав|swim|бассейн|басейн/],['box',/бокс|единобор|єдинобор|mma|кікбокс|кикбокс|box/],['yoga',/йог|yoga|растяж|розтяж|stretch|пилат|пілат|мобильн|мобільн/],['hiit',/hiit|табат|tabata|кругов|колов|кросфит|кросфіт|crossfit|интервал|інтервал|кардио|кардіо|cardio|скакал|функционал|функціонал/]];
 const detectT=(name,x)=>{const n=String(name||'').toLowerCase();for(const [k,re] of TYPE_RE)if(re.test(n))return k;return 'str_mid'};
-const typeLbl=x=>{const m=MET.find(a=>a[0]===x.t)||MET[0];return x.t.startsWith('str')?t('tStr'):t('cardioL')+(x.t==='hiit'?' · HIIT':' · '+L([m[1],m[2]]))};
+const typeLbl=x=>{const m=MET.find(a=>a[0]===x.t)||MET[0];return (WTE[m[0]]||'')+' '+(x.t==='str_mid'?t('tStr'):x.t==='str_hi'?t('tStr')+' · '+L(['интенсивно','інтенсивно','hard']):wtName(m[0]))};
 function woCard(x,i,w){
  const str=x.t.startsWith('str');
- return `<section class="card wo"><div class="woh"><div class="won"><input data-c="woName" data-i="${i}" value="${esc(x.name||'')}" placeholder="${t('woNamePh')}" autocomplete="off"><span class="gchip ${x.t.startsWith('str')?'tstr':'tcar'}">${typeLbl(x)}</span></div>
+ return `<section class="card wo"><div class="woh"><div class="won"><input data-c="woName" data-i="${i}" value="${esc(x.name||'')}" placeholder="${t('woNamePh')}" autocomplete="off"><button type="button" class="gchip wtb ${x.t.startsWith('str')?'tstr':'tcar'}" data-a="woType" data-i="${i}">${typeLbl(x)} ▾</button></div>
  <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${Math.round(woMins(x))}"${woLive(x)?' disabled':''} aria-label="${t('minutes')}">${t('minutes')}</label><b class="red">${fmt(woK(x,w))} ${t('kcal')}</b></div>
  ${x.gps?runBlock(x,i):''}
  ${str?`<small class="mute">${t('tonnage')}: <span id="wton-${i}">${fmt(woTon(x))}</span> ${t('kg')}</small>`+(cur>=today()&&x.ex.some(e=>!e.p5&&(prevSets(e.n)||[]).some(z=>+z.w>0))?`<div class="p5all"><span>📈 ${L(['Прогрессия: добавить +5% к весам прошлой тренировки во всех упражнениях?','Прогресія: додати +5% до ваг минулого тренування в усіх вправах?','Progression: add +5% to last workout weights in every exercise?'])}</span><button class="btn red" data-a="p5all" data-i="${i}">${L(['Добавить +5%','Додати +5%','Add +5%'])}</button></div>`:'')+x.ex.map((e,j)=>`<div class="exw${e.ss&&x.ex[j+1]?' ss-a':''}${j>0&&x.ex[j-1].ss?' ss-b':''}">${e.ss&&x.ex[j+1]&&!(j>0&&x.ex[j-1].ss)?`<span class="sslbl">🔗 ${t('superset')}</span>`:''}${exBlock(e,i,j)}</div>`).join('')+`<button class="btn ghost wide" style="margin-top:12px" data-a="addEx" data-i="${i}">${t('addEx')}</button>${x.ex.some(e=>e.s.length)?`<p class="mute swh">${t('swSet')}</p>`:''}`:''}
@@ -905,7 +927,7 @@ A.recipe=ds=>{const r=RECIPES[+ds.i],v=rc(r);selMeal=defMeal();
 A.addRecipe=ds=>{const r=RECIPES[+ds.i],v=rc(r);day(cur).food.push({n:r.n,k:v.k,p:v.p,f:v.f,c:v.c,g:1,u:1,m:selMeal});save();close();toast(t('added'))};
 A.spCat=ds=>{spCat=+ds.c;render()};
 A.spAdd=ds=>{selMeal=defMeal();gramsModal(FB[SP[+ds.i].f])};
-A.addWo=()=>{day().wo.push({t:'str_mid',min:60,ex:[]});save();render()};
+A.addWo=()=>wtPick(-1);
 function woStartAuto(i){if(cur!==today())return false;const d=day(),x=i!=null?d.wo[i]:(d.wo.find(woLive)||d.wo.find(z=>!z.st&&!z.fin&&z.t.startsWith('str')));if(!x||x.st||x.fin)return false;x.st=Date.now();save();return true}
 A.woStart=ds=>{woStartAuto(+ds.i);render()};
 A.woFin=ds=>{const x=day().wo[+ds.i];if(TM.iv)stopRest();x.fin=Date.now();x.min=Math.max(1,Math.round((x.fin-x.st)/60000));save();render();
@@ -1314,7 +1336,7 @@ A.stepsOk=()=>{const el=$('#stepsIn');if(el){stepsLive(el);el.blur()}render();to
 C.bf=(ds,el)=>{const v=+el.value;if(v>2&&v<70)S.bf[cur]=v;else delete S.bf[cur];save();render()};
 C.weight=(ds,el)=>{const v=+el.value;if(v>0)S.weights[cur]=v;else delete S.weights[cur];save();render()};
 C.woT=(ds,el)=>{day().wo[+ds.i].t=el.value;save();render()};
-C.woName=(ds,el)=>{const x=day().wo[+ds.i];x.name=el.value.trim();const nt=(x.ex&&x.ex.length&&x.t.startsWith('str'))?x.t:detectT(x.name,x);const ch=nt.startsWith('str')!==x.t.startsWith('str')||nt!==x.t;x.t=nt;save();if(ch)render()};
+C.woName=(ds,el)=>{const x=day().wo[+ds.i];x.name=el.value.trim();const nt=(x.tm||(x.ex&&x.ex.length&&x.t.startsWith('str')))?x.t:detectT(x.name,x);const ch=nt.startsWith('str')!==x.t.startsWith('str')||nt!==x.t;x.t=nt;save();if(ch)render()};
 C.woMin=(ds,el)=>{day().wo[+ds.i].min=Math.max(0,+el.value||0);save();render()};
 const upTon=ds=>{const d=day(),w=d.wo[+ds.i],e=w.ex[+ds.j],set=(id,v)=>{const b=document.getElementById(id);if(b)b.textContent=fmt(v)};set('ton-'+ds.i+'-'+ds.j,exTon(e));set('wton-'+ds.i,woTon(w));set('dton',d.wo.reduce((a,x)=>a+woTon(x),0))};
 C.setW=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].w=el.value;save();upTon(ds)};
@@ -1609,6 +1631,52 @@ render();
 if(!S.profile)settings(true);
 
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- выбор вида тренировки (как на фитнес-браслетах) ---------- */
+function wtPick(i){
+ const cu=i>=0?(day().wo[i]||{}).t:'';
+ const row=id=>`<button class="wtr${id===cu?' on':''}" data-a="woTypeSet" data-t="${id}" data-i="${i}"><span>${WTE[id]||''}</span>${esc(wtName(id))}</button>`;
+ modal(`<h3>${L(['Вид тренировки','Вид тренування','Workout type'])}</h3><input id="wtQ" type="search" placeholder="${L(['Поиск: бег, футбол, йога…','Пошук: біг, футбол, йога…','Search: run, football, yoga…'])}" autocomplete="off">
+ <div id="wtL">${WTG.map(g=>`<div class="wtg" data-g="${g[0]}"><h4>${g[1]} ${L([g[2],g[3],g[4]])}</h4><div class="wtgrid">${g[5].map(row).join('')}</div></div>`).join('')}</div>`);
+ const q=$('#wtQ');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('#wtL .wtg').forEach(g=>{let n=0;g.querySelectorAll('.wtr').forEach(b=>{const ok=!v||b.textContent.toLowerCase().includes(v)||(WTEN[b.dataset.t]||'').toLowerCase().includes(v);b.hidden=!ok;if(ok)n++});g.hidden=!n})})}
+A.woType=ds=>wtPick(+ds.i);
+A.woTypeSet=ds=>{const i=+ds.i,id=ds.t;if(i<0){day().wo.push({t:id,tm:1,min:id.startsWith('str')?60:30,ex:[]})}else{const x=day().wo[i];if(!x)return;x.t=id;x.tm=1;if(!x.ex)x.ex=[]}save();close();S.tab='train';S.tsub='log';render()};
+
+/* ---------- браслет / пульсометр по Bluetooth (стандартный профиль Heart Rate) ---------- */
+const HRM={dev:null,ch:null,bpm:0,x:null,tSave:0};
+const hrZone=b=>{const mx=220-(+P().age||30),p=b/mx;return p<.6?1:p<.7?2:p<.8?3:p<.9?4:5};
+const hrCol=['#8a8a93','#5b9bf0','#27ae60','#f2994a','#e1251b'];
+function hrBlock(x,i){const on=HRM.ch&&HRM.x===x,h=x.hr;
+ return `<div class="hrb">${on?`<span class="hrnow" style="color:${hrCol[hrZone(HRM.bpm||0)-1]}">❤️ <b>${HRM.bpm||'—'}</b> <small>${L(['уд/мин','уд/хв','bpm'])}${HRM.bpm?' · '+L(['зона','зона','zone'])+' '+hrZone(HRM.bpm):''}</small></span><button class="restb" data-a="hrOff">${L(['Отключить','Відключити','Disconnect'])}</button>`:`<button class="btn wide" data-a="hrConn" data-i="${i}">⌚ ${L(['Подключить браслет / пульсометр','Підключити браслет / пульсометр','Connect band / HR monitor'])}</button><button class="link" data-a="hrHelp">${L(['Как подключить?','Як підключити?','How to connect?'])}</button>`}</div>${h&&h.n?`<small class="mute">${L(['Средний пульс','Середній пульс','Avg HR'])}: ${Math.round(h.sum/h.n)} · ${L(['макс.','макс.','max'])} ${h.max}${h.n>=60?' · '+L(['калории считаются по пульсу','калорії рахуються за пульсом','calories from heart rate']):''}</small>`:''}`}
+function hrHelp(extra){modal(`<h3>⌚ ${L(['Браслет или пульсометр','Браслет або пульсометр','Band or HR monitor'])}</h3>${extra?`<p class="red">${extra}</p>`:''}
+ <p>${L(['Работает на Android в Chrome и в приложении из Google Play. На iPhone (Safari) Bluetooth для приложений-сайтов не поддерживается.','Працює на Android у Chrome та в застосунку з Google Play. На iPhone (Safari) Bluetooth для застосунків-сайтів не підтримується.','Works on Android in Chrome and in the Google Play app. iPhone (Safari) does not support Bluetooth for web apps.'])}</p>
+ <p><b>Xiaomi Smart Band / Mi Band:</b> ${L(['в Mi Fitness или в настройках браслета включите «Трансляция пульса» (Heart rate broadcast). Лучше заодно запустить на браслете тренировку — тогда пульс идёт каждую секунду.','у Mi Fitness або в налаштуваннях браслета увімкніть «Трансляція пульсу» (Heart rate broadcast). Краще заразом запустити на браслеті тренування — тоді пульс іде щосекунди.','in Mi Fitness or the band settings turn on Heart rate broadcast. Also start a workout on the band so heart rate is sent every second.'])}</p>
+ <p><b>Huawei / Honor / Amazfit:</b> ${L(['включите «Трансляция пульса» в настройках часов или их приложения.','увімкніть «Трансляція пульсу» в налаштуваннях годинника або його застосунку.','turn on heart rate broadcast in the watch or its app.'])}</p>
+ <p><b>${L(['Нагрудные пульсометры','Нагрудні пульсометри','Chest straps'])} (Polar, Garmin HRM, Decathlon…):</b> ${L(['просто наденьте — подключаются сразу.','просто вдягніть — підключаються одразу.','just put it on — connects right away.'])}</p>
+ <p><b>Apple Watch:</b> ${L(['сами пульс не транслируют, нужна отдельная программа-транслятор на часах.','самі пульс не транслюють, потрібна окрема програма-транслятор на годиннику.','does not broadcast heart rate by itself; a separate broadcaster app on the watch is needed.'])}</p>
+ <p class="mute" style="font-size:13px">${L(['Нажмите «Подключить», выберите браслет в списке. Пока идёт тренировка, приложение записывает пульс и считает калории по нему.','Натисніть «Підключити», оберіть браслет у списку. Поки триває тренування, застосунок записує пульс і рахує калорії за ним.','Tap Connect and pick your band. While the workout runs, heart rate is recorded and calories are counted from it.'])}</p>`)}
+A.hrHelp=()=>hrHelp();
+function hrPaint(){document.querySelectorAll('.hrnow').forEach(e=>{e.style.color=hrCol[hrZone(HRM.bpm||0)-1];e.innerHTML=`❤️ <b>${HRM.bpm||'—'}</b> <small>${L(['уд/мин','уд/хв','bpm'])}${HRM.bpm?' · '+L(['зона','зона','zone'])+' '+hrZone(HRM.bpm):''}</small>`})}
+function hrVal(e){const v=e.target.value,f=v.getUint8(0),b=f&1?v.getUint16(1,true):v.getUint8(1);if(!b||b<30||b>240)return;HRM.bpm=b;
+ const x=HRM.x;if(x&&woLive(x)){const h=x.hr||(x.hr={n:0,sum:0,max:0});h.n++;h.sum+=b;h.max=Math.max(h.max,b);if(Date.now()-HRM.tSave>15000){HRM.tSave=Date.now();save()}}
+ hrPaint()}
+function hrStop(){try{if(HRM.ch)HRM.ch.removeEventListener('characteristicvaluechanged',hrVal)}catch(e){}try{if(HRM.dev&&HRM.dev.gatt.connected)HRM.dev.gatt.disconnect()}catch(e){}HRM.ch=null;HRM.dev=null;HRM.bpm=0;HRM.x=null;save()}
+A.hrOff=()=>{hrStop();render()};
+A.hrConn=ds=>{const x=day().wo[+ds.i];if(!x)return;
+ if(!navigator.bluetooth){hrHelp(L(['На этом устройстве Bluetooth для приложения недоступен.','На цьому пристрої Bluetooth для застосунку недоступний.','Bluetooth is not available for the app on this device.']));return}
+ navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]}).then(dev=>{HRM.dev=dev;dev.addEventListener('gattserverdisconnected',()=>{if(HRM.dev===dev){HRM.ch=null;HRM.bpm=0;HRM.x=null;save();render();toast(L(['Браслет отключился','Браслет відключився','Band disconnected']))}});return dev.gatt.connect()})
+ .then(g=>g.getPrimaryService('heart_rate')).then(sv=>sv.getCharacteristic('heart_rate_measurement')).then(ch=>ch.startNotifications().then(()=>ch))
+ .then(ch=>{HRM.ch=ch;HRM.x=x;ch.addEventListener('characteristicvaluechanged',hrVal);toast(L(['Браслет подключён','Браслет підключено','Band connected']));render()})
+ .catch(e=>{hrStop();if(e&&e.name==='NotFoundError')return;hrHelp(L(['Не удалось подключиться. Проверьте, что трансляция пульса включена и браслет рядом.','Не вдалося підключитися. Перевірте, що трансляцію пульсу увімкнено і браслет поруч.','Could not connect. Check that heart rate broadcast is on and the band is nearby.']))})};
+{const _wf=A.woFin;A.woFin=ds=>{const x=day().wo[+ds.i];if(x&&HRM.x===x)hrStop();_wf(ds);if(x&&!x.t.startsWith('str')){const r=document.querySelectorAll('#sh .tbl tr');[r[2],r[3]].forEach(z=>z&&z.remove())}if(x&&x.hr&&x.hr.n){const tb=document.querySelector('#sh .tbl');if(tb)tb.insertAdjacentHTML('beforeend',`<tr><td>❤️ ${L(['Средний пульс','Середній пульс','Avg HR'])}</td><td>${Math.round(x.hr.sum/x.hr.n)}</td></tr><tr><td>❤️ ${L(['Макс. пульс','Макс. пульс','Max HR'])}</td><td>${x.hr.max}</td></tr>`)}}}
+{const _dw=A.delWo;A.delWo=ds=>{const x=day().wo[+ds.i];if(x&&HRM.x===x)hrStop();_dw(ds)}}
+{const st=document.createElement('style');st.textContent=`.gchip.wtb{cursor:pointer;font:inherit;font-size:12px;font-weight:700}
+#wtL .wtg h4{margin:14px 0 6px;font-size:14px;color:var(--mute)}
+.wtgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wtr{display:flex;align-items:center;gap:8px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px;color:var(--ink);min-height:44px}
+.wtr span{font-size:18px;flex:none}.wtr.on{border-color:var(--red2);box-shadow:inset 0 0 0 1px var(--red2)}
+.hrb{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hrb .btn.wide{flex:1 1 100%}.hrnow b{font-family:Oswald,sans-serif;font-size:26px}
+#wtQ{width:100%}`;document.head.appendChild(st)}
 /* ---------- напоминание: тренировка идёт больше часа ---------- */
 Object.assign(T.ru,{woAskH:'Тренировка ещё идёт?',woAskT:'Таймер тренировки работает уже',woAskQ:'Завершить тренировку?',woAskYes:'Да, завершить',woAskNo:'Нет, продолжить',woAskMin:'Сколько минут засчитать',woAskNote:'Если забыли выключить — поправьте минуты на реальное время тренировки.'});
 Object.assign(T.uk,{woAskH:'Тренування ще триває?',woAskT:'Таймер тренування працює вже',woAskQ:'Завершити тренування?',woAskYes:'Так, завершити',woAskNo:'Ні, продовжити',woAskMin:'Скільки хвилин зарахувати',woAskNote:'Якщо забули вимкнути — виправте хвилини на реальний час тренування.'});
