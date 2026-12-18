@@ -500,7 +500,7 @@ const VID={bench:'bench',incdb:'incline_db',dips:'dips',pushup:'pushup',pullup:'
 EXL.forEach(x=>{if(VID[x.id])x.v=VID[x.id]});
 const PIC={bridge:'bridge',kickback:'cable_kickback',step_squat:'step_squat'};EXL.forEach(x=>{if(!x.v&&PIC[x.id])x.ph=PIC[x.id]});
 
-const MET=[['str_mid','Силовая (умеренно)','Силове (помірно)',3.5],['str_hi','Силовая (интенсивно)','Силове (інтенсивно)',6],['run','Бег','Біг',9.8],['bike','Велотренажёр','Велотренажер',7],
+const MET=[['str_mid','Силовая (умеренно)','Силове (помірно)',5.5],['str_hi','Силовая (интенсивно)','Силове (інтенсивно)',7],['run','Бег','Біг',9.8],['bike','Велотренажёр','Велотренажер',7],
 ['ellip','Эллипс','Еліпс',5],['walk','Быстрая ходьба','Швидка ходьба',4.3],['hiit','HIIT / круговая','HIIT / колова',8],['swim','Плавание','Плавання',7],['box','Бокс / единоборства','Бокс / єдиноборства',7.8],['yoga','Растяжка / йога','Розтяжка / йога',2.5],
 ['run_tm','Беговая дорожка','Бігова доріжка',9],['trail','Трейл / бег по пересечённой','Трейл / біг пересіченою місцевістю',9],['walk_out','Ходьба / прогулка','Ходьба / прогулянка',3.5],['nordic','Скандинавская ходьба','Скандинавська ходьба',4.8],['hike','Поход / хайкинг','Похід / хайкінг',6],
 ['bike_out','Велосипед (улица)','Велосипед (вулиця)',7.5],['spin','Сайкл / спиннинг','Сайкл / спінінг',8.5],['row','Гребной тренажёр','Гребний тренажер',7],['stairs','Степпер / лестница','Степер / сходи',9],['rope','Скакалка','Скакалка',11],
@@ -600,7 +600,7 @@ function BMR(w){const p=P();return 10*w+6.25*p.height-5*p.age+(p.sex==='f'?-161:
 const stepsK=(st,w)=>(st||0)*w*0.0005;
 const woLive=x=>!!(x.st&&!x.fin&&x.st>Date.now()-12*3600e3);
 const woMins=x=>woLive(x)?Math.min(180,(Date.now()-x.st)/60000):Math.min(300,+x.min||0);
-const woK=(x,w)=>{if(x.gps&&x.km)return (w||70)*x.km;if(x.hr&&x.hr.n>=60){const p=P(),a=+p.age||30,h=x.hr.sum/x.hr.n,g=p.sex==='f'?(-20.4022+0.4472*h-0.1263*w+0.074*a)/4.184:(-55.0969+0.6309*h+0.1988*w+0.2017*a)/4.184;return Math.max(0,g-BMR(w)/1440)*woMins(x)}const m=MET.find(a=>a[0]===x.t)||MET[0];return Math.max(0,m[3]-1)*w*woMins(x)/60};
+const woK=(x,w)=>{if(x.gps&&x.km)return (w||70)*x.km;if(x.hr&&x.hr.n>=60){const p=P(),a=+p.age||30,h=x.hr.sum/x.hr.n,g=p.sex==='f'?(-20.4022+0.4472*h-0.1263*w+0.074*a)/4.184:(-55.0969+0.6309*h+0.1988*w+0.2017*a)/4.184;return Math.max(0,g-BMR(w)/1440)*0.83*woMins(x)}const m=MET.find(a=>a[0]===x.t)||MET[0];return Math.max(0,m[3]-1)*w*woMins(x)/60};
 const woKcal=(d,w)=>(d?.wo||[]).reduce((s,x)=>s+woK(x,w),0);
 function calc(s){const d=peek(s),w=wOn(s),f=sumFood(d),bmr=BMR(w),tef=f.k*.1,st=stepsK(d?.steps,w),wo=woKcal(d,w);
  return {date:s,has:!!(d&&d.food.length),in:f.k,p:f.p,bmr,tef,st,wo,out:bmr+tef+st+wo}}
@@ -751,6 +751,7 @@ function woCard(x,i,w){
  const str=x.t.startsWith('str');
  return `<section class="card wo"><div class="woh"><div class="won"><input data-c="woName" data-i="${i}" value="${esc(x.name||'')}" placeholder="${t('woNamePh')}" autocomplete="off"><button type="button" class="gchip wtb ${x.t.startsWith('str')?'tstr':'tcar'}" data-a="woType" data-i="${i}">${wtIco((MET.find(a=>a[0]===x.t)||MET[0])[0],'wtc')}${typeLbl(x).replace(/^\S+\s/,'')} ▾</button></div>
  <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${Math.round(woMins(x))}"${woLive(x)?' disabled':''} aria-label="${t('minutes')}">${t('minutes')}</label><b class="red" id="wk-${i}">${fmt(woK(x,w))} ${t('kcal')}</b></div>
+ <small class="mute" style="display:block;text-align:right;margin-top:-4px">${L(['всего с учётом покоя','всього з урахуванням спокою','total incl. resting'])}: <span id="wkt-${i}">${fmt(woK(x,w)+BMR(w)/1440*woMins(x))}</span> ${t('kcal')}</small>
  ${x.gps?runBlock(x,i):''}
  ${str?`<small class="mute">${t('tonnage')}: <span id="wton-${i}">${fmt(woTon(x))}</span> ${t('kg')}</small>`+(cur>=today()&&x.ex.some(e=>!e.p5&&(prevSets(e.n)||[]).some(z=>+z.w>0))?`<div class="p5all"><span>📈 ${L(['Прогрессия: добавить +5% к весам прошлой тренировки во всех упражнениях?','Прогресія: додати +5% до ваг минулого тренування в усіх вправах?','Progression: add +5% to last workout weights in every exercise?'])}</span><button class="btn red" data-a="p5all" data-i="${i}">${L(['Добавить +5%','Додати +5%','Add +5%'])}</button></div>`:'')+x.ex.map((e,j)=>`<div class="exw${e.ss&&x.ex[j+1]?' ss-a':''}${j>0&&x.ex[j-1].ss?' ss-b':''}">${e.ss&&x.ex[j+1]&&!(j>0&&x.ex[j-1].ss)?`<span class="sslbl">🔗 ${t('superset')}</span>`:''}${exBlock(e,i,j)}</div>`).join('')+`<button class="btn ghost wide" style="margin-top:12px" data-a="addEx" data-i="${i}">${t('addEx')}</button>${x.ex.some(e=>e.s.length)?`<p class="mute swh">${t('swSet')}</p>`:''}`:''}
  ${str&&x.ex.length?`<button class="btn ghost wide" style="margin-top:12px" data-a="woCopy" data-i="${i}">📋 ${L(['Скопировать тренировку','Скопіювати тренування','Copy workout'])}</button>`:''}
@@ -1652,7 +1653,7 @@ A.woTypeSet=(ds,el)=>{if(el&&el.classList&&el.classList.contains('wtr')&&!el.cla
 
 /* время тренировки: калории пересчитываются сразу, пока вводишь минуты */
 document.addEventListener('input',e=>{const el=e.target;if(!el.matches||!el.matches('[data-c="woMin"]'))return;const i=+el.dataset.i,x=day().wo[i];if(!x||woLive(x))return;
- x.min=Math.max(0,Math.min(600,+el.value||0));save();const w=wOn(cur),b=document.getElementById('wk-'+i);if(b)b.textContent=fmt(woK(x,w))+' '+t('kcal');
+ x.min=Math.max(0,Math.min(600,+el.value||0));save();const w=wOn(cur),b=document.getElementById('wk-'+i);if(b)b.textContent=fmt(woK(x,w))+' '+t('kcal');const bt=document.getElementById('wkt-'+i);if(bt)bt.textContent=fmt(woK(x,w)+BMR(w)/1440*woMins(x));
  const d=peek(cur),db=document.getElementById('dburn');if(d&&db)db.textContent=fmt(woKcal(d,w)+stepsK(d.steps,w))});
 /* ---------- браслет / пульсометр по Bluetooth (стандартный профиль Heart Rate) ---------- */
 const HRM={dev:null,ch:null,bpm:0,x:null,tSave:0};
