@@ -512,8 +512,8 @@ const MET=[['str_mid','Силовая (умеренно)','Силове (пом�
 ['ski','Горные лыжи','Гірські лижі',7],['xcski','Беговые лыжи','Бігові лижі',9],['snowb','Сноуборд','Сноуборд',5.3],['skate','Коньки','Ковзани',7],['roller','Ролики','Ролики',7.5],['climb','Скалолазание','Скелелазіння',8],['skateb','Скейтборд','Скейтборд',5],['horse','Верховая езда','Верхова їзда',5.5],
 ['other','Другое','Інше',4]];
 /* ---------- виды тренировок: группы, значки, английский ---------- */
-const WTG=[['str','💪','Силовые','Силові','Strength',['str_mid','str_hi','str_cf','str_core']],
-['card','❤️','Кардио в зале','Кардіо в залі','Gym cardio',['run_tm','bike','spin','ellip','row','stairs','rope','hiit','tabata']],
+const WTG=[['str','⭐','Основные','Основні','Main',['str_mid','str_hi','str_cf','run_tm','str_core']],
+['card','❤️','Кардио в зале','Кардіо в залі','Gym cardio',['bike','spin','ellip','row','stairs','rope','hiit','tabata']],
 ['out','🏃','На улице','На вулиці','Outdoor',['run','trail','walk','walk_out','nordic','hike','bike_out']],
 ['fit','🧘','Фитнес и гибкость','Фітнес і гнучкість','Fitness & flexibility',['aero','step','dance','zumba','pilates','yoga','stretch','gym','tramp']],
 ['fight','🥊','Единоборства','Єдиноборства','Combat sports',['box','kick','mma','karate']],
@@ -523,6 +523,7 @@ const WTG=[['str','💪','Силовые','Силові','Strength',['str_mid','
 ['oth','➕','Другое','Інше','Other',['other']]];
 const WTE={str_mid:'💪',str_hi:'🏋️',str_cf:'🔥',str_core:'🧱',run_tm:'🏃',bike:'🚴',spin:'🚴',ellip:'〰️',row:'🚣',stairs:'🪜',rope:'➰',hiit:'⚡',tabata:'⏱️',run:'🏃',trail:'⛰️',walk:'🚶',walk_out:'🚶',nordic:'🥢',hike:'🥾',bike_out:'🚵',aero:'🤸',step:'📶',dance:'💃',zumba:'💃',pilates:'🧘',yoga:'🧘',stretch:'🤸',gym:'🤸',tramp:'🦘',box:'🥊',kick:'🦵',mma:'🤼',karate:'🥋',swim:'🏊',swim_open:'🌊',aqua:'💦',sup:'🛶',football:'⚽',basket:'🏀',volley:'🏐',tennis:'🎾',ttennis:'🏓',badm:'🏸',squash:'🎾',hockey:'🏒',golf:'⛳',ski:'⛷️',xcski:'🎿',snowb:'🏂',skate:'⛸️',roller:'🛼',climb:'🧗',skateb:'🛹',horse:'🐎',other:'➕'};
 const WTEN={run_tm:'Treadmill',trail:'Trail running',walk_out:'Walking',nordic:'Nordic walking',hike:'Hiking',bike_out:'Outdoor cycling',spin:'Spinning / indoor cycling',row:'Rowing machine',stairs:'Stair climber',rope:'Jump rope',str_cf:'CrossFit / functional',str_core:'Core / abs',tabata:'Tabata',aero:'Aerobics',step:'Step aerobics',dance:'Dance',zumba:'Zumba',pilates:'Pilates',stretch:'Stretching',gym:'Gymnastics',tramp:'Trampoline',kick:'Kickboxing',mma:'MMA / wrestling',karate:'Karate / judo',swim_open:'Open-water swimming',aqua:'Aqua aerobics',sup:'SUP / kayak / rowing',football:'Football',basket:'Basketball',volley:'Volleyball',tennis:'Tennis',ttennis:'Table tennis',badm:'Badminton',squash:'Squash',hockey:'Hockey',golf:'Golf',ski:'Alpine skiing',xcski:'Cross-country skiing',snowb:'Snowboarding',skate:'Ice skating',roller:'Roller skating',climb:'Climbing',skateb:'Skateboarding',horse:'Horse riding',other:'Other'};
+const wtIco=(id,c)=>id==='other'||!WTE[id]?`<i class="${c||'wti'} wtie">${WTE[id]||'➕'}</i>`:`<img class="${c||'wti'}" src="${BASE}img/wt/${id}.jpg" alt="" loading="lazy">`;
 const wtName=id=>{const m=MET.find(a=>a[0]===id)||MET[0];return S.lang==='en'&&WTEN[m[0]]?WTEN[m[0]]:L([m[1],m[2]])};
 /* ---------- английский: перевод по русскому тексту ---------- */
 const EN={
@@ -748,7 +749,7 @@ const detectT=(name,x)=>{const n=String(name||'').toLowerCase();for(const [k,re]
 const typeLbl=x=>{const m=MET.find(a=>a[0]===x.t)||MET[0];return (WTE[m[0]]||'')+' '+(x.t==='str_mid'?t('tStr'):x.t==='str_hi'?t('tStr')+' · '+L(['интенсивно','інтенсивно','hard']):wtName(m[0]))};
 function woCard(x,i,w){
  const str=x.t.startsWith('str');
- return `<section class="card wo"><div class="woh"><div class="won"><input data-c="woName" data-i="${i}" value="${esc(x.name||'')}" placeholder="${t('woNamePh')}" autocomplete="off"><button type="button" class="gchip wtb ${x.t.startsWith('str')?'tstr':'tcar'}" data-a="woType" data-i="${i}">${typeLbl(x)} ▾</button></div>
+ return `<section class="card wo"><div class="woh"><div class="won"><input data-c="woName" data-i="${i}" value="${esc(x.name||'')}" placeholder="${t('woNamePh')}" autocomplete="off"><button type="button" class="gchip wtb ${x.t.startsWith('str')?'tstr':'tcar'}" data-a="woType" data-i="${i}">${wtIco((MET.find(a=>a[0]===x.t)||MET[0])[0],'wtc')}${typeLbl(x).replace(/^\S+\s/,'')} ▾</button></div>
  <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${Math.round(woMins(x))}"${woLive(x)?' disabled':''} aria-label="${t('minutes')}">${t('minutes')}</label><b class="red">${fmt(woK(x,w))} ${t('kcal')}</b></div>
  ${x.gps?runBlock(x,i):''}
  ${str?`<small class="mute">${t('tonnage')}: <span id="wton-${i}">${fmt(woTon(x))}</span> ${t('kg')}</small>`+(cur>=today()&&x.ex.some(e=>!e.p5&&(prevSets(e.n)||[]).some(z=>+z.w>0))?`<div class="p5all"><span>📈 ${L(['Прогрессия: добавить +5% к весам прошлой тренировки во всех упражнениях?','Прогресія: додати +5% до ваг минулого тренування в усіх вправах?','Progression: add +5% to last workout weights in every exercise?'])}</span><button class="btn red" data-a="p5all" data-i="${i}">${L(['Добавить +5%','Додати +5%','Add +5%'])}</button></div>`:'')+x.ex.map((e,j)=>`<div class="exw${e.ss&&x.ex[j+1]?' ss-a':''}${j>0&&x.ex[j-1].ss?' ss-b':''}">${e.ss&&x.ex[j+1]&&!(j>0&&x.ex[j-1].ss)?`<span class="sslbl">🔗 ${t('superset')}</span>`:''}${exBlock(e,i,j)}</div>`).join('')+`<button class="btn ghost wide" style="margin-top:12px" data-a="addEx" data-i="${i}">${t('addEx')}</button>${x.ex.some(e=>e.s.length)?`<p class="mute swh">${t('swSet')}</p>`:''}`:''}
@@ -1633,13 +1634,21 @@ if(!S.profile)settings(true);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- выбор вида тренировки (как на фитнес-браслетах) ---------- */
 function wtPick(i){
- const cu=i>=0?(day().wo[i]||{}).t:'';
- const row=id=>`<button class="wtr${id===cu?' on':''}" data-a="woTypeSet" data-t="${id}" data-i="${i}"><span>${WTE[id]||''}</span>${esc(wtName(id))}</button>`;
+ const cu=i>=0?(day().wo[i]||{}).t:'str_mid';
+ const row=id=>`<button class="wtr" data-a="woTypeSet" data-t="${id}" data-i="${i}">${wtIco(id)}<b>${esc(wtName(id))}</b></button>`;
  modal(`<h3>${L(['Вид тренировки','Вид тренування','Workout type'])}</h3><input id="wtQ" type="search" placeholder="${L(['Поиск: бег, футбол, йога…','Пошук: біг, футбол, йога…','Search: run, football, yoga…'])}" autocomplete="off">
- <div id="wtL">${WTG.map(g=>`<div class="wtg" data-g="${g[0]}"><h4>${g[1]} ${L([g[2],g[3],g[4]])}</h4><div class="wtgrid">${g[5].map(row).join('')}</div></div>`).join('')}</div>`);
- const q=$('#wtQ');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('#wtL .wtg').forEach(g=>{let n=0;g.querySelectorAll('.wtr').forEach(b=>{const ok=!v||b.textContent.toLowerCase().includes(v)||(WTEN[b.dataset.t]||'').toLowerCase().includes(v);b.hidden=!ok;if(ok)n++});g.hidden=!n})})}
+ <div class="wtwrap"><div id="wtL" class="wtwheel">${WTG.map(g=>`<div class="wtg" data-g="${g[0]}"><h4>${g[1]} ${L([g[2],g[3],g[4]])}</h4>${g[5].map(row).join('')}</div>`).join('')}</div><div class="wtfr"></div></div>
+ <button class="btn red wide" style="margin-top:10px" id="wtOk">${L(['Выбрать','Обрати','Choose'])}</button>`);
+ const W=$('#wtL'),q=$('#wtQ');let mid=null,raf=0;
+ const pick=()=>{const r=W.getBoundingClientRect(),c=r.top+r.height/2;let best=null,bd=1e9;W.querySelectorAll('.wtr').forEach(b=>{if(b.hidden||b.closest('.wtg').hidden)return;const br=b.getBoundingClientRect(),d=Math.abs(br.top+br.height/2-c);if(d<bd){bd=d;best=b}});
+  if(best!==mid){if(mid)mid.classList.remove('mid');mid=best;if(mid){mid.classList.add('mid');try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}}}};
+ W.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(pick)},{passive:true});
+ $('#wtOk').onclick=()=>{if(mid)A.woTypeSet(mid.dataset)};
+ const go=(b,sm)=>{if(!b)return;W.scrollTo({top:b.offsetTop-W.clientHeight/2+b.offsetHeight/2,behavior:sm?'smooth':'auto'});setTimeout(pick,sm?350:30)};
+ requestAnimationFrame(()=>go(W.querySelector(`.wtr[data-t="${cu}"]`)||W.querySelector('.wtr')));
+ q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('#wtL .wtg').forEach(g=>{let n=0;g.querySelectorAll('.wtr').forEach(b=>{const ok=!v||b.textContent.toLowerCase().includes(v)||(WTEN[b.dataset.t]||'').toLowerCase().includes(v);b.hidden=!ok;if(ok)n++});g.hidden=!n});W.scrollTop=0;go([...W.querySelectorAll('.wtr')].find(b=>!b.hidden))})}
 A.woType=ds=>wtPick(+ds.i);
-A.woTypeSet=ds=>{const i=+ds.i,id=ds.t;if(i<0){day().wo.push({t:id,tm:1,min:id.startsWith('str')?60:30,ex:[]})}else{const x=day().wo[i];if(!x)return;x.t=id;x.tm=1;if(!x.ex)x.ex=[]}save();close();S.tab='train';S.tsub='log';render()};
+A.woTypeSet=(ds,el)=>{if(el&&el.classList&&el.classList.contains('wtr')&&!el.classList.contains('mid')){const W=el.parentNode.parentNode;W.scrollTo({top:el.offsetTop-W.clientHeight/2+el.offsetHeight/2,behavior:'smooth'});return}const i=+ds.i,id=ds.t;if(i<0){day().wo.push({t:id,tm:1,min:id.startsWith('str')?60:30,ex:[]})}else{const x=day().wo[i];if(!x)return;x.t=id;x.tm=1;if(!x.ex)x.ex=[]}save();close();S.tab='train';S.tsub='log';render()};
 
 /* ---------- браслет / пульсометр по Bluetooth (стандартный профиль Heart Rate) ---------- */
 const HRM={dev:null,ch:null,bpm:0,x:null,tSave:0};
@@ -1670,12 +1679,19 @@ A.hrConn=ds=>{const x=day().wo[+ds.i];if(!x)return;
 {const _wf=A.woFin;A.woFin=ds=>{const x=day().wo[+ds.i];if(x&&HRM.x===x)hrStop();_wf(ds);if(x&&!x.t.startsWith('str')){const r=document.querySelectorAll('#sh .tbl tr');[r[2],r[3]].forEach(z=>z&&z.remove())}if(x&&x.hr&&x.hr.n){const tb=document.querySelector('#sh .tbl');if(tb)tb.insertAdjacentHTML('beforeend',`<tr><td>❤️ ${L(['Средний пульс','Середній пульс','Avg HR'])}</td><td>${Math.round(x.hr.sum/x.hr.n)}</td></tr><tr><td>❤️ ${L(['Макс. пульс','Макс. пульс','Max HR'])}</td><td>${x.hr.max}</td></tr>`)}}}
 {const _dw=A.delWo;A.delWo=ds=>{const x=day().wo[+ds.i];if(x&&HRM.x===x)hrStop();_dw(ds)}}
 {const st=document.createElement('style');st.textContent=`.gchip.wtb{cursor:pointer;font:inherit;font-size:12px;font-weight:700}
-#wtL .wtg h4{margin:14px 0 6px;font-size:14px;color:var(--mute)}
-.wtgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.wtr{display:flex;align-items:center;gap:8px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px;color:var(--ink);min-height:44px}
-.wtr span{font-size:18px;flex:none}.wtr.on{border-color:var(--red2);box-shadow:inset 0 0 0 1px var(--red2)}
-.hrb{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
-.hrb .btn.wide{flex:1 1 100%}.hrnow b{font-family:Oswald,sans-serif;font-size:26px}
+#wtL .wtg h4{margin:10px 4px 4px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.wtwrap{position:relative;margin-top:8px}
+.wtwheel{height:min(58vh,460px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;padding:calc(min(58vh,460px)/2 - 40px) 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.wtwheel::-webkit-scrollbar{display:none}
+.wtfr{position:absolute;left:0;right:0;top:50%;height:80px;margin-top:-40px;border:2px solid var(--red2);border-radius:20px;pointer-events:none;box-shadow:0 0 18px rgba(225,37,27,.35)}
+.wtr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:18px;padding:8px 12px;height:80px;color:var(--ink);scroll-snap-align:center;opacity:.45;transform:scale(.92);transition:opacity .15s,transform .15s}
+.wtr.mid{opacity:1;transform:scale(1)}
+.wtr b{font-size:18px;font-weight:700;line-height:1.2}
+.wti{width:62px;height:62px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #3a0d0b;background:#111}
+.wtr.mid .wti{border-color:var(--red2)}
+.wtie{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:28px}
+.wtc{width:20px;height:20px;border-radius:50%;object-fit:cover;vertical-align:-5px;margin-right:6px}
+i.wtc{display:inline-flex;font-size:13px}
 #wtQ{width:100%}`;document.head.appendChild(st)}
 /* ---------- напоминание: тренировка идёт больше часа ---------- */
 Object.assign(T.ru,{woAskH:'Тренировка ещё идёт?',woAskT:'Таймер тренировки работает уже',woAskQ:'Завершить тренировку?',woAskYes:'Да, завершить',woAskNo:'Нет, продолжить',woAskMin:'Сколько минут засчитать',woAskNote:'Если забыли выключить — поправьте минуты на реальное время тренировки.'});
