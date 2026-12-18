@@ -2102,7 +2102,7 @@ function wtPick(i){
  const row=id=>`<button class="wtr" data-a="woTypeSet" data-t="${id}" data-i="${i}">${wtIco(id)}<b>${esc(wtName(id))}</b></button>`;
  modal(`<h3>${L(['Вид тренировки','Вид тренування','Workout type'])}</h3><input id="wtQ" type="search" placeholder="${L(['Поиск: бег, футбол, йога…','Пошук: біг, футбол, йога…','Search: run, football, yoga…'])}" autocomplete="off">
  <div class="wtwrap"><div id="wtL" class="wtwheel">${WTG.map(g=>`<div class="wtg" data-g="${g[0]}"><h4>${g[1]} ${L([g[2],g[3],g[4]])}</h4>${g[5].map(row).join('')}</div>`).join('')}</div><div class="wtfr"></div></div>
- <button class="btn red wide" style="margin-top:10px" id="wtOk">${L(['Выбрать','Обрати','Choose'])}</button>`);
+ <button class="btn red wide" style="margin-top:10px" id="wtOk">${L(['Выбрать','Обрати','Choose'])}</button>`,()=>$('.sheet').classList.remove('wtsheet'));$('.sheet').classList.add('wtsheet');
  const W=$('#wtL'),q=$('#wtQ');let mid=null,raf=0;
  const pick=()=>{const r=W.getBoundingClientRect(),c=r.top+r.height/2;let best=null,bd=1e9;W.querySelectorAll('.wtr').forEach(b=>{if(b.hidden||b.closest('.wtg').hidden)return;const br=b.getBoundingClientRect(),d=Math.abs(br.top+br.height/2-c);if(d<bd){bd=d;best=b}});
   if(best!==mid){if(mid)mid.classList.remove('mid');mid=best;if(mid){mid.classList.add('mid');try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}}}};
@@ -2145,16 +2145,16 @@ A.hrConn=ds=>{const x=day().wo[+ds.i];if(!x)return;
 {const st=document.createElement('style');st.textContent=`.gchip.wtb{cursor:pointer;font:inherit;font-size:12px;font-weight:700}
 #wtL .wtg h4{margin:10px 4px 4px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .wtwrap{position:relative;margin-top:8px}
-.wtwheel{height:min(58vh,460px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;padding:calc(min(58vh,460px)/2 - 40px) 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.wtwheel{height:min(58vh,460px);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;padding:calc(min(58vh,460px)/2 - 32px) 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .wtwheel::-webkit-scrollbar{display:none}
-.wtfr{position:absolute;left:0;right:0;top:50%;height:80px;margin-top:-40px;border:2px solid var(--red2);border-radius:20px;pointer-events:none;box-shadow:0 0 18px rgba(225,37,27,.35)}
-.wtr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:18px;padding:8px 12px;height:80px;color:var(--ink);scroll-snap-align:center;opacity:.45;transform:scale(.92);transition:opacity .15s,transform .15s}
+.wtfr{position:absolute;left:0;right:0;top:50%;height:64px;margin-top:-32px;border:2px solid var(--red2);border-radius:20px;pointer-events:none;box-shadow:0 0 18px rgba(225,37,27,.35)}
+.wtr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:18px;padding:6px 14px;height:64px;color:var(--ink);scroll-snap-align:center;opacity:.45;transform:scale(.92);transition:opacity .15s,transform .15s}
 .wtr.mid{opacity:1;transform:scale(1)}
-.wtr b{font-size:18px;font-weight:700;line-height:1.2}
-.wti{width:62px;height:62px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #3a0d0b;background:#111}
-.wtr.mid .wti{border-color:var(--red2)}
-.wtie{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:28px}
-.wtc{width:20px;height:20px;border-radius:50%;object-fit:cover;vertical-align:-5px;margin-right:6px}
+.wtr b{font-size:17px;font-weight:700;line-height:1.2}
+.wti{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none;border:0;background:none}
+.sheet.wtsheet{background:#000}html.lt .sheet.wtsheet{background:var(--card)}.wtsheet #wtQ{background:#0b0b0c}html.lt .wtsheet #wtQ{background:inherit}
+.wtie{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px}
+.wtc{width:20px;height:20px;border-radius:5px;object-fit:cover;vertical-align:-5px;margin-right:6px}
 i.wtc{display:inline-flex;font-size:13px}
 #wtQ{width:100%}`;document.head.appendChild(st)}
 /* ---------- напоминание: тренировка идёт больше часа ---------- */
