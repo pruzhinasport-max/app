@@ -189,6 +189,7 @@ textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);bo
 .mini-body{width:34px;height:94px;flex:none}
 .exr{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:8px}
 .res .exr{background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.res .exr.exsel{background:rgba(225,37,27,.14);box-shadow:inset 4px 0 0 var(--red2)}.res .exr.exsel b::after{content:' ✓';color:var(--red2)}
 .exr div{display:grid;gap:3px}.exr b{font-size:16px}
 .gchip{justify-self:start;font-size:12px;font-weight:700;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .exn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;text-align:left}.exn .mini-body{width:20px;height:56px}
@@ -962,10 +963,17 @@ A.woFin=ds=>{const x=day().wo[+ds.i];if(TM.iv)stopRest();x.fin=Date.now();x.min=
 setInterval(()=>document.querySelectorAll('.woel').forEach(e=>{e.textContent='⏱ '+hms((Date.now()-+e.dataset.st)/1000)}),1000);
 A.delWo=ds=>{day().wo.splice(+ds.i,1);save();render()};
 A.tsub=ds=>{S.tsub=ds.s;save();render();scrollTo(0,0)};
-A.addEx=ds=>{repEx=null;curWo=+ds.i;
- modal(`<h3>${t('addEx')}</h3><input id="exQ" type="search" placeholder="${t('exSearch')}" autocomplete="off"><div id="exL" class="res"></div>
+let exMulti=false,exSel=[],exUpd=()=>{};
+A.exTog=(ds,b)=>{const id=ds.id,k=exSel.indexOf(id);if(k<0)exSel.push(id);else exSel.splice(k,1);if(b&&b.classList)b.classList.toggle('exsel',k<0);exUpd()};try{exMulti=!!localStorage.getItem('pz-exmulti')}catch(e){}
+A.addEx=ds=>{repEx=null;curWo=+ds.i;exSel=[];
+ modal(`<h3>${t('addEx')}</h3><button class="btn wide${exMulti?' red':''}" id="exMB" style="margin-bottom:8px">${exMulti?'☑ ':'☐ '}${L(['Выбрать несколько упражнений','Обрати кілька вправ','Select several exercises'])}</button><input id="exQ" type="search" placeholder="${t('exSearch')}" autocomplete="off"><div id="exL" class="res"></div>
+ <button class="btn red wide" id="exMA" style="margin-top:8px" hidden></button>
  <div class="row2"><button class="btn" data-a="newEx" data-add="1">+ ${t('newExT')}</button></div>`);
- const q=$('#exQ'),draw=()=>{const l=filtEx(q.value,-1,'');$('#exL').innerHTML=(l.length?l.map(x=>exRow(x,'exPick')).join(''):`<p class="empty">${t('nothing')}</p>`)+(q.value.trim()&&!l.some(x=>L(x.n).toLowerCase()===q.value.trim().toLowerCase())?`<button class="btn red wide" style="margin-top:8px" data-a="newEx" data-add="1">+ ${t('newExT')}: «${esc(q.value.trim())}»</button>`:'')};q.oninput=draw;draw()};
+ const upd=()=>{const b=$('#exMA');if(!b)return;b.hidden=!exMulti||!exSel.length;b.textContent=L(['Добавить выбранные','Додати обрані','Add selected'])+' ('+exSel.length+')'};
+ $('#exMB').onclick=()=>{exMulti=!exMulti;try{localStorage.setItem('pz-exmulti',exMulti?'1':'')}catch(e){}const b=$('#exMB');b.classList.toggle('red',exMulti);b.textContent=(exMulti?'☑ ':'☐ ')+L(['Выбрать несколько упражнений','Обрати кілька вправ','Select several exercises']);draw();upd()};
+ $('#exMA').onclick=()=>{const ids=exSel.slice();exSel=[];ids.forEach(id=>{const x=exById(id);if(x)pushEx(x)});close();render();toast(L(['Добавлено упражнений: ','Додано вправ: ','Exercises added: '])+ids.length)};
+ exUpd=upd;
+ const q=$('#exQ'),draw=()=>{const l=filtEx(q.value,-1,'');$('#exL').innerHTML=(l.length?l.map(x=>{let h=exRow(x,'exPick');if(exMulti)h=h.replace('data-a="exPick"','data-a="exTog"').replace('class="exr','class="exr'+(exSel.includes(x.id)?' exsel':''));return h}).join(''):`<p class="empty">${t('nothing')}</p>`)+(q.value.trim()&&!l.some(x=>L(x.n).toLowerCase()===q.value.trim().toLowerCase())?`<button class="btn red wide" style="margin-top:8px" data-a="newEx" data-add="1">+ ${t('newExT')}: «${esc(q.value.trim())}»</button>`:'')};q.oninput=draw;draw()};
 function pushEx(x){const pv=prevSets(x.n),d=day();if(repEx){const e=d.wo[repEx.i]&&d.wo[repEx.i].ex[repEx.j];repEx=null;if(e){e.id=x.id;e.n=x.n;save();toast(t('repDone'))}return}let w=d.wo[curWo];
  if(!w||!w.t.startsWith('str')){w=d.wo.slice().reverse().find(z=>z.t.startsWith('str'));if(!w){w={t:'str_mid',min:60,ex:[]};d.wo.push(w)}}
  w.ex.push({id:x.id,n:x.n,s:pv?pv.map(s=>({w:s.w,r:''})):[{w:'',r:''}]});save()}
