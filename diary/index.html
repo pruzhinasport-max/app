@@ -750,7 +750,7 @@ const typeLbl=x=>{const m=MET.find(a=>a[0]===x.t)||MET[0];return (WTE[m[0]]||'')
 function woCard(x,i,w){
  const str=x.t.startsWith('str');
  return `<section class="card wo"><div class="woh"><div class="won"><input data-c="woName" data-i="${i}" value="${esc(x.name||'')}" placeholder="${t('woNamePh')}" autocomplete="off"><button type="button" class="gchip wtb ${x.t.startsWith('str')?'tstr':'tcar'}" data-a="woType" data-i="${i}">${wtIco((MET.find(a=>a[0]===x.t)||MET[0])[0],'wtc')}${typeLbl(x).replace(/^\S+\s/,'')} ▾</button></div>
- <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${Math.round(woMins(x))}"${woLive(x)?' disabled':''} aria-label="${t('minutes')}">${t('minutes')}</label><b class="red">${fmt(woK(x,w))} ${t('kcal')}</b></div>
+ <label class="mini"><input type="number" inputmode="numeric" data-c="woMin" data-i="${i}" value="${Math.round(woMins(x))}"${woLive(x)?' disabled':''} aria-label="${t('minutes')}">${t('minutes')}</label><b class="red" id="wk-${i}">${fmt(woK(x,w))} ${t('kcal')}</b></div>
  ${x.gps?runBlock(x,i):''}
  ${str?`<small class="mute">${t('tonnage')}: <span id="wton-${i}">${fmt(woTon(x))}</span> ${t('kg')}</small>`+(cur>=today()&&x.ex.some(e=>!e.p5&&(prevSets(e.n)||[]).some(z=>+z.w>0))?`<div class="p5all"><span>📈 ${L(['Прогрессия: добавить +5% к весам прошлой тренировки во всех упражнениях?','Прогресія: додати +5% до ваг минулого тренування в усіх вправах?','Progression: add +5% to last workout weights in every exercise?'])}</span><button class="btn red" data-a="p5all" data-i="${i}">${L(['Добавить +5%','Додати +5%','Add +5%'])}</button></div>`:'')+x.ex.map((e,j)=>`<div class="exw${e.ss&&x.ex[j+1]?' ss-a':''}${j>0&&x.ex[j-1].ss?' ss-b':''}">${e.ss&&x.ex[j+1]&&!(j>0&&x.ex[j-1].ss)?`<span class="sslbl">🔗 ${t('superset')}</span>`:''}${exBlock(e,i,j)}</div>`).join('')+`<button class="btn ghost wide" style="margin-top:12px" data-a="addEx" data-i="${i}">${t('addEx')}</button>${x.ex.some(e=>e.s.length)?`<p class="mute swh">${t('swSet')}</p>`:''}`:''}
  ${str&&x.ex.length?`<button class="btn ghost wide" style="margin-top:12px" data-a="woCopy" data-i="${i}">📋 ${L(['Скопировать тренировку','Скопіювати тренування','Copy workout'])}</button>`:''}
@@ -1650,6 +1650,10 @@ function wtPick(i){
 A.woType=ds=>wtPick(+ds.i);
 A.woTypeSet=(ds,el)=>{if(el&&el.classList&&el.classList.contains('wtr')&&!el.classList.contains('mid')){const W=el.parentNode.parentNode;W.scrollTo({top:el.offsetTop-W.clientHeight/2+el.offsetHeight/2,behavior:'smooth'});return}const i=+ds.i,id=ds.t;if(i<0){day().wo.push({t:id,tm:1,min:id.startsWith('str')?60:30,ex:[]})}else{const x=day().wo[i];if(!x)return;x.t=id;x.tm=1;if(!x.ex)x.ex=[]}save();close();S.tab='train';S.tsub='log';render()};
 
+/* время тренировки: калории пересчитываются сразу, пока вводишь минуты */
+document.addEventListener('input',e=>{const el=e.target;if(!el.matches||!el.matches('[data-c="woMin"]'))return;const i=+el.dataset.i,x=day().wo[i];if(!x||woLive(x))return;
+ x.min=Math.max(0,Math.min(600,+el.value||0));save();const w=wOn(cur),b=document.getElementById('wk-'+i);if(b)b.textContent=fmt(woK(x,w))+' '+t('kcal');
+ const d=peek(cur),db=document.getElementById('dburn');if(d&&db)db.textContent=fmt(woKcal(d,w)+stepsK(d.steps,w))});
 /* ---------- браслет / пульсометр по Bluetooth (стандартный профиль Heart Rate) ---------- */
 const HRM={dev:null,ch:null,bpm:0,x:null,tSave:0};
 const hrZone=b=>{const mx=220-(+P().age||30),p=b/mx;return p<.6?1:p<.7?2:p<.8?3:p<.9?4:5};
