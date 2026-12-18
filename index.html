@@ -1205,7 +1205,8 @@ function loadZX(){return new Promise((ok,no)=>{if(window.ZXing)return ok();const
 async function openScanner(){
  selMeal=defMeal();got=false;
  modal(`<h3>${t('scan')}</h3>${mealSel()}<div class="cam"><video id="vid" playsinline muted autoplay></video><div class="frame"></div></div><p class="mute" id="scanMsg">${t('pointCam')}</p>
- <div class="row"><input id="bcIn" inputmode="numeric" placeholder="${t('orType')}"><button class="btn red" data-a="bcGo">${t('find')}</button></div><p class="note">${t('scanNote')}</p>`,stopScan);
+ <div class="row"><input id="bcIn" inputmode="numeric" placeholder="${t('orType')}"><button class="btn red" data-a="bcGo">${t('find')}</button></div><button class="btn wide" style="margin-top:10px" id="bcPhoto">📷 ${L(['Сфотографировать штрих-код','Сфотографувати штрих-код','Take a photo of the barcode'])}</button><input type="file" id="bcFile" accept="image/*" capture="environment" hidden><p class="note">${t('scanNote')}</p>`,stopScan);
+ {const pb=$('#bcPhoto'),fi=$('#bcFile');if(pb&&fi){pb.onclick=()=>fi.click();fi.onchange=()=>{const f=fi.files&&fi.files[0];if(f)bcFromPhoto(f)}}}
  const vid=$('#vid');
  try{
   let det=null;
@@ -1217,8 +1218,18 @@ async function openScanner(){
    await loadZX();zx=new ZXing.BrowserMultiFormatReader();
    zx.decodeFromVideoDevice(null,vid,res=>{if(res&&!got)gotCode(res.getText())});
   }
- }catch(e){const m=$('#scanMsg');if(m)m.textContent=t('camErr')}
+ }catch(e){const m=$('#scanMsg');if(m)m.textContent=L(['Живая камера здесь недоступна — нажмите «📷 Сфотографировать штрих-код» или введите цифры кода.','Жива камера тут недоступна — натисніть «📷 Сфотографувати штрих-код» або введіть цифри коду.','Live camera is not available here — tap “📷 Take a photo of the barcode” or type the digits.'])}
 }
+async function bcFromPhoto(file){
+ const m=$('#scanMsg');if(m)m.textContent=t('loading');
+ const url=URL.createObjectURL(file);
+ try{
+  let code='';
+  if('BarcodeDetector' in window){try{const det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});const bmp=await createImageBitmap(file);const r=await det.detect(bmp);if(r.length)code=r[0].rawValue}catch(e){}}
+  if(!code){await loadZX();const rd=new ZXing.BrowserMultiFormatReader();try{const res=await rd.decodeFromImageUrl(url);code=res&&res.getText()}catch(e){}}
+  if(code){gotCode(code);return}
+  if(m)m.textContent=L(['Не удалось прочитать штрих-код на фото. Сфотографируйте ближе и ровнее или введите цифры вручную.','Не вдалося прочитати штрих-код на фото. Сфотографуйте ближче й рівніше або введіть цифри вручну.','Could not read the barcode. Take a closer, straighter photo or type the digits.'])
+ }catch(e){if(m)m.textContent=t('netErr')}finally{setTimeout(()=>URL.revokeObjectURL(url),5000)}}
 async function gotCode(code){
  if(got)return;got=true;code=String(code).replace(/\D/g,'');stopScan();onClose=null;
  const c=S.custom.find(x=>x.bc===code);if(c)return gramsModal(c);
