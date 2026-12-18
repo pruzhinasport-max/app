@@ -31,10 +31,10 @@ function go(){
  if(!TG||!TG.initData){screen(T('Приложение открывается только через бота Pruzhina Sport в Telegram — для подписчиков канала.','Застосунок відкривається лише через бота Pruzhina Sport у Telegram — для підписників каналу.')+'<br><br><a href="https://t.me/Pruzhinasportbot/app">'+T('Открыть в Telegram','Відкрити в Telegram')+'</a>');return}
  try{TG.ready();TG.expand()}catch(e){}
  fetch(GATE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData})})
- .then(r=>r.json()).then(j=>{
+ .then(r=>r.json().catch(()=>({reason:'http'+r.status}))).then(j=>{
   if(j&&j.ok&&j.html){show(j.html);return}
   if(j&&j.reason==='member')screen(T('Приложение доступно подписчикам канала Pruzhina Sport. Оформите доступ и откройте снова.','Застосунок доступний підписникам каналу Pruzhina Sport. Оформіть доступ і відкрийте знову.'),true);
-  else screen(T('Не удалось проверить доступ. Попробуйте ещё раз.','Не вдалося перевірити доступ. Спробуйте ще раз.'),true)})
+  else screen(T('Не удалось проверить доступ. Попробуйте ещё раз.','Не вдалося перевірити доступ. Спробуйте ще раз.')+'<br><small style="color:#666">код: '+((j&&j.reason)||'?')+'</small>',true)})
  .catch(()=>screen(T('Нет связи. Проверьте интернет и попробуйте ещё раз.','Немає зв’язку. Перевірте інтернет і спробуйте ще раз.'),true))}
 go();
 </script></body></html>
