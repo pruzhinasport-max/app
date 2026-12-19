@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Pruzhina Sport</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"></noscript>
 <script>try{if(localStorage.getItem('pz-theme')==='light'){document.documentElement.classList.add('lt');document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content='#f3f3f5')})}}catch(e){}</script>
 <style>
 /* VOICE: спортивный, уверенный, по-тренерски прямой
@@ -2264,6 +2264,10 @@ mpEl.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)r
 if(!S.profile)settings(true);
 
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data!=='pz-upd'||document.getElementById('pzUpd'))return;
+ const b=document.createElement('button');b.id='pzUpd';b.textContent=L(['🔄 Есть обновление — нажми, чтобы обновить','🔄 Є оновлення — натисни, щоб оновити','🔄 Update ready — tap to refresh']);
+ b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:9999;background:#e1251b;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:700 14px Manrope,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.5);white-space:nowrap';
+ b.onclick=()=>location.reload();document.body.appendChild(b)});
 /* ---------- выбор вида тренировки (как на фитнес-браслетах) ---------- */
 function wtPick(i){
  const cu=i>=0?(day().wo[i]||{}).t:'str_mid';
