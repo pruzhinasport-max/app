@@ -1218,7 +1218,7 @@ const synCard=()=>{const ks=synFor();if(!ks.length)return '';if(libS&&!ks.includ
  return `<section class="card syn"><h3>${L(['Мышцы-синергисты','М’язи-синергісти','Synergist muscles'])}</h3><p class="mute" style="font-size:13px;margin:2px 0 8px">${L(['Мелкие мышцы, которые помогают основной. Нажми, чтобы увидеть упражнения, где они работают.','Дрібні м’язи, що допомагають основному. Натисни, щоб побачити вправи, де вони працюють.','Smaller muscles that assist the main one. Tap to see exercises where they work.'])}</p>
  <div class="chips">${ks.map(k=>`<button class="chip ${libS===k?'on':''}" data-a="libS" data-k="${k}">${M3(SYN[k].n)}</button>`).join('')}</div>${libS?`<p class="synd"><b>${M3(SYN[libS].n)}</b> — ${M3(SYN[libS].d)}</p>`:''}</section>`};
 const libList=()=>{let l=filtEx(libQ,libS?-1:libG,libS?'':libM);if(libS)l=l.filter(x=>SYN[libS].ex.includes(x.id));return l.length?l.map(x=>exRow(x,'exInfo')).join(''):`<p class="empty">${t('nothing')}</p>`};
-TV.lib=()=>`<section class="card bodyc">${bodySvg(libM?[libM]:[],[],true,libM)}<p class="mute" style="text-align:center;font-size:13px;margin:6px 0 0">${libM?`<b style="color:var(--ink)">${esc(M3(MUS[libM]))}</b> · <button class="link" style="min-height:0;padding:0" data-a="mus" data-m="">${t('reset')}</button>`:t('tapMuscle')}</p></section>
+TV.lib=()=>`<section class="card bodyc">${bodySvg(libM?[libM]:libG>=0?GK[libG]:[],[],true,libM)}<p class="mute" style="text-align:center;font-size:13px;margin:6px 0 0">${libM?`<b style="color:var(--ink)">${esc(M3(MUS[libM]))}</b> · <button class="link" style="min-height:0;padding:0" data-a="mus" data-m="">${t('reset')}</button>`:libG>=0?`<b style="color:var(--ink)">${esc(M3(GR[libG]))}</b> · <button class="link" style="min-height:0;padding:0" data-a="libG" data-g="-1">${t('reset')}</button>`:t('tapMuscle')}</p></section>
  <div class="row" style="margin-bottom:8px"><input id="libQ" type="search" placeholder="${t('exSearch')}" value="${esc(libQ)}" autocomplete="off"><button class="btn red" data-a="newEx">+ ${t('own')}</button></div>
  <div class="chips hs"><button class="chip ${libG<0?'on':''}" data-a="libG" data-g="-1">${t('all')}</button>${GR.map((g,i)=>`<button class="chip ${libG===i?'on':''}" data-a="libG" data-g="${i}">${M3(g)}</button>`).join('')}</div>
  ${synCard()}<div id="libList">${libList()}</div>`;
@@ -1517,9 +1517,9 @@ A.togM=(ds,el)=>{const i=newMus.indexOf(ds.m);if(i<0)newMus.push(ds.m);else newM
 A.saveEx=ds=>{const n=$('#neN').value.trim();if(!n){$('#neN').focus();return}
  const x={id:'c'+Date.now(),g:+$('#neG').value,n,p:newMus.slice(0,2),s:newMus.slice(2),t:$('#neT').value.split('\n').map(z=>z.trim()).filter(Boolean).join(' | '),custom:true};
  S.myEx.push(x);save();if(ds.add){pushEx(x);close();render()}else{close();render();exInfo(x.id,true)}};
-A.mus=ds=>{libM=ds.m===libM?'':ds.m;libS='';render()};
+A.mus=ds=>{libM=ds.m===libM?'':ds.m;libS='';libG=libM?GK.findIndex(g=>g.includes(libM)):-1;render()};
 A.libS=ds=>{libS=libS===ds.k?'':ds.k;render()};
-A.libG=ds=>{libG=+ds.g;libS='';render()};
+A.libG=ds=>{libG=+ds.g;libM='';libS='';render()};
 A.calM=ds=>{const x=new Date(cur+'T12:00');cur=ymd(new Date(x.getFullYear(),x.getMonth()+(+ds.d),1));render()};
 A.calDay=ds=>{cur=ds.d;S.tsub=ds.s||'log';save();render();scrollTo(0,0)};
 /* ---------- день в календаре: питание + тренировки, экспорт PDF ---------- */
