@@ -441,6 +441,11 @@ html.lt .wrc{background:#fff;border-color:#f0c9cb}
 .pgt{display:grid;gap:2px;min-width:0;text-shadow:0 1px 6px #000}.pgt b{font:italic 800 16px/1.12 Oswald,sans-serif;text-transform:uppercase}.pgt b.r{color:#ff3b43}.pgt small{font-size:12.5px;color:#ddd;margin-top:3px}
 .pgn{align-self:center;padding:5px 10px;border-radius:999px;border:1.5px solid #ff3b43;background:rgba(10,10,12,.85);font:italic 800 13px/1 Oswald,sans-serif;white-space:nowrap;box-shadow:0 0 8px rgba(225,37,27,.5)}
 html.lt .pgc{color:#fff}
+.fph{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+.fpht{width:64px;height:64px;border-radius:12px;border:1.5px solid #7a1218;background:#111 center/cover no-repeat;padding:0;box-shadow:0 0 8px rgba(225,37,27,.25)}
+.fpha{height:40px;min-width:40px;padding:0 12px;border-radius:12px;border:1px dashed #7a1218;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:18px;cursor:pointer;color:var(--mute)}.fpha span{font-size:13px;font-weight:700}
+.fpha.fphg{padding:0 10px}
+html.lt .fpht{border-color:#f0c9cb}html.lt .fpha{border-color:#e8a0a4}
 /* спортпит */
 .spcats{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.spcats::-webkit-scrollbar{display:none}
 .spcats button{flex:none;min-width:78px;max-width:118px;display:grid;justify-items:center;gap:4px;padding:9px 8px 8px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(rgba(32,32,36,.95),rgba(12,12,14,.95));color:#e6e6e8;font-weight:700;font-size:12px;line-height:1.15;text-align:center}
@@ -1078,7 +1083,7 @@ V.food=()=>{
  const meals=MO.map(i=>{const mn=t('meals')[i],sub=t('mealSub')[i];const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);if(i===3&&!items.length)return '';
   const k=items.reduce((s,[x])=>s+x.k*mult(x),0);
   return `<section class="card${sub?' snack':''}${sub&&!items.length?' empty':''}"><div class="mh"><h3>${mn}${sub?` <small class="mute">${sub}</small>`:''}</h3><span class="mute">${fmt(k)} ${t('kcal')}</span><button class="icon" data-a="addFood" data-m="${i}" aria-label="${t('add')}">+</button></div>
-  ${items.map(([x,j])=>{const m=mult(x);return `<div class="fi" data-a="editFood" data-i="${j}" data-sw="food" data-del="${t('swDel')}"><div><div>${esc(L(x.n))}</div><small class="mute">${x.u?r1(x.g)+' '+t('portionsN'):(x.pc?r1(x.pc)+' '+pcU(x)+' · ':'')+fmt(x.g)+' '+t('g')} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</section>`}).join('');
+  ${fphRow(i)}${items.map(([x,j])=>{const m=mult(x);return `<div class="fi" data-a="editFood" data-i="${j}" data-sw="food" data-del="${t('swDel')}"><div><div>${esc(L(x.n))}</div><small class="mute">${x.u?r1(x.g)+' '+t('portionsN'):(x.pc?r1(x.pc)+' '+pcU(x)+' · ':'')+fmt(x.g)+' '+t('g')} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</section>`}).join('');
  return `<div class="thero fhero" aria-hidden="true"></div><div class="actions"><button class="btn red" data-a="scan">${ic.scan}${t('scan')}</button><button class="btn" data-a="addFood" data-m="-1">${ic.search}${t('search')}</button><button class="btn" data-a="tab" data-t="recipes">${t('fromRecipe')}</button></div>
  ${meals}${d&&d.food.length?`<p class="mute swh">${t('swFood')}</p>`:''}
  <section class="card hero"><div class="ring${tg&&tot.k>tg?' over':''}" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
@@ -2184,6 +2189,20 @@ A.phCmp=()=>{const ds=phDates();if(ds.length<2)return;const a=ds[0],b=ds[ds.leng
  Promise.all(rows.flatMap(r=>[get(r.da+'|'+r.k),get(r.db+'|'+r.k)])).then(()=>modal(`<h3>↔️ ${L(['Было / стало','Було / стало','Before / after'])}</h3>${rows.map(r=>`<div style="margin-top:12px"><b>${L(r.l)}</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">${[r.da,r.db].map(d=>`<div><img src="${PHC[d+'|'+r.k]}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block" alt=""><div class="mute" style="font-size:12px;text-align:center;margin-top:4px">${fmtDate(d)}</div></div>`).join('')}</div></div>`).join('')}`))};
 
 
+/* ---------- фото еды: прямо в приёме пищи, хранятся только в телефоне ---------- */
+const fphIdx=()=>S.fph||(S.fph={});
+const fphList=(d,m)=>((fphIdx()[d]||{})[m]||[]);
+function fphRow(m){const d=cur,l=fphList(d,m);l.forEach(id=>{if(PHC[id]!==undefined)return;PHC[id]=null;phTx('readonly',st=>st.get(id)).then(v=>{PHC[id]=v||'';if(v&&S.tab==='food')render()}).catch(()=>{PHC[id]=''})});
+ return `<div class="fph">${l.map(id=>`<button class="fpht" data-a="fphView" data-id="${id}" data-m="${m}" style="${PHC[id]?`background-image:url('${PHC[id]}')`:''}" aria-label="${L(['Фото еды','Фото їжі','Food photo'])}"></button>`).join('')}
+ <label class="fpha" aria-label="${L(['Сфотографировать еду','Сфотографувати їжу','Take a food photo'])}">📷<span>${l.length?'':L(['Фото','Фото','Photo'])}</span><input type="file" accept="image/*" capture="environment" data-c="fphFile" data-m="${m}" hidden></label>
+ <label class="fpha fphg" aria-label="${L(['Из галереи','З галереї','From gallery'])}">🖼<input type="file" accept="image/*" data-c="fphFile" data-m="${m}" hidden></label></div>`}
+C.fphFile=(ds,el)=>{const f=el.files&&el.files[0];if(!f)return;const d=cur,m=+ds.m,id='f|'+d+'|'+m+'|'+Date.now().toString(36);
+ phShrink(f).then(src=>phTx('readwrite',st=>st.put(src,id)).then(()=>{PHC[id]=src;const o=fphIdx()[d]||(S.fph[d]={});(o[m]||(o[m]=[])).push(id);save();render();toast(L(['Фото еды сохранено','Фото їжі збережено','Food photo saved']))}))
+ .catch(()=>toast(L(['Не удалось сохранить фото','Не вдалося зберегти фото','Could not save the photo'])))};
+A.fphView=ds=>{const id=ds.id,show=src=>modal(`<h3>📷 ${t('meals')[+ds.m]} · ${fmtDate(cur)}</h3><img src="${src}" style="width:100%;border-radius:12px;display:block" alt="">
+ <button class="btn wide" style="margin-top:10px" data-a="fphDel" data-id="${id}" data-m="${ds.m}">🗑 ${L(['Удалить фото','Видалити фото','Delete photo'])}</button>`);
+ if(PHC[id])show(PHC[id]);else phTx('readonly',st=>st.get(id)).then(v=>{PHC[id]=v||'';if(v)show(v)})};
+A.fphDel=ds=>{const id=ds.id,d=cur,m=+ds.m;phTx('readwrite',st=>st.delete(id)).then(()=>{delete PHC[id];const o=fphIdx()[d]||{};o[m]=(o[m]||[]).filter(x=>x!==id);if(!o[m].length)delete o[m];if(!Object.keys(o).length)delete S.fph[d];save();close();render()})};
 /* ---------- поделиться замерами и фото — только с согласия человека ---------- */
 A.shareProg=()=>{const md=mDates(),pd=phDates(),hasProg=[...new Set([...md,...pd])].length>=2;
  modal(`<h3>📤 ${L(['Поделиться прогрессом','Поділитися прогресом','Share your progress'])}</h3>
