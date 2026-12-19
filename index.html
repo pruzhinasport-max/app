@@ -440,6 +440,8 @@ section.card.snack.empty{border-color:#4a1014}
 .mzu{font-size:12px;margin:2px 0 0;text-align:right}
 .mzw{margin-top:10px}.mzb{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid #4a1014;background:linear-gradient(rgba(26,26,29,.95),rgba(10,10,12,.95));font-weight:700;font-size:14px}
 .mzb span{flex:1;white-space:nowrap}.mzb input{width:66px;flex:none;padding:7px 4px;text-align:center;font-weight:800;border-radius:9px;background:#060606}
+.mzf.fem{aspect-ratio:468/1043;background-image:url(img/ui/meas-woman.webp)}
+.mzsx{margin-bottom:12px}
 .mzx{margin-top:10px}.mzx summary{cursor:pointer;color:var(--red2);font-weight:700;font-size:14px;padding:6px 0}
 @media (max-width:370px){.mzf{width:38%}.mzr input{width:54px}.mzlr input{width:46px}}
 html.lt .mzr,html.lt .mzb{background:#fff;border-color:#f0c9cb}html.lt .mzr input,html.lt .mzb input{background:#fff}
@@ -1192,12 +1194,12 @@ TV.lib=()=>`<section class="card bodyc">${bodySvg(libM?[libM]:[],[],true,libM)}<
  <div class="row" style="margin-bottom:8px"><input id="libQ" type="search" placeholder="${t('exSearch')}" value="${esc(libQ)}" autocomplete="off"><button class="btn red" data-a="newEx">+ ${t('own')}</button></div>
  <div class="chips hs"><button class="chip ${libG<0?'on':''}" data-a="libG" data-g="-1">${t('all')}</button>${GR.map((g,i)=>`<button class="chip ${libG===i?'on':''}" data-a="libG" data-g="${i}">${M3(g)}</button>`).join('')}</div>
  ${synCard()}<div id="libList">${libList()}</div>`;
-const MF=['w','bf','neck','shoulders','chest','waist','belly','hips','armL','armR','forearmL','forearmR','thighL','thighR','calf'];
+const MF=['w','bf','neck','shoulders','chest','waist','belly','pelvis','hips','armL','armR','forearmL','forearmR','thighL','thighR','calf'];
 Object.values(S.meas||{}).forEach(m=>{if(m.arm!=null&&m.armR==null){m.armR=m.arm;delete m.arm}if(m.thigh!=null&&m.thighR==null){m.thighR=m.thigh;delete m.thigh}});
-Object.assign(T.ru,{m_shoulders:'Плечи (обхват)',m_armL:'Бицепс левый',m_armR:'Бицепс правый',m_forearmL:'Предплечье левое',m_forearmR:'Предплечье правое',m_thighL:'Бедро левое',m_thighR:'Бедро правое'});
-Object.assign(T.uk,{m_shoulders:'Плечі (обхват)',m_armL:'Біцепс лівий',m_armR:'Біцепс правий',m_forearmL:'Передпліччя ліве',m_forearmR:'Передпліччя праве',m_thighL:'Стегно ліве',m_thighR:'Стегно праве'});
-Object.assign(T.en,{m_shoulders:'Shoulders',m_armL:'Left biceps',m_armR:'Right biceps',m_forearmL:'Left forearm',m_forearmR:'Right forearm',m_thighL:'Left thigh',m_thighR:'Right thigh'});
-const mCls=(k,dd)=>!dd?'':['w','bf','waist','belly'].includes(k)?(dd<0?'good':'bad'):['shoulders','chest','armL','armR','forearmL','forearmR','thighL','thighR','calf'].includes(k)?(dd>0?'good':'bad'):'';
+Object.assign(T.ru,{m_pelvis:'Бёдра (обхват)',m_shoulders:'Плечи (обхват)',m_armL:'Бицепс левый',m_armR:'Бицепс правый',m_forearmL:'Предплечье левое',m_forearmR:'Предплечье правое',m_thighL:'Бедро левое',m_thighR:'Бедро правое'});
+Object.assign(T.uk,{m_pelvis:'Стегна (обхват)',m_shoulders:'Плечі (обхват)',m_armL:'Біцепс лівий',m_armR:'Біцепс правий',m_forearmL:'Передпліччя ліве',m_forearmR:'Передпліччя праве',m_thighL:'Стегно ліве',m_thighR:'Стегно праве'});
+Object.assign(T.en,{m_pelvis:'Hips',m_shoulders:'Shoulders',m_armL:'Left biceps',m_armR:'Right biceps',m_forearmL:'Left forearm',m_forearmR:'Right forearm',m_thighL:'Left thigh',m_thighR:'Right thigh'});
+const mCls=(k,dd)=>!dd?'':['w','bf','waist','belly','pelvis'].includes(k)?(dd<0?'good':'bad'):['shoulders','chest','armL','armR','forearmL','forearmR','thighL','thighR','calf'].includes(k)?(dd>0?'good':'bad'):'';
 const mLbl=k=>k==='w'?t('weight'):k==='bf'?t('bf'):t('m_'+k)+', '+t('cm');
 const mv=(d,k)=>k==='w'?S.weights[d]:k==='bf'?S.bf[d]:S.meas[d]?.[k];
 const mDates=()=>[...new Set([...Object.keys(S.weights),...Object.keys(S.bf),...Object.keys(S.meas)])].filter(d=>MF.some(k=>mv(d,k)!=null)).sort();
@@ -1206,14 +1208,19 @@ TV.meas=()=>{
  const mi=(k,ph)=>`<input type="number" inputmode="decimal" step="0.1" data-c="meas" data-k="${k}" value="${mv(cur,k)??''}" placeholder="${ph||'—'}">`,nm0=k=>t('m_'+k),cmS=' '+t('cm');
  const row=(n,lbl,inner,two)=>`<div class="mzr${two?' two2':''}"><span class="mzn">${n}</span><span class="mzl">${lbl}</span>${inner}</div>`;
  const LR=(a,b)=>`<span class="mzlr"><i>${L(['Л','Л','L'])}</i>${mi(a)}<i>${L(['П','П','R'])}</i>${mi(b)}</span>`;
- const form=`<section class="card mzc"><h3 class="mzh"><svg viewBox="0 0 24 24"><circle cx="9" cy="11" r="7"/><circle cx="9" cy="11" r="2"/><path d="M9 18h13v-4h-6M13 18v-2M16 18v-2.5M19 18v-2"/></svg>${t('body')} — ${fmtDate(cur)}</h3>
- <div class="mzg"><div class="mzf" role="img" aria-label="${L(['Где мерить','Де міряти','Where to measure'])}"></div><div class="mzls">
- ${row(1,t('height').split(',')[0],`<input type="number" inputmode="decimal" data-c="measH" value="${P().height||''}" placeholder="—">`)}
+ let msx='';try{msx=localStorage.getItem('pz-msex')||''}catch(e){}const fem=(msx||P().sex)==='f';
+ const sxT=`<div class="seg mzsx"><button data-a="msex" data-s="m" class="${fem?'':'on'}">♂ ${L(['Мужчина','Чоловік','Male'])}</button><button data-a="msex" data-s="f" class="${fem?'on':''}">♀ ${L(['Девушка','Дівчина','Female'])}</button></div>`;
+ const rowsM=`${row(1,t('height').split(',')[0],`<input type="number" inputmode="decimal" data-c="measH" value="${P().height||''}" placeholder="—">`)}
  ${row(2,nm0('neck'),mi('neck'))}${row(3,nm0('chest'),mi('chest'))}${row(4,nm0('arm'),LR('armL','armR'),1)}
- ${row(5,nm0('waist'),mi('waist'))}${row(6,nm0('belly'),mi('belly'))}${row(7,nm0('thigh'),LR('thighL','thighR'),1)}${row(8,nm0('calf'),mi('calf'))}
+ ${row(5,nm0('waist'),mi('waist'))}${row(6,nm0('belly'),mi('belly'))}${row(7,nm0('thigh'),LR('thighL','thighR'),1)}${row(8,nm0('calf'),mi('calf'))}`;
+ const rowsF=`${row(1,nm0('waist'),mi('waist'))}${row(2,L(['Бёдра','Стегна','Hips']),mi('pelvis'))}${row(3,L(['Ягодицы','Сідниці','Glutes']),mi('hips'))}${row(4,nm0('chest'),mi('chest'))}
+ ${row(5,L(['Руки (бицепс)','Руки (біцепс)','Arms (biceps)']),LR('armL','armR'),1)}${row(6,nm0('thigh'),LR('thighL','thighR'),1)}${row(7,nm0('calf'),mi('calf'))}`;
+ const form=`<section class="card mzc">${sxT}<h3 class="mzh"><svg viewBox="0 0 24 24"><circle cx="9" cy="11" r="7"/><circle cx="9" cy="11" r="2"/><path d="M9 18h13v-4h-6M13 18v-2M16 18v-2.5M19 18v-2"/></svg>${t('body')} — ${fmtDate(cur)}</h3>
+ <div class="mzg"><div class="mzf${fem?' fem':''}" role="img" aria-label="${L(['Где мерить','Де міряти','Where to measure'])}"></div><div class="mzls">
+ ${fem?rowsF:rowsM}
  <p class="mute mzu">${L(['Все объёмы — в см','Усі об’єми — у см','All girths in cm'])}</p></div></div>
  <div class="two mzw"><label class="mzb"><span>⚖️ ${t('weight')}</span>${mi('w',r1(w))}</label><label class="mzb"><span>💧 ${t('bf')}</span>${mi('bf')}</label></div>
- <details class="mzx"><summary>${L(['Ещё замеры: плечи, ягодицы, предплечья','Ще заміри: плечі, сідниці, передпліччя','More: shoulders, glutes, forearms'])}</summary><div class="two mgrid">${['shoulders','hips','forearmL','forearmR'].map(k=>`<label class="fl">${mLbl(k)}${mi(k)}</label>`).join('')}</div></details>
+ <details class="mzx"><summary>${fem?L(['Ещё замеры: шея, плечи, живот, предплечья','Ще заміри: шия, плечі, живіт, передпліччя','More: neck, shoulders, belly, forearms']):L(['Ещё замеры: плечи, ягодицы, бёдра, предплечья','Ще заміри: плечі, сідниці, стегна, передпліччя','More: shoulders, glutes, hips, forearms'])}</summary><div class="two mgrid">${(fem?['neck','shoulders','belly','forearmL','forearmR']:['shoulders','hips','pelvis','forearmL','forearmR']).map(k=>`<label class="fl">${mLbl(k)}${mi(k)}</label>`).join('')}</div></details>
  ${S.bf[cur]?`<p style="margin:12px 0 0">${t('fatMass')}: <b>${r1(w*S.bf[cur]/100)} ${t('kg')}</b> · ${t('leanMass')}: <b>${r1(w-w*S.bf[cur]/100)} ${t('kg')}</b></p>`:''}
  <p class="mute" style="font-size:13px;margin:10px 0 0">${t('measNote')}</p></section>`;
  if(!ds.length)return form+phSec()+`<p class="empty">${t('noMeas')}</p>`;
@@ -1905,6 +1912,7 @@ C.woMin=(ds,el)=>{day().wo[+ds.i].min=Math.max(0,+el.value||0);save();render()};
 const upTon=ds=>{const d=day(),w=d.wo[+ds.i],e=w.ex[+ds.j],set=(id,v)=>{const b=document.getElementById(id);if(b)b.textContent=fmt(v)};set('ton-'+ds.i+'-'+ds.j,exTon(e));set('wton-'+ds.i,woTon(w));set('dton',d.wo.reduce((a,x)=>a+woTon(x),0))};
 C.setW=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].w=el.value;save();upTon(ds)};
 C.setR=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].r=el.value;save();upTon(ds);if(el.value&&woStartAuto(+ds.i))render()};
+A.msex=ds=>{try{localStorage.setItem('pz-msex',ds.s)}catch(e){}render()};
 C.measH=(ds,el)=>{const v=+el.value;if(v>=100&&v<=250){S.profile=Object.assign({},P(),{height:v});save()}render()};
 C.meas=(ds,el)=>{const k=ds.k,v=+el.value;if(k==='w'){if(v>0)S.weights[cur]=v;else delete S.weights[cur]}else if(k==='bf'){if(v>2&&v<70)S.bf[cur]=v;else delete S.bf[cur]}else{const m=S.meas[cur]||(S.meas[cur]={});if(v>0)m[k]=v;else delete m[k];if(!Object.keys(m).length)delete S.meas[cur]}save();render()};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.preventDefault();f(el.dataset,el)}});
