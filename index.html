@@ -405,8 +405,12 @@ html.lt .set input{background:#fff;border-color:#e2d4d5}
 html.lt .p5all{background:#fff3f3}
 html.lt .exthumb{border-color:#f0c9cb}
 /* питание: красный вместо зелёного */
-.mb .mv{color:var(--ink)}.mb i b{background:linear-gradient(90deg,#ff2d36,#ff7a40)!important;color:#ff2d36}
-.mb.over .mv{color:var(--red2)}.mb.over i b{background:#ff2d36!important}
+.mb .mv{color:var(--good)}.mb i b{background:var(--good)!important;color:var(--good)}
+.mb.over .mv{color:var(--red2)}.mb.over i b{background:#ff2d36!important;color:#ff2d36}
+.ring{background:conic-gradient(var(--good) calc(var(--p)*1%),#2a2a2f 0);filter:drop-shadow(0 0 4px rgba(52,198,106,.8))}
+.ring.over{background:conic-gradient(var(--red) calc(var(--p)*1%),#2a2a2f 0);filter:drop-shadow(0 0 4px rgba(225,37,27,.9))}
+html.lt .ring{background:conic-gradient(var(--good) calc(var(--p)*1%),#e4e4ea 0);filter:drop-shadow(0 0 2px rgba(31,157,82,.6))}
+html.lt .ring.over{background:conic-gradient(var(--red) calc(var(--p)*1%),#e4e4ea 0);filter:drop-shadow(0 0 2px rgba(225,37,27,.6))}
 section.card:not(.snack) .mh .icon[data-a=addFood]{background:linear-gradient(#ff2d36,#a50d14);border-color:#ff5a60;color:#fff;box-shadow:0 0 10px rgba(225,37,27,.5)}
 section.card.snack{margin-left:12px;margin-right:12px}
 section.card.snack.empty{border-color:#4a1014}
@@ -1008,7 +1012,7 @@ V.food=()=>{
   ${items.map(([x,j])=>{const m=mult(x);return `<div class="fi" data-a="editFood" data-i="${j}" data-sw="food" data-del="${t('swDel')}"><div><div>${esc(L(x.n))}</div><small class="mute">${x.u?r1(x.g)+' '+t('portionsN'):(x.pc?r1(x.pc)+' '+pcU(x)+' · ':'')+fmt(x.g)+' '+t('g')} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</section>`}).join('');
  return `<div class="actions"><button class="btn red" data-a="scan">${ic.scan}${t('scan')}</button><button class="btn" data-a="addFood" data-m="-1">${ic.search}${t('search')}</button><button class="btn" data-a="tab" data-t="recipes">${t('fromRecipe')}</button></div>
  ${meals}${d&&d.food.length?`<p class="mute swh">${t('swFood')}</p>`:''}
- <section class="card hero"><div class="ring" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
+ <section class="card hero"><div class="ring${tg&&tot.k>tg?' over':''}" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
  <div><small class="mute">${t('goal')}: ${fmt(tg)} ${t('kcal')}${custOn()?` · <span style="color:var(--red2)">${t('nmOwnTag')}</span>`:''}</small><div class="big ${rem<0?'bad':''}">${rem<0?t('over'):t('left')}: ${fmt(Math.abs(rem))}</div>
  ${mb('protein',tot.p,pg,pLim())}${mb('fat',tot.f,fg)}${mb('carbs',tot.c,cg)}</div></section>
  ${waterCard(d,w)}
