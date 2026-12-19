@@ -748,7 +748,7 @@ let libQ='',libG=-1,libM='',newMus=[];
 const filtEx=(q,g,m)=>{q=(q||'').trim().toLowerCase();return allEx().filter(x=>(g<0||x.g===g)&&(!m||x.p.includes(m)||x.s.includes(m))&&(!q||(Array.isArray(x.n)?x.n.join(' '):x.n).toLowerCase().includes(q)))};
 /* ---------- вкладка тренировок ---------- */
 const TV={};
-V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4 t5">${['log','cal','lib','meas','music'].map(k=>`<button data-a="tsub" data-s="${k}" class="${sub===k?'on':''}"${k==='music'?` aria-label="${t('ts_music')}"`:''}>${k==='music'?'🎵':t('ts_'+k)}</button>`).join('')}</div>`+TV[sub]()};
+V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4 t5">${['log','cal','lib','meas','music'].map(k=>`<button data-a="tsub" data-s="${k}" class="${sub===k?'on':''}"${k==='music'?` aria-label="${t('ts_music')}"`:''}>${k==='music'?'🎵':t('ts_'+k)}</button>`).join('')}</div>`+(TV[sub]||TV.log)()};
 TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
@@ -906,7 +906,7 @@ function render(){
  document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.s===(S.tsub||'log'));b.querySelector('span').textContent=t('ts_'+b.dataset.s)});
  $('#datebar').style.display=(S.tab==='food'||(S.tab==='train'&&['log','meas'].includes(S.tsub||'log')))?'':'none';
  $('#dateLbl').textContent=fmtDate(cur);
- $('#main').innerHTML=V[S.tab]();
+ try{$('#main').innerHTML=V[S.tab]()}catch(e){console.error(e);$('#main').innerHTML='<p class="empty">⚠️ '+esc(e.message)+'</p>'}
  const lq=$('#libQ');if(lq)lq.oninput=()=>{libQ=lq.value;$('#libList').innerHTML=libList()};
  const sq=$('#spQ');if(sq)sq.oninput=()=>{spQ=sq.value;const q=spQ.trim().toLowerCase(),cats=[...new Set(DATA.sp.map(r=>LD(r).tag))];$('#spList').innerHTML=spCards(DATA.sp.map((r,i)=>[r,i]).filter(([r])=>{const x=LD(r);return (!spCatN||[r.ru.tag,r.uk.tag,r.en&&r.en.tag].includes(spCatN))&&(!q||(x.n+' '+x.sub+' '+r.ru.n+' '+r.uk.n+' '+(r.en?r.en.n:'')).toLowerCase().includes(q))}),cats)};
 }

@@ -1114,7 +1114,7 @@ vid:'<svg viewBox="0 0 24 24" class="bi"><rect x="3" y="7" width="18" height="14
 paste:'<svg viewBox="0 0 24 24" class="bi"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg>',
 pdf:'<svg viewBox="0 0 24 24" class="bi"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 14h6M9 18h4"/></svg>',
 run:'<svg viewBox="0 0 24 24" class="bi"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2v5M10 15l1-5-3 1-2 3M11 10l4 3h4"/><path d="M19 15a2.5 2.5 0 0 0-2.5 2.5c0 1.8 2.5 4 2.5 4s2.5-2.2 2.5-4A2.5 2.5 0 0 0 19 15z" fill="currentColor"/></svg>'};
-V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4 t5 tsx">${['log','cal','lib','meas','music'].map(k=>`<button data-a="tsub" data-s="${k}" class="${sub===k?'on':''}">${IC[k]}<span>${t('ts_'+k)}</span></button>`).join('')}</div>`+TV[sub]()};
+V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4 t5 tsx">${['log','cal','lib','meas','music'].map(k=>`<button data-a="tsub" data-s="${k}" class="${sub===k?'on':''}">${IC[k]}<span>${t('ts_'+k)}</span></button>`).join('')}</div>`+(TV[sub]||TV.log)()};
 TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
@@ -1282,7 +1282,7 @@ function render(){
  document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t===S.tab);b.querySelector('span').textContent=t(b.dataset.t)});
  $('#datebar').style.display=(S.tab==='food'||(S.tab==='train'&&['log','meas'].includes(S.tsub||'log')))?'':'none';
  $('#dateLbl').textContent=fmtDate(cur);
- $('#main').innerHTML=V[S.tab]();
+ try{$('#main').innerHTML=V[S.tab]()}catch(e){console.error(e);$('#main').innerHTML='<p class="empty">⚠️ '+esc(e.message)+'</p>'}
  const lq=$('#libQ');if(lq)lq.oninput=()=>{libQ=lq.value;$('#libList').innerHTML=libList()};
  const sq=$('#spQ');if(sq)sq.oninput=()=>{spQ=sq.value;const q=spQ.trim().toLowerCase(),cats=[...new Set(DATA.sp.map(r=>LD(r).tag))];$('#spList').innerHTML=spCards(DATA.sp.map((r,i)=>[r,i]).filter(([r])=>{const x=LD(r);return (!spCatN||[r.ru.tag,r.uk.tag,r.en&&r.en.tag].includes(spCatN))&&(!q||(x.n+' '+x.sub+' '+r.ru.n+' '+r.uk.n+' '+(r.en?r.en.n:'')).toLowerCase().includes(q))}),cats)};
 }
