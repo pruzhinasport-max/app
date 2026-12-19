@@ -426,6 +426,20 @@ section.card:not(.snack) .mh .icon[data-a=addFood]{background:linear-gradient(#f
 section.card.snack{margin-left:12px;margin-right:12px}
 section.card.snack.empty{border-color:#4a1014}
 .syn h3{font-size:17px}.syn .chips{flex-wrap:wrap;gap:6px}.syn .chip{font-size:13.5px;padding:6px 11px;min-height:34px}.synd{margin:10px 0 0;font-size:14px;line-height:1.4;padding:10px 12px;border-radius:12px;background:rgba(225,37,27,.1);border:1px solid rgba(225,37,27,.35)}
+/* спортпит */
+.spcats{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.spcats::-webkit-scrollbar{display:none}
+.spcats button{flex:none;min-width:78px;max-width:118px;display:grid;justify-items:center;gap:4px;padding:9px 8px 8px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(rgba(32,32,36,.95),rgba(12,12,14,.95));color:#e6e6e8;font-weight:700;font-size:12px;line-height:1.15;text-align:center}
+.spcats button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spcats button.on{background:linear-gradient(#ff2a33,#b00d14);border-color:#ff5a60;color:#fff;box-shadow:0 0 14px rgba(225,37,27,.55)}
+.spg{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px}
+.spc{grid-template-columns:72px minmax(0,1fr);align-items:center;gap:8px;padding:8px 8px 10px;border-color:#5a0c10;background:radial-gradient(90% 120% at 0% 50%,rgba(225,37,27,.18),transparent 60%),linear-gradient(rgba(22,22,25,.95),rgba(8,8,9,.96));box-shadow:0 0 12px rgba(225,37,27,.18)}
+.spc .jar{background:none;height:92px}.spc .jar img{width:100%;height:100%;object-fit:contain;-webkit-mask:radial-gradient(ellipse 62% 60% at 50% 52%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 62% 60% at 50% 52%,#000 62%,transparent 100%)}
+.spt small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.spc .jar svg{height:84px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.spt{display:grid;gap:3px;min-width:0}.spt b{font-size:14px;line-height:1.15;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.spt small{font-size:11.5px;line-height:1.3}
+.spc .sptag{justify-self:start;background:var(--cc);color:#fff;padding:2px 6px;border-radius:7px;font-size:9.5px;font-weight:800;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.spc .evd{width:18px;height:5px}.spc .evd.on{background:#22e05a;box-shadow:0 0 5px rgba(34,224,90,.6)}
+html.lt .spcats button{background:linear-gradient(#fff,#f0f0f3);color:#333}html.lt .spcats button.on{background:linear-gradient(#ff3a42,#d0121b);color:#fff}
+html.lt .spc{background:#fff;border-color:#f0d4d6;box-shadow:0 2px 10px rgba(225,37,27,.08)}html.lt .spc .jar{background:none}
 /* меню и рецепты */
 .fhero{background-image:url(img/ui/hero-food.webp);height:130px;background-position:center 55%}
 .rhero{position:relative;height:92px;margin:-4px -14px 10px;display:flex;align-items:center;gap:10px;padding-left:16px;background:url(img/ui/hero-food.webp) 70% 55%/cover no-repeat;font:italic 800 24px/1 Oswald,sans-serif;color:#fff;-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
@@ -1830,18 +1844,26 @@ A.recCat=ds=>{recCat=ds.c;render()};
 A.recipe2=ds=>{selMeal=defMeal();recPor=1;recipe2(+ds.i)};
 A.recPor=ds=>{recPor=+ds.v;document.querySelectorAll('#porSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===recPor))};
 A.addRecipe2=ds=>{const r=DATA.rec[+ds.i],ru=r.ru,uk=r.uk;day(cur).food.push({n:[ru.n,uk.n],k:num(ru.kcal),p:num(ru.m[0]),f:num(ru.m[1]),c:num(ru.m[2]),g:recPor,u:1,m:selMeal});save();close();toast(t('added'))};
-const SPCOL=['#e1251b','#3b82f6','#f59e0b','#facc15','#94a3b8','#ec4899'];
+const SPIMG=['whey','isolate','casein','veg','gainer','bcaa','eaa','glutamine','beta','citrulline','carnitine','hmb'];
+const SPCOL=['#e1251b','#2f6bff','#f59e0b','#16a34a','#64748b','#ec4899'];
+const SPIC=['<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M9 3h6v3l2 3v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9l2-3z"/><path d="M7 12h10"/></svg>',
+'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="17" r="2.2"/><circle cx="12" cy="13" r="2.2"/><path d="M12 7.2v3.6M10.3 14.4l-3.5 1.6M13.7 14.4l3.5 1.6"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>',
+'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-40 12 12.5)"/><path d="M9.5 8.5l5 5.5"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M8 5a2.5 2.5 0 1 0-3 3l8 8a2.5 2.5 0 1 0 3 3 2.5 2.5 0 1 0 3-3 2.5 2.5 0 1 0-3-3L8 5a2.5 2.5 0 1 0-3 3"/></svg>'];
 V.sport=()=>{if(!DATA.sp)return V_sportOld();
  const cats=[...new Set(DATA.sp.map(r=>LD(r).tag))],q=spQ.trim().toLowerCase();
  const list=DATA.sp.map((r,i)=>[r,i]).filter(([r])=>{const x=LD(r);return (!spCatN||[r.ru.tag,r.uk.tag,r.en&&r.en.tag].includes(spCatN))&&(!q||(x.n+' '+x.sub+' '+r.ru.n+' '+r.uk.n+' '+(r.en?r.en.n:'')).toLowerCase().includes(q))});
  return `<input id="spQ" type="search" placeholder="${t('spSearch')}" value="${esc(spQ)}" autocomplete="off" style="margin-bottom:8px">
- <div class="chips hs"><button class="chip ${!spCatN?'on':''}" data-a="spCat2" data-c="">${t('all')}</button>${cats.map((c,i)=>`<button class="chip ${spCatN===c?'on':''}" data-a="spCat2" data-c="${esc(c)}"><i class="dot" style="background:${SPCOL[i%6]}"></i>${esc(c)}</button>`).join('')}</div>
+ <div class="spcats"><button class="${!spCatN?'on':''}" data-a="spCat2" data-c="">${SPIC[0]}<span>${t('all')}</span></button>${cats.map((c,i)=>`<button class="${spCatN===c?'on':''}" data-a="spCat2" data-c="${esc(c)}" style="--cc:${SPCOL[i%6]}">${SPIC[i+1]||SPIC[0]}<span>${esc(c)}</span></button>`).join('')}</div>
  <div class="spg" id="spList">${spCards(list,cats)}</div>${tgBanner()}`};
 const evDots=n=>[1,2,3].map(k=>`<i class="evd${k<=n?' on':''}"></i>`).join('');
-const spCards=(list,cats)=>list.length?list.map(([r,i])=>{const x=LD(r);return `<button class="spc" data-a="sp2" data-i="${i}"><div class="jar">${cleanSvg(r.svg)}</div><span class="sptag" style="color:${SPCOL[cats.indexOf(x.tag)%6]}">${esc(x.tag)}</span><b>${esc(x.n)}</b><small class="mute">${esc(x.sub)}</small><span class="evr">${evDots(x.ev)}</span></button>`}).join(''):`<p class="empty">${t('nothing')}</p>`;
+const spCards=(list,cats)=>list.length?list.map(([r,i])=>{const x=LD(r);return `<button class="spc" data-a="sp2" data-i="${i}" style="--cc:${SPCOL[cats.indexOf(x.tag)%6]}"><div class="jar">${SPIMG.includes(r.id)?`<img src="${BASE}img/sp/${r.id}.webp" alt="" loading="lazy">`:cleanSvg(r.svg)}</div><div class="spt"><span class="sptag">${esc(x.tag)}</span><b>${esc(x.n)}</b><small class="mute">${esc(x.sub)}</small><span class="evr">${evDots(x.ev)}</span></div></button>`}).join(''):`<p class="empty">${t('nothing')}</p>`;
 const SPFOOD=[[/сывороточ|изолят/i,'whey'],[/казеин/i,'casein'],[/гейнер/i,'gainer']];
 function sp2(i){const r=DATA.sp[i],x=LD(r),f=(SPFOOD.find(([re])=>re.test(r.ru.n))||[])[1];
- modal(`<div class="sptop"><div class="jar big">${cleanSvg(r.svg)}</div><div><span class="gchip">${esc(x.tag)}</span><h3 style="margin:6px 0 4px">${esc(x.n)}</h3><p class="mute" style="margin:0">${esc(x.sub)}</p><p class="evr" style="margin:8px 0 0">${evDots(x.ev)} <small class="mute">${esc(x.evt)}</small></p></div></div>
+ modal(`<div class="sptop"><div class="jar big">${SPIMG.includes(r.id)?`<img src="${BASE}img/sp/${r.id}.webp" alt="" style="width:100%;height:100%;object-fit:contain">`:cleanSvg(r.svg)}</div><div><span class="gchip">${esc(x.tag)}</span><h3 style="margin:6px 0 4px">${esc(x.n)}</h3><p class="mute" style="margin:0">${esc(x.sub)}</p><p class="evr" style="margin:8px 0 0">${evDots(x.ev)} <small class="mute">${esc(x.evt)}</small></p></div></div>
  ${x.sec.map(([c,h,p])=>`<div class="sps ${esc(c)}"><b>${esc(h)}</b><p>${esc(p)}</p></div>`).join('')}
  ${f?`<button class="btn red wide" style="margin-top:12px" data-a="spAdd2" data-f="${f}">${t('addServing')} · ${FB[f].dg} ${t('g')}</button>`:''}
  <div class="row2"><button class="btn" data-a="sp2" data-i="${(i-1+DATA.sp.length)%DATA.sp.length}">← ${esc(LD(DATA.sp[(i-1+DATA.sp.length)%DATA.sp.length]).n)}</button><button class="btn" data-a="sp2" data-i="${(i+1)%DATA.sp.length}">${esc(LD(DATA.sp[(i+1)%DATA.sp.length]).n)} →</button></div>`)}
