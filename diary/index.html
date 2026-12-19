@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Pruzhina Sport — Дневник</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"></noscript></noscript>
 <script>try{if(localStorage.getItem('pz-theme')==='light'){document.documentElement.classList.add('lt');document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content='#f3f3f5')})}}catch(e){}</script>
 <style>
 /* VOICE: спортивный, уверенный, по-тренерски прямой
@@ -325,6 +325,134 @@ html.lt .wv{color:#1f74d6}
 #thmBtn{min-width:40px;padding:0 6px;font-size:17px}
 @media (max-width:420px){.logo{font-size:19px;white-space:nowrap}.top{gap:6px}}
 html.lt .gchip.tcar{color:#2f6fd0}
+/* ===== REDESIGN 2026-12: чёрно-красный «зал» ===== */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#060606 url(../img/ui/gym-bg.webp) center top/cover no-repeat;pointer-events:none}
+html,body{background:#060606}
+html.lt,html.lt body{background:var(--bg)}html.lt body::before{display:none}
+header{background:linear-gradient(rgba(16,16,18,.92),rgba(6,6,7,.86));border-bottom:1px solid #3a0a0c;box-shadow:0 2px 18px rgba(225,37,27,.22)}
+.logo{font:italic 800 clamp(16px,4.9vw,22px)/1 Oswald,sans-serif;letter-spacing:.2px;white-space:nowrap;overflow:hidden;gap:8px}
+.lgimg{width:44px;height:44px;border-radius:10px;flex:none;object-fit:cover}
+.hbtn{background:linear-gradient(#222226,#0d0d0f);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 3px 10px rgba(0,0,0,.5)}
+.datebar b{font-weight:700;font-size:20px}
+.datebar::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 10px var(--red)}
+.datebar{position:relative}
+.card{background:linear-gradient(rgba(24,24,27,.93),rgba(10,10,12,.95));border-color:#3a1416;box-shadow:0 0 16px rgba(225,37,27,.16),inset 0 1px 0 rgba(255,255,255,.05)}
+.btn{background:linear-gradient(rgba(34,34,38,.96),rgba(12,12,14,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 12px rgba(0,0,0,.55)}
+.btn.ghost{background:rgba(10,10,12,.7);border-color:#8a1016;box-shadow:inset 0 0 12px rgba(225,37,27,.18)}
+.btn.red{background:linear-gradient(#ff2d36,#c10f17 55%,#8d0a10);border-color:#ff6066;box-shadow:0 0 20px rgba(225,37,27,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn .bi{width:28px;height:28px;stroke:var(--red2);stroke-width:2.2;flex:none}
+.btn.red .bi{stroke:#fff}
+main>.btn.wide,main .btn.wide{justify-content:flex-start;padding-left:16px;gap:12px}
+.btn.ghost.wide{justify-content:center;padding-left:14px}
+.btn.bmain{justify-content:center!important;font-size:20px;min-height:60px}.btn.bmain .bi{width:34px;height:34px;stroke:#1a1a1a;stroke-width:3.2;filter:drop-shadow(0 0 1px rgba(255,255,255,.6))}
+.btn.bx{justify-content:flex-start;gap:10px;white-space:nowrap;font-size:15px}
+.thero{height:118px;margin:-4px -14px 12px;background:url(../img/ui/hero-train.webp) center 45%/cover;-webkit-mask:linear-gradient(transparent,#000 22%,#000 72%,transparent);mask:linear-gradient(transparent,#000 22%,#000 72%,transparent)}
+.seg{background:rgba(14,14,16,.85)}
+.seg button.on{background:linear-gradient(#ff2a33,#b00d14);box-shadow:0 0 14px rgba(225,37,27,.55)}
+.seg.tsx{background:none;border:0;padding:0;gap:6px}
+.seg.tsx button{display:grid;justify-items:center;gap:3px;padding:8px 2px 6px;min-height:62px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(rgba(32,32,36,.95),rgba(12,12,14,.95));color:#e6e6e8;font-size:11.5px;font-weight:600;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.seg.tsx button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg.tsx button.on{background:linear-gradient(#ff2a33,#b00d14);border-color:#ff5a60;color:#fff;box-shadow:0 0 16px rgba(225,37,27,.6)}
+@media (max-width:360px){.seg.tsx button{font-size:10px}}
+nav{background:#0a0a0b!important;border-top:1px solid #2b0a0c}
+/* карточка упражнения */
+.exthumb{width:50px;height:50px;flex:none;border-radius:12px;overflow:hidden;border:1px solid #5a0c10;background:#0b0b0c;display:block}
+.exthumb svg{width:100%;height:100%;display:block}
+.exn{gap:10px}.exnt{display:grid;gap:1px}.exnt b{font-size:17px;line-height:1.2}.exnt small{font-size:13px}
+.set>span.mute:first-child{min-width:30px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(#ff2d36,#a50d14);box-shadow:0 0 8px rgba(225,37,27,.45)}
+.set.drop>span.mute:first-child{background:#1d1d21;color:var(--red2);box-shadow:none;border:1px dashed var(--red2)}
+.set input{background:#0b0b0c;border-color:#3a2a2c;text-align:center;font-weight:800;font-size:18px}
+.sdel{color:#5a5a62;margin-left:4px}
+.set{grid-template-columns:32px minmax(0,1fr) 14px minmax(0,1fr) 30px}
+.wo:has(.p5all) .p5b:not(.on){display:none}
+.p5all{background:rgba(40,6,8,.88);border-color:#c4141c;box-shadow:0 0 14px rgba(225,37,27,.3)}
+/* светлая тема */
+html.lt header{background:rgba(255,255,255,.94);box-shadow:0 2px 12px rgba(225,37,27,.12);border-bottom-color:#f0c9cb}
+html.lt .card{background:#fff;border-color:#f0d4d6;box-shadow:0 2px 12px rgba(225,37,27,.08)}
+html.lt .btn{background:linear-gradient(#fff,#f2f2f5);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+html.lt .btn.red{background:linear-gradient(#ff3a42,#d0121b);box-shadow:0 4px 14px rgba(225,37,27,.35)}
+html.lt .btn.ghost{background:#fff;border-color:#e8a0a4}
+html.lt .hbtn{background:linear-gradient(#fff,#f0f0f3);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+html.lt .seg{background:#f0f0f3}
+html.lt .seg.tsx button{background:linear-gradient(#fff,#f0f0f3);color:#333;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+html.lt .seg.tsx button.on{background:linear-gradient(#ff3a42,#d0121b);color:#fff}
+html.lt .thero{-webkit-mask:linear-gradient(transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(transparent,#000 15%,#000 85%,transparent);border-radius:14px;margin:0 0 12px}
+html.lt nav{background:#fff!important;border-top-color:#f0d4d6}
+html.lt .set input{background:#fff;border-color:#e2d4d5}
+html.lt .p5all{background:#fff3f3}
+html.lt .exthumb{border-color:#f0c9cb}
+/* питание: красный вместо зелёного */
+:root{--ck:#34c66a;--cp:#3b9cff;--cf:#f5c518;--cc:#ff8a1f}
+html.lt{--cf:#d9a400;--cc:#f07a0a;--cp:#1f7fe0}
+.mic{width:18px;height:18px;flex:none;vertical-align:-3px;margin-right:6px;color:var(--mc,currentColor)}
+.mc-kcal{--mc:var(--ck)}.mc-protein{--mc:var(--cp)}.mc-fat{--mc:var(--cf)}.mc-carbs{--mc:var(--cc)}
+.mb>div>span:first-child{display:flex;align-items:center}
+.mb .mv{color:var(--mc,var(--good))}.mb i b{background:var(--mc,var(--good))!important;color:var(--mc,var(--good))}
+.mb.over{--mc:#ff2d36}.mb.over .mv{color:var(--red2)}
+.mn-tg>div{position:relative}.mn-tg>div .mic{display:block;margin:0 auto 2px;width:22px;height:22px}.mn-tg>div b{color:var(--mc)}
+.mn-tg>div{border:1px solid color-mix(in srgb,var(--mc) 45%,transparent)}
+.mn-tg>div.over{--mc:#ff2d36}
+.mn-mac span{display:inline-flex;align-items:center}.mn-mac span b{color:var(--mc)}
+.mbar i:nth-child(1){color:var(--cp);background:var(--cp)!important}.mbar i:nth-child(2){color:var(--cf);background:var(--cf)!important}.mbar i:nth-child(3){color:var(--cc);background:var(--cc)!important}
+.mleg span:nth-child(1) i{color:var(--cp);background:var(--cp)!important}.mleg span:nth-child(2) i{color:var(--cf);background:var(--cf)!important}.mleg span:nth-child(3) i{color:var(--cc);background:var(--cc)!important}
+.ring{background:conic-gradient(var(--good) calc(var(--p)*1%),#2a2a2f 0);filter:drop-shadow(0 0 4px rgba(52,198,106,.8))}
+.ring.over{background:conic-gradient(var(--red) calc(var(--p)*1%),#2a2a2f 0);filter:drop-shadow(0 0 4px rgba(225,37,27,.9))}
+html.lt .ring{background:conic-gradient(var(--good) calc(var(--p)*1%),#e4e4ea 0);filter:drop-shadow(0 0 2px rgba(31,157,82,.6))}
+html.lt .ring.over{background:conic-gradient(var(--red) calc(var(--p)*1%),#e4e4ea 0);filter:drop-shadow(0 0 2px rgba(225,37,27,.6))}
+section.card:not(.snack) .mh .icon[data-a=addFood]{background:linear-gradient(#ff2d36,#a50d14);border-color:#ff5a60;color:#fff;box-shadow:0 0 10px rgba(225,37,27,.5)}
+section.card.snack{margin-left:12px;margin-right:12px}
+section.card.snack.empty{border-color:#4a1014}
+.syn h3{font-size:17px}.syn .chips{flex-wrap:wrap;gap:6px}.syn .chip{font-size:13.5px;padding:6px 11px;min-height:34px}.synd{margin:10px 0 0;font-size:14px;line-height:1.4;padding:10px 12px;border-radius:12px;background:rgba(225,37,27,.1);border:1px solid rgba(225,37,27,.35)}
+[data-a=delWo]{display:flex;width:100%;margin-top:8px;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px!important;border:1.5px solid #e1251b!important;border-radius:12px;color:#ff4d40!important;background:rgba(225,37,27,.08)!important;box-shadow:0 0 10px rgba(225,37,27,.3);font-weight:700;text-decoration:none!important}
+[data-a=delWo]::before{content:"🗑"}
+html.lt [data-a=delWo]{background:#fff4f4!important;box-shadow:0 2px 8px rgba(225,37,27,.15)}
+/* спортпит */
+.spcats{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.spcats::-webkit-scrollbar{display:none}
+.spcats button{flex:none;min-width:78px;max-width:118px;display:grid;justify-items:center;gap:4px;padding:9px 8px 8px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(rgba(32,32,36,.95),rgba(12,12,14,.95));color:#e6e6e8;font-weight:700;font-size:12px;line-height:1.15;text-align:center}
+.spcats button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spcats button.on{background:linear-gradient(#ff2a33,#b00d14);border-color:#ff5a60;color:#fff;box-shadow:0 0 14px rgba(225,37,27,.55)}
+.spg{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px}
+.spc{grid-template-columns:72px minmax(0,1fr);align-items:center;gap:8px;padding:8px 8px 10px;border-color:#5a0c10;background:radial-gradient(90% 120% at 0% 50%,rgba(225,37,27,.18),transparent 60%),linear-gradient(rgba(22,22,25,.95),rgba(8,8,9,.96));box-shadow:0 0 12px rgba(225,37,27,.18)}
+.spc .jar{background:none;height:92px}.spc .jar img{width:100%;height:100%;object-fit:contain;-webkit-mask:radial-gradient(ellipse 62% 60% at 50% 52%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 62% 60% at 50% 52%,#000 62%,transparent 100%)}
+.spt small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.spc .jar svg{height:84px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.spt{display:grid;gap:3px;min-width:0}.spt b{font-size:14px;line-height:1.15;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.spt small{font-size:11.5px;line-height:1.3}
+.spc .sptag{justify-self:start;background:var(--cc);color:#fff;padding:2px 6px;border-radius:7px;font-size:9.5px;font-weight:800;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.spc .evd{width:18px;height:5px}.spc .evd.on{background:#22e05a;box-shadow:0 0 5px rgba(34,224,90,.6)}
+html.lt .spcats button{background:linear-gradient(#fff,#f0f0f3);color:#333}html.lt .spcats button.on{background:linear-gradient(#ff3a42,#d0121b);color:#fff}
+html.lt .spc{background:#fff;border-color:#f0d4d6;box-shadow:0 2px 10px rgba(225,37,27,.08)}html.lt .spc .jar{background:none}
+/* меню и рецепты */
+.fhero{background-image:url(../img/ui/hero-food.webp);height:130px;background-position:center 55%}
+.rhero{position:relative;height:92px;margin:-4px -14px 10px;display:flex;align-items:center;gap:10px;padding-left:16px;background:url(../img/ui/hero-food.webp) 70% 55%/cover no-repeat;font:italic 800 24px/1 Oswald,sans-serif;color:#fff;-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.rhero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,6,6,.92) 25%,rgba(6,6,6,.4) 65%,rgba(6,6,6,0))}
+.rhero svg{position:relative;width:40px;height:40px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(225,37,27,.7))}.rhero span{position:relative;text-shadow:0 2px 10px #000}
+html.lt .rhero{color:#fff;border-radius:14px;margin:0 0 10px;overflow:hidden;-webkit-mask:none;mask:none}
+.mn-days button{background:linear-gradient(rgba(32,32,36,.95),rgba(12,12,14,.95))}
+.mn-days button.on{background:linear-gradient(#ff2a33,#b00d14);border-color:#ff5a60;box-shadow:0 0 12px rgba(225,37,27,.55)}
+.mn-meal{border-color:#7a1218;box-shadow:0 0 16px rgba(225,37,27,.25)}
+.mn-mh{background:linear-gradient(90deg,#c40f18,#6a070b)}
+.mn-mb{grid-template-columns:104px minmax(0,1fr)}
+.mn-mb img{width:104px;height:104px;border-radius:16px;border:1.5px solid #ff3b43;box-shadow:0 0 12px rgba(225,37,27,.45)}
+html.lt .mn-days button{background:#fff}html.lt .mn-days button.on{background:linear-gradient(#ff3a42,#d0121b)}
+html.lt .mn-mh{background:linear-gradient(90deg,#e1251b,#b0121a)}html.lt .mn-meal{border-color:#f0c9cb;box-shadow:0 2px 12px rgba(225,37,27,.1)}
+/* замеры с фото */
+.mzh{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:19px}.mzh svg{width:30px;height:30px;stroke:var(--red2);fill:none;stroke-width:2;flex:none}
+.mzg{display:flex;gap:10px;align-items:flex-start}
+.mzf{width:43%;flex:none;aspect-ratio:447/915;border-radius:14px;background:#0b0b0c url(../img/ui/meas-man.webp) center/100% 100% no-repeat;box-shadow:0 0 14px rgba(225,37,27,.3);border:1px solid #3a1416}
+.mzls{flex:1;display:grid;gap:6px;min-width:0}
+.mzr{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:12px;border:1px solid #4a1014;background:linear-gradient(rgba(26,26,29,.95),rgba(10,10,12,.95))}
+.mzr.two2{flex-wrap:wrap}.mzr.two2 .mzlr{flex-basis:100%}
+.mzn{width:22px;height:22px;flex:none;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;box-shadow:0 0 8px var(--red)}
+.mzl{font-weight:700;font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mzr input{width:62px;flex:none;padding:6px 4px;text-align:center;font-weight:800;font-size:15px;border-radius:9px;background:#060606}
+.mzlr{display:flex;align-items:center;gap:4px;justify-content:flex-end}.mzlr i{font-style:normal;font-size:12px;color:var(--mute)}.mzlr input{width:52px}
+.mzu{font-size:12px;margin:2px 0 0;text-align:right}
+.mzw{margin-top:10px}.mzb{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid #4a1014;background:linear-gradient(rgba(26,26,29,.95),rgba(10,10,12,.95));font-weight:700;font-size:14px}
+.mzb span{flex:1;white-space:nowrap}.mzb input{width:66px;flex:none;padding:7px 4px;text-align:center;font-weight:800;border-radius:9px;background:#060606}
+.mzf.fem{aspect-ratio:468/1043;background-image:url(../img/ui/meas-woman.webp)}
+.mzsx{margin-bottom:12px}
+.mzx{margin-top:10px}.mzx summary{cursor:pointer;color:var(--red2);font-weight:700;font-size:14px;padding:6px 0}
+@media (max-width:370px){.mzf{width:38%}.mzr input{width:54px}.mzlr input{width:46px}}
+html.lt .mzr,html.lt .mzb{background:#fff;border-color:#f0c9cb}html.lt .mzr input,html.lt .mzb input{background:#fff}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" type="image/png" href="../icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Дневник"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <meta name="copyright" content="© 2026 PRUZHINA SPORT. Усі права захищено.">
@@ -332,7 +460,7 @@ html.lt .gchip.tcar{color:#2f6fd0}
 <body>
 <header>
   <div class="top">
-    <div class="logo"><svg viewBox="0 0 24 24"><path d="M5 3l14 3-14 3 14 3-14 3 14 3-14 3"/></svg><span>PRUZHINA <b>SPORT</b></span></div>
+    <div class="logo"><img class="lgimg" src="../img/ui/logo.webp" alt="" width="44" height="44"><span>PRUZHINA <b>SPORT</b></span></div>
     <button class="hbtn" id="thmBtn" data-a="theme" aria-label="Theme">☀️</button>
     <button class="hbtn" id="langBtn" data-a="lang">RU</button>
     <button class="hbtn" data-a="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
@@ -633,12 +761,12 @@ function target(){if(custOn()){const c=P().cust;if(c.k>0)return Math.round(c.k);
 function fmtDate(s){if(s===today())return t('today');if(s===addDays(today(),-1))return t('yesterday');if(s===addDays(today(),1))return t('tomorrow');
  return new Date(s+'T12:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'long'})}
 const MO=[0,4,1,5,2,3];
-const defMeal=()=>{const h=new Date().getHours();return h<10?0:h<12?4:h<15?1:h<18?5:h<21?2:3};
+const defMeal=()=>{const h=new Date().getHours();return h<10?0:h<12?4:h<15?1:h<18?5:2};
 function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600)}
 function modal(html,cb){onClose=cb||null;$('#sh').innerHTML=html;$('#ov').hidden=false;document.body.classList.add('lock');$('.sheet').scrollTop=0}
 function close(){$('#ov').hidden=true;document.body.classList.remove('lock');const f=onClose;onClose=null;if(f)f()}
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
-const mealSel=()=>`<div class="seg mseg" id="mealSeg">${MO.map(i=>`<button data-a="selMeal" data-m="${i}" class="${i===selMeal?'on':''}">${t('mealsS')[i]}</button>`).join('')}</div>`;
+const mealSel=()=>`<div class="seg mseg" id="mealSeg">${MO.filter(i=>i!==3||selMeal===3).map(i=>`<button data-a="selMeal" data-m="${i}" class="${i===selMeal?'on':''}">${t('mealsS')[i]}</button>`).join('')}</div>`;
 const ic={scan:'<svg viewBox="0 0 24 24"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>',
 search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'};
 
@@ -673,14 +801,14 @@ function daySummary(d,tot,tg,pg,fg,cg){
 V.food=()=>{
  const d=peek(cur),tot=sumFood(d),tg=target(),w=wOn(cur),rem=tg-tot.k;
  const MG=macroGoals(),pg=MG.p,fg=MG.f,cg=MG.c;
- const mb=(k,v,g,lim)=>`<div class="mb${Math.round(v)>Math.round(lim||g[1])?' over':''}"><div><span>${t(k)}</span><span><b class="mv">${fmt(v)}</b> / ${gTxt(g)} ${t('g')}</span></div><i><b style="width:${Math.min(100,g[1]?v/g[1]*100:0)}%"></b></i></div>`;
- const meals=MO.map(i=>{const mn=t('meals')[i],sub=t('mealSub')[i];const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);
+ const mb=(k,v,g,lim)=>`<div class="mb mc-${k}${Math.round(v)>Math.round(lim||g[1])?' over':''}"><div><span>${MI[k]}${t(k)}</span><span><b class="mv">${fmt(v)}</b> / ${gTxt(g)} ${t('g')}</span></div><i><b style="width:${Math.min(100,g[1]?v/g[1]*100:0)}%"></b></i></div>`;
+ const meals=MO.map(i=>{const mn=t('meals')[i],sub=t('mealSub')[i];const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);if(i===3&&!items.length)return '';
   const k=items.reduce((s,[x])=>s+x.k*mult(x),0);
   return `<section class="card${sub?' snack':''}${sub&&!items.length?' empty':''}"><div class="mh"><h3>${mn}${sub?` <small class="mute">${sub}</small>`:''}</h3><span class="mute">${fmt(k)} ${t('kcal')}</span><button class="icon" data-a="addFood" data-m="${i}" aria-label="${t('add')}">+</button></div>
   ${items.map(([x,j])=>{const m=mult(x);return `<div class="fi" data-a="editFood" data-i="${j}" data-sw="food" data-del="${t('swDel')}"><div><div>${esc(L(x.n))}</div><small class="mute">${x.u?r1(x.g)+' '+t('portionsN'):(x.pc?r1(x.pc)+' '+pcU(x)+' · ':'')+fmt(x.g)+' '+t('g')} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</section>`}).join('');
- return `<div class="actions"><button class="btn red" data-a="scan">${ic.scan}${t('scan')}</button><button class="btn" data-a="addFood" data-m="-1">${ic.search}${t('search')}</button><button class="btn" data-a="tab" data-t="recipes">${t('fromRecipe')}</button></div>
+ return `<div class="thero fhero" aria-hidden="true"></div><div class="actions"><button class="btn red" data-a="scan">${ic.scan}${t('scan')}</button><button class="btn" data-a="addFood" data-m="-1">${ic.search}${t('search')}</button><button class="btn" data-a="tab" data-t="recipes">${t('fromRecipe')}</button></div>
  ${meals}${d&&d.food.length?`<p class="mute swh">${t('swFood')}</p>`:''}
- <section class="card hero"><div class="ring" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
+ <section class="card hero"><div class="ring${tg&&tot.k>tg?' over':''}" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
  <div><small class="mute">${t('goal')}: ${fmt(tg)} ${t('kcal')}${custOn()?` · <span style="color:var(--red2)">${t('nmOwnTag')}</span>`:''}</small><div class="big ${rem<0?'bad':''}">${rem<0?t('over'):t('left')}: ${fmt(Math.abs(rem))}</div>
  ${mb('protein',tot.p,pg,pLim())}${mb('fat',tot.f,fg)}${mb('carbs',tot.c,cg)}</div></section>
  ${waterCard(d,w)}
@@ -726,6 +854,11 @@ function figI(side,list,p,s,click,sel){const k=++BK,id='bz'+k,w=460;
  list.map(([m,d])=>{const o=p.includes(m)?1:s.includes(m)?.55:0;return `<path d="${d}" fill="url(#${id})" fill-opacity="${o}"${sel===m?' stroke="#fff" stroke-width="4"':''}${click?` data-a="mus" data-m="${m}" class="mh"`:''}/>`}).join('')}
 const bodySvg=(p,s,click,sel)=>`<svg viewBox="0 0 940 1000" class="body" role="img" aria-label="muscles">${figI('front',BZ.F,p,s,click,sel)}<g transform="translate(480 0)">${figI('back',BZ.B,p,s,click,sel)}</g></svg>`;
 const miniSvg=(p,s)=>{const back=p[0]&&BACKM.includes(p[0]);return `<svg viewBox="0 0 460 1000" class="mini-body" aria-hidden="true">${figI(back?'back':'front',back?BZ.B:BZ.F,p,s)}</svg>`};
+const exThumb=(p,s)=>{const back=p[0]&&BACKM.includes(p[0]),side=back?'back':'front',L0=back?BZ.B:BZ.F;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ L0.forEach(([m,d])=>{if(!p.includes(m))return;const n=d.match(/-?\d+(\.\d+)?/g).map(Number);for(let i=0;i+1<n.length;i+=2){x0=Math.min(x0,n[i]);x1=Math.max(x1,n[i]);y0=Math.min(y0,n[i+1]);y1=Math.max(y1,n[i+1])}});
+ if(x0>x1){x0=60;x1=400;y0=110;y1=450}const sz=Math.min(460,Math.max(300,Math.max(x1-x0,y1-y0)*1.45)),cx=(x0+x1)/2,cy=(y0+y1)/2;
+ const vx=Math.max(0,Math.min(460-sz,cx-sz/2)),vy=Math.max(0,Math.min(1000-sz,cy-sz/2));
+ return `<span class="exthumb"><svg viewBox="${vx|0} ${vy|0} ${sz|0} ${sz|0}" aria-hidden="true">${figI(side,L0,p,s)}</svg></span>`};
 /* ---------- упражнения ---------- */
 const allEx=()=>[...EXL,...S.myEx];
 const nm=x=>typeof x.n==='string'?x.n:(x.n.length>2?M3(x.n):L(x.n));
@@ -748,11 +881,29 @@ let libQ='',libG=-1,libM='',newMus=[];
 const filtEx=(q,g,m)=>{q=(q||'').trim().toLowerCase();return allEx().filter(x=>(g<0||x.g===g)&&(!m||x.p.includes(m)||x.s.includes(m))&&(!q||(Array.isArray(x.n)?x.n.join(' '):x.n).toLowerCase().includes(q)))};
 /* ---------- вкладка тренировок ---------- */
 const TV={};
-V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4 t5">${['log','cal','lib','meas','music'].map(k=>`<button data-a="tsub" data-s="${k}" class="${sub===k?'on':''}"${k==='music'?` aria-label="${t('ts_music')}"`:''}>${k==='music'?'🎵':t('ts_'+k)}</button>`).join('')}</div>`+(TV[sub]||TV.log)()};
+const MI={kcal:'<svg viewBox="0 0 24 24" class="mic"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="currentColor"/></svg>',
+protein:'<svg viewBox="0 0 24 24" class="mic"><path d="M3 20.5c-.3-5.5 1.5-10.5 4.8-14.2L10 4l2.8.6-.6 2.8-2.2 1.3c-.1 1.6.4 2.9 1.7 3.6 2.4-2.3 6.6-2.4 8.6.2 1.9 2.6.8 6.4-2.8 7.8-4 1.5-9.8 1.4-14.5.2z" fill="currentColor"/></svg>',
+fat:'<svg viewBox="0 0 24 24" class="mic"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z" fill="currentColor"/><path d="M9 15a3 3 0 0 0 3 3" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
+carbs:'<svg viewBox="0 0 24 24" class="mic"><path d="M12 22V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g fill="currentColor"><ellipse cx="12" cy="5" rx="2" ry="3.2"/><ellipse cx="9" cy="10" rx="2" ry="3.2" transform="rotate(-35 9 10)"/><ellipse cx="15" cy="10" rx="2" ry="3.2" transform="rotate(35 15 10)"/><ellipse cx="9" cy="15.5" rx="2" ry="3.2" transform="rotate(-35 9 15.5)"/><ellipse cx="15" cy="15.5" rx="2" ry="3.2" transform="rotate(35 15 15.5)"/></g></svg>'};
+const IC={log:'<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg>',
+cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+lib:'<svg viewBox="0 0 24 24"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg>',
+meas:'<svg viewBox="0 0 24 24"><circle cx="9" cy="11" r="7"/><circle cx="9" cy="11" r="2"/><path d="M9 18h13v-4h-6M13 18v-2M16 18v-2.5M19 18v-2"/></svg>',
+music:'<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+timer:'<svg viewBox="0 0 24 24" class="bi"><circle cx="12" cy="14" r="7.5"/><path d="M10 2.5h4M12 14l3.5-3.5M18.5 6.5l1.5-1.5"/></svg>',
+tabata:'<svg viewBox="0 0 24 24" class="bi"><circle cx="12" cy="14" r="7.5"/><path d="M10 2.5h4M13 9.5l-3 5h3.5l-1.5 3.5"/></svg>',
+db:'<svg viewBox="0 0 24 24" class="bi"><path d="M2.5 10v4M6 6.5v11M18 6.5v11M21.5 10v4M6 12h12" stroke-width="3"/></svg>',
+rep:'<svg viewBox="0 0 24 24" class="bi"><path d="M20 11a8 8 0 0 0-14-5l-2 2M4 13a8 8 0 0 0 14 5l2-2M4 4v4h4M20 20v-4h-4"/></svg>',
+prog:'<svg viewBox="0 0 24 24" class="bi"><path d="M12 3l9 5-9 5-9-5z" fill="currentColor"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg>',
+vid:'<svg viewBox="0 0 24 24" class="bi"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 7l2-4h14l-2 4"/><path d="M10 11v6l5-3z" fill="currentColor"/></svg>',
+paste:'<svg viewBox="0 0 24 24" class="bi"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg>',
+pdf:'<svg viewBox="0 0 24 24" class="bi"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 14h6M9 18h4"/></svg>',
+run:'<svg viewBox="0 0 24 24" class="bi"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2v5M10 15l1-5-3 1-2 3M11 10l4 3h4"/><path d="M19 15a2.5 2.5 0 0 0-2.5 2.5c0 1.8 2.5 4 2.5 4s2.5-2.2 2.5-4A2.5 2.5 0 0 0 19 15z" fill="currentColor"/></svg>'};
+V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4 t5 tsx">${['log','cal','lib','meas','music'].map(k=>`<button data-a="tsub" data-s="${k}" class="${sub===k?'on':''}">${IC[k]}<span>${t('ts_'+k)}</span></button>`).join('')}</div>`+(TV[sub]||TV.log)()};
 TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
- <div class="two"><button class="btn" data-a="restPick">⏱ ${t('restTimer')}</button><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button></div><button class="btn red wide" style="margin-top:8px" data-a="addWo">${t('startWo')}</button>${cur>=today()?`<button class="btn wide" style="margin-top:8px" data-a="woRepPick">🔁 ${L(['Повторить прошлую тренировку','Повторити минуле тренування','Repeat a past workout'])}</button><button class="btn wide" style="margin-top:8px" data-a="howto">🎬 ${L(['Видеоинструкция','Відеоінструкція','Video guide'])}</button>${S.woClip?`<div style="display:flex;gap:8px;margin-top:8px"><button class="btn wide" style="flex:1" data-a="woPaste">📋 ${L(['Вставить','Вставити','Paste'])}: ${esc(S.woClip.name||L(['тренировка','тренування','workout']))}</button><button class="btn" style="flex:none;width:52px" data-a="woClipClr" aria-label="${t('del')}">×</button></div>`:''}`:''}${d.wo.length?`<button class="btn wide" style="margin-top:8px" data-a="woPdf" data-d="${cur}">📄 ${L(['Тренировка в PDF','Тренування в PDF','Workout to PDF'])}</button>`:''}<button class="btn wide" style="margin-top:8px" data-a="runOpen">🏃 ${t('runOut')}</button>
+ ${d.wo.length?'':'<div class="thero" aria-hidden="true"></div>'}<div class="two"><button class="btn bx" data-a="restPick">${IC.timer}${t('restTimer')}</button><button class="btn bx" data-a="tabata">${IC.tabata}${t('tabata')}</button></div><button class="btn red wide bmain" style="margin-top:8px" data-a="addWo">${IC.db}${t('startWo')}</button>${cur>=today()?`<button class="btn wide" style="margin-top:8px" data-a="woRepPick">${IC.rep}${L(['Повторить прошлую тренировку','Повторити минуле тренування','Repeat a past workout'])}</button><button class="btn wide" style="margin-top:8px" data-a="howto">${IC.vid}${L(['Видеоинструкция','Відеоінструкція','Video guide'])}</button>${S.woClip?`<div style="display:flex;gap:8px;margin-top:8px"><button class="btn wide" style="flex:1" data-a="woPaste">${IC.paste}${L(['Вставить','Вставити','Paste'])}: ${esc(S.woClip.name||L(['тренировка','тренування','workout']))}</button><button class="btn" style="flex:none;width:52px" data-a="woClipClr" aria-label="${t('del')}">×</button></div>`:''}`:''}${d.wo.length?`<button class="btn wide" style="margin-top:8px" data-a="woPdf" data-d="${cur}">${IC.pdf}${L(['Тренировка в PDF','Тренування в PDF','Workout to PDF'])}</button>`:''}<button class="btn wide" style="margin-top:8px" data-a="runOpen">${IC.run}${t('runOut')}</button>
  <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${esc(x.name||typeLbl(x))}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big"><span id="dburn">${fmt(wk+sk)}</span> <small class="mute">${t('kcal')}</small></div></div>
  <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
  <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: <span id="dstk">${fmt(sk)}</span></small>
@@ -777,7 +928,7 @@ function woCard(x,i,w){
  ${str&&x.ex.length?`<button class="btn ghost wide" style="margin-top:12px" data-a="woCopy" data-i="${i}">📋 ${L(['Скопировать тренировку','Скопіювати тренування','Copy workout'])}</button>`:''}
  <button class="link" data-a="delWo" data-i="${i}">${t('delWo')}</button></section>`}
 function exBlock(e,i,j){const pv=prevSets(e.n),x=exOf(e);
- return `<div class="ex"><div class="exh">${x?`<button class="exn" data-a="exInfo" data-id="${esc(x.id)}">${miniSvg(x.p,x.s)}<b>${esc(L(e.n))}</b></button>`:`<b>${esc(L(e.n))}</b>`}<span style="display:flex;gap:6px;flex:none"><button class="icon sm exdrag" data-i="${i}" data-j="${j}" aria-label="${L(['Перетащить','Перетягнути','Drag'])}" title="${L(['Перетащить вверх/вниз','Перетягнути вгору/вниз','Drag up/down'])}">⠿</button><button class="icon sm" data-a="repEx" data-i="${i}" data-j="${j}" aria-label="${t('repEx')}" title="${t('repEx')}">✎</button><button class="icon sm" data-a="delEx" data-i="${i}" data-j="${j}" aria-label="${t('del')}">×</button></span></div>
+ return `<div class="ex"><div class="exh">${x?`<button class="exn" data-a="exInfo" data-id="${esc(x.id)}">${exThumb(x.p,x.s)}<span class="exnt"><b>${esc(L(e.n))}</b><small class="mute">${esc(L(MUS[x.p[0]]||['','','']))}</small></span></button>`:`<b>${esc(L(e.n))}</b>`}<span style="display:flex;gap:6px;flex:none"><button class="icon sm exdrag" data-i="${i}" data-j="${j}" aria-label="${L(['Перетащить','Перетягнути','Drag'])}" title="${L(['Перетащить вверх/вниз','Перетягнути вгору/вниз','Drag up/down'])}">⠿</button><button class="icon sm" data-a="repEx" data-i="${i}" data-j="${j}" aria-label="${t('repEx')}" title="${t('repEx')}">✎</button><button class="icon sm" data-a="delEx" data-i="${i}" data-j="${j}" aria-label="${t('del')}">×</button></span></div>
  ${pv?`<small class="mute">${t('last')}: ${esc(pv.map(s=>`${s.w||0}×${s.r||0}`).join(', '))}</small>`:''}
  ${pv&&cur>=today()&&pv.some(z=>+z.w>0)?`<button class="p5b${e.p5?' on':''}" data-a="p5" data-i="${i}" data-j="${j}">${e.p5?'✓ '+L(['+5% добавлено · вернуть','+5% додано · повернути','+5% added · undo']):'📈 '+L(['+5% к весам прошлой тренировки','+5% до ваг минулого тренування','+5% to last workout weights'])}</button>`:''}
  <div class="sets">${e.s.map((s,k)=>`<div class="set${s.d?' drop':''}" data-sw="set" data-del="${t('swDel')}" data-i="${i}" data-j="${j}" data-k="${k}"><span class="mute">${s.d?'↓':e.s.slice(0,k+1).filter(z=>!z.d).length}</span><input type="number" inputmode="decimal" data-c="setW" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.w)}" placeholder="${t('kg')}"><span class="mute">×</span><input type="number" inputmode="numeric" data-c="setR" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.r)}" placeholder="${t('reps')}"><button class="sdel" data-a="delSet" data-i="${i}" data-j="${j}" data-k="${k}" aria-label="${t('del')}">×</button></div>`).join('')}</div>
@@ -793,23 +944,65 @@ TV.cal=()=>{
  <div class="cal">${wd.map(x=>`<small>${x}</small>`).join('')}${cells}</div>
  <div class="leg"><span><i style="background:var(--red);border-radius:50%"></i>${t('strL')}</span><span><i style="background:#2f80ed;border-radius:50%"></i>${t('cardioL')}</span></div></section>
  <section class="card"><table class="tbl"><tr><td>${t('calWo')}</td><td>${nW}</td></tr><tr><td>${t('tonnage')}</td><td>${fmt(ton)} ${t('kg')}</td></tr><tr><td>${t('calMin')}</td><td>${fmt(mins)} ${t('minutes')}</td></tr><tr class="sub"><td><i class="cw"></i>${t('workT')}</td><td>${minTxt(mins*60-rsec)}</td></tr><tr class="sub"><td><i class="cr"></i>${t('restT')}</td><td>${minTxt(rsec)}</td></tr></table></section>`};
-const libList=()=>{const l=filtEx(libQ,libG,libM);return l.length?l.map(x=>exRow(x,'exInfo')).join(''):`<p class="empty">${t('nothing')}</p>`};
-TV.lib=()=>`<section class="card bodyc">${bodySvg(libM?[libM]:[],[],true,libM)}<p class="mute" style="text-align:center;font-size:13px;margin:6px 0 0">${libM?`<b style="color:var(--ink)">${esc(M3(MUS[libM]))}</b> · <button class="link" style="min-height:0;padding:0" data-a="mus" data-m="">${t('reset')}</button>`:t('tapMuscle')}</p></section>
+let libS='';
+// Мышцы-синергисты: мелкие мышцы, которые помогают основным (источники: анатомия плечевого пояса, ЭМГ-исследования тяг и жимов)
+const SYN={
+teresMaj:{n:['Большая круглая','Великий круглий','Teres major'],par:['lats','midback'],ex:['pullup','latpd','dbrow','bbrow','tbar','cablerow'],d:['Помогает широчайшей тянуть руку вниз и назад — работает во всех тягах и подтягиваниях','Допомагає найширшому тягнути руку вниз і назад — працює в усіх тягах і підтягуваннях','Helps the lats pull the arm down and back in every row and pull-up']},
+teresMin:{n:['Малая круглая','Малий круглий','Teres minor'],par:['lats','midback','delts'],ex:['reardelt','reardelt_m','bbrow','tbar','cablerow','dbrow','pullup'],d:['Вращает плечо наружу и держит его в суставе (ротаторная манжета)','Обертає плече назовні й тримає його в суглобі (ротаторна манжета)','Rotates the arm outward and keeps the shoulder centred (rotator cuff)']},
+infra:{n:['Подостная','Підостний','Infraspinatus'],par:['lats','midback','delts'],ex:['reardelt','reardelt_m','bbrow','tbar','cablerow','dbrow','pullup'],d:['Главный наружный ротатор плеча, стабилизирует сустав в тягах и разведениях','Головний зовнішній ротатор плеча, стабілізує суглоб у тягах і розведеннях','Main outward rotator of the shoulder, stabilises it in rows and flyes']},
+rhomb:{n:['Ромбовидные','Ромбоподібні','Rhomboids'],par:['midback','lats','traps'],ex:['bbrow','tbar','cablerow','dbrow','latpd','pullup','reardelt','reardelt_m'],d:['Сводят лопатки — дают «плотную» середину спины и ровную осанку','Зводять лопатки — дають «щільну» середину спини й рівну поставу','Pull the shoulder blades together — thick mid-back and good posture']},
+rearD:{n:['Задние дельты','Задні дельти','Rear delts'],par:['lats','midback','delts'],ex:['reardelt','reardelt_m','bbrow','tbar','cablerow','dbrow'],d:['Отводят руку назад; в тягах к поясу помогают спине','Відводять руку назад; у тягах до поясу допомагають спині','Move the arm back; assist the back in rows']},
+midTrap:{n:['Средняя и нижняя трапеция','Середня й нижня трапеція','Middle & lower traps'],par:['midback','traps','lats'],ex:['bbrow','tbar','cablerow','reardelt','reardelt_m','pullup','latpd'],d:['Сводят и опускают лопатки, держат плечи внизу','Зводять і опускають лопатки, тримають плечі внизу','Retract and depress the shoulder blades']},
+longTri:{n:['Длинная головка трицепса','Довга головка трицепса','Long head of triceps'],par:['lats','triceps'],ex:['pullup','latpd','french','pushdown','dips'],d:['Помогает широчайшей опускать руку; лучше всего растягивается во французском жиме','Допомагає найширшому опускати руку; найкраще розтягується у французькому жимі','Helps the lats bring the arm down; best stretched in skull crushers']},
+brachialis:{n:['Плечевая мышца','Плечовий м’яз','Brachialis'],par:['lats','midback','biceps'],ex:['pullup','latpd','bbrow','tbar','dbrow','cablerow','hammer','curl'],d:['Лежит под бицепсом и сгибает локоть — работает во всех тягах','Лежить під біцепсом і згинає лікоть — працює в усіх тягах','Lies under the biceps and bends the elbow in every pull']},
+brachiorad:{n:['Плечелучевая','Плечопроменевий','Brachioradialis'],par:['biceps','forearms','lats'],ex:['hammer','pullup','curl'],d:['Сгибает локоть при нейтральном хвате (молотки, подтягивания)','Згинає лікоть при нейтральному хваті (молотки, підтягування)','Bends the elbow with a neutral grip (hammer curls, pull-ups)']},
+supra:{n:['Надостная','Надостний','Supraspinatus'],par:['delts'],ex:['lateral','dbpress','hamshould'],d:['Начинает подъём руки в сторону и держит головку плеча в суставе','Починає підйом руки вбік і тримає головку плеча в суглобі','Starts raising the arm sideways and holds the shoulder joint together']},
+frontD:{n:['Передние дельты','Передні дельти','Front delts'],par:['chest','delts'],ex:['bench','incdb','hamchest','dips','pushup','dbpress','hamshould'],d:['Помогают груди во всех жимах, особенно на наклонной','Допомагають грудям у всіх жимах, особливо на похилій','Assist the chest in every press, especially incline']},
+serratus:{n:['Передняя зубчатая','Передній зубчастий','Serratus anterior'],par:['chest','delts','abs'],ex:['pushup','dbpress','hamshould','bench','incdb','plank'],d:['Прижимает лопатку к рёбрам и поворачивает её — без неё плечо нестабильно в жимах','Притискає лопатку до ребер і повертає її — без нього плече нестабільне в жимах','Holds the shoulder blade to the ribs; key for stable presses']},
+pecMin:{n:['Малая грудная','Малий грудний','Pectoralis minor'],par:['chest'],ex:['dips','pushup','bench'],d:['Опускает и тянет лопатку вперёд; активна в брусьях и отжиманиях','Опускає й тягне лопатку вперед; активний у брусах і віджиманнях','Pulls the shoulder blade down and forward in dips and push-ups']},
+coraco:{n:['Клювовидно-плечевая','Дзьобоплечовий','Coracobrachialis'],par:['chest'],ex:['pecdeck','incdb','bench'],d:['Сводит руки перед собой — помогает груди в сведениях','Зводить руки перед собою — допомагає грудям у зведеннях','Brings the arms together in front — assists the chest in flyes']},
+adduct:{n:['Приводящие мышцы бедра','Привідні м’язи стегна','Adductors'],par:['quads','glutes','hamstrings'],ex:['squat','legpress','lunge','step_squat','deadlift'],d:['Внутренняя поверхность бедра: держат колени ровно и помогают вставать из приседа','Внутрішня поверхня стегна: тримають коліна рівно й допомагають вставати з присіду','Inner thigh: keep the knees aligned and help you stand up from a squat']},
+gmed:{n:['Средняя и малая ягодичные','Середній і малий сідничні','Glute medius & minimus'],par:['glutes','quads'],ex:['abduct','lunge','step_squat','squat','kickback'],d:['Отводят бедро и держат таз ровно — важны в выпадах и на одной ноге','Відводять стегно й тримають таз рівно — важливі у випадах і на одній нозі','Move the leg out and keep the pelvis level in lunges and single-leg work']},
+soleus:{n:['Камбаловидная','Камбалоподібний','Soleus'],par:['calves'],ex:['calf'],d:['Лежит под икроножной; сильнее работает в подъёмах на носки с согнутыми коленями','Лежить під литковим; сильніше працює в підйомах на носки із зігнутими колінами','Under the calf; works most in bent-knee calf raises']},
+erector:{n:['Разгибатели спины','Розгиначі спини','Spinal erectors'],par:['lowerback','hamstrings','glutes'],ex:['deadlift','hyper','rdl','squat','bbrow','tbar'],d:['Держат спину прямой в становой, приседе и тягах в наклоне','Тримають спину рівною в становій, присіді й тягах у нахилі','Keep the spine straight in deadlifts, squats and bent-over rows']},
+transv:{n:['Поперечная мышца живота','Поперечний м’яз живота','Transverse abdominis'],par:['abs','obliques','lowerback'],ex:['plank','squat','deadlift','legraise','crunch'],d:['Глубокий «пояс» корпуса — стабилизирует поясницу под весом','Глибокий «пояс» корпусу — стабілізує поперек під вагою','Deep core “belt” — stabilises the lower back under load']}};
+const GK=[['chest'],['lats','midback','traps','lowerback'],['quads','hamstrings','calves'],['glutes'],['delts'],['biceps','triceps','forearms'],['abs','obliques']];
+const synFor=()=>{const keys=libM?[libM]:libG>=0?GK[libG]:[];return Object.keys(SYN).filter(k=>SYN[k].par.some(m=>keys.includes(m)))};
+const synCard=()=>{const ks=synFor();if(!ks.length)return '';if(libS&&!ks.includes(libS))libS='';
+ return `<section class="card syn"><h3>${L(['Мышцы-синергисты','М’язи-синергісти','Synergist muscles'])}</h3><p class="mute" style="font-size:13px;margin:2px 0 8px">${L(['Мелкие мышцы, которые помогают основной. Нажми, чтобы увидеть упражнения, где они работают.','Дрібні м’язи, що допомагають основному. Натисни, щоб побачити вправи, де вони працюють.','Smaller muscles that assist the main one. Tap to see exercises where they work.'])}</p>
+ <div class="chips">${ks.map(k=>`<button class="chip ${libS===k?'on':''}" data-a="libS" data-k="${k}">${M3(SYN[k].n)}</button>`).join('')}</div>${libS?`<p class="synd"><b>${M3(SYN[libS].n)}</b> — ${M3(SYN[libS].d)}</p>`:''}</section>`};
+const libList=()=>{let l=filtEx(libQ,libS?-1:libG,libS?'':libM);if(libS)l=l.filter(x=>SYN[libS].ex.includes(x.id));return l.length?l.map(x=>exRow(x,'exInfo')).join(''):`<p class="empty">${t('nothing')}</p>`};
+TV.lib=()=>`<section class="card bodyc">${bodySvg(libM?[libM]:libG>=0?GK[libG]:[],[],true,libM)}<p class="mute" style="text-align:center;font-size:13px;margin:6px 0 0">${libM?`<b style="color:var(--ink)">${esc(M3(MUS[libM]))}</b> · <button class="link" style="min-height:0;padding:0" data-a="mus" data-m="">${t('reset')}</button>`:libG>=0?`<b style="color:var(--ink)">${esc(M3(GR[libG]))}</b> · <button class="link" style="min-height:0;padding:0" data-a="libG" data-g="-1">${t('reset')}</button>`:t('tapMuscle')}</p></section>
  <div class="row" style="margin-bottom:8px"><input id="libQ" type="search" placeholder="${t('exSearch')}" value="${esc(libQ)}" autocomplete="off"><button class="btn red" data-a="newEx">+ ${t('own')}</button></div>
  <div class="chips hs"><button class="chip ${libG<0?'on':''}" data-a="libG" data-g="-1">${t('all')}</button>${GR.map((g,i)=>`<button class="chip ${libG===i?'on':''}" data-a="libG" data-g="${i}">${M3(g)}</button>`).join('')}</div>
- <div id="libList">${libList()}</div>`;
-const MF=['w','bf','neck','shoulders','chest','waist','belly','hips','armL','armR','forearmL','forearmR','thighL','thighR','calf'];
+ ${synCard()}<div id="libList">${libList()}</div>`;
+const MF=['w','bf','neck','shoulders','chest','waist','belly','pelvis','hips','armL','armR','forearmL','forearmR','thighL','thighR','calf'];
 Object.values(S.meas||{}).forEach(m=>{if(m.arm!=null&&m.armR==null){m.armR=m.arm;delete m.arm}if(m.thigh!=null&&m.thighR==null){m.thighR=m.thigh;delete m.thigh}});
-Object.assign(T.ru,{m_shoulders:'Плечи (обхват)',m_armL:'Бицепс левый',m_armR:'Бицепс правый',m_forearmL:'Предплечье левое',m_forearmR:'Предплечье правое',m_thighL:'Бедро левое',m_thighR:'Бедро правое'});
-Object.assign(T.uk,{m_shoulders:'Плечі (обхват)',m_armL:'Біцепс лівий',m_armR:'Біцепс правий',m_forearmL:'Передпліччя ліве',m_forearmR:'Передпліччя праве',m_thighL:'Стегно ліве',m_thighR:'Стегно праве'});
-Object.assign(T.en,{m_shoulders:'Shoulders',m_armL:'Left biceps',m_armR:'Right biceps',m_forearmL:'Left forearm',m_forearmR:'Right forearm',m_thighL:'Left thigh',m_thighR:'Right thigh'});
-const mCls=(k,dd)=>!dd?'':['w','bf','waist','belly'].includes(k)?(dd<0?'good':'bad'):['shoulders','chest','armL','armR','forearmL','forearmR','thighL','thighR','calf'].includes(k)?(dd>0?'good':'bad'):'';
+Object.assign(T.ru,{m_pelvis:'Бёдра (обхват)',m_shoulders:'Плечи (обхват)',m_armL:'Бицепс левый',m_armR:'Бицепс правый',m_forearmL:'Предплечье левое',m_forearmR:'Предплечье правое',m_thighL:'Бедро левое',m_thighR:'Бедро правое'});
+Object.assign(T.uk,{m_pelvis:'Стегна (обхват)',m_shoulders:'Плечі (обхват)',m_armL:'Біцепс лівий',m_armR:'Біцепс правий',m_forearmL:'Передпліччя ліве',m_forearmR:'Передпліччя праве',m_thighL:'Стегно ліве',m_thighR:'Стегно праве'});
+Object.assign(T.en,{m_pelvis:'Hips',m_shoulders:'Shoulders',m_armL:'Left biceps',m_armR:'Right biceps',m_forearmL:'Left forearm',m_forearmR:'Right forearm',m_thighL:'Left thigh',m_thighR:'Right thigh'});
+const mCls=(k,dd)=>!dd?'':['w','bf','waist','belly','pelvis'].includes(k)?(dd<0?'good':'bad'):['shoulders','chest','armL','armR','forearmL','forearmR','thighL','thighR','calf'].includes(k)?(dd>0?'good':'bad'):'';
 const mLbl=k=>k==='w'?t('weight'):k==='bf'?t('bf'):t('m_'+k)+', '+t('cm');
 const mv=(d,k)=>k==='w'?S.weights[d]:k==='bf'?S.bf[d]:S.meas[d]?.[k];
 const mDates=()=>[...new Set([...Object.keys(S.weights),...Object.keys(S.bf),...Object.keys(S.meas)])].filter(d=>MF.some(k=>mv(d,k)!=null)).sort();
 TV.meas=()=>{
  const ds=mDates(),w=wOn(cur);
- const form=`<section class="card"><h3 style="margin-bottom:10px">${t('body')} · ${fmtDate(cur)}</h3><div class="two mgrid">${MF.map(k=>`<label class="fl">${mLbl(k)}<input type="number" inputmode="decimal" step="0.1" data-c="meas" data-k="${k}" value="${mv(cur,k)??''}" placeholder="${k==='w'?r1(w):'—'}"></label>`).join('')}</div>
+ const mi=(k,ph)=>`<input type="number" inputmode="decimal" step="0.1" data-c="meas" data-k="${k}" value="${mv(cur,k)??''}" placeholder="${ph||'—'}">`,nm0=k=>t('m_'+k),cmS=' '+t('cm');
+ const row=(n,lbl,inner,two)=>`<div class="mzr${two?' two2':''}"><span class="mzn">${n}</span><span class="mzl">${lbl}</span>${inner}</div>`;
+ const LR=(a,b)=>`<span class="mzlr"><i>${L(['Л','Л','L'])}</i>${mi(a)}<i>${L(['П','П','R'])}</i>${mi(b)}</span>`;
+ let msx='';try{msx=localStorage.getItem('pz-msex')||''}catch(e){}const fem=(msx||P().sex)==='f';
+ const sxT=`<div class="seg mzsx"><button data-a="msex" data-s="m" class="${fem?'':'on'}">♂ ${L(['Мужчина','Чоловік','Male'])}</button><button data-a="msex" data-s="f" class="${fem?'on':''}">♀ ${L(['Девушка','Дівчина','Female'])}</button></div>`;
+ const rowsM=`${row(1,t('height').split(',')[0],`<input type="number" inputmode="decimal" data-c="measH" value="${P().height||''}" placeholder="—">`)}
+ ${row(2,nm0('neck'),mi('neck'))}${row(3,nm0('chest'),mi('chest'))}${row(4,nm0('arm'),LR('armL','armR'),1)}
+ ${row(5,nm0('waist'),mi('waist'))}${row(6,nm0('belly'),mi('belly'))}${row(7,nm0('thigh'),LR('thighL','thighR'),1)}${row(8,nm0('calf'),mi('calf'))}`;
+ const rowsF=`${row(1,nm0('waist'),mi('waist'))}${row(2,L(['Бёдра','Стегна','Hips']),mi('pelvis'))}${row(3,L(['Ягодицы','Сідниці','Glutes']),mi('hips'))}${row(4,nm0('chest'),mi('chest'))}
+ ${row(5,L(['Руки (бицепс)','Руки (біцепс)','Arms (biceps)']),LR('armL','armR'),1)}${row(6,nm0('thigh'),LR('thighL','thighR'),1)}${row(7,nm0('calf'),mi('calf'))}`;
+ const form=`<section class="card mzc">${sxT}<h3 class="mzh"><svg viewBox="0 0 24 24"><circle cx="9" cy="11" r="7"/><circle cx="9" cy="11" r="2"/><path d="M9 18h13v-4h-6M13 18v-2M16 18v-2.5M19 18v-2"/></svg>${t('body')} — ${fmtDate(cur)}</h3>
+ <div class="mzg"><div class="mzf${fem?' fem':''}" role="img" aria-label="${L(['Где мерить','Де міряти','Where to measure'])}"></div><div class="mzls">
+ ${fem?rowsF:rowsM}
+ <p class="mute mzu">${L(['Все объёмы — в см','Усі об’єми — у см','All girths in cm'])}</p></div></div>
+ <div class="two mzw"><label class="mzb"><span>⚖️ ${t('weight')}</span>${mi('w',r1(w))}</label><label class="mzb"><span>💧 ${t('bf')}</span>${mi('bf')}</label></div>
+ <details class="mzx"><summary>${fem?L(['Ещё замеры: шея, плечи, живот, предплечья','Ще заміри: шия, плечі, живіт, передпліччя','More: neck, shoulders, belly, forearms']):L(['Ещё замеры: плечи, ягодицы, бёдра, предплечья','Ще заміри: плечі, сідниці, стегна, передпліччя','More: shoulders, glutes, hips, forearms'])}</summary><div class="two mgrid">${(fem?['neck','shoulders','belly','forearmL','forearmR']:['shoulders','hips','pelvis','forearmL','forearmR']).map(k=>`<label class="fl">${mLbl(k)}${mi(k)}</label>`).join('')}</div></details>
  ${S.bf[cur]?`<p style="margin:12px 0 0">${t('fatMass')}: <b>${r1(w*S.bf[cur]/100)} ${t('kg')}</b> · ${t('leanMass')}: <b>${r1(w-w*S.bf[cur]/100)} ${t('kg')}</b></p>`:''}
  <p class="mute" style="font-size:13px;margin:10px 0 0">${t('measNote')}</p></section>`;
  if(!ds.length)return form+phSec()+`<p class="empty">${t('noMeas')}</p>`;
@@ -820,7 +1013,7 @@ TV.meas=()=>{
 function exInfo(id,canAdd){const x=exById(id);if(!x)return;const tech=typeof x.t==='string'?x.t:M3(x.t),hist=exHist(x);
  modal(`<h3>${esc(nm(x))}</h3>${x.v?`<video class="exvid" src="${BASE}videos/${x.v}.mp4" controls playsinline loop muted autoplay preload="metadata"></video>`:x.ph?`<img class="exvid" style="object-fit:contain" src="${BASE}videos/${x.ph}.jpg" alt="${esc(nm(x))}">`:''}<div class="bodyc">${bodySvg(x.p,x.s)}</div>
  <p class="cat">${t('primary')}</p><p style="margin:2px 0">${x.p.map(m=>M3(MUS[m])).join(', ')||'—'}</p>
- ${x.s.length?`<p class="cat">${t('secondary')}</p><p style="margin:2px 0">${x.s.map(m=>M3(MUS[m])).join(', ')}</p>`:''}
+ ${x.s.length?`<p class="cat">${t('secondary')}</p><p style="margin:2px 0">${x.s.map(m=>M3(MUS[m])).join(', ')}</p>`:''}${(()=>{const sy=Object.keys(SYN).filter(k=>SYN[k].ex.includes(x.id));return sy.length?`<p class="cat">${L(['Мышцы-синергисты','М’язи-синергісти','Synergists'])}</p><p style="margin:2px 0">${sy.map(k=>M3(SYN[k].n)).join(', ')}</p>`:''})()}
  ${tech?`<p class="cat">${t('technique')}</p><ol class="steps">${tech.split('|').filter(z=>z.trim()).map(z=>`<li>${esc(z.trim())}</li>`).join('')}</ol>`:''}
  ${hist.length?`<p class="cat">${t('history')}</p>${hist.map(h=>`<div class="ing"><span>${fDateS(h.d)}</span><span class="mute">${esc(h.best)} · ${fmt(h.ton)} ${t('kg')}</span></div>`).join('')}`:''}
  <div class="row2">${canAdd?`<button class="btn red" data-a="exAdd" data-id="${esc(x.id)}">${t('addToWo')}</button>`:''}${x.custom?`<button class="btn ghost" data-a="delMyEx" data-id="${esc(x.id)}">${t('del')}</button>`:''}</div>`)}
@@ -989,8 +1182,9 @@ A.togM=(ds,el)=>{const i=newMus.indexOf(ds.m);if(i<0)newMus.push(ds.m);else newM
 A.saveEx=ds=>{const n=$('#neN').value.trim();if(!n){$('#neN').focus();return}
  const x={id:'c'+Date.now(),g:+$('#neG').value,n,p:newMus.slice(0,2),s:newMus.slice(2),t:$('#neT').value.split('\n').map(z=>z.trim()).filter(Boolean).join(' | '),custom:true};
  S.myEx.push(x);save();if(ds.add){pushEx(x);close();render()}else{close();render();exInfo(x.id,true)}};
-A.mus=ds=>{libM=ds.m===libM?'':ds.m;render()};
-A.libG=ds=>{libG=+ds.g;render()};
+A.mus=ds=>{libM=ds.m===libM?'':ds.m;libS='';libG=libM?GK.findIndex(g=>g.includes(libM)):-1;render()};
+A.libS=ds=>{libS=libS===ds.k?'':ds.k;render()};
+A.libG=ds=>{libG=+ds.g;libM='';libS='';render()};
 A.calM=ds=>{const x=new Date(cur+'T12:00');cur=ymd(new Date(x.getFullYear(),x.getMonth()+(+ds.d),1));render()};
 A.calDay=ds=>{cur=ds.d;S.tsub=ds.s||'log';save();render();scrollTo(0,0)};
 /* ---------- день в календаре: питание + тренировки, экспорт PDF ---------- */
@@ -1274,18 +1468,26 @@ A.recCat=ds=>{recCat=ds.c;render()};
 A.recipe2=ds=>{selMeal=defMeal();recPor=1;recipe2(+ds.i)};
 A.recPor=ds=>{recPor=+ds.v;document.querySelectorAll('#porSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===recPor))};
 A.addRecipe2=ds=>{const r=DATA.rec[+ds.i],ru=r.ru,uk=r.uk;day(cur).food.push({n:[ru.n,uk.n],k:num(ru.kcal),p:num(ru.m[0]),f:num(ru.m[1]),c:num(ru.m[2]),g:recPor,u:1,m:selMeal});save();close();toast(t('added'))};
-const SPCOL=['#e1251b','#3b82f6','#f59e0b','#facc15','#94a3b8','#ec4899'];
+const SPIMG=['whey','isolate','casein','veg','gainer','bcaa','eaa','glutamine','beta','citrulline','carnitine','hmb'];
+const SPCOL=['#e1251b','#2f6bff','#f59e0b','#16a34a','#64748b','#ec4899'];
+const SPIC=['<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M9 3h6v3l2 3v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9l2-3z"/><path d="M7 12h10"/></svg>',
+'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="17" r="2.2"/><circle cx="12" cy="13" r="2.2"/><path d="M12 7.2v3.6M10.3 14.4l-3.5 1.6M13.7 14.4l3.5 1.6"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>',
+'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-40 12 12.5)"/><path d="M9.5 8.5l5 5.5"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg>',
+'<svg viewBox="0 0 24 24"><path d="M8 5a2.5 2.5 0 1 0-3 3l8 8a2.5 2.5 0 1 0 3 3 2.5 2.5 0 1 0 3-3 2.5 2.5 0 1 0-3-3L8 5a2.5 2.5 0 1 0-3 3"/></svg>'];
 V.sport=()=>{if(!DATA.sp)return V_sportOld();
  const cats=[...new Set(DATA.sp.map(r=>LD(r).tag))],q=spQ.trim().toLowerCase();
  const list=DATA.sp.map((r,i)=>[r,i]).filter(([r])=>{const x=LD(r);return (!spCatN||[r.ru.tag,r.uk.tag,r.en&&r.en.tag].includes(spCatN))&&(!q||(x.n+' '+x.sub+' '+r.ru.n+' '+r.uk.n+' '+(r.en?r.en.n:'')).toLowerCase().includes(q))});
  return `<input id="spQ" type="search" placeholder="${t('spSearch')}" value="${esc(spQ)}" autocomplete="off" style="margin-bottom:8px">
- <div class="chips hs"><button class="chip ${!spCatN?'on':''}" data-a="spCat2" data-c="">${t('all')}</button>${cats.map((c,i)=>`<button class="chip ${spCatN===c?'on':''}" data-a="spCat2" data-c="${esc(c)}"><i class="dot" style="background:${SPCOL[i%6]}"></i>${esc(c)}</button>`).join('')}</div>
+ <div class="spcats"><button class="${!spCatN?'on':''}" data-a="spCat2" data-c="">${SPIC[0]}<span>${t('all')}</span></button>${cats.map((c,i)=>`<button class="${spCatN===c?'on':''}" data-a="spCat2" data-c="${esc(c)}" style="--cc:${SPCOL[i%6]}">${SPIC[i+1]||SPIC[0]}<span>${esc(c)}</span></button>`).join('')}</div>
  <div class="spg" id="spList">${spCards(list,cats)}</div>${tgBanner()}`};
 const evDots=n=>[1,2,3].map(k=>`<i class="evd${k<=n?' on':''}"></i>`).join('');
-const spCards=(list,cats)=>list.length?list.map(([r,i])=>{const x=LD(r);return `<button class="spc" data-a="sp2" data-i="${i}"><div class="jar">${cleanSvg(r.svg)}</div><span class="sptag" style="color:${SPCOL[cats.indexOf(x.tag)%6]}">${esc(x.tag)}</span><b>${esc(x.n)}</b><small class="mute">${esc(x.sub)}</small><span class="evr">${evDots(x.ev)}</span></button>`}).join(''):`<p class="empty">${t('nothing')}</p>`;
+const spCards=(list,cats)=>list.length?list.map(([r,i])=>{const x=LD(r);return `<button class="spc" data-a="sp2" data-i="${i}" style="--cc:${SPCOL[cats.indexOf(x.tag)%6]}"><div class="jar">${SPIMG.includes(r.id)?`<img src="${BASE}img/sp/${r.id}.webp" alt="" loading="lazy">`:cleanSvg(r.svg)}</div><div class="spt"><span class="sptag">${esc(x.tag)}</span><b>${esc(x.n)}</b><small class="mute">${esc(x.sub)}</small><span class="evr">${evDots(x.ev)}</span></div></button>`}).join(''):`<p class="empty">${t('nothing')}</p>`;
 const SPFOOD=[[/сывороточ|изолят/i,'whey'],[/казеин/i,'casein'],[/гейнер/i,'gainer']];
 function sp2(i){const r=DATA.sp[i],x=LD(r),f=(SPFOOD.find(([re])=>re.test(r.ru.n))||[])[1];
- modal(`<div class="sptop"><div class="jar big">${cleanSvg(r.svg)}</div><div><span class="gchip">${esc(x.tag)}</span><h3 style="margin:6px 0 4px">${esc(x.n)}</h3><p class="mute" style="margin:0">${esc(x.sub)}</p><p class="evr" style="margin:8px 0 0">${evDots(x.ev)} <small class="mute">${esc(x.evt)}</small></p></div></div>
+ modal(`<div class="sptop"><div class="jar big">${SPIMG.includes(r.id)?`<img src="${BASE}img/sp/${r.id}.webp" alt="" style="width:100%;height:100%;object-fit:contain">`:cleanSvg(r.svg)}</div><div><span class="gchip">${esc(x.tag)}</span><h3 style="margin:6px 0 4px">${esc(x.n)}</h3><p class="mute" style="margin:0">${esc(x.sub)}</p><p class="evr" style="margin:8px 0 0">${evDots(x.ev)} <small class="mute">${esc(x.evt)}</small></p></div></div>
  ${x.sec.map(([c,h,p])=>`<div class="sps ${esc(c)}"><b>${esc(h)}</b><p>${esc(p)}</p></div>`).join('')}
  ${f?`<button class="btn red wide" style="margin-top:12px" data-a="spAdd2" data-f="${f}">${t('addServing')} · ${FB[f].dg} ${t('g')}</button>`:''}
  <div class="row2"><button class="btn" data-a="sp2" data-i="${(i-1+DATA.sp.length)%DATA.sp.length}">← ${esc(LD(DATA.sp[(i-1+DATA.sp.length)%DATA.sp.length]).n)}</button><button class="btn" data-a="sp2" data-i="${(i+1)%DATA.sp.length}">${esc(LD(DATA.sp[(i+1)%DATA.sp.length]).n)} →</button></div>`)}
@@ -1343,7 +1545,7 @@ A.import=()=>$('#fileIn').click();
 $('#fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j.days!=='object')throw 0;S=Object.assign(S,j);save();close();render();toast(t('imported'))}catch(x){toast(t('badFile'))}};r.readAsText(f);e.target.value=''});
 function settings(first){const p=P();
- modal(`<h3>${t('profile')}</h3>${first?`<p class="mute">${t('welcome')}</p>`:tgBanner()}<button class="btn wide" style="margin:8px 0 12px" data-a="howto">🎬 ${L(['Видеоинструкция','Відеоінструкція','Video guide'])}</button><div style="display:grid;gap:10px">
+ modal(`<h3>${t('profile')}</h3>${first?`<p class="mute">${t('welcome')}</p>`:tgBanner()}<button class="btn wide" style="margin:8px 0 12px" data-a="howto">${IC.vid}${L(['Видеоинструкция','Відеоінструкція','Video guide'])}</button><div style="display:grid;gap:10px">
  <div class="two"><label class="fl">${t('sex')}<select id="pSex"><option value="m"${p.sex!=='f'?' selected':''}>${t('male')}</option><option value="f"${p.sex==='f'?' selected':''}>${t('female')}</option></select></label>
  <label class="fl">${t('age')}<input id="pAge" type="number" inputmode="numeric" value="${p.age}"></label>
  <label class="fl">${t('height')}<input id="pH" type="number" inputmode="numeric" value="${p.height}"></label>
@@ -1370,6 +1572,8 @@ C.woMin=(ds,el)=>{day().wo[+ds.i].min=Math.max(0,+el.value||0);save();render()};
 const upTon=ds=>{const d=day(),w=d.wo[+ds.i],e=w.ex[+ds.j],set=(id,v)=>{const b=document.getElementById(id);if(b)b.textContent=fmt(v)};set('ton-'+ds.i+'-'+ds.j,exTon(e));set('wton-'+ds.i,woTon(w));set('dton',d.wo.reduce((a,x)=>a+woTon(x),0))};
 C.setW=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].w=el.value;save();upTon(ds)};
 C.setR=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].r=el.value;save();upTon(ds);if(el.value&&woStartAuto(+ds.i))render()};
+A.msex=ds=>{try{localStorage.setItem('pz-msex',ds.s)}catch(e){}render()};
+C.measH=(ds,el)=>{const v=+el.value;if(v>=100&&v<=250){S.profile=Object.assign({},P(),{height:v});save()}render()};
 C.meas=(ds,el)=>{const k=ds.k,v=+el.value;if(k==='w'){if(v>0)S.weights[cur]=v;else delete S.weights[cur]}else if(k==='bf'){if(v>2&&v<70)S.bf[cur]=v;else delete S.bf[cur]}else{const m=S.meas[cur]||(S.meas[cur]={});if(v>0)m[k]=v;else delete m[k];if(!Object.keys(m).length)delete S.meas[cur]}save();render()};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.preventDefault();f(el.dataset,el)}});
 document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(!el||el.tagName==='BUTTON')return;const f=C[el.dataset.c];if(f)f(el.dataset,el)});
@@ -1664,6 +1868,10 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
  const b=document.createElement('button');b.id='pzUpd';b.textContent=L(['🔄 Есть обновление — нажми, чтобы обновить','🔄 Є оновлення — натисни, щоб оновити','🔄 Update ready — tap to refresh']);
  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:9999;background:#e1251b;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:700 14px Manrope,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.5);white-space:nowrap';
  b.onclick=()=>location.reload();document.body.appendChild(b)});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data!=='pz-upd'||document.getElementById('pzUpd'))return;
+ const b=document.createElement('button');b.id='pzUpd';b.textContent=L(['🔄 Есть обновление — нажми, чтобы обновить','🔄 Є оновлення — натисни, щоб оновити','🔄 Update ready — tap to refresh']);
+ b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:9999;background:#e1251b;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:700 14px Manrope,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.5);white-space:nowrap';
+ b.onclick=()=>location.reload();document.body.appendChild(b)});
 /* ---------- выбор вида тренировки (как на фитнес-браслетах) ---------- */
 function wtPick(i){
  const cu=i>=0?(day().wo[i]||{}).t:'str_mid';
@@ -1711,6 +1919,8 @@ A.hrConn=ds=>{const x=day().wo[+ds.i];if(!x)return;
  .catch(e=>{hrStop();if(e&&e.name==='NotFoundError'&&/cancel/i.test(e.message||''))return;if(e&&/heart_rate|service|No Services/i.test(e.message||'')){hrHelp(L(['Браслет найден, но пульс не передаёт. Включите на нём «Трансляция пульса» и запустите тренировку на браслете, затем подключитесь снова.','Браслет знайдено, але пульс не передає. Увімкніть на ньому «Трансляція пульсу» і запустіть тренування на браслеті, потім підключіться знову.','Band found but it is not sending heart rate. Turn on heart rate broadcast and start a workout on the band, then connect again.']));return}if(e&&e.name==='NotFoundError')return;hrHelp(L(['Не удалось подключиться. Проверьте, что трансляция пульса включена и браслет рядом.','Не вдалося підключитися. Перевірте, що трансляцію пульсу увімкнено і браслет поруч.','Could not connect. Check that heart rate broadcast is on and the band is nearby.']))})};
 {const _wf=A.woFin;A.woFin=ds=>{const x=day().wo[+ds.i];if(x&&HRM.x===x)hrStop();_wf(ds);if(x&&!x.t.startsWith('str')){const r=document.querySelectorAll('#sh .tbl tr');[r[2],r[3]].forEach(z=>z&&z.remove())}if(x&&x.hr&&x.hr.n){const tb=document.querySelector('#sh .tbl');if(tb)tb.insertAdjacentHTML('beforeend',`<tr><td>❤️ ${L(['Средний пульс','Середній пульс','Avg HR'])}</td><td>${Math.round(x.hr.sum/x.hr.n)}</td></tr><tr><td>❤️ ${L(['Макс. пульс','Макс. пульс','Max HR'])}</td><td>${x.hr.max}</td></tr>`)}}}
 {const _dw=A.delWo;A.delWo=ds=>{const x=day().wo[+ds.i];if(x&&HRM.x===x)hrStop();_dw(ds)}}
+{const _dw2=A.delWo;A.delWo=ds=>{modal(`<h3 style="margin-bottom:8px">🗑 ${L(['Удалить тренировку?','Видалити тренування?','Delete workout?'])}</h3><p class="mute" style="margin:0 0 14px">${L(['Вы действительно хотите удалить тренировку? Все упражнения и подходы этой тренировки пропадут.','Ви дійсно хочете видалити тренування? Усі вправи й підходи цього тренування зникнуть.','Do you really want to delete this workout? All its exercises and sets will be lost.'])}</p><div class="two"><button class="btn" id="dwNo">${L(['Нет','Ні','No'])}</button><button class="btn red" id="dwYes">${L(['Да, удалить','Так, видалити','Yes, delete'])}</button></div>`);
+ $('#dwNo').onclick=()=>close();$('#dwYes').onclick=()=>{close();_dw2(ds)}}}
 
 /* ---------- напоминание: тренировка идёт больше часа ---------- */
 Object.assign(T.ru,{woAskH:'Тренировка ещё идёт?',woAskT:'Таймер тренировки работает уже',woAskQ:'Завершить тренировку?',woAskYes:'Да, завершить',woAskNo:'Нет, продолжить',woAskMin:'Сколько минут засчитать',woAskNote:'Если забыли выключить — поправьте минуты на реальное время тренировки.'});
