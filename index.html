@@ -1590,7 +1590,7 @@ A.dvExp=ds=>{const s=ds.d||cur,hasWo=!!(peek(s)?.wo||[]).length;
  ${hasWo?`<label class="fl" style="flex-direction:row;align-items:center;gap:10px;margin:10px 0"><input type="checkbox" id="dvWo" checked style="width:22px;height:22px">${t('dv_withWo')}</label>`:''}
  <button class="btn red wide" style="margin-top:10px" data-a="dvPdf" data-d="${s}" data-m="share">📤 ${t('dv_share')}</button>
  <button class="btn wide" style="margin-top:10px" data-a="dvPdf" data-d="${s}" data-m="save">💾 ${t('dv_save')}</button>`)};
-A.dvPdf=async ds=>{const s=ds.d,only=ds.wo==='only',wo=only||!!$('#dvWo')?.checked;const D=peek(s);if(!D||(only?!D.wo.length:(!D.food.length&&!(wo&&D.wo.length)))){toast(t('dv_noData'));return}
+A.dvPdf=async ds=>{const s=ds.d,only=ds.wo==='only',wo=only||!!$('#dvWo')?.checked;const D=peek(s);const hasF=MO.some(i=>fphList(s,i).length);if(only?!(D&&D.wo.length):(!(D&&D.food.length)&&!hasF&&!(D&&wo&&D.wo.length))){toast(t('dv_noData'));return}
  toast(t('dv_making'));let blob;try{blob=await dayPdf(s,wo,only)}catch(e){toast('PDF error');return}
  const name=`Pruzhina-Sport-${only?'workout-':''}${s}.pdf`,file=new File([blob],name,{type:'application/pdf'});
  if(ds.m==='share'&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:t('dv_menu')+' '+s});close()}catch(e){}return}
@@ -1609,7 +1609,16 @@ async function dayPdf(s,withWo,woOnly){
  const wrap=(txt,font,maxW)=>{g.font=font;const ws=String(txt).split(' ');const out=[];let ln='';ws.forEach(w=>{const tt=ln?ln+' '+w:w;if(g.measureText(tt).width>maxW&&ln){out.push(ln);ln=w}else ln=tt});out.push(ln);return out};
  const right=(txt,x,yy,font,col)=>{g.font=font;g.fillStyle=col||'#111';g.textAlign='right';g.fillText(txt,x,yy);g.textAlign='left'};
  newPage();
- const D=peek(s)||{food:[],wo:[]},tot=sumFood(D),w=wOn(s),ms=dvMeals(D),tg=target();
+ const D=peek(s)||{food:[],wo:[]},tot=sumFood(D),w=wOn(s),ms0=dvMeals(D),tg=target();
+ // фото еды: грузим картинки, приёмы пищи только с фото тоже попадают в отчёт
+ const fimg={};if(!woOnly)await Promise.all(MO.map(async i=>{const ids=fphList(s,i);if(!ids.length)return;
+  const srcs=await Promise.all(ids.map(id=>PHC[id]?Promise.resolve(PHC[id]):phTx('readonly',st=>st.get(id)).then(v=>(PHC[id]=v||'')).catch(()=>'')));
+  fimg[i]=(await Promise.all(srcs.filter(Boolean).map(u=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=u})))).filter(Boolean)}));
+ const ms=MO.map(i=>ms0.find(z=>z.i===i)||(fimg[i]&&fimg[i].length?{i,name:t('meals')[i]+(t('mealSub')[i]?' ('+t('mealSub')[i]+')':''),items:[],s:{k:0}}:null)).filter(Boolean);
+ const photos=i=>{const l=fimg[i]||[];if(!l.length)return;const sz=250,gap=26,per=4;
+  for(let k=0;k<l.length;k+=per){need(sz+24);l.slice(k,k+per).forEach((im,j)=>{const X=M+20+j*(sz+gap),Y=y,sc=Math.max(sz/im.naturalWidth,sz/im.naturalHeight),sw=sz/sc,sh=sz/sc;
+   g.save();g.beginPath();if(g.roundRect)g.roundRect(X,Y,sz,sz,18);else g.rect(X,Y,sz,sz);g.clip();g.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,X,Y,sz,sz);g.restore();
+   g.lineWidth=3;g.strokeStyle='#e1251b';g.beginPath();if(g.roundRect)g.roundRect(X,Y,sz,sz,18);else g.rect(X,Y,sz,sz);g.stroke()});y+=sz+24}};
  g.fillStyle='#111';g.font=F(40,1);const dl=dvLong(s);g.fillText(dl.charAt(0).toUpperCase()+dl.slice(1),M,y+10);y+=40;
  if(S.profile&&S.profile.name){g.font=F(26);g.fillStyle='#666';g.fillText(S.profile.name,M,y+16);y+=30}
  y+=20;
@@ -1625,7 +1634,7 @@ async function dayPdf(s,withWo,woOnly){
     right(`${fmt(x.k*m)} ${t('kcal')}`,W-M-20,y+28,F(27,1));
     g.fillStyle='#777';g.font=F(22);g.fillText(`${dvAmt(x)}   ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}`,M+20,y+28+nl.length*36+2);
     y+=nl.length*36+30;g.fillStyle='#e6e6ea';g.fillRect(M+20,y,W-2*M-40,2);y+=18});
-   y+=14});
+   photos(z.i);y+=14});
  }else{g.fillStyle='#777';g.font=F(26);g.fillText(t('dv_noFood'),M,y+30);y+=60}
  }
  if((withWo||woOnly)&&(D.wo||[]).length){need(120);y+=20;g.fillStyle='#e1251b';g.font=F(34,1);g.fillText(t('dv_wo'),M,y+30);y+=60;
