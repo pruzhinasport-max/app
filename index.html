@@ -348,6 +348,62 @@ html.lt .actions [data-a=addFood] svg,html.lt .actions [data-t=recipes] svg,html
 html.lt .mv,html.lt .wv,html.lt .big.bad,html.lt .srow .bad,html.lt .srow .good,html.lt .netl .bad,html.lt .netl .good{text-shadow:none}
 html.lt .mb i b,html.lt .mbar i,html.lt .wbar i{box-shadow:0 0 2px currentColor}
 html.lt .ring{filter:drop-shadow(0 0 2px rgba(225,37,27,.6))}
+/* ===== REDESIGN 2026-12: чёрно-красный «зал» ===== */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#060606 url(img/ui/gym-bg.webp) center top/cover no-repeat;pointer-events:none}
+html,body{background:#060606}
+html.lt,html.lt body{background:var(--bg)}html.lt body::before{display:none}
+header{background:linear-gradient(rgba(16,16,18,.92),rgba(6,6,7,.86));border-bottom:1px solid #3a0a0c;box-shadow:0 2px 18px rgba(225,37,27,.22)}
+.logo{font:italic 800 clamp(16px,4.9vw,22px)/1 Oswald,sans-serif;letter-spacing:.2px;white-space:nowrap;overflow:hidden;gap:8px}
+.lgimg{width:44px;height:44px;border-radius:10px;flex:none;object-fit:cover}
+.hbtn{background:linear-gradient(#222226,#0d0d0f);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 3px 10px rgba(0,0,0,.5)}
+.datebar b{font-weight:700;font-size:20px}
+.datebar::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 10px var(--red)}
+.datebar{position:relative}
+.card{background:linear-gradient(rgba(24,24,27,.93),rgba(10,10,12,.95));border-color:#3a1416;box-shadow:0 0 16px rgba(225,37,27,.16),inset 0 1px 0 rgba(255,255,255,.05)}
+.btn{background:linear-gradient(rgba(34,34,38,.96),rgba(12,12,14,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 12px rgba(0,0,0,.55)}
+.btn.ghost{background:rgba(10,10,12,.7);border-color:#8a1016;box-shadow:inset 0 0 12px rgba(225,37,27,.18)}
+.btn.red{background:linear-gradient(#ff2d36,#c10f17 55%,#8d0a10);border-color:#ff6066;box-shadow:0 0 20px rgba(225,37,27,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn .bi{width:28px;height:28px;stroke:var(--red2);stroke-width:2.2;flex:none}
+.btn.red .bi{stroke:#fff}
+main>.btn.wide,main .btn.wide{justify-content:flex-start;padding-left:16px;gap:12px}
+.btn.ghost.wide{justify-content:center;padding-left:14px}
+.btn.bmain{justify-content:center!important;font-size:20px;min-height:60px}.btn.bmain .bi{width:34px;height:34px;stroke:#1a1a1a;stroke-width:3.2;filter:drop-shadow(0 0 1px rgba(255,255,255,.6))}
+.btn.bx{justify-content:flex-start;gap:10px;white-space:nowrap;font-size:15px}
+.thero{height:118px;margin:-4px -14px 12px;background:url(img/ui/hero-train.webp) center 45%/cover;-webkit-mask:linear-gradient(transparent,#000 22%,#000 72%,transparent);mask:linear-gradient(transparent,#000 22%,#000 72%,transparent)}
+.seg{background:rgba(14,14,16,.85)}
+.seg button.on{background:linear-gradient(#ff2a33,#b00d14);box-shadow:0 0 14px rgba(225,37,27,.55)}
+.seg.tsx{background:none;border:0;padding:0;gap:6px}
+.seg.tsx button{display:grid;justify-items:center;gap:3px;padding:8px 2px 6px;min-height:62px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(rgba(32,32,36,.95),rgba(12,12,14,.95));color:#e6e6e8;font-size:11.5px;font-weight:600;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.seg.tsx button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg.tsx button.on{background:linear-gradient(#ff2a33,#b00d14);border-color:#ff5a60;color:#fff;box-shadow:0 0 16px rgba(225,37,27,.6)}
+@media (max-width:360px){.seg.tsx button{font-size:10px}}
+nav{background:#0a0a0b!important;border-top:1px solid #2b0a0c}
+/* карточка упражнения */
+.exthumb{width:50px;height:50px;flex:none;border-radius:12px;overflow:hidden;border:1px solid #5a0c10;background:#0b0b0c;display:block}
+.exthumb svg{width:100%;height:100%;display:block}
+.exn{gap:10px}.exnt{display:grid;gap:1px}.exnt b{font-size:17px;line-height:1.2}.exnt small{font-size:13px}
+.set>span.mute:first-child{min-width:30px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(#ff2d36,#a50d14);box-shadow:0 0 8px rgba(225,37,27,.45)}
+.set.drop>span.mute:first-child{background:#1d1d21;color:var(--red2);box-shadow:none;border:1px dashed var(--red2)}
+.set input{background:#0b0b0c;border-color:#3a2a2c;text-align:center;font-weight:800;font-size:18px}
+.sdel{color:#5a5a62;margin-left:4px}
+.set{grid-template-columns:32px minmax(0,1fr) 14px minmax(0,1fr) 30px}
+.wo:has(.p5all) .p5b:not(.on){display:none}
+.p5all{background:rgba(40,6,8,.88);border-color:#c4141c;box-shadow:0 0 14px rgba(225,37,27,.3)}
+/* светлая тема */
+html.lt header{background:rgba(255,255,255,.94);box-shadow:0 2px 12px rgba(225,37,27,.12);border-bottom-color:#f0c9cb}
+html.lt .card{background:#fff;border-color:#f0d4d6;box-shadow:0 2px 12px rgba(225,37,27,.08)}
+html.lt .btn{background:linear-gradient(#fff,#f2f2f5);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+html.lt .btn.red{background:linear-gradient(#ff3a42,#d0121b);box-shadow:0 4px 14px rgba(225,37,27,.35)}
+html.lt .btn.ghost{background:#fff;border-color:#e8a0a4}
+html.lt .hbtn{background:linear-gradient(#fff,#f0f0f3);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+html.lt .seg{background:#f0f0f3}
+html.lt .seg.tsx button{background:linear-gradient(#fff,#f0f0f3);color:#333;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+html.lt .seg.tsx button.on{background:linear-gradient(#ff3a42,#d0121b);color:#fff}
+html.lt .thero{-webkit-mask:linear-gradient(transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(transparent,#000 15%,#000 85%,transparent);border-radius:14px;margin:0 0 12px}
+html.lt nav{background:#fff!important;border-top-color:#f0d4d6}
+html.lt .set input{background:#fff;border-color:#e2d4d5}
+html.lt .p5all{background:#fff3f3}
+html.lt .exthumb{border-color:#f0c9cb}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pruzhina"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <meta name="copyright" content="© 2026 PRUZHINA SPORT. Усі права захищено.">
@@ -355,7 +411,7 @@ html.lt .ring{filter:drop-shadow(0 0 2px rgba(225,37,27,.6))}
 <body>
 <header>
   <div class="top">
-    <div class="logo"><svg viewBox="0 0 24 24"><path d="M5 3l14 3-14 3 14 3-14 3 14 3-14 3"/></svg><span>PRUZHINA <b>SPORT</b></span></div>
+    <div class="logo"><img class="lgimg" src="img/ui/logo.webp" alt="" width="44" height="44"><span>PRUZHINA <b>SPORT</b></span></div>
     <button class="hbtn" id="thmBtn" data-a="theme" aria-label="Theme">☀️</button>
     <button class="hbtn" id="langBtn" data-a="lang">RU</button>
     <button class="hbtn" data-a="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
@@ -380,8 +436,6 @@ html.lt .ring{filter:drop-shadow(0 0 2px rgba(225,37,27,.6))}
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 
 <script>
-window.__pzErr=(m,l,c)=>{try{let b=document.getElementById('pzErr');if(!b){b=document.createElement('div');b.id='pzErr';b.style.cssText='position:fixed;left:8px;right:8px;top:70px;z-index:2147483646;background:#300;color:#fff;border:2px solid #e1251b;border-radius:12px;padding:10px;font:13px/1.4 monospace;white-space:pre-wrap;word-break:break-all';(document.body||document.documentElement).appendChild(b)}b.textContent+='⚠ '+m+' @'+l+':'+c+'\n'}catch(_){}};
-window.addEventListener('error',e=>window.__pzErr(e.message,e.lineno,e.colno));
 
 {
 /* ---------- тексты ---------- */
@@ -977,6 +1031,11 @@ function figI(side,list,p,s,click,sel){const k=++BK,id='bz'+k,w=460;
  list.map(([m,d])=>{const o=p.includes(m)?1:s.includes(m)?.55:0;return `<path d="${d}" fill="url(#${id})" fill-opacity="${o}"${sel===m?' stroke="#fff" stroke-width="4"':''}${click?` data-a="mus" data-m="${m}" class="mh"`:''}/>`}).join('')}
 const bodySvg=(p,s,click,sel)=>`<svg viewBox="0 0 940 1000" class="body" role="img" aria-label="muscles">${figI('front',BZ.F,p,s,click,sel)}<g transform="translate(480 0)">${figI('back',BZ.B,p,s,click,sel)}</g></svg>`;
 const miniSvg=(p,s)=>{const back=p[0]&&BACKM.includes(p[0]);return `<svg viewBox="0 0 460 1000" class="mini-body" aria-hidden="true">${figI(back?'back':'front',back?BZ.B:BZ.F,p,s)}</svg>`};
+const exThumb=(p,s)=>{const back=p[0]&&BACKM.includes(p[0]),side=back?'back':'front',L0=back?BZ.B:BZ.F;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ L0.forEach(([m,d])=>{if(!p.includes(m))return;const n=d.match(/-?\d+(\.\d+)?/g).map(Number);for(let i=0;i+1<n.length;i+=2){x0=Math.min(x0,n[i]);x1=Math.max(x1,n[i]);y0=Math.min(y0,n[i+1]);y1=Math.max(y1,n[i+1])}});
+ if(x0>x1){x0=60;x1=400;y0=110;y1=450}const sz=Math.min(460,Math.max(300,Math.max(x1-x0,y1-y0)*1.45)),cx=(x0+x1)/2,cy=(y0+y1)/2;
+ const vx=Math.max(0,Math.min(460-sz,cx-sz/2)),vy=Math.max(0,Math.min(1000-sz,cy-sz/2));
+ return `<span class="exthumb"><svg viewBox="${vx|0} ${vy|0} ${sz|0} ${sz|0}" aria-hidden="true">${figI(side,L0,p,s)}</svg></span>`};
 /* ---------- упражнения ---------- */
 const allEx=()=>[...EXL,...S.myEx];
 const nm=x=>typeof x.n==='string'?x.n:(x.n.length>2?M3(x.n):L(x.n));
@@ -999,11 +1058,25 @@ let libQ='',libG=-1,libM='',newMus=[];
 const filtEx=(q,g,m)=>{q=(q||'').trim().toLowerCase();return allEx().filter(x=>(g<0||x.g===g)&&(!m||x.p.includes(m)||x.s.includes(m))&&(!q||(Array.isArray(x.n)?x.n.join(' '):x.n).toLowerCase().includes(q)))};
 /* ---------- вкладка тренировок ---------- */
 const TV={};
-V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4 t5">${['log','cal','lib','meas','music'].map(k=>`<button data-a="tsub" data-s="${k}" class="${sub===k?'on':''}"${k==='music'?` aria-label="${t('ts_music')}"`:''}>${k==='music'?'🎵':t('ts_'+k)}</button>`).join('')}</div>`+TV[sub]()};
+const IC={log:'<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg>',
+cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+lib:'<svg viewBox="0 0 24 24"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg>',
+meas:'<svg viewBox="0 0 24 24"><circle cx="9" cy="11" r="7"/><circle cx="9" cy="11" r="2"/><path d="M9 18h13v-4h-6M13 18v-2M16 18v-2.5M19 18v-2"/></svg>',
+music:'<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+timer:'<svg viewBox="0 0 24 24" class="bi"><circle cx="12" cy="14" r="7.5"/><path d="M10 2.5h4M12 14l3.5-3.5M18.5 6.5l1.5-1.5"/></svg>',
+tabata:'<svg viewBox="0 0 24 24" class="bi"><circle cx="12" cy="14" r="7.5"/><path d="M10 2.5h4M13 9.5l-3 5h3.5l-1.5 3.5"/></svg>',
+db:'<svg viewBox="0 0 24 24" class="bi"><path d="M2.5 10v4M6 6.5v11M18 6.5v11M21.5 10v4M6 12h12" stroke-width="3"/></svg>',
+rep:'<svg viewBox="0 0 24 24" class="bi"><path d="M20 11a8 8 0 0 0-14-5l-2 2M4 13a8 8 0 0 0 14 5l2-2M4 4v4h4M20 20v-4h-4"/></svg>',
+prog:'<svg viewBox="0 0 24 24" class="bi"><path d="M12 3l9 5-9 5-9-5z" fill="currentColor"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg>',
+vid:'<svg viewBox="0 0 24 24" class="bi"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 7l2-4h14l-2 4"/><path d="M10 11v6l5-3z" fill="currentColor"/></svg>',
+paste:'<svg viewBox="0 0 24 24" class="bi"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 15h5"/></svg>',
+pdf:'<svg viewBox="0 0 24 24" class="bi"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 14h6M9 18h4"/></svg>',
+run:'<svg viewBox="0 0 24 24" class="bi"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2v5M10 15l1-5-3 1-2 3M11 10l4 3h4"/><path d="M19 15a2.5 2.5 0 0 0-2.5 2.5c0 1.8 2.5 4 2.5 4s2.5-2.2 2.5-4A2.5 2.5 0 0 0 19 15z" fill="currentColor"/></svg>'};
+V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4 t5 tsx">${['log','cal','lib','meas','music'].map(k=>`<button data-a="tsub" data-s="${k}" class="${sub===k?'on':''}">${IC[k]}<span>${t('ts_'+k)}</span></button>`).join('')}</div>`+TV[sub]()};
 TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
- <div class="two"><button class="btn" data-a="restPick">⏱ ${t('restTimer')}</button><button class="btn" data-a="tabata">⏱ ${t('tabata')}</button></div><button class="btn red wide" style="margin-top:8px" data-a="addWo">${t('startWo')}</button>${cur>=today()?`<button class="btn wide" style="margin-top:8px" data-a="woRepPick">🔁 ${L(['Повторить прошлую тренировку','Повторити минуле тренування','Repeat a past workout'])}</button><button class="btn wide" style="margin-top:8px" data-a="progs">📚 ${L(['Готовые программы тренировок','Готові програми тренувань','Ready-made workout programs'])}</button><button class="btn wide" style="margin-top:8px" data-a="howto">🎬 ${L(['Видеоинструкция','Відеоінструкція','Video guide'])}</button>${S.woClip?`<div style="display:flex;gap:8px;margin-top:8px"><button class="btn wide" style="flex:1" data-a="woPaste">📋 ${L(['Вставить','Вставити','Paste'])}: ${esc(S.woClip.name||L(['тренировка','тренування','workout']))}</button><button class="btn" style="flex:none;width:52px" data-a="woClipClr" aria-label="${t('del')}">×</button></div>`:''}`:''}${d.wo.length?`<button class="btn wide" style="margin-top:8px" data-a="woPdf" data-d="${cur}">📄 ${L(['Тренировка в PDF','Тренування в PDF','Workout to PDF'])}</button>`:''}<button class="btn wide" style="margin-top:8px" data-a="runOpen">🏃 ${t('runOut')}</button>
+ ${d.wo.length?'':'<div class="thero" aria-hidden="true"></div>'}<div class="two"><button class="btn bx" data-a="restPick">${IC.timer}${t('restTimer')}</button><button class="btn bx" data-a="tabata">${IC.tabata}${t('tabata')}</button></div><button class="btn red wide bmain" style="margin-top:8px" data-a="addWo">${IC.db}${t('startWo')}</button>${cur>=today()?`<button class="btn wide" style="margin-top:8px" data-a="woRepPick">${IC.rep}${L(['Повторить прошлую тренировку','Повторити минуле тренування','Repeat a past workout'])}</button><button class="btn wide" style="margin-top:8px" data-a="progs">${IC.prog}${L(['Готовые программы тренировок','Готові програми тренувань','Ready-made workout programs'])}</button><button class="btn wide" style="margin-top:8px" data-a="howto">${IC.vid}${L(['Видеоинструкция','Відеоінструкція','Video guide'])}</button>${S.woClip?`<div style="display:flex;gap:8px;margin-top:8px"><button class="btn wide" style="flex:1" data-a="woPaste">${IC.paste}${L(['Вставить','Вставити','Paste'])}: ${esc(S.woClip.name||L(['тренировка','тренування','workout']))}</button><button class="btn" style="flex:none;width:52px" data-a="woClipClr" aria-label="${t('del')}">×</button></div>`:''}`:''}${d.wo.length?`<button class="btn wide" style="margin-top:8px" data-a="woPdf" data-d="${cur}">${IC.pdf}${L(['Тренировка в PDF','Тренування в PDF','Workout to PDF'])}</button>`:''}<button class="btn wide" style="margin-top:8px" data-a="runOpen">${IC.run}${t('runOut')}</button>
  <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${esc(x.name||typeLbl(x))}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big"><span id="dburn">${fmt(wk+sk)}</span> <small class="mute">${t('kcal')}</small></div></div>
  <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
  <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: <span id="dstk">${fmt(sk)}</span></small>
@@ -1028,7 +1101,7 @@ function woCard(x,i,w){
  ${str&&x.ex.length?`<button class="btn ghost wide" style="margin-top:12px" data-a="woCopy" data-i="${i}">📋 ${L(['Скопировать тренировку','Скопіювати тренування','Copy workout'])}</button>`:''}
  <button class="link" data-a="delWo" data-i="${i}">${t('delWo')}</button></section>`}
 function exBlock(e,i,j){const pv=prevSets(e.n),x=exOf(e);
- return `<div class="ex"><div class="exh">${x?`<button class="exn" data-a="exInfo" data-id="${esc(x.id)}">${miniSvg(x.p,x.s)}<b>${esc(L(e.n))}</b></button>`:`<b>${esc(L(e.n))}</b>`}<span style="display:flex;gap:6px;flex:none"><button class="icon sm exdrag" data-i="${i}" data-j="${j}" aria-label="${L(['Перетащить','Перетягнути','Drag'])}" title="${L(['Перетащить вверх/вниз','Перетягнути вгору/вниз','Drag up/down'])}">⠿</button><button class="icon sm" data-a="repEx" data-i="${i}" data-j="${j}" aria-label="${t('repEx')}" title="${t('repEx')}">✎</button><button class="icon sm" data-a="delEx" data-i="${i}" data-j="${j}" aria-label="${t('del')}">×</button></span></div>
+ return `<div class="ex"><div class="exh">${x?`<button class="exn" data-a="exInfo" data-id="${esc(x.id)}">${exThumb(x.p,x.s)}<span class="exnt"><b>${esc(L(e.n))}</b><small class="mute">${esc(L(MUS[x.p[0]]||['','','']))}</small></span></button>`:`<b>${esc(L(e.n))}</b>`}<span style="display:flex;gap:6px;flex:none"><button class="icon sm exdrag" data-i="${i}" data-j="${j}" aria-label="${L(['Перетащить','Перетягнути','Drag'])}" title="${L(['Перетащить вверх/вниз','Перетягнути вгору/вниз','Drag up/down'])}">⠿</button><button class="icon sm" data-a="repEx" data-i="${i}" data-j="${j}" aria-label="${t('repEx')}" title="${t('repEx')}">✎</button><button class="icon sm" data-a="delEx" data-i="${i}" data-j="${j}" aria-label="${t('del')}">×</button></span></div>
  ${pv?`<small class="mute">${t('last')}: ${esc(pv.map(s=>`${s.w||0}×${s.r||0}`).join(', '))}</small>`:''}
  ${pv&&cur>=today()&&pv.some(z=>+z.w>0)?`<button class="p5b${e.p5?' on':''}" data-a="p5" data-i="${i}" data-j="${j}">${e.p5?'✓ '+L(['+5% добавлено · вернуть','+5% додано · повернути','+5% added · undo']):'📈 '+L(['+5% к весам прошлой тренировки','+5% до ваг минулого тренування','+5% to last workout weights'])}</button>`:''}
  <div class="sets">${e.s.map((s,k)=>`<div class="set${s.d?' drop':''}" data-sw="set" data-del="${t('swDel')}" data-i="${i}" data-j="${j}" data-k="${k}"><span class="mute">${s.d?'↓':e.s.slice(0,k+1).filter(z=>!z.d).length}</span><input type="number" inputmode="decimal" data-c="setW" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.w)}" placeholder="${t('kg')}"><span class="mute">×</span><input type="number" inputmode="numeric" data-c="setR" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.r)}" placeholder="${t('reps')}"><button class="sdel" data-a="delSet" data-i="${i}" data-j="${j}" data-k="${k}" aria-label="${t('del')}">×</button></div>`).join('')}</div>
@@ -1724,7 +1797,7 @@ A.import=()=>$('#fileIn').click();
 $('#fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j.days!=='object')throw 0;S=Object.assign(S,j);save();close();render();toast(t('imported'))}catch(x){toast(t('badFile'))}};r.readAsText(f);e.target.value=''});
 function settings(first){const p=P();
- modal(`<h3>${t('profile')}</h3>${first?`<p class="mute">${t('welcome')}</p>`:tgBanner()}<button class="btn wide" style="margin:8px 0 12px" data-a="howto">🎬 ${L(['Видеоинструкция','Відеоінструкція','Video guide'])}</button><div style="display:grid;gap:10px">
+ modal(`<h3>${t('profile')}</h3>${first?`<p class="mute">${t('welcome')}</p>`:tgBanner()}<button class="btn wide" style="margin:8px 0 12px" data-a="howto">${IC.vid}${L(['Видеоинструкция','Відеоінструкція','Video guide'])}</button><div style="display:grid;gap:10px">
  <div class="two"><label class="fl">${t('sex')}<select id="pSex"><option value="m"${p.sex!=='f'?' selected':''}>${t('male')}</option><option value="f"${p.sex==='f'?' selected':''}>${t('female')}</option></select></label>
  <label class="fl">${t('age')}<input id="pAge" type="number" inputmode="numeric" value="${p.age}"></label>
  <label class="fl">${t('height')}<input id="pH" type="number" inputmode="numeric" value="${p.height}"></label>
