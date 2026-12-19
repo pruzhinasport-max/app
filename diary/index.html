@@ -442,7 +442,7 @@ html.lt .mn-mh{background:linear-gradient(90deg,#e1251b,#b0121a)}html.lt .mn-mea
 /* замеры с фото */
 .mzh{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:19px}.mzh svg{width:30px;height:30px;stroke:var(--red2);fill:none;stroke-width:2;flex:none}
 .mzg{display:flex;gap:10px;align-items:flex-start}
-.mzf{width:43%;flex:none;aspect-ratio:447/915;border-radius:14px;background:#0b0b0c url(../img/ui/meas-man.webp) center/100% 100% no-repeat;box-shadow:0 0 14px rgba(225,37,27,.3);border:1px solid #3a1416}
+.mzf{width:43%;flex:none;aspect-ratio:447/915;border-radius:14px;background:#0b0b0c url(../img/ui/meas-man2.webp) center/100% 100% no-repeat;box-shadow:0 0 14px rgba(225,37,27,.3);border:1px solid #3a1416}
 .mzls{flex:1;display:grid;gap:6px;min-width:0}
 .mzr{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:12px;border:1px solid #4a1014;background:linear-gradient(rgba(26,26,29,.95),rgba(10,10,12,.95))}
 .mzr.two2{flex-wrap:wrap}.mzr.two2 .mzlr{flex-basis:100%}
@@ -999,7 +999,7 @@ TV.meas=()=>{
  const sxT=`<div class="seg mzsx"><button data-a="msex" data-s="m" class="${fem?'':'on'}">♂ ${L(['Мужчина','Чоловік','Male'])}</button><button data-a="msex" data-s="f" class="${fem?'on':''}">♀ ${L(['Девушка','Дівчина','Female'])}</button></div>`;
  const rowsM=`${row(1,t('height').split(',')[0],`<input type="number" inputmode="decimal" data-c="measH" value="${P().height||''}" placeholder="—">`)}
  ${row(2,nm0('neck'),mi('neck'))}${row(3,nm0('chest'),mi('chest'))}${row(4,nm0('arm'),LR('armL','armR'),1)}
- ${row(5,nm0('waist'),mi('waist'))}${row(6,nm0('belly'),mi('belly'))}${row(7,nm0('thigh'),LR('thighL','thighR'),1)}${row(8,nm0('calf'),mi('calf'))}`;
+ ${row(5,nm0('waist'),mi('waist'))}${row(6,nm0('belly'),mi('belly'))}${row(7,nm0('thigh'),LR('thighL','thighR'),1)}${row(8,nm0('calf'),mi('calf'))}${row(9,L(['Предплечье','Передпліччя','Forearm']),LR('forearmL','forearmR'),1)}`;
  const rowsF=`${row(1,nm0('waist'),mi('waist'))}${row(2,L(['Бёдра','Стегна','Hips']),mi('pelvis'))}${row(3,L(['Ягодицы','Сідниці','Glutes']),mi('hips'))}${row(4,nm0('chest'),mi('chest'))}
  ${row(5,L(['Руки (бицепс)','Руки (біцепс)','Arms (biceps)']),LR('armL','armR'),1)}${row(6,nm0('thigh'),LR('thighL','thighR'),1)}${row(7,nm0('calf'),mi('calf'))}`;
  const form=`<section class="card mzc">${sxT}<h3 class="mzh"><svg viewBox="0 0 24 24"><circle cx="9" cy="11" r="7"/><circle cx="9" cy="11" r="2"/><path d="M9 18h13v-4h-6M13 18v-2M16 18v-2.5M19 18v-2"/></svg>${t('body')} — ${fmtDate(cur)}</h3>
@@ -1007,7 +1007,7 @@ TV.meas=()=>{
  ${fem?rowsF:rowsM}
  <p class="mute mzu">${L(['Все объёмы — в см','Усі об’єми — у см','All girths in cm'])}</p></div></div>
  <div class="two mzw"><label class="mzb"><span>⚖️ ${t('weight')}</span>${mi('w',r1(w))}</label><label class="mzb"><span>💧 ${t('bf')}</span>${mi('bf')}</label></div>
- <details class="mzx"><summary>${fem?L(['Ещё замеры: шея, плечи, живот, предплечья','Ще заміри: шия, плечі, живіт, передпліччя','More: neck, shoulders, belly, forearms']):L(['Ещё замеры: плечи, ягодицы, бёдра, предплечья','Ще заміри: плечі, сідниці, стегна, передпліччя','More: shoulders, glutes, hips, forearms'])}</summary><div class="two mgrid">${(fem?['neck','shoulders','belly','forearmL','forearmR']:['shoulders','hips','pelvis','forearmL','forearmR']).map(k=>`<label class="fl">${mLbl(k)}${mi(k)}</label>`).join('')}</div></details>
+ <details class="mzx"><summary>${fem?L(['Ещё замеры: шея, плечи, живот, предплечья','Ще заміри: шия, плечі, живіт, передпліччя','More: neck, shoulders, belly, forearms']):L(['Ещё замеры: плечи, ягодицы, бёдра','Ще заміри: плечі, сідниці, стегна','More: shoulders, glutes, hips'])}</summary><div class="two mgrid">${(fem?['neck','shoulders','belly','forearmL','forearmR']:['shoulders','hips','pelvis']).map(k=>`<label class="fl">${mLbl(k)}${mi(k)}</label>`).join('')}</div></details>
  ${S.bf[cur]?`<p style="margin:12px 0 0">${t('fatMass')}: <b>${r1(w*S.bf[cur]/100)} ${t('kg')}</b> · ${t('leanMass')}: <b>${r1(w-w*S.bf[cur]/100)} ${t('kg')}</b></p>`:''}
  <p class="mute" style="font-size:13px;margin:10px 0 0">${t('measNote')}</p></section>`;
  if(!ds.length)return form+phSec()+`<p class="empty">${t('noMeas')}</p>`;
