@@ -429,6 +429,11 @@ section.card.snack.empty{border-color:#4a1014}
 [data-a=delWo]{display:flex;width:100%;margin-top:8px;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px!important;border:1.5px solid #e1251b!important;border-radius:12px;color:#ff4d40!important;background:rgba(225,37,27,.08)!important;box-shadow:0 0 10px rgba(225,37,27,.3);font-weight:700;text-decoration:none!important}
 [data-a=delWo]::before{content:"🗑"}
 html.lt [data-a=delWo]{background:#fff4f4!important;box-shadow:0 2px 8px rgba(225,37,27,.15)}
+.wrl{max-height:68vh;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;gap:10px;padding:2px 2px 6px;margin:0 -2px;overscroll-behavior:contain}
+.wrc{border:1px solid #5a0c10;border-radius:16px;padding:10px 12px 12px;background:linear-gradient(rgba(24,24,27,.96),rgba(10,10,12,.97));box-shadow:0 0 10px rgba(225,37,27,.15);display:grid;gap:4px}
+.wrh{display:flex;align-items:center;justify-content:space-between;gap:8px}.wrd{font-weight:800;color:var(--red2);font-size:15px}
+.wrn{font-size:17px}.wre{margin:6px 0 8px;padding-left:20px;display:grid;gap:4px;font-size:14px}.wre li span{font-weight:600}.wre li small{display:block;color:var(--mute);font-size:12.5px}
+html.lt .wrc{background:#fff;border-color:#f0c9cb}
 /* спортпит */
 .spcats{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.spcats::-webkit-scrollbar{display:none}
 .spcats button{flex:none;min-width:78px;max-width:118px;display:grid;justify-items:center;gap:4px;padding:9px 8px 8px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(rgba(32,32,36,.95),rgba(12,12,14,.95));color:#e6e6e8;font-weight:700;font-size:12px;line-height:1.15;text-align:center}
@@ -2254,7 +2259,10 @@ A.woPdf=ds=>{const s=ds.d||cur;modal(`<h3>📄 ${L(['Тренировка в PDF
 function woRepList(){const out=[];Object.keys(S.days).filter(k=>k!==cur).sort().reverse().forEach(k=>{(S.days[k].wo||[]).forEach((x,i)=>{if(x.t&&x.t.startsWith('str')&&x.ex&&x.ex.length)out.push([k,i,x])})});return out.slice(0,30)}
 A.woRepPick=()=>{const l=woRepList();
  modal(`<h3>${L(['Повторить тренировку','Повторити тренування','Repeat workout'])}</h3><p class="mute" style="margin:0 0 6px">${L(['Выберите тренировку — упражнения, подходы и веса скопируются в этот день.','Оберіть тренування — вправи, підходи та ваги скопіюються в цей день.','Pick a workout — exercises, sets and weights will be copied to this day.'])}</p>`+
- (l.length?l.map(([k,i,x])=>`<div class="fi" data-a="woRep" data-d="${k}" data-i="${i}"><div><strong>${esc(x.name||typeLbl(x))}</strong><br><small class="mute">${esc(fmtDate(k))} · ${x.ex.length} ${L(['упр.','впр.','ex.'])} · ${fmt(woTon(x))} ${t('kg')}</small><br><small class="mute">${esc(x.ex.slice(0,4).map(e=>L(e.n)).join(', '))}${x.ex.length>4?'…':''}</small></div><button class="icon sm" data-a="woRepDel" data-d="${k}" data-i="${i}" aria-label="${t('del')}">×</button></div>`).join(''):`<p class="empty">${L(['Пока нет прошлых силовых тренировок.','Поки немає минулих силових тренувань.','No past strength workouts yet.'])}</p>`))};
+ (l.length?`<div class="wrl">${l.map(([k,i,x])=>`<div class="wrc"><div class="wrh"><span class="wrd">📅 ${esc(dvLong?dvLong(k):fmtDate(k))}</span><button class="icon sm" data-a="woRepDel" data-d="${k}" data-i="${i}" aria-label="${t('del')}">×</button></div>
+ <b class="wrn">${esc(x.name||typeLbl(x))}</b><small class="mute">${x.ex.length} ${L(['упр.','впр.','ex.'])} · ${fmt(woTon(x))} ${t('kg')}${x.min?` · ${x.min} ${L(['мин','хв','min'])}`:''}</small>
+ <ol class="wre">${x.ex.map(e=>`<li><span>${esc(L(e.n))}</span><small>${(e.s||[]).filter(z=>z.w||z.r).map(z=>+z.w?`${z.w}×${z.r||0}`:`${z.r||0} ${L(['повт','повт','reps'])}`).join(', ')||'—'}</small></li>`).join('')}</ol>
+ <button class="btn red wide" data-a="woRep" data-d="${k}" data-i="${i}">🔁 ${L(['Повторить эту тренировку','Повторити це тренування','Repeat this workout'])}</button></div>`).join('')}</div>`:`<p class="empty">${L(['Пока нет прошлых силовых тренировок.','Поки немає минулих силових тренувань.','No past strength workouts yet.'])}</p>`))};
 A.woRep=ds=>{if(cur<today()){close();toast(L(['В прошедший день вставить нельзя','У минулий день вставити не можна','Can’t paste into a past day']));return}const x=((S.days[ds.d]||{}).wo||[])[+ds.i];if(!x)return;
  const c={t:x.t,min:x.min||60,ex:x.ex.map(e=>{const n=JSON.parse(JSON.stringify(e));delete n.p5;n.s=(e.s||[]).map(z=>{const o={w:z.w,r:z.r};if(z.d)o.d=1;return o});return n})};
  if(x.name)c.name=x.name;day().wo.push(c);save();close();render();toast(L(['Тренировка скопирована','Тренування скопійовано','Workout copied']))};
