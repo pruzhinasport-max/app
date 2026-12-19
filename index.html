@@ -326,13 +326,13 @@ html.lt .wv{color:#1f74d6}
 @media (max-width:420px){.logo{font-size:19px;white-space:nowrap}.top{gap:6px}}
 html.lt .gchip.tcar{color:#2f6fd0}
 /* неоново-зелёные приёмы пищи и кнопки поиска */
-section.card:not(.water) .mh h3{color:#39ff14;text-shadow:none}
+section.card:not(.water) .mh h3{color:#fff;text-shadow:none}
 section.card:not(.water) .mh h3 small{text-shadow:none}
-.actions [data-a=addFood],.actions [data-t=recipes],.actions [data-a=newProd]{border:2px solid #39ff14!important;color:#39ff14!important;box-shadow:none}
-.actions [data-a=addFood] svg,.actions [data-t=recipes] svg,.actions [data-a=newProd] svg{color:#39ff14;stroke:#39ff14}
-html.lt section.card:not(.water) .mh h3{color:#0fae00;text-shadow:none}
-html.lt .actions [data-a=addFood],html.lt .actions [data-t=recipes],html.lt .actions [data-a=newProd]{border-color:#0fae00!important;color:#0a8f00!important;box-shadow:none}
-html.lt .actions [data-a=addFood] svg,html.lt .actions [data-t=recipes] svg,html.lt .actions [data-a=newProd] svg{color:#0a8f00;stroke:#0a8f00}
+.actions [data-a=addFood],.actions [data-t=recipes],.actions [data-a=newProd]{border:1.5px solid #e1251b!important;color:#fff!important;box-shadow:0 0 12px rgba(225,37,27,.35),inset 0 0 10px rgba(225,37,27,.15)}
+.actions [data-a=addFood] svg,.actions [data-t=recipes] svg,.actions [data-a=newProd] svg{color:#ff5144;stroke:#ff5144}
+html.lt section.card:not(.water) .mh h3{color:#151517;text-shadow:none}
+html.lt .actions [data-a=addFood],html.lt .actions [data-t=recipes],html.lt .actions [data-a=newProd]{border-color:#e1251b!important;color:#151517!important;box-shadow:0 2px 8px rgba(225,37,27,.18)}
+html.lt .actions [data-a=addFood] svg,html.lt .actions [data-t=recipes] svg,html.lt .actions [data-a=newProd] svg{color:#d4271d;stroke:#d4271d}
 /* неон в итогах дня: цвета прежние, добавлено свечение */
 .mv,.wv,.big.bad,.srow .bad,.srow .good,.netl .bad,.netl .good{text-shadow:none}
 .mb i,.mbar,.wbar{overflow:visible}
@@ -404,6 +404,29 @@ html.lt nav{background:#fff!important;border-top-color:#f0d4d6}
 html.lt .set input{background:#fff;border-color:#e2d4d5}
 html.lt .p5all{background:#fff3f3}
 html.lt .exthumb{border-color:#f0c9cb}
+/* питание: красный вместо зелёного */
+.mb .mv{color:var(--ink)}.mb i b{background:linear-gradient(90deg,#ff2d36,#ff7a40)!important;color:#ff2d36}
+.mb.over .mv{color:var(--red2)}.mb.over i b{background:#ff2d36!important}
+section.card:not(.snack) .mh .icon[data-a=addFood]{background:linear-gradient(#ff2d36,#a50d14);border-color:#ff5a60;color:#fff;box-shadow:0 0 10px rgba(225,37,27,.5)}
+section.card.snack{margin-left:12px;margin-right:12px}
+section.card.snack.empty{border-color:#4a1014}
+/* замеры с фото */
+.mzh{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:19px}.mzh svg{width:30px;height:30px;stroke:var(--red2);fill:none;stroke-width:2;flex:none}
+.mzg{display:flex;gap:10px;align-items:flex-start}
+.mzf{width:43%;flex:none;aspect-ratio:447/915;border-radius:14px;background:#0b0b0c url(img/ui/meas-man.webp) center/100% 100% no-repeat;box-shadow:0 0 14px rgba(225,37,27,.3);border:1px solid #3a1416}
+.mzls{flex:1;display:grid;gap:6px;min-width:0}
+.mzr{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:12px;border:1px solid #4a1014;background:linear-gradient(rgba(26,26,29,.95),rgba(10,10,12,.95))}
+.mzr.two2{flex-wrap:wrap}.mzr.two2 .mzlr{flex-basis:100%}
+.mzn{width:22px;height:22px;flex:none;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;box-shadow:0 0 8px var(--red)}
+.mzl{font-weight:700;font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mzr input{width:62px;flex:none;padding:6px 4px;text-align:center;font-weight:800;font-size:15px;border-radius:9px;background:#060606}
+.mzlr{display:flex;align-items:center;gap:4px;justify-content:flex-end}.mzlr i{font-style:normal;font-size:12px;color:var(--mute)}.mzlr input{width:52px}
+.mzu{font-size:12px;margin:2px 0 0;text-align:right}
+.mzw{margin-top:10px}.mzb{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid #4a1014;background:linear-gradient(rgba(26,26,29,.95),rgba(10,10,12,.95));font-weight:700;font-size:14px}
+.mzb span{flex:1;white-space:nowrap}.mzb input{width:66px;flex:none;padding:7px 4px;text-align:center;font-weight:800;border-radius:9px;background:#060606}
+.mzx{margin-top:10px}.mzx summary{cursor:pointer;color:var(--red2);font-weight:700;font-size:14px;padding:6px 0}
+@media (max-width:370px){.mzf{width:38%}.mzr input{width:54px}.mzlr input{width:46px}}
+html.lt .mzr,html.lt .mzb{background:#fff;border-color:#f0c9cb}html.lt .mzr input,html.lt .mzb input{background:#fff}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pruzhina"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <meta name="copyright" content="© 2026 PRUZHINA SPORT. Усі права захищено.">
@@ -938,12 +961,12 @@ function target(){if(custOn()){const c=P().cust;if(c.k>0)return Math.round(c.k);
 function fmtDate(s){if(s===today())return t('today');if(s===addDays(today(),-1))return t('yesterday');if(s===addDays(today(),1))return t('tomorrow');
  return new Date(s+'T12:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'long'})}
 const MO=[0,4,1,5,2,3];
-const defMeal=()=>{const h=new Date().getHours();return h<10?0:h<12?4:h<15?1:h<18?5:h<21?2:3};
+const defMeal=()=>{const h=new Date().getHours();return h<10?0:h<12?4:h<15?1:h<18?5:2};
 function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600)}
 function modal(html,cb){onClose=cb||null;$('#sh').innerHTML=html;$('#ov').hidden=false;document.body.classList.add('lock');$('.sheet').scrollTop=0}
 function close(){$('#ov').hidden=true;document.body.classList.remove('lock');const f=onClose;onClose=null;if(f)f()}
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
-const mealSel=()=>`<div class="seg mseg" id="mealSeg">${MO.map(i=>`<button data-a="selMeal" data-m="${i}" class="${i===selMeal?'on':''}">${t('mealsS')[i]}</button>`).join('')}</div>`;
+const mealSel=()=>`<div class="seg mseg" id="mealSeg">${MO.filter(i=>i!==3||selMeal===3).map(i=>`<button data-a="selMeal" data-m="${i}" class="${i===selMeal?'on':''}">${t('mealsS')[i]}</button>`).join('')}</div>`;
 const ic={scan:'<svg viewBox="0 0 24 24"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>',
 search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'};
 
@@ -979,7 +1002,7 @@ V.food=()=>{
  const d=peek(cur),tot=sumFood(d),tg=target(),w=wOn(cur),rem=tg-tot.k;
  const MG=macroGoals(),pg=MG.p,fg=MG.f,cg=MG.c;
  const mb=(k,v,g,lim)=>`<div class="mb${Math.round(v)>Math.round(lim||g[1])?' over':''}"><div><span>${t(k)}</span><span><b class="mv">${fmt(v)}</b> / ${gTxt(g)} ${t('g')}</span></div><i><b style="width:${Math.min(100,g[1]?v/g[1]*100:0)}%"></b></i></div>`;
- const meals=MO.map(i=>{const mn=t('meals')[i],sub=t('mealSub')[i];const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);
+ const meals=MO.map(i=>{const mn=t('meals')[i],sub=t('mealSub')[i];const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);if(i===3&&!items.length)return '';
   const k=items.reduce((s,[x])=>s+x.k*mult(x),0);
   return `<section class="card${sub?' snack':''}${sub&&!items.length?' empty':''}"><div class="mh"><h3>${mn}${sub?` <small class="mute">${sub}</small>`:''}</h3><span class="mute">${fmt(k)} ${t('kcal')}</span><button class="icon" data-a="addFood" data-m="${i}" aria-label="${t('add')}">+</button></div>
   ${items.map(([x,j])=>{const m=mult(x);return `<div class="fi" data-a="editFood" data-i="${j}" data-sw="food" data-del="${t('swDel')}"><div><div>${esc(L(x.n))}</div><small class="mute">${x.u?r1(x.g)+' '+t('portionsN'):(x.pc?r1(x.pc)+' '+pcU(x)+' · ':'')+fmt(x.g)+' '+t('g')} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</section>`}).join('');
@@ -1133,7 +1156,17 @@ const mv=(d,k)=>k==='w'?S.weights[d]:k==='bf'?S.bf[d]:S.meas[d]?.[k];
 const mDates=()=>[...new Set([...Object.keys(S.weights),...Object.keys(S.bf),...Object.keys(S.meas)])].filter(d=>MF.some(k=>mv(d,k)!=null)).sort();
 TV.meas=()=>{
  const ds=mDates(),w=wOn(cur);
- const form=`<section class="card"><h3 style="margin-bottom:10px">${t('body')} · ${fmtDate(cur)}</h3><div class="two mgrid">${MF.map(k=>`<label class="fl">${mLbl(k)}<input type="number" inputmode="decimal" step="0.1" data-c="meas" data-k="${k}" value="${mv(cur,k)??''}" placeholder="${k==='w'?r1(w):'—'}"></label>`).join('')}</div>
+ const mi=(k,ph)=>`<input type="number" inputmode="decimal" step="0.1" data-c="meas" data-k="${k}" value="${mv(cur,k)??''}" placeholder="${ph||'—'}">`,nm0=k=>t('m_'+k),cmS=' '+t('cm');
+ const row=(n,lbl,inner,two)=>`<div class="mzr${two?' two2':''}"><span class="mzn">${n}</span><span class="mzl">${lbl}</span>${inner}</div>`;
+ const LR=(a,b)=>`<span class="mzlr"><i>${L(['Л','Л','L'])}</i>${mi(a)}<i>${L(['П','П','R'])}</i>${mi(b)}</span>`;
+ const form=`<section class="card mzc"><h3 class="mzh"><svg viewBox="0 0 24 24"><circle cx="9" cy="11" r="7"/><circle cx="9" cy="11" r="2"/><path d="M9 18h13v-4h-6M13 18v-2M16 18v-2.5M19 18v-2"/></svg>${t('body')} — ${fmtDate(cur)}</h3>
+ <div class="mzg"><div class="mzf" role="img" aria-label="${L(['Где мерить','Де міряти','Where to measure'])}"></div><div class="mzls">
+ ${row(1,t('height').split(',')[0],`<input type="number" inputmode="decimal" data-c="measH" value="${P().height||''}" placeholder="—">`)}
+ ${row(2,nm0('neck'),mi('neck'))}${row(3,nm0('chest'),mi('chest'))}${row(4,nm0('arm'),LR('armL','armR'),1)}
+ ${row(5,nm0('waist'),mi('waist'))}${row(6,nm0('belly'),mi('belly'))}${row(7,nm0('thigh'),LR('thighL','thighR'),1)}${row(8,nm0('calf'),mi('calf'))}
+ <p class="mute mzu">${L(['Все объёмы — в см','Усі об’єми — у см','All girths in cm'])}</p></div></div>
+ <div class="two mzw"><label class="mzb"><span>⚖️ ${t('weight')}</span>${mi('w',r1(w))}</label><label class="mzb"><span>💧 ${t('bf')}</span>${mi('bf')}</label></div>
+ <details class="mzx"><summary>${L(['Ещё замеры: плечи, ягодицы, предплечья','Ще заміри: плечі, сідниці, передпліччя','More: shoulders, glutes, forearms'])}</summary><div class="two mgrid">${['shoulders','hips','forearmL','forearmR'].map(k=>`<label class="fl">${mLbl(k)}${mi(k)}</label>`).join('')}</div></details>
  ${S.bf[cur]?`<p style="margin:12px 0 0">${t('fatMass')}: <b>${r1(w*S.bf[cur]/100)} ${t('kg')}</b> · ${t('leanMass')}: <b>${r1(w-w*S.bf[cur]/100)} ${t('kg')}</b></p>`:''}
  <p class="mute" style="font-size:13px;margin:10px 0 0">${t('measNote')}</p></section>`;
  if(!ds.length)return form+phSec()+`<p class="empty">${t('noMeas')}</p>`;
@@ -1824,6 +1857,7 @@ C.woMin=(ds,el)=>{day().wo[+ds.i].min=Math.max(0,+el.value||0);save();render()};
 const upTon=ds=>{const d=day(),w=d.wo[+ds.i],e=w.ex[+ds.j],set=(id,v)=>{const b=document.getElementById(id);if(b)b.textContent=fmt(v)};set('ton-'+ds.i+'-'+ds.j,exTon(e));set('wton-'+ds.i,woTon(w));set('dton',d.wo.reduce((a,x)=>a+woTon(x),0))};
 C.setW=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].w=el.value;save();upTon(ds)};
 C.setR=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].r=el.value;save();upTon(ds);if(el.value&&woStartAuto(+ds.i))render()};
+C.measH=(ds,el)=>{const v=+el.value;if(v>=100&&v<=250){S.profile=Object.assign({},P(),{height:v});save()}render()};
 C.meas=(ds,el)=>{const k=ds.k,v=+el.value;if(k==='w'){if(v>0)S.weights[cur]=v;else delete S.weights[cur]}else if(k==='bf'){if(v>2&&v<70)S.bf[cur]=v;else delete S.bf[cur]}else{const m=S.meas[cur]||(S.meas[cur]={});if(v>0)m[k]=v;else delete m[k];if(!Object.keys(m).length)delete S.meas[cur]}save();render()};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.preventDefault();f(el.dataset,el)}});
 document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(!el||el.tagName==='BUTTON')return;const f=C[el.dataset.c];if(f)f(el.dataset,el)});
