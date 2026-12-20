@@ -1904,7 +1904,7 @@ try{if(!S.migV1){const raw=localStorage.getItem('pruzhina-diary-v1');if(raw){con
    if(o){mergeOld(o)}else{if(!j||typeof j.days!=='object')throw 0;S=Object.assign(S,j);S.tab='train'}
    save();close();render();toast(t('imported'))}catch(x){toast(t('badFile'))}};r.readAsText(f);e.target.value=''})}
 /* звук блина на штанге, когда подход записан (можно выключить или сделать тише) */
-const KNS=new Audio('https://pruzhinasport-max.github.io/app/sounds/knife.mp3');KNS.preload='auto';
+const KNS=new Audio('https://pruzhinasport-max.github.io/app/sounds/knife2.mp3');KNS.preload='auto';
 function knPlay(){const c=S.plSnd||{};if(c.on===0)return;try{KNS.volume=c.v===undefined?.8:c.v;KNS.currentTime=0;KNS.play().catch(()=>{})}catch(e){}}
 const PLS=new Audio('https://pruzhinasport-max.github.io/app/sounds/plate.mp3');PLS.preload='auto';
 function plPlay(){const c=S.plSnd||{};if(c.on===0)return;try{PLS.volume=c.v===undefined?.8:c.v;PLS.currentTime=0;PLS.play().catch(()=>{})}catch(e){}}
