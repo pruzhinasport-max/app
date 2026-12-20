@@ -463,6 +463,8 @@ html.lt .mzr,html.lt .mzb{background:#fff;border-color:#f0c9cb}html.lt .mzr inpu
 .pzcb{height:46px;padding:0 16px 0 6px;border-radius:16px;border:2px solid #e11d2a;background:linear-gradient(180deg,#1c0d0e,#050303);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#fff;box-shadow:0 0 10px rgba(225,29,42,.55),inset 0 1px 0 rgba(255,255,255,.08)}
 .fpha img,.pzcb img{height:38px;width:auto;display:block}
 .pzcb{padding:0;width:100%;height:52px}.pzcb img{height:44px}
+.btn.plsb{margin-top:8px;min-height:40px;font-size:14px;justify-content:center!important}
+.plv{width:100%;accent-color:#e11d2a;margin:6px 0 2px}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" type="image/png" href="../icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Дневник"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <meta name="copyright" content="© 2026 PRUZHINA SPORT. Усі права захищено.">
@@ -927,7 +929,7 @@ V.train=()=>{const sub=S.tsub||'log';return `<div class="seg t4 t5 tsx">${['log'
 TV.log=()=>{
  const d=peek(cur)||{wo:[],steps:0},w=wOn(cur),wk=woKcal(d,w),sk=stepsK(d.steps,w),ton=d.wo.reduce((a,x)=>a+woTon(x),0);
  return ` ${d.wo.length?d.wo.map((x,i)=>woCard(x,i,w)).join(''):`<p class="empty">${t('noWo')}</p>`}
- ${d.wo.length?'':'<div class="thero" aria-hidden="true"></div>'}<div class="two"><button class="btn bx" data-a="restPick">${IC.timer}${t('restTimer')}</button><button class="btn bx" data-a="tabata">${IC.tabata}${t('tabata')}</button></div><button class="btn red wide bmain" style="margin-top:8px" data-a="addWo">${IC.db}${t('startWo')}</button>${cur>=today()?`<button class="btn wide" style="margin-top:8px" data-a="woRepPick">${IC.rep}${L(['Повторить прошлую тренировку','Повторити минуле тренування','Repeat a past workout'])}</button><button class="btn wide" style="margin-top:8px" data-a="howto">${IC.vid}${L(['Видеоинструкция','Відеоінструкція','Video guide'])}</button>${S.woClip?`<div style="display:flex;gap:8px;margin-top:8px"><button class="btn wide" style="flex:1" data-a="woPaste">${IC.paste}${L(['Вставить','Вставити','Paste'])}: ${esc(S.woClip.name||L(['тренировка','тренування','workout']))}</button><button class="btn" style="flex:none;width:52px" data-a="woClipClr" aria-label="${t('del')}">×</button></div>`:''}`:''}${d.wo.length?`<button class="btn wide" style="margin-top:8px" data-a="woPdf" data-d="${cur}">${IC.pdf}${L(['Тренировка в PDF','Тренування в PDF','Workout to PDF'])}</button>`:''}<button class="btn wide" style="margin-top:8px" data-a="runOpen">${IC.run}${t('runOut')}</button><button class="btn wide" style="margin-top:8px" data-a="absCx">${IC.fire}${L(['Комплекс на пресс · 10 упражнений','Комплекс на прес · 10 вправ','Ab circuit · 10 exercises'])}</button>
+ ${d.wo.length?'':'<div class="thero" aria-hidden="true"></div>'}<div class="two"><button class="btn bx" data-a="restPick">${IC.timer}${t('restTimer')}</button><button class="btn bx" data-a="tabata">${IC.tabata}${t('tabata')}</button></div><button class="btn wide plsb" data-a="plSet">${S.plSnd&&S.plSnd.on===0?'🔇':'🔊'} ${L(['Звук подхода','Звук підходу','Set sound'])}: ${S.plSnd&&S.plSnd.on===0?L(['выкл','вимк','off']):L(['вкл','увімк','on'])}</button><button class="btn red wide bmain" style="margin-top:8px" data-a="addWo">${IC.db}${t('startWo')}</button>${cur>=today()?`<button class="btn wide" style="margin-top:8px" data-a="woRepPick">${IC.rep}${L(['Повторить прошлую тренировку','Повторити минуле тренування','Repeat a past workout'])}</button><button class="btn wide" style="margin-top:8px" data-a="howto">${IC.vid}${L(['Видеоинструкция','Відеоінструкція','Video guide'])}</button>${S.woClip?`<div style="display:flex;gap:8px;margin-top:8px"><button class="btn wide" style="flex:1" data-a="woPaste">${IC.paste}${L(['Вставить','Вставити','Paste'])}: ${esc(S.woClip.name||L(['тренировка','тренування','workout']))}</button><button class="btn" style="flex:none;width:52px" data-a="woClipClr" aria-label="${t('del')}">×</button></div>`:''}`:''}${d.wo.length?`<button class="btn wide" style="margin-top:8px" data-a="woPdf" data-d="${cur}">${IC.pdf}${L(['Тренировка в PDF','Тренування в PDF','Workout to PDF'])}</button>`:''}<button class="btn wide" style="margin-top:8px" data-a="runOpen">${IC.run}${t('runOut')}</button><button class="btn wide" style="margin-top:8px" data-a="absCx">${IC.fire}${L(['Комплекс на пресс · 10 упражнений','Комплекс на прес · 10 вправ','Ab circuit · 10 exercises'])}</button>
  <section class="card" style="margin-top:12px">${d.wo.map((x,i)=>`<div class="wsum">${d.wo.length>1?`<small class="mute">${esc(x.name||typeLbl(x))}</small>`:''}${woSplit(x,i)}</div>`).join('')}<div class="two" style="margin-top:12px"><div><small class="mute">${t('burned')}</small><div class="big"><span id="dburn">${fmt(wk+sk)}</span> <small class="mute">${t('kcal')}</small></div></div>
  <div><small class="mute">${t('tonnage')}</small><div class="big"><span id="dton">${fmt(ton)}</span> <small class="mute">${t('kg')}</small></div></div></div>
  <small class="mute">${t('woK')}: ${fmt(wk)} · ${t('stepsK')}: <span id="dstk">${fmt(sk)}</span></small>
@@ -1610,7 +1612,7 @@ C.woName=(ds,el)=>{const x=day().wo[+ds.i];x.name=el.value.trim();const nt=(x.tm
 C.woMin=(ds,el)=>{day().wo[+ds.i].min=Math.max(0,+el.value||0);save();render()};
 const upTon=ds=>{const d=day(),w=d.wo[+ds.i],e=w.ex[+ds.j],set=(id,v)=>{const b=document.getElementById(id);if(b)b.textContent=fmt(v)};set('ton-'+ds.i+'-'+ds.j,exTon(e));set('wton-'+ds.i,woTon(w));set('dton',d.wo.reduce((a,x)=>a+woTon(x),0))};
 C.setW=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].w=el.value;save();upTon(ds)};
-C.setR=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].r=el.value;save();upTon(ds);if(el.value&&woStartAuto(+ds.i))render()};
+C.setR=(ds,el)=>{day().wo[+ds.i].ex[+ds.j].s[+ds.k].r=el.value;save();upTon(ds);if(el.value)plPlay();if(el.value&&woStartAuto(+ds.i))render()};
 A.msex=ds=>{try{localStorage.setItem('pz-msex',ds.s)}catch(e){}render()};
 C.measH=(ds,el)=>{const v=+el.value;if(v>=100&&v<=250){S.profile=Object.assign({},P(),{height:v});save()}render()};
 C.meas=(ds,el)=>{const k=ds.k,v=+el.value;if(k==='w'){if(v>0)S.weights[cur]=v;else delete S.weights[cur]}else if(k==='bf'){if(v>2&&v<70)S.bf[cur]=v;else delete S.bf[cur]}else{const m=S.meas[cur]||(S.meas[cur]={});if(v>0)m[k]=v;else delete m[k];if(!Object.keys(m).length)delete S.meas[cur]}save();render()};
@@ -1901,6 +1903,18 @@ try{if(!S.migV1){const raw=localStorage.getItem('pruzhina-diary-v1');if(raw){con
   r.onload=()=>{try{const j=JSON.parse(r.result);const o=oldToNew(j);
    if(o){mergeOld(o)}else{if(!j||typeof j.days!=='object')throw 0;S=Object.assign(S,j);S.tab='train'}
    save();close();render();toast(t('imported'))}catch(x){toast(t('badFile'))}};r.readAsText(f);e.target.value=''})}
+/* звук блина на штанге, когда подход записан (можно выключить или сделать тише) */
+const PLS=new Audio('https://pruzhinasport-max.github.io/app/sounds/plate.mp3');PLS.preload='auto';
+function plPlay(){const c=S.plSnd||{};if(c.on===0)return;try{PLS.volume=c.v===undefined?.8:c.v;PLS.currentTime=0;PLS.play().catch(()=>{})}catch(e){}}
+A.plSet=()=>{const c=S.plSnd||{};const on=c.on!==0,v=Math.round((c.v===undefined?.8:c.v)*100);
+ modal(`<h3>🏋️ ${L(['Звук подхода','Звук підходу','Set sound'])}</h3><p class="mute">${L(['Звенит блином по штанге, когда вы записали подход.','Дзвенить блином по штанзі, коли ви записали підхід.','Plays a plate clank when you log a set.'])}</p>
+ <button class="btn wide ${on?'red':''}" data-a="plOn">${on?'🔊 '+L(['Звук включён','Звук увімкнено','Sound on']):'🔇 '+L(['Звук выключен','Звук вимкнено','Sound off'])}</button>
+ <label class="mute" style="display:block;margin-top:14px">${L(['Громкость','Гучність','Volume'])}: <b id="plVv">${v}%</b></label><input class="plv" type="range" min="10" max="100" step="10" value="${v}" id="plV" ${on?'':'disabled'}>
+ <button class="btn wide" style="margin-top:10px" data-a="plTest" ${on?'':'disabled'}>▶ ${L(['Прослушать','Прослухати','Preview'])}</button>`)};
+A.plOn=()=>{S.plSnd=S.plSnd||{};S.plSnd.on=S.plSnd.on===0?1:0;save();render();A.plSet();if(S.plSnd.on)plPlay()};
+A.plTest=()=>plPlay();
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='plV'){S.plSnd=S.plSnd||{};S.plSnd.v=+e.target.value/100;const b=document.getElementById('plVv');if(b)b.textContent=e.target.value+'%';save()}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='plV')plPlay()});
 render();
 
 if(!S.profile)settings(true);
