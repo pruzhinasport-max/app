@@ -370,6 +370,16 @@ html.lt .actions [data-a=addFood] svg,html.lt .actions [data-a=newProd] svg{colo
 html.lt .wrc{background:#fff;border-color:#f0c9cb}
 .frem{margin:0 0 12px}.frem .btn{flex-direction:column;gap:0;line-height:1.2}.frem small{font-size:11px}
 #fRemB{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:61;background:linear-gradient(#2a0b0d,#120405);border:2px solid #e11d2a;border-radius:18px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.6),0 0 16px rgba(225,29,42,.5);color:#fff;animation:wrb .35s ease}#fRemB b{display:block;font:700 22px Oswald,sans-serif;margin-bottom:6px}#fRemB .r{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.fph{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+.fphq{width:34px;height:34px;border-radius:50%;border:1.5px solid #7a1218;background:transparent;color:var(--mute);font-weight:800;font-size:16px;padding:0;cursor:pointer}
+.fphil{margin:8px 0 0;padding-left:20px;display:grid;gap:8px;line-height:1.4}
+.fpht{width:64px;height:64px;border-radius:12px;border:1.5px solid #7a1218;background:#111 center/cover no-repeat;padding:0;box-shadow:0 0 8px rgba(225,37,27,.25)}
+.fpha,.pzcb{height:46px;padding:0 16px 0 6px;border-radius:16px;border:2px solid #e11d2a;background:linear-gradient(180deg,#1c0d0e,#050303);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#fff;box-shadow:0 0 10px rgba(225,29,42,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.fpha{padding:0 10px}.fpha img,.pzcb img{height:38px;width:auto;display:block}.fpha span{font:italic 700 16px/1 Oswald,sans-serif;letter-spacing:.3px}
+.pzcb{padding:0;width:100%;height:52px}.pzcb img{height:44px}
+html.lt .fpha,html.lt .pzcb{color:#fff}
+html.lt .fpht{border-color:#f0c9cb}
+.btn.dsnd{margin:-4px 0 12px;min-height:38px;font-size:14px;justify-content:center!important}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="https://pruzhinasport-max.github.io/app/kcal/icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Calories"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <meta name="copyright" content="© 2026 PRUZHINA SPORT. Усі права захищено.">
@@ -912,10 +922,11 @@ V.food=()=>{
  const meals=MO.map(i=>{const mn=t('meals')[i],sub=t('mealSub')[i];const items=(d?.food||[]).map((x,j)=>[x,j]).filter(([x])=>x.m===i);
   const k=items.reduce((s,[x])=>s+x.k*mult(x),0);
   return `<section class="card${sub?' snack':''}${sub&&!items.length?' empty':''}"><div class="mh"><h3>${mn}${sub?` <small class="mute">${sub}</small>`:''}</h3><span class="mute">${fmt(k)} ${t('kcal')}</span><button class="icon" data-a="addFood" data-m="${i}" aria-label="${t('add')}">+</button></div>
-  ${items.map(([x,j])=>{const m=mult(x);return `<div class="fi" data-a="editFood" data-i="${j}" data-sw="food" data-del="${t('swDel')}"><div><div>${esc(L(x.n))}</div><small class="mute">${x.u?r1(x.g)+' '+t('portionsN'):(x.pc?r1(x.pc)+' '+pcU(x)+' · ':'')+fmt(x.g)+' '+t('g')} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</section>`}).join('');
+  ${fphRow(i)}${items.map(([x,j])=>{const m=mult(x);return `<div class="fi" data-a="editFood" data-i="${j}" data-sw="food" data-del="${t('swDel')}"><div><div>${esc(L(x.n))}</div><small class="mute">${x.u?r1(x.g)+' '+t('portionsN'):(x.pc?r1(x.pc)+' '+pcU(x)+' · ':'')+fmt(x.g)+' '+t('g')} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</section>`}).join('');
  return `<div class="actions"><button class="btn red" data-a="scan">${ic.scan}${t('scan')}</button><button class="btn" data-a="addFood" data-m="-1">${ic.search}${t('search')}</button><button class="btn" data-a="newProd">+ ${t('newProd')}</button></div>
  <button class="btn wide frep" data-a="foodRepPick">🔁 ${L(['Повторить питание с другого дня','Повторити харчування з іншого дня','Repeat food from another day'])}</button>
  <div class="wrem frem"><button class="btn${S.fRem?.on?' on':''}" data-a="fRemT">${S.fRem?.on?'🔔':'🔕'} ${L(['Напоминать записать питание','Нагадувати записати харчування','Remind me to log food'])} <small class="mute">12:00 · 18:00 · 22:00</small></button><button class="btn${S.fRem?.on&&S.fRem?.snd!==0?' on':''}" data-a="fSndT" ${S.fRem?.on?'':'disabled'} aria-label="${L(['Звук','Звук','Sound'])}">${S.fRem?.snd===0?'🔇':'🔊'}</button></div>
+ <button class="btn wide dsnd" data-a="dSndT">${S.dSnd===0?'🔇':'🔊'} ${L(['Звук удаления','Звук видалення','Delete sound'])}: ${S.dSnd===0?L(['выкл','вимк','off']):L(['вкл','увімк','on'])}</button>
  ${meals}${d&&d.food.length?`<p class="mute swh">${t('swFood')}</p>`:''}
  <section class="card hero"><div class="ring" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
  <div><small class="mute">${t('goal')}: ${fmt(tg)} ${t('kcal')}${custOn()?` · <span style="color:var(--red2)">${t('nmOwnTag')}</span>`:''}</small><div class="big ${rem<0?'bad':''}">${rem<0?t('over'):t('left')}: ${fmt(Math.abs(rem))}</div>
@@ -1335,7 +1346,7 @@ A.dvExp=ds=>{const s=ds.d||cur,hasWo=!!(peek(s)?.wo||[]).length;
  ${hasWo?`<label class="fl" style="flex-direction:row;align-items:center;gap:10px;margin:10px 0"><input type="checkbox" id="dvWo" checked style="width:22px;height:22px">${t('dv_withWo')}</label>`:''}
  <button class="btn red wide" style="margin-top:10px" data-a="dvPdf" data-d="${s}" data-m="share">📤 ${t('dv_share')}</button>
  <button class="btn wide" style="margin-top:10px" data-a="dvPdf" data-d="${s}" data-m="save">💾 ${t('dv_save')}</button>`)};
-A.dvPdf=async ds=>{const s=ds.d,only=ds.wo==='only',wo=only||!!$('#dvWo')?.checked;const D=peek(s);if(!D||(only?!D.wo.length:(!D.food.length&&!(wo&&D.wo.length)))){toast(t('dv_noData'));return}
+A.dvPdf=async ds=>{const s=ds.d,only=ds.wo==='only',wo=only||!!$('#dvWo')?.checked;const D=peek(s);const hasF=MO.some(i=>fphList(s,i).length);if(only?!(D&&D.wo.length):(!(D&&D.food.length)&&!hasF&&!(D&&wo&&D.wo.length))){toast(t('dv_noData'));return}
  toast(t('dv_making'));let blob;try{blob=await dayPdf(s,wo,only)}catch(e){toast('PDF error');return}
  const name=`Pruzhina-Sport-${only?'workout-':''}${s}.pdf`,file=new File([blob],name,{type:'application/pdf'});
  if(ds.m==='share'&&navigator.canShare&&navigator.canShare({files:[file]})){PDFF=file;try{await navigator.share({files:[file],title:t('dv_menu')+' '+s});close()}catch(e){if(e&&e.name==='AbortError')return;pdfReady(file)}return}
@@ -1361,7 +1372,16 @@ async function dayPdf(s,withWo,woOnly){
  const wrap=(txt,font,maxW)=>{g.font=font;const ws=String(txt).split(' ');const out=[];let ln='';ws.forEach(w=>{const tt=ln?ln+' '+w:w;if(g.measureText(tt).width>maxW&&ln){out.push(ln);ln=w}else ln=tt});out.push(ln);return out};
  const right=(txt,x,yy,font,col)=>{g.font=font;g.fillStyle=col||'#111';g.textAlign='right';g.fillText(txt,x,yy);g.textAlign='left'};
  newPage();
- const D=peek(s)||{food:[],wo:[]},tot=sumFood(D),w=wOn(s),ms=dvMeals(D),tg=target();
+ const D=peek(s)||{food:[],wo:[]},tot=sumFood(D),w=wOn(s),ms0=dvMeals(D),tg=target();
+ // фото еды: грузим картинки, приёмы пищи только с фото тоже попадают в отчёт
+ const fimg={};if(!woOnly)await Promise.all(MO.map(async i=>{const ids=fphList(s,i);if(!ids.length)return;
+  const srcs=await Promise.all(ids.map(id=>PHC[id]?Promise.resolve(PHC[id]):phTx('readonly',st=>st.get(id)).then(v=>(PHC[id]=v||'')).catch(()=>'')));
+  fimg[i]=(await Promise.all(srcs.filter(Boolean).map(u=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=u})))).filter(Boolean)}));
+ const ms=MO.map(i=>ms0.find(z=>z.i===i)||(fimg[i]&&fimg[i].length?{i,name:t('meals')[i]+(t('mealSub')[i]?' ('+t('mealSub')[i]+')':''),items:[],s:{k:0}}:null)).filter(Boolean);
+ const photos=i=>{const l=fimg[i]||[];if(!l.length)return;const sz=250,gap=26,per=4;
+  for(let k=0;k<l.length;k+=per){need(sz+24);l.slice(k,k+per).forEach((im,j)=>{const X=M+20+j*(sz+gap),Y=y,sc=Math.max(sz/im.naturalWidth,sz/im.naturalHeight),sw=sz/sc,sh=sz/sc;
+   g.save();g.beginPath();if(g.roundRect)g.roundRect(X,Y,sz,sz,18);else g.rect(X,Y,sz,sz);g.clip();g.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,X,Y,sz,sz);g.restore();
+   g.lineWidth=3;g.strokeStyle='#e1251b';g.beginPath();if(g.roundRect)g.roundRect(X,Y,sz,sz,18);else g.rect(X,Y,sz,sz);g.stroke()});y+=sz+24}};
  g.fillStyle='#111';g.font=F(40,1);const dl=dvLong(s);g.fillText(dl.charAt(0).toUpperCase()+dl.slice(1),M,y+10);y+=40;
  if(S.profile&&S.profile.name){g.font=F(26);g.fillStyle='#666';g.fillText(S.profile.name,M,y+16);y+=30}
  y+=20;
@@ -1377,7 +1397,7 @@ async function dayPdf(s,withWo,woOnly){
     right(`${fmt(x.k*m)} ${t('kcal')}`,W-M-20,y+28,F(27,1));
     g.fillStyle='#777';g.font=F(22);g.fillText(`${dvAmt(x)}   ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}`,M+20,y+28+nl.length*36+2);
     y+=nl.length*36+30;g.fillStyle='#e6e6ea';g.fillRect(M+20,y,W-2*M-40,2);y+=18});
-   y+=14});
+   photos(z.i);y+=14});
  }else{g.fillStyle='#777';g.font=F(26);g.fillText(t('dv_noFood'),M,y+30);y+=60}
  }
  if((withWo||woOnly)&&(D.wo||[]).length){need(120);y+=20;g.fillStyle='#e1251b';g.font=F(34,1);g.fillText(t('dv_wo'),M,y+30);y+=60;
@@ -1466,7 +1486,7 @@ function undoBar(msg,fn,lbl,ms){let el=$('#undoBar');if(!el){el=document.createE
  el.innerHTML=`<span>${esc(msg)}</span><button type="button">${lbl||t('undo')}</button>`;el.classList.add('on');
  el.querySelector('button').onclick=()=>{el.classList.remove('on');clearTimeout(undoBar.t);fn()};const hide=()=>{clearTimeout(undoBar.t);undoBar.t=setTimeout(()=>el.classList.remove('on'),ms||10000)};el.onpointerdown=()=>clearTimeout(undoBar.t);el.onpointerup=hide;hide()}
 function swDelete(row){const k=row.dataset.sw;
- if(k==='food'){const d=day(),i=+row.dataset.i,x=d.food[i];if(!x)return;d.food.splice(i,1);save();render();undoBar(t('delFoodD'),()=>{const dd=day();dd.food.splice(Math.min(i,dd.food.length),0,x);save();render()})}
+ if(k==='food'){const d=day(),i=+row.dataset.i,x=d.food[i];if(!x)return;d.food.splice(i,1);save();render();knPlay();undoBar(t('delFoodD'),()=>{const dd=day();dd.food.splice(Math.min(i,dd.food.length),0,x);save();render()})}
  else if(k==='set'){const d=day(),e=d.wo[+row.dataset.i]&&d.wo[+row.dataset.i].ex[+row.dataset.j],q=+row.dataset.k;if(!e)return;const x=e.s[q];e.s.splice(q,1);save();render();undoBar(t('delSetD'),()=>{e.s.splice(Math.min(q,e.s.length),0,x);save();render()})}}
 let SW=null,swBlock=0;
 document.addEventListener('pointerdown',e=>{const row=e.target.closest&&e.target.closest('[data-sw]');if(!row||(e.pointerType==='mouse'&&e.button!==0))return;SW={row,x:e.clientX,y:e.clientY,dx:0,on:false,id:e.pointerId}},{passive:true});
@@ -2452,6 +2472,38 @@ function fRemTick(){const r=S.fRem;if(!r||!r.on)return;const n=new Date(),h=n.ge
  apPlay();if(navigator.vibrate)navigator.vibrate([100,60,100]);
  if(document.hidden&&window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(g=>g&&g.showNotification('🍽 '+L(['Запиши питание','Запиши харчування','Log your food']),{body:L(['Не забудь внести ','Не забудь внести ','Don’t forget to log '])+nm,tag:'pz-food'})).catch(()=>{})}
 setInterval(fRemTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fRemTick()});setTimeout(fRemTick,3500);
+
+/* ---------- фото еды: прямо в приёме пищи, хранятся только в телефоне ---------- */
+const fphIdx=()=>S.fph||(S.fph={});
+const fphList=(d,m)=>((fphIdx()[d]||{})[m]||[]);
+function fphRow(m){const d=cur,l=fphList(d,m);l.forEach(id=>{if(PHC[id]!==undefined)return;PHC[id]=null;phTx('readonly',st=>st.get(id)).then(v=>{PHC[id]=v||'';if(v&&S.tab==='food')render()}).catch(()=>{PHC[id]=''})});
+ return `<div class="fph">${l.map(id=>`<button class="fpht" data-a="fphView" data-id="${id}" data-m="${m}" style="${PHC[id]?`background-image:url('${PHC[id]}')`:''}" aria-label="${L(['Фото еды','Фото їжі','Food photo'])}"></button>`).join('')}
+ <label class="fpha" aria-label="${L(['Сфотографировать еду','Сфотографувати їжу','Take a food photo'])}"><img src="https://pruzhinasport-max.github.io/app/img/ui/cam.webp" alt=""><input type="file" accept="image/*" capture="environment" data-c="fphFile" data-m="${m}" hidden></label>
+ <label class="fpha fphg" aria-label="${L(['Из галереи','З галереї','From gallery'])}"><img src="https://pruzhinasport-max.github.io/app/img/ui/gal.webp" alt=""><input type="file" accept="image/*" data-c="fphFile" data-m="${m}" hidden></label><button class="fphq" data-a="fphInfo" data-m="${m}" aria-label="${L(['Зачем фото еды','Навіщо фото їжі','Why food photos'])}">?</button></div>`}
+A.fphInfo=ds=>{const m=ds.m;S.fphInfo=1;save();
+ modal(`<h3>📷 ${L(['Фото еды — зачем это','Фото їжі — навіщо це','Food photos — what for'])}</h3>
+ <ul class="fphil">${[
+  ['Сфотографируй тарелку перед едой — так проще вспомнить, что ты съел, и честнее посчитать калории.','Сфотографуй тарілку перед їжею — так простіше згадати, що ти з’їв, і чесніше порахувати калорії.','Snap your plate before eating — it helps you remember what you ate and count calories honestly.'],
+  ['Фото попадают в PDF-отчёт за день — удобно отправить тренеру на проверку.','Фото потрапляють у PDF-звіт за день — зручно надіслати тренеру на перевірку.','Photos go into the daily PDF report — easy to send to your coach.'],
+  ['Через пару недель видно свои привычки: размер порций, перекусы, сладкое.','За пару тижнів видно свої звички: розмір порцій, перекуси, солодке.','In a couple of weeks you will see your habits: portions, snacks, sweets.'],
+  ['Галерея — если фото уже есть в телефоне.','Галерея — якщо фото вже є в телефоні.','Gallery — if the photo is already on your phone.'],
+  ['Фото хранятся только в твоём телефоне и никуда не отправляются.','Фото зберігаються лише у твоєму телефоні й нікуди не надсилаються.','Photos stay only on your phone and are never uploaded.']].map(x=>`<li>${L(x)}</li>`).join('')}</ul>
+ ${m!==undefined?`<div class="fph" style="justify-content:center;margin:14px 0 4px"><label class="fpha"><img src="https://pruzhinasport-max.github.io/app/img/ui/cam.webp" alt=""><input type="file" accept="image/*" capture="environment" data-c="fphFile" data-m="${m}" hidden></label><label class="fpha"><img src="https://pruzhinasport-max.github.io/app/img/ui/gal.webp" alt=""><input type="file" accept="image/*" data-c="fphFile" data-m="${m}" hidden></label></div>`:''}
+ <button class="btn wide" style="margin-top:10px" data-a="close">${L(['Понятно','Зрозуміло','Got it'])}</button>`)};
+document.addEventListener('click',e=>{const l=e.target.closest('.fph .fpha');if(!l||S.fphInfo||l.closest('#ov'))return;e.preventDefault();e.stopPropagation();const i=l.querySelector('input');A.fphInfo({m:i&&i.dataset.m})},true);
+C.fphFile=(ds,el)=>{const f=el.files&&el.files[0];if(!f)return;const d=cur,m=+ds.m,id='f|'+d+'|'+m+'|'+Date.now().toString(36);
+ if(el.closest&&el.closest('#ov'))close();phShrink(f).then(src=>phTx('readwrite',st=>st.put(src,id)).then(()=>{PHC[id]=src;const o=fphIdx()[d]||(S.fph[d]={});(o[m]||(o[m]=[])).push(id);save();render();toast(L(['Фото еды сохранено','Фото їжі збережено','Food photo saved']))}))
+ .catch(()=>toast(L(['Не удалось сохранить фото','Не вдалося зберегти фото','Could not save the photo'])))};
+A.fphView=ds=>{const id=ds.id,show=src=>modal(`<h3>📷 ${t('meals')[+ds.m]} · ${fmtDate(cur)}</h3><img src="${src}" style="width:100%;border-radius:12px;display:block" alt="">
+ <button class="btn wide" style="margin-top:10px" data-a="fphDel" data-id="${id}" data-m="${ds.m}">🗑 ${L(['Удалить фото','Видалити фото','Delete photo'])}</button>`);
+ if(PHC[id])show(PHC[id]);else phTx('readonly',st=>st.get(id)).then(v=>{PHC[id]=v||'';if(v)show(v)})};
+A.fphDel=ds=>{const id=ds.id,d=cur,m=+ds.m;phTx('readwrite',st=>st.delete(id)).then(()=>{delete PHC[id];const o=fphIdx()[d]||{};o[m]=(o[m]||[]).filter(x=>x!==id);if(!o[m].length)delete o[m];if(!Object.keys(o).length)delete S.fph[d];save();close();render()})};
+
+/* звук удаления (взмах) — можно выключить */
+const KNS=new Audio('https://pruzhinasport-max.github.io/app/sounds/knife3.mp3');KNS.preload='auto';
+function knPlay(){if(S.dSnd===0)return;try{KNS.currentTime=0;KNS.play().catch(()=>{})}catch(e){}}
+A.dSndT=()=>{S.dSnd=S.dSnd===0?1:0;save();render();knPlay()};
+['delFood','fphDel'].forEach(n=>{const f=A[n];if(f)A[n]=(...a)=>{knPlay();return f(...a)}});
 
 render();
 
