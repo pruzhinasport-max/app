@@ -451,7 +451,7 @@ html.lt .pgc{color:#fff}
 .fphil{margin:8px 0 0;padding-left:20px;display:grid;gap:8px;line-height:1.4}
 .fpht{width:64px;height:64px;border-radius:12px;border:1.5px solid #7a1218;background:#111 center/cover no-repeat;padding:0;box-shadow:0 0 8px rgba(225,37,27,.25)}
 .fpha,.pzcb{height:46px;padding:0 16px 0 6px;border-radius:16px;border:2px solid #e11d2a;background:linear-gradient(180deg,#1c0d0e,#050303);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#fff;box-shadow:0 0 10px rgba(225,29,42,.55),inset 0 1px 0 rgba(255,255,255,.08)}
-.fpha{padding:0 18px}.fpha img,.pzcb img{height:30px;width:auto;display:block}.fpha span{font:italic 700 16px/1 Oswald,sans-serif;letter-spacing:.3px}
+.fpha{padding:0 18px}.fpha img,.pzcb img{height:30px;width:auto;display:block;filter:drop-shadow(0 0 4px rgba(255,40,50,.7))}.fpha span{font:italic 700 16px/1 Oswald,sans-serif;letter-spacing:.3px}
 .pzcb{padding:0;width:100%;height:52px}.pzcb img{height:44px}
 html.lt .fpha,html.lt .pzcb{color:#fff}
 html.lt .fpht{border-color:#f0c9cb}
@@ -2279,8 +2279,8 @@ function phSec(){phLoad(cur);const n=phDates().length;
   return `<div style="text-align:center"><div class="mute" style="font-size:12px;margin-bottom:4px">${L(l)}</div>${phHas(cur,k)?
    `<button data-a="phView" data-d="${cur}" data-p="${k}" style="display:block;width:100%;aspect-ratio:3/4;border-radius:12px;border:1px solid var(--line);background:#111 center/cover no-repeat${src?` url('${src}')`:''};padding:0"></button>`:
    `<div style="aspect-ratio:3/4;border-radius:12px;border:1px dashed var(--line);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:6px">
-    <label class="pzcb" aria-label="${L(['Камера','Камера','Camera'])}"><img src="img/ui/cam2.svg" alt=""><input type="file" accept="image/*" capture="user" data-c="phFile" data-p="${k}" hidden></label>
-    <label class="pzcb" aria-label="${L(['Галерея','Галерея','Gallery'])}"><img src="img/ui/gal2.svg" alt=""><input type="file" accept="image/*" data-c="phFile" data-p="${k}" hidden></label></div>`}</div>`}).join('')}</div>
+    <label class="pzcb" aria-label="${L(['Камера','Камера','Camera'])}"><img src="img/ui/cam3.svg" alt=""><input type="file" accept="image/*" capture="user" data-c="phFile" data-p="${k}" hidden></label>
+    <label class="pzcb" aria-label="${L(['Галерея','Галерея','Gallery'])}"><img src="img/ui/gal3.svg" alt=""><input type="file" accept="image/*" data-c="phFile" data-p="${k}" hidden></label></div>`}</div>`}).join('')}</div>
  <button class="btn red wide" style="margin-top:10px" data-a="shareProg">📤 ${L(['Поделиться замерами и фото','Поділитися замірами та фото','Share measurements & photos'])}</button>${n>=2?`<button class="btn wide" style="margin-top:10px" data-a="phCmp">↔️ ${L(['Сравнить: было / стало','Порівняти: було / стало','Compare: before / after'])}</button>`:''}
  <p class="mute" style="font-size:12px;margin:8px 0 0">${L(['Фото хранятся только на твоём телефоне и никуда не отправляются.','Фото зберігаються лише на твоєму телефоні й нікуди не надсилаються.','Photos are stored only on your phone and are never uploaded.'])}</p></section>`}
 function phShrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1000,sc=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};im.src=u})}
@@ -2304,8 +2304,8 @@ const fphIdx=()=>S.fph||(S.fph={});
 const fphList=(d,m)=>((fphIdx()[d]||{})[m]||[]);
 function fphRow(m){const d=cur,l=fphList(d,m);l.forEach(id=>{if(PHC[id]!==undefined)return;PHC[id]=null;phTx('readonly',st=>st.get(id)).then(v=>{PHC[id]=v||'';if(v&&S.tab==='food')render()}).catch(()=>{PHC[id]=''})});
  return `<div class="fph">${l.map(id=>`<button class="fpht" data-a="fphView" data-id="${id}" data-m="${m}" style="${PHC[id]?`background-image:url('${PHC[id]}')`:''}" aria-label="${L(['Фото еды','Фото їжі','Food photo'])}"></button>`).join('')}
- <label class="fpha" aria-label="${L(['Сфотографировать еду','Сфотографувати їжу','Take a food photo'])}"><img src="img/ui/cam2.svg" alt=""><input type="file" accept="image/*" capture="environment" data-c="fphFile" data-m="${m}" hidden></label>
- <label class="fpha fphg" aria-label="${L(['Из галереи','З галереї','From gallery'])}"><img src="img/ui/gal2.svg" alt=""><input type="file" accept="image/*" data-c="fphFile" data-m="${m}" hidden></label><button class="fphq" data-a="fphInfo" data-m="${m}" aria-label="${L(['Зачем фото еды','Навіщо фото їжі','Why food photos'])}">?</button></div>`}
+ <label class="fpha" aria-label="${L(['Сфотографировать еду','Сфотографувати їжу','Take a food photo'])}"><img src="img/ui/cam3.svg" alt=""><input type="file" accept="image/*" capture="environment" data-c="fphFile" data-m="${m}" hidden></label>
+ <label class="fpha fphg" aria-label="${L(['Из галереи','З галереї','From gallery'])}"><img src="img/ui/gal3.svg" alt=""><input type="file" accept="image/*" data-c="fphFile" data-m="${m}" hidden></label><button class="fphq" data-a="fphInfo" data-m="${m}" aria-label="${L(['Зачем фото еды','Навіщо фото їжі','Why food photos'])}">?</button></div>`}
 A.fphInfo=ds=>{const m=ds.m;S.fphInfo=1;save();
  modal(`<h3>📷 ${L(['Фото еды — зачем это','Фото їжі — навіщо це','Food photos — what for'])}</h3>
  <ul class="fphil">${[
@@ -2314,7 +2314,7 @@ A.fphInfo=ds=>{const m=ds.m;S.fphInfo=1;save();
   ['Через пару недель видно свои привычки: размер порций, перекусы, сладкое.','За пару тижнів видно свої звички: розмір порцій, перекуси, солодке.','In a couple of weeks you will see your habits: portions, snacks, sweets.'],
   ['Галерея — если фото уже есть в телефоне.','Галерея — якщо фото вже є в телефоні.','Gallery — if the photo is already on your phone.'],
   ['Фото хранятся только в твоём телефоне и никуда не отправляются.','Фото зберігаються лише у твоєму телефоні й нікуди не надсилаються.','Photos stay only on your phone and are never uploaded.']].map(x=>`<li>${L(x)}</li>`).join('')}</ul>
- ${m!==undefined?`<div class="fph" style="justify-content:center;margin:14px 0 4px"><label class="fpha"><img src="img/ui/cam2.svg" alt=""><input type="file" accept="image/*" capture="environment" data-c="fphFile" data-m="${m}" hidden></label><label class="fpha"><img src="img/ui/gal2.svg" alt=""><input type="file" accept="image/*" data-c="fphFile" data-m="${m}" hidden></label></div>`:''}
+ ${m!==undefined?`<div class="fph" style="justify-content:center;margin:14px 0 4px"><label class="fpha"><img src="img/ui/cam3.svg" alt=""><input type="file" accept="image/*" capture="environment" data-c="fphFile" data-m="${m}" hidden></label><label class="fpha"><img src="img/ui/gal3.svg" alt=""><input type="file" accept="image/*" data-c="fphFile" data-m="${m}" hidden></label></div>`:''}
  <button class="btn wide" style="margin-top:10px" data-a="close">${L(['Понятно','Зрозуміло','Got it'])}</button>`)};
 document.addEventListener('click',e=>{const l=e.target.closest('.fph .fpha');if(!l||S.fphInfo||l.closest('#ov'))return;e.preventDefault();e.stopPropagation();const i=l.querySelector('input');A.fphInfo({m:i&&i.dataset.m})},true);
 C.fphFile=(ds,el)=>{const f=el.files&&el.files[0];if(!f)return;const d=cur,m=+ds.m,id='f|'+d+'|'+m+'|'+Date.now().toString(36);
@@ -2514,7 +2514,7 @@ const fqi=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#ff4a52" stroke-width
 const FQI={scan:fqi('<path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8" stroke-width="1.6"/>'),find:fqi('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'),cam:fqi('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),rec:fqi('<path d="M4 17h16M6 17a6 6 0 0 1 12 0"/><path d="M12 9V7"/><path d="M3 20h18"/>'),plus:fqi('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>'),rep:fqi('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>')};
 A.fqPhoto=()=>{const m0=FOPEN&&FOPEN.d===cur&&FOPEN.m>=0?FOPEN.m:(cur===today()?defMeal():0);
  modal(`<h3>📷 ${L(['Фото еды','Фото їжі','Food photo'])}</h3><p class="mute">${L(['К какому приёму пищи?','До якого прийому їжі?','Which meal?'])}</p><div class="fqm">${MO.filter(i=>i!==3||fphList(cur,3).length||(peek(cur)?.food||[]).some(x=>x.m===3)).map(i=>`<button class="btn${i===m0?' on':''}" data-a="fqM" data-m="${i}"><span class="fqi">${FMI[i]}</span> ${t('meals')[i]}${t('mealSub')[i]?` <small>${t('mealSub')[i]}</small>`:''}</button>`).join('')}</div>
- <div class="fph" style="justify-content:center;margin-top:12px"><label class="fpha"><img src="img/ui/cam2.svg" alt=""><input type="file" accept="image/*" capture="environment" data-c="fphFile" data-m="${m0}" hidden></label><label class="fpha"><img src="img/ui/gal2.svg" alt=""><input type="file" accept="image/*" data-c="fphFile" data-m="${m0}" hidden></label></div>`)};
+ <div class="fph" style="justify-content:center;margin-top:12px"><label class="fpha"><img src="img/ui/cam3.svg" alt=""><input type="file" accept="image/*" capture="environment" data-c="fphFile" data-m="${m0}" hidden></label><label class="fpha"><img src="img/ui/gal3.svg" alt=""><input type="file" accept="image/*" data-c="fphFile" data-m="${m0}" hidden></label></div>`)};
 A.fqM=ds=>{document.querySelectorAll('#ov .fqm .btn').forEach(b=>b.classList.toggle('on',b.dataset.m===ds.m));document.querySelectorAll('#ov .fpha input').forEach(x=>x.dataset.m=ds.m);FOPEN={d:cur,m:+ds.m}};
 
 render();
