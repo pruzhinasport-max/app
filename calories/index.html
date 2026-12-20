@@ -358,6 +358,13 @@ html.lt section.card:not(.water) .mh h3{color:#0fae00;text-shadow:none}
 html.lt .actions [data-a=addFood],html.lt .actions [data-a=newProd]{border-color:#0fae00!important;color:#0a8f00!important;box-shadow:none}
 html.lt .actions [data-a=addFood] svg,html.lt .actions [data-a=newProd] svg{color:#0a8f00;stroke:#0a8f00}
 .kclogo small{display:block;font:600 11px Manrope,sans-serif;color:var(--mute);letter-spacing:.4px;margin-top:2px}
+.frep{margin:0 0 12px;justify-content:center}
+.frm{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-top:1px solid rgba(255,255,255,.07);padding-top:6px}.frm .wre{margin:2px 0 0}.frm .btn.sm{flex:none;padding:6px 10px;font-size:13px;min-height:0}
+.wrl{max-height:68vh;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;gap:10px;padding:2px 2px 6px;margin:0 -2px;overscroll-behavior:contain}
+.wrc{border:1px solid #5a0c10;border-radius:16px;padding:10px 12px 12px;background:linear-gradient(rgba(24,24,27,.96),rgba(10,10,12,.97));box-shadow:0 0 10px rgba(225,37,27,.15);display:grid;gap:4px}
+.wrh{display:flex;align-items:center;justify-content:space-between;gap:8px}.wrd{font-weight:800;color:var(--red2);font-size:15px}
+.wrn{font-size:17px}.wre{margin:6px 0 8px;padding-left:20px;display:grid;gap:4px;font-size:14px}.wre li span{font-weight:600}.wre li small{display:block;color:var(--mute);font-size:12.5px}
+html.lt .wrc{background:#fff;border-color:#f0c9cb}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="https://pruzhinasport-max.github.io/app/kcal/icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Calories"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <meta name="copyright" content="© 2026 PRUZHINA SPORT. Усі права захищено.">
@@ -894,6 +901,7 @@ V.food=()=>{
   return `<section class="card${sub?' snack':''}${sub&&!items.length?' empty':''}"><div class="mh"><h3>${mn}${sub?` <small class="mute">${sub}</small>`:''}</h3><span class="mute">${fmt(k)} ${t('kcal')}</span><button class="icon" data-a="addFood" data-m="${i}" aria-label="${t('add')}">+</button></div>
   ${items.map(([x,j])=>{const m=mult(x);return `<div class="fi" data-a="editFood" data-i="${j}" data-sw="food" data-del="${t('swDel')}"><div><div>${esc(L(x.n))}</div><small class="mute">${x.u?r1(x.g)+' '+t('portionsN'):(x.pc?r1(x.pc)+' '+pcU(x)+' · ':'')+fmt(x.g)+' '+t('g')} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</section>`}).join('');
  return `<div class="actions"><button class="btn red" data-a="scan">${ic.scan}${t('scan')}</button><button class="btn" data-a="addFood" data-m="-1">${ic.search}${t('search')}</button><button class="btn" data-a="newProd">+ ${t('newProd')}</button></div>
+ <button class="btn wide frep" data-a="foodRepPick">🔁 ${L(['Повторить питание с другого дня','Повторити харчування з іншого дня','Repeat food from another day'])}</button>
  ${meals}${d&&d.food.length?`<p class="mute swh">${t('swFood')}</p>`:''}
  <section class="card hero"><div class="ring" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
  <div><small class="mute">${t('goal')}: ${fmt(tg)} ${t('kcal')}${custOn()?` · <span style="color:var(--red2)">${t('nmOwnTag')}</span>`:''}</small><div class="big ${rem<0?'bad':''}">${rem<0?t('over'):t('left')}: ${fmt(Math.abs(rem))}</div>
@@ -2366,6 +2374,19 @@ Object.assign(T.en,{kc_inst:'Install on phone',kc_instN:'The counter will get it
  {const SET0=settings;settings=function(first){SET0(first);if(!can())return;const v=document.querySelector('#sh [data-a=howto]');if(v)v.insertAdjacentHTML('afterend',`<button class="btn wide" style="margin:0 0 12px" data-a="kcInstall">📲 ${t('kc_inst')}</button>`)}}
  if(window.KC_INSTALL&&!standalone()){if(S.profile)setTimeout(()=>A.kcInstall(),600);else{const SP=A.saveProfile;A.saveProfile=()=>{SP();A.saveProfile=SP;setTimeout(()=>A.kcInstall(),400)}}}
 }
+/* повтор питания: скопировать весь день или один приём пищи с любого другого дня */
+function foodRepList(){return Object.keys(S.days).filter(k=>k!==cur&&(S.days[k].food||[]).length).sort().reverse().slice(0,40)}
+A.foodRepPick=()=>{const l=foodRepList();
+ modal(`<h3>🔁 ${L(['Повторить питание','Повторити харчування','Repeat food'])}</h3><p class="mute" style="margin:0 0 6px">${L(['Выберите день — продукты добавятся в','Оберіть день — продукти додадуться в','Pick a day — the food will be added to'])} <b>${esc(dvLong(cur))}</b><br>${L(['Потом их можно поправить или удалить.','Потім їх можна виправити або видалити.','You can edit or delete them afterwards.'])}</p>`+
+ (l.length?`<div class="wrl">${l.map(k=>{const f=S.days[k].food,tk=f.reduce((a,x)=>a+x.k*mult(x),0);
+  const ms=MO.filter(i=>f.some(x=>x.m===i));
+  return `<div class="wrc"><div class="wrh"><span class="wrd">📅 ${esc(dvLong(k))}</span><b>${fmt(tk)} ${t('kcal')}</b></div>
+  ${ms.map(i=>{const it=f.filter(x=>x.m===i);return `<div class="frm"><div><b>${t('meals')[i]}</b><small class="mute"> · ${fmt(it.reduce((a,x)=>a+x.k*mult(x),0))} ${t('kcal')}</small><ol class="wre">${it.map(x=>`<li><span>${esc(L(x.n))}</span></li>`).join('')}</ol></div><button class="btn sm" data-a="foodRep" data-d="${k}" data-m="${i}">+ ${L(['Только это','Тільки це','Only this'])}</button></div>`}).join('')}
+  <button class="btn red wide" data-a="foodRep" data-d="${k}">🔁 ${L(['Вставить весь день','Вставити весь день','Paste whole day'])}</button></div>`}).join('')}</div>`:`<p class="empty">${L(['Пока нет других дней с питанием.','Поки немає інших днів з харчуванням.','No other days with food yet.'])}</p>`))};
+A.foodRep=ds=>{const src=(S.days[ds.d]||{}).food||[],m=ds.m!==undefined?+ds.m:null;const add=src.filter(x=>m===null||x.m===m).map(x=>JSON.parse(JSON.stringify(x)));if(!add.length)return;
+ const d=day(cur),n0=d.food.length;d.food.push(...add);save();close();render();
+ undoBar(L([`Добавлено продуктов: ${add.length}`,`Додано продуктів: ${add.length}`,`Items added: ${add.length}`]),()=>{d.food.splice(n0,add.length);save();render()},null,5000)};
+
 render();
 
 }
