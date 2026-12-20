@@ -1159,9 +1159,9 @@ V.food=()=>{
  <div class="fcard fbars">${fb('protein','💪',tot.p,pg,pLim())}${fb('fat','💧',tot.f,fg)}${fb('carbs','🌾',tot.c,cg)}</div>${custOn()?`<small class="fown">${t('nmOwnTag')}</small>`:''}</div></div>
  <div class="fqa"><button data-a="scan">${FQI.scan}${L(['Сканер','Сканер','Scan'])}</button><button data-a="addFood" data-m="-1">${FQI.find}${L(['Найти','Знайти','Search'])}</button><button data-a="fqPhoto">${FQI.cam}${L(['Фото еды','Фото їжі','Food photo'])}</button><button data-a="tab" data-t="recipes">${FQI.rec}${L(['Рецепты','Рецепти','Recipes'])}</button><button data-a="foodRepPick">${FQI.rep}${L(['Копировать меню','Копіювати меню','Copy menu'])}</button></div>
  ${meals}${d&&d.food.length?`<p class="mute swh">${t('swFood')}</p>`:''}
+ ${daySummary(d,tot,tg,pg,fg,cg)}
  ${waterCard(d,w)}
  <div class="wrem frem"><button class="btn${S.fRem?.on?' on':''}" data-a="fRemT">${S.fRem?.on?'🔔':'🔕'} ${L(['Напоминать записать питание','Нагадувати записати харчування','Remind me to log food'])} <small class="mute">12:00 · 18:00 · 22:00</small></button><button class="btn${S.fRem?.on&&S.fRem?.snd!==0?' on':''}" data-a="fSndT" ${S.fRem?.on?'':'disabled'} aria-label="${L(['Звук','Звук','Sound'])}">${S.fRem?.snd===0?'🔇':'🔊'}</button></div>
- ${daySummary(d,tot,tg,pg,fg,cg)}
  ${d&&d.food.length?`<button class="btn wide" style="margin:4px 0 12px" data-a="dvExp" data-d="${cur}">📄 ${t('dv_expFood')}</button>`:''}
  <p class="note">${t('approx')}</p>`};
 
