@@ -513,6 +513,8 @@ html.lt .hrmc{background:#fff;border-color:#f0c9cb}html.lt .hrmz i{background:#e
 .gymq{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.gymq .btn{min-height:38px;padding:4px;justify-content:center}
 #gymB{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:61;background:linear-gradient(#2a0b0d,#120405);border:2px solid #e11d2a;border-radius:18px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.6),0 0 16px rgba(225,29,42,.5);color:#fff;animation:wrb .35s ease}#gymB b{display:block;font:700 20px Oswald,sans-serif;margin-bottom:6px}#gymB .r{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .cd{position:relative}.gvm{position:absolute;top:1px;right:2px;font-size:10px;text-decoration:none;line-height:1}
+.frem{margin:0 0 12px}.frem .btn{flex-direction:column;gap:0;line-height:1.2}.frem small{font-size:11px}
+#fRemB{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:61;background:linear-gradient(#2a0b0d,#120405);border:2px solid #e11d2a;border-radius:18px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.6),0 0 16px rgba(225,29,42,.5);color:#fff;animation:wrb .35s ease}#fRemB b{display:block;font:700 22px Oswald,sans-serif;margin-bottom:6px}#fRemB .r{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pruzhina"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <meta name="copyright" content="© 2026 PRUZHINA SPORT. Усі права захищено.">
@@ -1110,6 +1112,7 @@ V.food=()=>{
   ${fphRow(i)}${items.map(([x,j])=>{const m=mult(x);return `<div class="fi" data-a="editFood" data-i="${j}" data-sw="food" data-del="${t('swDel')}"><div><div>${esc(L(x.n))}</div><small class="mute">${x.u?r1(x.g)+' '+t('portionsN'):(x.pc?r1(x.pc)+' '+pcU(x)+' · ':'')+fmt(x.g)+' '+t('g')} · ${t('pS')} ${r1(x.p*m)} · ${t('fS')} ${r1(x.f*m)} · ${t('cS')} ${r1(x.c*m)}</small></div><b>${fmt(x.k*m)}</b></div>`}).join('')}</section>`}).join('');
  return `<div class="thero fhero" aria-hidden="true"></div><div class="actions"><button class="btn red" data-a="scan">${ic.scan}${t('scan')}</button><button class="btn" data-a="addFood" data-m="-1">${ic.search}${t('search')}</button><button class="btn" data-a="tab" data-t="recipes">${t('fromRecipe')}</button></div>
  <button class="btn wide frep" data-a="foodRepPick">🔁 ${L(['Повторить питание с другого дня','Повторити харчування з іншого дня','Repeat food from another day'])}</button>
+ <div class="wrem frem"><button class="btn${S.fRem?.on?' on':''}" data-a="fRemT">${S.fRem?.on?'🔔':'🔕'} ${L(['Напоминать записать питание','Нагадувати записати харчування','Remind me to log food'])} <small class="mute">12:00 · 18:00 · 22:00</small></button><button class="btn${S.fRem?.on&&S.fRem?.snd!==0?' on':''}" data-a="fSndT" ${S.fRem?.on?'':'disabled'} aria-label="${L(['Звук','Звук','Sound'])}">${S.fRem?.snd===0?'🔇':'🔊'}</button></div>
  ${meals}${d&&d.food.length?`<p class="mute swh">${t('swFood')}</p>`:''}
  <section class="card hero"><div class="ring${tg&&tot.k>tg?' over':''}" style="--p:${Math.min(100,tg?tot.k/tg*100:0)}"><div><b>${fmt(tot.k)}</b><small class="mute">${t('eaten')}</small></div></div>
  <div><small class="mute">${t('goal')}: ${fmt(tg)} ${t('kcal')}${custOn()?` · <span style="color:var(--red2)">${t('nmOwnTag')}</span>`:''}</small><div class="big ${rem<0?'bad':''}">${rem<0?t('over'):t('left')}: ${fmt(Math.abs(rem))}</div>
@@ -2444,6 +2447,23 @@ function gymVisCheck(){const q=gymVis();if(!q||q.left>2)return;const st=q.left<=
  let b=document.getElementById('gymB');if(b)b.remove();b=document.createElement('div');b.id='gymB';
  b.innerHTML=`<b>🎫 ${L(['Абонемент в зал','Абонемент у зал','Gym membership'])}</b><div>${txt}</div><div class="r"><button class="btn" data-a="gymOpen">${L(['Продлить / изменить','Продовжити / змінити','Renew / edit'])}</button><button class="btn" data-a="gymX">OK</button></div>`;document.body.appendChild(b);alPlay();if(navigator.vibrate)navigator.vibrate([150,80,150])}
 setTimeout(gymCheck,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)gymCheck()});setInterval(gymCheck,3600e3);
+
+/* напоминание записать питание: 12:00, 18:00, 22:00 — звук укуса яблока (можно выключить) */
+const APS=new Audio('sounds/apple.mp3');APS.preload='auto';
+function apPlay(){if(S.fRem&&S.fRem.snd===0)return;try{APS.currentTime=0;APS.play().catch(()=>{})}catch(e){}}
+const FRT=[12,18,22];
+A.fRemT=()=>{S.fRem=S.fRem||{};S.fRem.on=!S.fRem.on;if(S.fRem.on){const h=new Date().getHours();S.fRem.d={[today()]:FRT.filter(x=>x<=h)};apPlay();if(window.Notification&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});toast(L(['Напомню в 12:00, 18:00 и 22:00 🍽','Нагадаю о 12:00, 18:00 і 22:00 🍽','I’ll remind you at 12:00, 18:00 and 22:00 🍽']))}save();render()};
+A.fSndT=()=>{S.fRem=S.fRem||{};S.fRem.snd=S.fRem.snd===0?1:0;if(S.fRem.snd)apPlay();save();render()};
+A.fRemX=()=>{const b=document.getElementById('fRemB');if(b)b.remove()};
+A.fRemGo=()=>{A.fRemX();cur=today();if(typeof A.tab==='function')A.tab({t:'food'});else{S.tab='food';save();render()}scrollTo(0,0)};
+function fRemTick(){const r=S.fRem;if(!r||!r.on)return;const n=new Date(),h=n.getHours(),td=today();r.d=r.d||{};if(!r.d[td])r.d={[td]:[]};const done=r.d[td];
+ const slot=[...FRT].reverse().find(x=>h>=x);if(slot===undefined||done.includes(slot))return;done.push(slot);save();
+ const nm=slot===12?L(['завтрак и перекус','сніданок і перекус','breakfast and snack']):slot===18?L(['обед и перекус','обід і перекус','lunch and snack']):L(['ужин и всё за день','вечерю і все за день','dinner and the whole day']);
+ let b=document.getElementById('fRemB');if(b)b.remove();b=document.createElement('div');b.id='fRemB';
+ b.innerHTML=`<b>🍽 ${L(['Запиши питание!','Запиши харчування!','Log your food!'])}</b><div>${L(['Не забудь внести','Не забудь внести','Don’t forget to log'])} ${nm}.</div><div class="r"><button class="btn red" data-a="fRemGo">${L(['Открыть питание','Відкрити харчування','Open food'])}</button><button class="btn" data-a="fRemX">${L(['Позже','Пізніше','Later'])}</button></div>`;document.body.appendChild(b);
+ apPlay();if(navigator.vibrate)navigator.vibrate([100,60,100]);
+ if(document.hidden&&window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(g=>g&&g.showNotification('🍽 '+L(['Запиши питание','Запиши харчування','Log your food']),{body:L(['Не забудь внести ','Не забудь внести ','Don’t forget to log '])+nm,tag:'pz-food'})).catch(()=>{})}
+setInterval(fRemTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fRemTick()});setTimeout(fRemTick,3500);
 
 render();
 /* переименование: отведение на задние дельты — гантели сидя в наклоне (обновляем и сохранённые тренировки) */
