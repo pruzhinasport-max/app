@@ -778,7 +778,7 @@ function BMR(w){const p=P();return 10*w+6.25*p.height-5*p.age+(p.sex==='f'?-161:
 const stepsK=(st,w)=>(st||0)*w*0.0005;
 const woLive=x=>!!(x.st&&!x.fin&&x.st>Date.now()-12*3600e3);
 const woMins=x=>woLive(x)?Math.min(180,(Date.now()-x.st)/60000):Math.min(300,+x.min||0);
-const woK=(x,w)=>{if(x.gps&&x.km)return (w||70)*x.km;if((x.hr&&x.hr.n>=60)||(x.hrm&&x.hrm.avg>40)){const p=P(),a=+p.age||30,h=x.hrm&&x.hrm.avg>40?x.hrm.avg:x.hr.sum/x.hr.n,g=p.sex==='f'?(-20.4022+0.4472*h-0.1263*w+0.074*a)/4.184:(-55.0969+0.6309*h+0.1988*w+0.2017*a)/4.184;return Math.max(0,g-BMR(w)/1440)*0.83*woMins(x)}const m=MET.find(a=>a[0]===x.t)||MET[0];return Math.max(0,m[3]-1)*w*woMins(x)/60};
+const woK=(x,w)=>{if(x.hrm&&x.hrm.kc>0)return x.hrm.kc;if(x.gps&&x.km)return (w||70)*x.km;if((x.hr&&x.hr.n>=60)||(x.hrm&&x.hrm.avg>40)){const p=P(),a=+p.age||30,h=x.hrm&&x.hrm.avg>40?x.hrm.avg:x.hr.sum/x.hr.n,g=p.sex==='f'?(-20.4022+0.4472*h-0.1263*w+0.074*a)/4.184:(-55.0969+0.6309*h+0.1988*w+0.2017*a)/4.184;return Math.max(0,g-BMR(w)/1440)*0.83*woMins(x)}const m=MET.find(a=>a[0]===x.t)||MET[0];return Math.max(0,m[3]-1)*w*woMins(x)/60};
 const woKcal=(d,w)=>(d?.wo||[]).reduce((s,x)=>s+woK(x,w),0);
 function calc(s){const d=peek(s),w=wOn(s),f=sumFood(d),bmr=BMR(w),tef=f.k*.1,st=stepsK(d?.steps,w),wo=woKcal(d,w);
  return {date:s,has:!!(d&&d.food.length),in:f.k,p:f.p,bmr,tef,st,wo,out:bmr+tef+st+wo}}
@@ -1950,22 +1950,24 @@ const HRZ=[['Лёгкая активность','Легка активність
 const hmsS=v=>{v=Math.round(+v||0);const h=Math.floor(v/3600),m=Math.floor(v%3600/60),c=v%60;return [h,m,c].map(z=>String(z).padStart(2,'0')).join(':')};
 const hmsP=t=>{t=String(t||'').trim();if(!t)return 0;const a=t.split(/[:.,\s]+/).map(z=>+z||0);return a.length>=3?a[0]*3600+a[1]*60+a[2]:a.length===2?a[0]*60+a[1]:a[0]*60};
 function hrmBlock(x,i){if(woLive(x))return '';const h=x.hrm;
- if(!h)return `<button class="btn wide" style="margin:8px 0 4px" data-a="hrmEdit" data-i="${i}">❤️ ${L(['Записать пульс с браслета','Записати пульс з браслета','Add heart rate from band'])}</button>`;
+ if(!h)return `<button class="btn wide" style="margin:8px 0 4px" data-a="hrmEdit" data-i="${i}">❤️ ${L(['Пульс и калории с браслета / часов','Пульс і калорії з браслета / годинника','Heart rate & calories from band / watch'])}</button>`;
  const z=h.z||[],mx=Math.max(1,...z);
- return `<div class="hrmc"><div class="hrmh"><b>❤️ ${L(['Пульс, уд/мин','Пульс, уд/хв','Heart rate, bpm'])}</b><button class="icon sm" data-a="hrmEdit" data-i="${i}" aria-label="✎">✎</button></div>
- <div class="hrmn"><div><b>${h.avg||'—'}</b><small>${L(['средний','середній','average'])}</small></div><div><b>${h.max||'—'}</b><small>${L(['макс.','макс.','max'])}</small></div></div>
+ return `<div class="hrmc"><div class="hrmh"><b>❤️ ${L(['Данные с часов','Дані з годинника','Watch data'])}</b><button class="icon sm" data-a="hrmEdit" data-i="${i}" aria-label="✎">✎</button></div>
+ <div class="hrmn"${h.kc>0?' style="grid-template-columns:1fr 1fr 1fr"':''}><div><b>${h.avg||'—'}</b><small>${L(['средний','середній','average'])}</small></div><div><b>${h.max||'—'}</b><small>${L(['макс.','макс.','max'])}</small></div>${h.kc>0?`<div><b style="color:var(--ck,#34c66a)">${h.kc}</b><small>${L(['ккал с часов','ккал з годинника','kcal (watch)'])}</small></div>`:''}</div>
  ${z.some(v=>v>0)?HRZ.map((q,k)=>`<div class="hrmz"><span>${L(q)}</span><i><b style="width:${(z[k]||0)/mx*100}%;background:${q[3]}"></b></i><span>${hmsS(z[k])}</span></div>`).join(''):''}</div>`}
 A.hrmEdit=ds=>{const x=day().wo[+ds.i];if(!x)return;const h=x.hrm||{};
- modal(`<h3>❤️ ${L(['Пульс с браслета','Пульс з браслета','Heart rate from band'])}</h3><p class="mute">${L(['Откройте тренировку в Mi Fitness (или в приложении часов) и перепишите данные. Время в зонах — в формате чч:мм:сс или мм:сс.','Відкрийте тренування в Mi Fitness (або в застосунку годинника) і перепишіть дані. Час у зонах — у форматі гг:хх:сс або хх:сс.','Open the workout in Mi Fitness (or your watch app) and copy the data. Zone time as hh:mm:ss or mm:ss.'])}</p>
+ modal(`<h3>❤️ ${L(['Пульс и калории с часов','Пульс і калорії з годинника','Heart rate & calories'])}</h3><p class="mute">${L(['Откройте тренировку в Mi Fitness (или в приложении часов) и перепишите данные. Время в зонах — в формате чч:мм:сс или мм:сс.','Відкрийте тренування в Mi Fitness (або в застосунку годинника) і перепишіть дані. Час у зонах — у форматі гг:хх:сс або хх:сс.','Open the workout in Mi Fitness (or your watch app) and copy the data. Zone time as hh:mm:ss or mm:ss.'])}</p>
  <div class="two" style="margin-top:8px"><label class="fl">${L(['Средний пульс','Середній пульс','Average HR'])}<input id="hmA" type="number" inputmode="numeric" min="40" max="230" value="${h.avg||''}" placeholder="116"></label><label class="fl">${L(['Макс. пульс','Макс. пульс','Max HR'])}<input id="hmM" type="number" inputmode="numeric" min="40" max="240" value="${h.max||''}" placeholder="136"></label></div>
+ <label class="fl" style="margin-top:10px">${L(['Калории тренировки с часов (если есть)','Калорії тренування з годинника (якщо є)','Workout calories from watch (optional)'])}<input id="hmK" type="number" inputmode="numeric" min="0" max="5000" value="${h.kc||''}" placeholder="441"></label>
+ <small class="mute">${L(['Если вписать — приложение возьмёт ровно эти калории. Если оставить пустым — посчитает по среднему пульсу.','Якщо вписати — застосунок візьме саме ці калорії. Якщо залишити порожнім — порахує за середнім пульсом.','If filled, the app uses exactly these calories; otherwise it calculates from average HR.'])}</small>
  <h4 style="margin:14px 0 4px">${L(['Время в зонах','Час у зонах','Time in zones'])}</h4>
  ${HRZ.map((q,k)=>`<div class="hrmf"><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${q[3]};margin-right:6px"></i>${L(q)}</span><input id="hmZ${k}" inputmode="numeric" placeholder="00:00:00" value="${h.z&&h.z[k]?hmsS(h.z[k]):''}"></div>`).join('')}
  <button class="btn red wide" style="margin-top:12px" data-a="hrmSave" data-i="${ds.i}">${L(['Сохранить','Зберегти','Save'])}</button>
  ${x.hrm?`<button class="btn wide" style="margin-top:8px" data-a="hrmDel" data-i="${ds.i}">🗑 ${L(['Удалить пульс','Видалити пульс','Remove heart rate'])}</button>`:''}`)};
 A.hrmSave=ds=>{const x=day().wo[+ds.i];if(!x)return;const a=Math.round(+$('#hmA').value||0),m=Math.round(+$('#hmM').value||0),z=HRZ.map((q,k)=>hmsP($('#hmZ'+k).value));
- if(!(a>40)&&!z.some(v=>v>0)){$('#hmA').focus();return}
- x.hrm={avg:a>40?a:0,max:m>40?Math.max(m,a):0,z};const tz=z.reduce((s,v)=>s+v,0);if(tz>60&&!x.st&&!x.gps)x.min=Math.round(tz/60);
- save();close();render();toast(L(['Пульс сохранён — калории пересчитаны по пульсу','Пульс збережено — калорії перераховано за пульсом','Heart rate saved — calories recalculated']))};
+ const kc=Math.round(+$('#hmK').value||0);if(!(a>40)&&!z.some(v=>v>0)&&!(kc>0)){$('#hmA').focus();return}
+ x.hrm={avg:a>40?a:0,max:m>40?Math.max(m,a):0,z,kc:kc>0?kc:0};const tz=z.reduce((s,v)=>s+v,0);if(tz>60&&!x.st&&!x.gps)x.min=Math.round(tz/60);
+ save();close();render();toast(kc>0?L(['Сохранено — калории взяты с часов','Збережено — калорії взято з годинника','Saved — calories taken from the watch']):L(['Пульс сохранён — калории пересчитаны по пульсу','Пульс збережено — калорії перераховано за пульсом','Heart rate saved — calories recalculated']))};
 A.hrmDel=ds=>{const x=day().wo[+ds.i];if(!x)return;delete x.hrm;save();close();render()};
 
 render();
