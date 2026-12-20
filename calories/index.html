@@ -410,6 +410,7 @@ html.lt .fcard,html.lt .fml{background:#fff;border-color:#f0c9cb;box-shadow:0 2p
 .fik{flex:none;border:1.5px solid #c3141c;border-radius:12px;padding:4px 10px;background:linear-gradient(#2a0d0f,#120506);color:#fff;font:700 16px Oswald,Impact,sans-serif;box-shadow:0 0 8px rgba(225,29,42,.45);white-space:nowrap}.fik small{font:600 11px system-ui;color:#eee}
 .ftot{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:8px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-size:12.5px;font-weight:700}.ftot span{color:#ddd;font-weight:600}.ftot i{font-style:normal}.ftot b{margin-left:auto;color:#fff;font-size:13px}
 html.lt .fin{color:#111}html.lt .fim{color:#555}html.lt .fik{background:#fff;color:#c3141c}html.lt .fik small{color:#c3141c}html.lt .ftot{background:#f6f6f8;border-color:#eee}html.lt .ftot span,html.lt .ftot b{color:#222}
+.bzu{display:flex;gap:14px;align-items:center;margin:10px 0 6px}.bzu svg{width:96px;height:96px;flex:none;transform:rotate(-90deg);filter:drop-shadow(0 0 6px rgba(59,130,246,.35))}.bzl{flex:1;display:grid;gap:4px;font-size:14px}.bzl>b{font:700 17px Oswald,Impact,sans-serif;margin-bottom:2px}.bzl div{display:flex;align-items:center;gap:6px}.bzl i{width:11px;height:11px;border-radius:3px;flex:none}.bzl div b{margin-left:auto}.bzl small{color:var(--mute);font-size:11.5px;width:76px;text-align:right}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="https://pruzhinasport-max.github.io/app/kcal/icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Calories"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <meta name="copyright" content="© 2026 PRUZHINA SPORT. Усі права захищено.">
@@ -937,6 +938,9 @@ function daySummary(d,tot,tg,pg,fg,cg){
  const meals=MO.map(i=>[t('mealsS')[i],i]).map(([mn,i])=>{const s={k:0,p:0,f:0,c:0};(d?.food||[]).filter(x=>x.m===i).forEach(x=>{const m=mult(x);s.k+=x.k*m;s.p+=x.p*m;s.f+=x.f*m;s.c+=x.c*m});return [mn,s]}).filter(([,s])=>s.k>0);
  const c=calc(cur),bal=c.in-c.out;
  return `<section class="card sum"><h3>${t('daySum')}</h3>
+ ${(()=>{const sh=[kP,kF,kC].map(v=>v/kS*100),gk=[pg[1]*4,fg[1]*9,cg[1]*4],gs=gk.reduce((x,y)=>x+y,0)||1,gp=gk.map(v=>Math.round(v/gs*100)),col=['#3b82f6','#f5b400','#34c66a'],nm=[t('protein'),t('fat'),t('carbs')],C=2*Math.PI*15.9;let off=0;
+ const arcs=sh.map((v,k)=>{const L=v/100*C,r=`<circle cx="18" cy="18" r="15.9" fill="none" stroke="${col[k]}" stroke-width="5.5" stroke-dasharray="${L.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`;off+=L;return r}).join('');
+ return `<div class="bzu"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5.5"/>${arcs}</svg><div class="bzl"><b>${L(['Баланс БЖУ','Баланс БЖВ','Macro balance'])}</b>${sh.map((v,k)=>`<div><i style="background:${col[k]}"></i>${nm[k]} <b>${Math.round(v)}%</b><small>${L(['норма','норма','goal'])} ${gp[k]}%</small></div>`).join('')}</div></div>`})()}
  ${exBlock2(d)}
  <div class="netl"><span>${t('outgo')} ≈ <b>${fmt(c.out)}</b> ${t('kcal')}</span><span class="${bal<=0?'good':'bad'}">${bal<=0?t('deficit'):t('surplus')} <b>${fmt(Math.abs(bal))}</b></span></div></section>`}
 V.food=()=>{
