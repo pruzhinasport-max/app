@@ -1735,7 +1735,7 @@ function undoBar(msg,fn,lbl,ms){let el=$('#undoBar');if(!el){el=document.createE
  el.innerHTML=`<span>${esc(msg)}</span><button type="button">${lbl||t('undo')}</button>`;el.classList.add('on');
  el.querySelector('button').onclick=()=>{el.classList.remove('on');clearTimeout(undoBar.t);fn()};const hide=()=>{clearTimeout(undoBar.t);undoBar.t=setTimeout(()=>el.classList.remove('on'),ms||10000)};el.onpointerdown=()=>clearTimeout(undoBar.t);el.onpointerup=hide;hide()}
 function swDelete(row){const k=row.dataset.sw;
- if(k==='food'){const d=day(),i=+row.dataset.i,x=d.food[i];if(!x)return;d.food.splice(i,1);save();render();undoBar(t('delFoodD'),()=>{const dd=day();dd.food.splice(Math.min(i,dd.food.length),0,x);save();render()})}
+ if(k==='food'){const d=day(),i=+row.dataset.i,x=d.food[i];if(!x)return;d.food.splice(i,1);save();render();knPlay();undoBar(t('delFoodD'),()=>{const dd=day();dd.food.splice(Math.min(i,dd.food.length),0,x);save();render()})}
  else if(k==='set'){const d=day(),e=d.wo[+row.dataset.i]&&d.wo[+row.dataset.i].ex[+row.dataset.j],q=+row.dataset.k;if(!e)return;const x=e.s[q];e.s.splice(q,1);save();render();knPlay();undoBar(t('delSetD'),()=>{e.s.splice(Math.min(q,e.s.length),0,x);save();render()})}}
 let SW=null,swBlock=0;
 document.addEventListener('pointerdown',e=>{const row=e.target.closest&&e.target.closest('[data-sw]');if(!row||(e.pointerType==='mouse'&&e.button!==0))return;SW={row,x:e.clientX,y:e.clientY,dx:0,on:false,id:e.pointerId}},{passive:true});
@@ -2349,6 +2349,9 @@ A.plOn=()=>{S.plSnd=S.plSnd||{};S.plSnd.on=S.plSnd.on===0?1:0;save();render();A.
 A.plTest=()=>plPlay();
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='plV'){S.plSnd=S.plSnd||{};S.plSnd.v=+e.target.value/100;const b=document.getElementById('plVv');if(b)b.textContent=e.target.value+'%';save()}});
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='plV')plPlay()});
+/* звук удаления (взмах) — везде, где что-то удаляется */
+['delEx','delFood','delMyEx','fphDel','phDel','woClipClr','woRepDel'].forEach(n=>{const f=A[n];if(f)A[n]=(...a)=>{knPlay();return f(...a)}});
+setTimeout(()=>{const f=A.mDel;if(f&&typeof MU==='function')A.mDel=ds=>{const n=(MU().list||[]).length;const r=f(ds);if((MU().list||[]).length<n)knPlay();return r}},0);
 render();
 /* переименование: отведение на задние дельты — гантели сидя в наклоне (обновляем и сохранённые тренировки) */
 {let ch=0;Object.values(S.days||{}).forEach(d=>(d.wo||[]).forEach(w=>(w.ex||[]).forEach(e=>{if(e.n&&e.n[0]!=='Отведение рук на задние дельты с гантелями сидя в наклоне'&&(e.id==='reardelt'||e.n[0]==='Отведение рук на задние дельты (пек-дек)')){e.n=['Отведение рук на задние дельты с гантелями сидя в наклоне', 'Відведення рук на задні дельти з гантелями сидячи в нахилі', 'Seated bent-over dumbbell rear delt fly'];ch=1}})));if(S.woClip)(S.woClip.ex||[]).forEach(e=>{if(e.n&&(e.id==='reardelt'||e.n[0]==='Отведение рук на задние дельты (пек-дек)'))e.n=['Отведение рук на задние дельты с гантелями сидя в наклоне', 'Відведення рук на задні дельти з гантелями сидячи в нахилі', 'Seated bent-over dumbbell rear delt fly']});if(ch){save();render()}}
@@ -2734,6 +2737,7 @@ premCheck(false);
 PREM.last=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-PREM.last>36e5){PREM.last=Date.now();premCheck(false)}});
 
 }
+
 
 </script>
 <!-- PRUZHINA-PROTECT -->
