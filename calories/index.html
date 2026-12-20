@@ -31,6 +31,7 @@
 .card.hero{margin-top:18px}
 .water .mh{margin-bottom:8px}.wv{font:700 22px Oswald,sans-serif;color:#4aa3ff}.wbar{height:12px;border-radius:6px;background:#2a2a2f;overflow:hidden;margin-bottom:6px}.wbar i{display:block;height:100%;background:linear-gradient(90deg,#2f80ed,#4aa3ff);transition:width .3s}
 .wrem{display:grid;grid-template-columns:1fr 56px;gap:8px;margin-top:8px}.wrem .btn{min-height:42px;font-size:14px;justify-content:center}.wrem .btn.on{border-color:#3b82f6;box-shadow:0 0 8px rgba(59,130,246,.45)}.wrem .btn:disabled{opacity:.4}
+.wvol{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px}.wvol input{flex:1;min-width:0;accent-color:#3b82f6;height:28px}.wvol input:disabled{opacity:.4}.wvol b{min-width:40px;text-align:right;color:#4aa3ff;font:600 13px Manrope,sans-serif}
 #wRemB{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:60;background:linear-gradient(#0f2238,#08131f);border:2px solid #3b82f6;border-radius:18px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.6),0 0 16px rgba(59,130,246,.5);color:#fff;animation:wrb .35s ease}#wRemB b{display:block;font:700 22px Oswald,sans-serif;margin-bottom:10px}#wRemB .r{display:grid;grid-template-columns:1fr 1fr 1fr 44px;gap:8px}#wRemB button{min-height:42px}@keyframes wrb{from{transform:translateY(-30px);opacity:0}}
 .wbtn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.wbtn .btn{min-height:44px;font-size:15px}
 .mgrid{align-items:end}
@@ -873,7 +874,8 @@ function waterCard(d,w){const base=Math.round(30*w/50)*50,hasWo=(d?.wo||[]).some
  <div class="wbar"><i style="width:${pc}%"></i></div>
  <small class="mute">${t('waterNorm')}: 30 ${t('ml')} × ${r1(w)} ${t('kg')} = ${fmt(base)} ${t('ml')}${extra?` + ${fmt(extra)} ${t('ml')} ${t('waterWo')}`:''}${v>=goal?' · ✓':''}</small>
  <div class="wbtn"><button class="btn" data-a="water" data-v="-100">− 100</button><button class="btn" data-a="water" data-v="100">+ 100</button><button class="btn" data-a="water" data-v="250">+ 250</button><button class="btn" data-a="water" data-v="500">+ 500</button></div>
- <div class="wrem"><button class="btn${S.wRem?.on?' on':''}" data-a="wRemT">${S.wRem?.on?'🔔':'🔕'} ${L(['Напоминать каждый час','Нагадувати щогодини','Remind every hour'])}</button><button class="btn${S.wRem?.on&&S.wRem?.snd!==0?' on':''}" data-a="wSndT" ${S.wRem?.on?'':'disabled'} aria-label="${L(['Звук','Звук','Sound'])}">${S.wRem?.snd===0?'🔇':'🔊'}</button></div></section>`}
+ <div class="wrem"><button class="btn${S.wRem?.on?' on':''}" data-a="wRemT">${S.wRem?.on?'🔔':'🔕'} ${L(['Напоминать каждый час','Нагадувати щогодини','Remind every hour'])}</button><button class="btn${S.wRem?.on&&S.wRem?.snd!==0?' on':''}" data-a="wSndT" ${S.wRem?.on?'':'disabled'} aria-label="${L(['Звук','Звук','Sound'])}">${S.wRem?.snd===0?'🔇':'🔊'}</button></div>
+ <label class="wvol"><span class="mute">💧 ${L(['Громкость','Гучність','Volume'])}</span><input type="range" id="wV" min="10" max="100" step="10" value="${Math.round(wVol()*100)}" ${S.wRem?.snd===0?'disabled':''} aria-label="${L(['Громкость капли','Гучність краплі','Drop volume'])}"><b id="wVv">${Math.round(wVol()*100)}%</b></label></section>`}
 const gTxt=g=>g[0]===g[1]?fmt(g[1]):fmt(g[0])+'–'+fmt(g[1]);
 function macroGoals(){const a=autoMacros();if(!custOn())return a;const c=P().cust,m=(x,d)=>x>0?[x,x]:d;return {p:m(c.p,a.p),f:m(c.f,a.f),c:m(c.c,a.c)}}
 function autoMacros(){const p=P(),g=p.goal??1,w=wOn(cur),b=g===1?w:goalW();
@@ -1633,17 +1635,27 @@ Object.assign(T.ru,{spSearch:'Поиск: креатин, магний, сон, 
 A.water=ds=>{const d=day();d.water=Math.max(0,(d.water||0)+(+ds.v));if(+ds.v>0){S.wLast=Date.now();const b=document.getElementById('wRemB');if(b)b.remove()}save();render()};
 /* напоминание пить воду: каждый час (8:00–22:00), пока не выпита норма; баннер «Выпей воды», звук капли (можно выключить) */
 const WSND=new Audio('https://pruzhinasport-max.github.io/app/sounds/drop.mp3');WSND.preload='auto';
+/* громкость капли: Web Audio (на iPhone обычная громкость звука не меняется) */
+const wVol=()=>{const v=S.wRem&&S.wRem.v;return v===undefined?.8:v};
+let WAC=null,WBUF=null,WLD=false;
+function wLoad(){try{WAC=WAC||new (window.AudioContext||window.webkitAudioContext)();if(WAC.state==='suspended')WAC.resume();if(WBUF||WLD)return;WLD=true;
+ fetch(WSND.src).then(r=>r.arrayBuffer()).then(a=>WAC.decodeAudioData(a,b=>{WBUF=b},()=>{WLD=false})).catch(()=>{WLD=false})}catch(e){}}
+function wPlay(){const v=wVol();try{if(WAC&&WBUF){if(WAC.state==='suspended')WAC.resume();const s=WAC.createBufferSource(),g=WAC.createGain();g.gain.value=v;s.buffer=WBUF;s.connect(g).connect(WAC.destination);s.start();return}}catch(e){}
+ try{WSND.volume=v;WSND.currentTime=0;WSND.play().catch(()=>{})}catch(e){}}
+document.addEventListener('pointerdown',wLoad,{passive:true});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='wV'){S.wRem=S.wRem||{};S.wRem.v=+e.target.value/100;const b=document.getElementById('wVv');if(b)b.textContent=e.target.value+'%';save()}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='wV')wPlay()});
 const wGoalNow=()=>{try{const d=peek(today()),w=wOn(today()),b=Math.round(30*w/50)*50,x=(d?.wo||[]).some(z=>!z.t.startsWith('str')||z.st||(z.ex||[]).some(e=>e.s.some(s=>s.r)))?500:0;return {v:d?.water||0,g:b+x}}catch(e){return {v:0,g:1}}};
-A.wRemT=()=>{S.wRem=S.wRem||{};S.wRem.on=!S.wRem.on;if(S.wRem.on){S.wRem.t=Date.now();try{WSND.currentTime=0;if(S.wRem.snd!==0)WSND.play().catch(()=>{})}catch(e){}
+A.wRemT=()=>{S.wRem=S.wRem||{};S.wRem.on=!S.wRem.on;if(S.wRem.on){S.wRem.t=Date.now();if(S.wRem.snd!==0)wPlay();
   if(window.Notification&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});
   toast(L(['Напомню через час 💧','Нагадаю за годину 💧','I’ll remind you in an hour 💧']))}save();render()};
-A.wSndT=()=>{S.wRem=S.wRem||{};S.wRem.snd=S.wRem.snd===0?1:0;if(S.wRem.snd){try{WSND.currentTime=0;WSND.play().catch(()=>{})}catch(e){}}save();render()};
+A.wSndT=()=>{S.wRem=S.wRem||{};S.wRem.snd=S.wRem.snd===0?1:0;if(S.wRem.snd){wPlay();}save();render()};
 function wRemShow(){let b=document.getElementById('wRemB');if(b)b.remove();b=document.createElement('div');b.id='wRemB';
  b.innerHTML=`<b>💧 ${L(['Выпей воды!','Випий води!','Drink some water!'])}</b><div class="r"><button class="btn" data-a="water" data-v="100">+ 100</button><button class="btn" data-a="water" data-v="250">+ 250</button><button class="btn" data-a="water" data-v="500">+ 500</button><button class="btn" data-a="wRemX">✕</button></div>`;document.body.appendChild(b)}
 A.wRemX=()=>{const b=document.getElementById('wRemB');if(b)b.remove()};
 function wRemTick(){const r=S.wRem;if(!r||!r.on)return;const n=Date.now(),h=new Date().getHours();if(h<8||h>=22)return;
  const last=Math.max(r.t||0,S.wLast||0);if(n-last<3600e3)return;const q=wGoalNow();if(q.v>=q.g)return;
- r.t=n;save();wRemShow();if(r.snd!==0){try{WSND.currentTime=0;WSND.play().catch(()=>{})}catch(e){}}if(navigator.vibrate)navigator.vibrate([120,80,120]);
+ r.t=n;save();wRemShow();if(r.snd!==0){wPlay();}if(navigator.vibrate)navigator.vibrate([120,80,120]);
  if(document.hidden&&window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(g=>g&&g.showNotification(L(['Выпей воды 💧','Випий води 💧','Drink some water 💧']),{body:L(['Выпито '+fmt(q.v)+' из '+fmt(q.g)+' мл','Випито '+fmt(q.v)+' з '+fmt(q.g)+' мл','Drunk '+fmt(q.v)+' of '+fmt(q.g)+' ml']),icon:'https://pruzhinasport-max.github.io/app/icon-192.png',tag:'pz-water'})).catch(()=>{})}
 setInterval(wRemTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wRemTick()});setTimeout(wRemTick,3000);
 A.rest=()=>{if(woStartAuto())render();startRest(S.rest||90)};
