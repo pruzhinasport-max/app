@@ -29,7 +29,9 @@
 .card.snack{padding:12px 16px}.card.snack h3{font-size:17px}.card.snack h3 small{font:600 12px Manrope,sans-serif}.card.snack.empty{background:transparent;border-style:dashed}
 .card.hero{margin-top:18px}
 .water .mh{margin-bottom:8px}.wv{font:700 22px Oswald,sans-serif;color:#4aa3ff}.wbar{height:12px;border-radius:6px;background:#2a2a2f;overflow:hidden;margin-bottom:6px}.wbar i{display:block;height:100%;background:linear-gradient(90deg,#2f80ed,#4aa3ff);transition:width .3s}
-.wbtn{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:8px;margin-top:10px}.wbtn .btn{min-height:44px;font-size:15px}
+.wrem{display:grid;grid-template-columns:1fr 56px;gap:8px;margin-top:8px}.wrem .btn{min-height:42px;font-size:14px;justify-content:center}.wrem .btn.on{border-color:#3b82f6;box-shadow:0 0 8px rgba(59,130,246,.45)}.wrem .btn:disabled{opacity:.4}
+#wRemB{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:60;background:linear-gradient(#0f2238,#08131f);border:2px solid #3b82f6;border-radius:18px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.6),0 0 16px rgba(59,130,246,.5);color:#fff;animation:wrb .35s ease}#wRemB b{display:block;font:700 22px Oswald,sans-serif;margin-bottom:10px}#wRemB .r{display:grid;grid-template-columns:1fr 1fr 1fr 44px;gap:8px}#wRemB button{min-height:42px}@keyframes wrb{from{transform:translateY(-30px);opacity:0}}
+.wbtn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.wbtn .btn{min-height:44px;font-size:15px}
 .mgrid{align-items:end}
 .tgb{display:flex;align-items:center;gap:12px;margin:14px 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#e1251b,#9e140d);color:#fff;text-decoration:none}
 .tgb svg{width:30px;height:30px;fill:#fff;flex:none}.tgb span{display:grid;gap:2px;flex:1}.tgb b{font:700 17px Oswald,sans-serif}.tgb small{opacity:.9;font-size:13px;line-height:1.3}.tgb em{font-style:normal;font-size:22px;font-weight:800}
@@ -1060,7 +1062,8 @@ function waterCard(d,w){const base=Math.round(30*w/50)*50,hasWo=(d?.wo||[]).some
  return `<section class="card water"><div class="mh"><h3>💧 ${t('water')}</h3><span><b class="wv">${fmt(v)}</b> <span class="mute">/ ${fmt(goal)} ${t('ml')}</span></span></div>
  <div class="wbar"><i style="width:${pc}%"></i></div>
  <small class="mute">${t('waterNorm')}: 30 ${t('ml')} × ${r1(w)} ${t('kg')} = ${fmt(base)} ${t('ml')}${extra?` + ${fmt(extra)} ${t('ml')} ${t('waterWo')}`:''}${v>=goal?' · ✓':''}</small>
- <div class="wbtn"><button class="btn" data-a="water" data-v="-250">− 250</button><button class="btn" data-a="water" data-v="250">+ 250 ${t('ml')}</button><button class="btn" data-a="water" data-v="500">+ 500 ${t('ml')}</button></div></section>`}
+ <div class="wbtn"><button class="btn" data-a="water" data-v="-100">− 100</button><button class="btn" data-a="water" data-v="100">+ 100</button><button class="btn" data-a="water" data-v="250">+ 250</button><button class="btn" data-a="water" data-v="500">+ 500</button></div>
+ <div class="wrem"><button class="btn${S.wRem?.on?' on':''}" data-a="wRemT">${S.wRem?.on?'🔔':'🔕'} ${L(['Напоминать каждый час','Нагадувати щогодини','Remind every hour'])}</button><button class="btn${S.wRem?.on&&S.wRem?.snd!==0?' on':''}" data-a="wSndT" ${S.wRem?.on?'':'disabled'} aria-label="${L(['Звук','Звук','Sound'])}">${S.wRem?.snd===0?'🔇':'🔊'}</button></div></section>`}
 const gTxt=g=>g[0]===g[1]?fmt(g[1]):fmt(g[0])+'–'+fmt(g[1]);
 function macroGoals(){const a=autoMacros();if(!custOn())return a;const c=P().cust,m=(x,d)=>x>0?[x,x]:d;return {p:m(c.p,a.p),f:m(c.f,a.f),c:m(c.c,a.c)}}
 function autoMacros(){const p=P(),g=p.goal??1,w=wOn(cur),b=g===1?w:goalW();
@@ -1921,7 +1924,22 @@ A.sp2=ds=>sp2(+ds.i);
 A.spAdd2=ds=>{selMeal=defMeal();gramsModal(FB[ds.f])};
 Object.assign(T.ru,{spSearch:'Поиск: креатин, магний, сон, суставы…'});Object.assign(T.uk,{spSearch:'Пошук: креатин, магній, сон, суглоби…'});Object.assign(T.en,{spSearch:'Search: creatine, magnesium, sleep, joints…'});
 
-A.water=ds=>{const d=day();d.water=Math.max(0,(d.water||0)+(+ds.v));save();render()};
+A.water=ds=>{const d=day();d.water=Math.max(0,(d.water||0)+(+ds.v));if(+ds.v>0){S.wLast=Date.now();const b=document.getElementById('wRemB');if(b)b.remove()}save();render()};
+/* напоминание пить воду: каждый час (8:00–22:00), пока не выпита норма; баннер «Выпей воды», звук капли (можно выключить) */
+const WSND=new Audio('sounds/drop.mp3');WSND.preload='auto';
+const wGoalNow=()=>{try{const d=peek(today()),w=wOn(today()),b=Math.round(30*w/50)*50,x=(d?.wo||[]).some(z=>!z.t.startsWith('str')||z.st||(z.ex||[]).some(e=>e.s.some(s=>s.r)))?500:0;return {v:d?.water||0,g:b+x}}catch(e){return {v:0,g:1}}};
+A.wRemT=()=>{S.wRem=S.wRem||{};S.wRem.on=!S.wRem.on;if(S.wRem.on){S.wRem.t=Date.now();try{WSND.currentTime=0;if(S.wRem.snd!==0)WSND.play().catch(()=>{})}catch(e){}
+  if(window.Notification&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});
+  toast(L(['Напомню через час 💧','Нагадаю за годину 💧','I’ll remind you in an hour 💧']))}save();render()};
+A.wSndT=()=>{S.wRem=S.wRem||{};S.wRem.snd=S.wRem.snd===0?1:0;if(S.wRem.snd){try{WSND.currentTime=0;WSND.play().catch(()=>{})}catch(e){}}save();render()};
+function wRemShow(){let b=document.getElementById('wRemB');if(b)b.remove();b=document.createElement('div');b.id='wRemB';
+ b.innerHTML=`<b>💧 ${L(['Выпей воды!','Випий води!','Drink some water!'])}</b><div class="r"><button class="btn" data-a="water" data-v="100">+ 100</button><button class="btn" data-a="water" data-v="250">+ 250</button><button class="btn" data-a="water" data-v="500">+ 500</button><button class="btn" data-a="wRemX">✕</button></div>`;document.body.appendChild(b)}
+A.wRemX=()=>{const b=document.getElementById('wRemB');if(b)b.remove()};
+function wRemTick(){const r=S.wRem;if(!r||!r.on)return;const n=Date.now(),h=new Date().getHours();if(h<8||h>=22)return;
+ const last=Math.max(r.t||0,S.wLast||0);if(n-last<3600e3)return;const q=wGoalNow();if(q.v>=q.g)return;
+ r.t=n;save();wRemShow();if(r.snd!==0){try{WSND.currentTime=0;WSND.play().catch(()=>{})}catch(e){}}if(navigator.vibrate)navigator.vibrate([120,80,120]);
+ if(document.hidden&&window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(g=>g&&g.showNotification(L(['Выпей воды 💧','Випий води 💧','Drink some water 💧']),{body:L(['Выпито '+fmt(q.v)+' из '+fmt(q.g)+' мл','Випито '+fmt(q.v)+' з '+fmt(q.g)+' мл','Drunk '+fmt(q.v)+' of '+fmt(q.g)+' ml']),icon:'icon-192.png',tag:'pz-water'})).catch(()=>{})}
+setInterval(wRemTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wRemTick()});setTimeout(wRemTick,3000);
 A.rest=()=>{if(woStartAuto())render();startRest(S.rest||90)};
 A.restSet=ds=>startRest(+ds.v);
 A.restStop=()=>stopRest();
