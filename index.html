@@ -2323,7 +2323,7 @@ A.pcMode=ds=>pcMode(ds.v,pcW(pending));
 A.pcSet=ds=>{const pi=$('#pcIn');pi.value=ds.v;pi.dispatchEvent(new Event('input'))};
 
 /* звук блина на штанге, когда подход записан (можно выключить или сделать тише) */
-const KNS=new Audio('sounds/knife2.mp3');KNS.preload='auto';
+const KNS=new Audio('sounds/knife3.mp3');KNS.preload='auto';
 function knPlay(){const c=S.plSnd||{};if(c.on===0)return;try{KNS.volume=c.v===undefined?.8:c.v;KNS.currentTime=0;KNS.play().catch(()=>{})}catch(e){}}
 const PLS=new Audio('sounds/plate.mp3');PLS.preload='auto';
 function plPlay(){const c=S.plSnd||{};if(c.on===0)return;try{PLS.volume=c.v===undefined?.8:c.v;PLS.currentTime=0;PLS.play().catch(()=>{})}catch(e){}}
