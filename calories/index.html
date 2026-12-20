@@ -1328,8 +1328,15 @@ A.dvExp=ds=>{const s=ds.d||cur,hasWo=!!(peek(s)?.wo||[]).length;
 A.dvPdf=async ds=>{const s=ds.d,only=ds.wo==='only',wo=only||!!$('#dvWo')?.checked;const D=peek(s);if(!D||(only?!D.wo.length:(!D.food.length&&!(wo&&D.wo.length)))){toast(t('dv_noData'));return}
  toast(t('dv_making'));let blob;try{blob=await dayPdf(s,wo,only)}catch(e){toast('PDF error');return}
  const name=`Pruzhina-Sport-${only?'workout-':''}${s}.pdf`,file=new File([blob],name,{type:'application/pdf'});
- if(ds.m==='share'&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:t('dv_menu')+' '+s});close()}catch(e){}return}
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast(t('dv_saved'));close()};
+ if(ds.m==='share'&&navigator.canShare&&navigator.canShare({files:[file]})){PDFF=file;try{await navigator.share({files:[file],title:t('dv_menu')+' '+s});close()}catch(e){if(e&&e.name==='AbortError')return;pdfReady(file)}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast(ds.m==='share'?L(['Этот браузер не умеет отправлять файлы — PDF сохранён в «Загрузки», отправьте его оттуда','Цей браузер не вміє надсилати файли — PDF збережено в «Завантаження», надішліть його звідти','This browser can’t share files — the PDF was saved to Downloads']):t('dv_saved'));close()};
+/* PDF готов, но телефон не дал открыть «Поделиться» (пока файл создавался, прошло слишком много времени) — показываем кнопку для повторного нажатия */
+let PDFF=null;
+function pdfReady(file){modal(`<h3>✅ ${L(['PDF готов','PDF готовий','PDF is ready'])}</h3><p class="mute">${esc(file.name)}</p>
+ <button class="btn red wide" style="margin-top:10px" data-a="pdfShareNow">📤 ${L(['Отправить (Telegram, Viber…)','Надіслати (Telegram, Viber…)','Send (Telegram, Viber…)'])}</button>
+ <button class="btn wide" style="margin-top:10px" data-a="pdfSaveNow">💾 ${t('dv_save')}</button>`)}
+A.pdfShareNow=()=>{const f=PDFF;if(!f)return;navigator.share({files:[f],title:f.name}).then(()=>close()).catch(e=>{if(e&&e.name==='AbortError')return;A.pdfSaveNow();toast(L(['Отправка не поддерживается — файл сохранён в «Загрузки», отправьте его оттуда','Надсилання не підтримується — файл збережено в «Завантаження», надішліть його звідти','Sharing not supported — the file was saved to Downloads']))})};
+A.pdfSaveNow=()=>{const f=PDFF;if(!f)return;const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);close()};
 /* рисуем страницы на canvas и собираем PDF (картинки JPEG) — кириллица работает без шрифтов */
 async function dayPdf(s,withWo,woOnly){
  const W=1240,H=1754,M=80,pages=[];let cv,g,y;
