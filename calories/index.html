@@ -418,6 +418,10 @@ html.lt .fqm .btn.on{background:#fff5f5}
 html.lt .fring .bg{stroke:#e3f5ea}
 html.lt body{background:transparent!important}html.lt body::before{display:block!important;content:"";position:fixed;inset:0;z-index:-1;background:#f3f3f5 url(https://pruzhinasport-max.github.io/app/img/ui/light-bg.webp) center top/cover no-repeat!important;pointer-events:none}
 html.lt .card,html.lt .fcard,html.lt .fml,html.lt .fqa button{background:rgba(255,255,255,.84)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.frt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px;position:sticky;top:-2px;z-index:2;padding:6px 0;background:var(--card,#141416)}.frt>span{font-weight:700;font-size:13px;width:100%}.frt .btn{min-height:34px;padding:5px 10px;font-size:13px}.frt .btn.on{border-color:#e11d2a!important;background:linear-gradient(#ff3b44,#c30d16)!important;color:#fff!important}.frt small{opacity:.8}
+.frc{display:flex;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px;cursor:pointer}.frc input{width:20px;height:20px;accent-color:#e11d2a;flex:none}.frc span{flex:1;min-width:0}.frc em{font-style:normal;color:var(--mute);font-size:12px}
+.frgo{position:sticky;bottom:0;margin-top:10px;z-index:2}.frgo:disabled{opacity:.5}
+html.lt .frt{background:#fff}html.lt .frc{border-color:#eee}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="https://pruzhinasport-max.github.io/app/kcal/icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Calories"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <meta name="copyright" content="© 2026 PRUZHINA SPORT. Усі права захищено.">
@@ -2481,18 +2485,27 @@ Object.assign(T.en,{kc_inst:'Install on phone',kc_instN:'The counter will get it
  {const SET0=settings;settings=function(first){SET0(first);if(!can())return;const v=document.querySelector('#sh [data-a=howto]');if(v)v.insertAdjacentHTML('afterend',`<button class="btn wide" style="margin:0 0 12px" data-a="kcInstall">📲 ${t('kc_inst')}</button>`)}}
  if(window.KC_INSTALL&&!standalone()){if(S.profile)setTimeout(()=>A.kcInstall(),600);else{const SP=A.saveProfile;A.saveProfile=()=>{SP();A.saveProfile=SP;setTimeout(()=>A.kcInstall(),400)}}}
 }
-/* повтор питания: скопировать весь день или один приём пищи с любого другого дня */
+/* повтор питания: весь день, один приём пищи или отдельные продукты с любого дня — и выбор, в какой приём пищи добавить */
 function foodRepList(){return Object.keys(S.days).filter(k=>k!==cur&&(S.days[k].food||[]).length).sort().reverse().slice(0,40)}
-A.foodRepPick=()=>{const l=foodRepList();
- modal(`<h3>🔁 ${L(['Повторить питание','Повторити харчування','Repeat food'])}</h3><p class="mute" style="margin:0 0 6px">${L(['Выберите день — продукты добавятся в','Оберіть день — продукти додадуться в','Pick a day — the food will be added to'])} <b>${esc(dvLong(cur))}</b><br>${L(['Потом их можно поправить или удалить.','Потім їх можна виправити або видалити.','You can edit or delete them afterwards.'])}</p>`+
- (l.length?`<div class="wrl">${l.map(k=>{const f=S.days[k].food,tk=f.reduce((a,x)=>a+x.k*mult(x),0);
+let FRTG=-1;
+A.foodRepPick=()=>{const l=foodRepList();FRTG=-1;
+ const tg=[-1,...MO.filter(i=>i!==3)];
+ modal(`<h3>🔁 ${L(['Копировать меню','Копіювати меню','Copy menu'])}</h3><p class="mute" style="margin:0 0 6px">${L(['Добавится в','Додасться в','Will be added to'])} <b>${esc(dvLong(cur))}</b>. ${L(['Отметьте продукты галочками или вставьте целиком.','Позначте продукти галочками або вставте цілком.','Tick products or paste whole meals/days.'])}</p>
+ <div class="frt"><span>${L(['Куда добавить:','Куди додати:','Add to:'])}</span>${tg.map(i=>`<button class="btn${i===-1?' on':''}" data-a="frT" data-m="${i}">${i===-1?L(['Как было','Як було','Same meal']):t('meals')[i]+(t('mealSub')[i]?` <small>${t('mealSub')[i].replace(/^после /,'п/')}</small>`:'')}</button>`).join('')}</div>`+
+ (l.length?`<div class="wrl frl">${l.map(k=>{const f=S.days[k].food,tk=f.reduce((a,x)=>a+x.k*mult(x),0);
   const ms=MO.filter(i=>f.some(x=>x.m===i));
   return `<div class="wrc"><div class="wrh"><span class="wrd">📅 ${esc(dvLong(k))}</span><b>${fmt(tk)} ${t('kcal')}</b></div>
-  ${ms.map(i=>{const it=f.filter(x=>x.m===i);return `<div class="frm"><div><b>${t('meals')[i]}</b><small class="mute"> · ${fmt(it.reduce((a,x)=>a+x.k*mult(x),0))} ${t('kcal')}</small><ol class="wre">${it.map(x=>`<li><span>${esc(L(x.n))}</span></li>`).join('')}</ol></div><button class="btn sm" data-a="foodRep" data-d="${k}" data-m="${i}">+ ${L(['Только это','Тільки це','Only this'])}</button></div>`}).join('')}
-  <button class="btn red wide" data-a="foodRep" data-d="${k}">🔁 ${L(['Вставить весь день','Вставити весь день','Paste whole day'])}</button></div>`}).join('')}</div>`:`<p class="empty">${L(['Пока нет других дней с питанием.','Поки немає інших днів з харчуванням.','No other days with food yet.'])}</p>`))};
-A.foodRep=ds=>{const src=(S.days[ds.d]||{}).food||[],m=ds.m!==undefined?+ds.m:null;const add=src.filter(x=>m===null||x.m===m).map(x=>JSON.parse(JSON.stringify(x)));if(!add.length)return;
- const d=day(cur),n0=d.food.length;d.food.push(...add);save();close();render();
- undoBar(L([`Добавлено продуктов: ${add.length}`,`Додано продуктів: ${add.length}`,`Items added: ${add.length}`]),()=>{d.food.splice(n0,add.length);save();render()},null,5000)};
+  ${ms.map(i=>{const it=f.map((x,j)=>[x,j]).filter(([x])=>x.m===i);return `<div class="frm"><div style="flex:1;min-width:0"><b>${t('meals')[i]}</b><small class="mute"> · ${fmt(it.reduce((a,[x])=>a+x.k*mult(x),0))} ${t('kcal')}</small>
+   ${it.map(([x,j])=>`<label class="frc"><input type="checkbox" data-d="${k}" data-j="${j}"><span>${esc(L(x.n))}</span><em>${fmt(x.k*mult(x))}</em></label>`).join('')}</div><button class="btn sm" data-a="foodRep" data-d="${k}" data-m="${i}">+ ${L(['Весь','Весь','All'])}</button></div>`}).join('')}
+  <button class="btn wide" data-a="foodRep" data-d="${k}">🔁 ${L(['Вставить весь день','Вставити весь день','Paste whole day'])}</button></div>`}).join('')}</div>
+  <button class="btn red wide frgo" data-a="foodRepSel" disabled>➕ ${L(['Добавить выбранное','Додати вибране','Add selected'])} · <b id="frN">0</b></button>`:`<p class="empty">${L(['Пока нет других дней с питанием.','Поки немає інших днів з харчуванням.','No other days with food yet.'])}</p>`))};
+A.frT=ds=>{FRTG=+ds.m;document.querySelectorAll('#ov .frt .btn').forEach(b=>b.classList.toggle('on',b.dataset.m===ds.m))};
+document.addEventListener('change',e=>{if(e.target&&e.target.closest&&e.target.closest('#ov .frc')){const n=document.querySelectorAll('#ov .frc input:checked').length,b=document.querySelector('#ov .frgo');if(b){b.disabled=!n;const c=document.getElementById('frN');if(c)c.textContent=n}}});
+function foodRepAdd(add){if(!add.length)return;add=add.map(x=>{const y=JSON.parse(JSON.stringify(x));if(FRTG>=0)y.m=FRTG;return y});
+ const d=day(cur),n0=d.food.length;d.food.push(...add);save();close();if(typeof FOPEN!=='undefined'&&FRTG>=0)FOPEN={d:cur,m:FRTG};render();
+ undoBar(L([`Добавлено продуктов: ${add.length}`,`Додано продуктів: ${add.length}`,`Items added: ${add.length}`]),()=>{d.food.splice(n0,add.length);save();render()},null,5000)}
+A.foodRep=ds=>{const src=(S.days[ds.d]||{}).food||[],m=ds.m!==undefined?+ds.m:null;foodRepAdd(src.filter(x=>m===null||x.m===m))};
+A.foodRepSel=()=>{const add=[...document.querySelectorAll('#ov .frc input:checked')].map(i=>((S.days[i.dataset.d]||{}).food||[])[+i.dataset.j]).filter(Boolean);foodRepAdd(add)};
 
 /* напоминание записать питание: 12:00, 18:00, 22:00 — звук укуса яблока (можно выключить) */
 const APS=new Audio('https://pruzhinasport-max.github.io/app/sounds/apple.mp3');APS.preload='auto';
