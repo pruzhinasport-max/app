@@ -2810,7 +2810,7 @@ setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{
  const snap=()=>{const m=MNo();return {tab:S.tab,ts:S.tsub,d:cur,sp:spCat,rv:S.recV,rc:RCo(),ms:S.mnSrc,mw:m?m.w:0,md:m?m.day:0}};
  const key=s=>[s.tab,s.ts,+s.d||s.d,s.sp,s.rv,s.rc,s.ms,s.mw,s.md].join('|');
  /* при запуске всегда открываем главную вкладку: Chrome не даёт перехватить «Назад», пока человек ничего не нажал */
- try{const M=['train','food'].filter(t=>V[t]);if(!(window.PZ_LITE||/\/iphone\//.test(location.pathname))&&!M.includes(S.tab)){S.tab=M.includes(S.pTab)?S.pTab:(M.includes('food')?'food':M[0]);render()}}catch(e){}
+ try{const M=['train','food'].filter(t=>V[t]);if(!M.includes(S.tab)){S.tab=M.includes(S.pTab)?S.pTab:(M.includes('food')?'food':M[0]);render()}}catch(e){}
  let last=snap(),stack=[],restoring=false,ign=0,ovPushed=false,byBack=false;
  const pushH=()=>{try{history.pushState({pz:Date.now()},'')}catch(e){}};
  const TGW=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
@@ -2881,7 +2881,7 @@ const isPrem=()=>PREM.ok;
 const PREM_WEB_LOCK=false;
 // Поки false — замок вимкнено і в застосунку (йде тестування); увімкнути перед запуском
 const PREM_APP_LOCK=false;
-// iPhone-версія (лайт, папка iphone/): лише рецепти, меню на 4 тижні та готові програми; замок веде в Telegram Premium (Tribute)
+// iPhone-версія (папка iphone/): увесь застосунок, але меню на 4 тижні та готові програми під замком; замок веде в Telegram Premium (Tribute)
 const PZLITE=!!window.PZ_LITE||/\/iphone\//.test(location.pathname);
 const TRIB_PREM='https://t.me/tribute/app?startapp=s1efV',TG_FULL='https://t.me/Pruzhinasportbot/app';
 const premLocked=()=>PZLITE||(!PREM.ok&&((!!PREM.svc&&PREM_APP_LOCK)||PREM_WEB_LOCK));
@@ -2971,18 +2971,8 @@ A.premShow=()=>premModal();
  '.pz-prem-row{display:flex;gap:8px;align-items:center;margin-bottom:10px;padding:10px 12px;border-radius:12px;background:rgba(46,204,143,.12)}';
  document.head.appendChild(st)}
 
-/* ---------- iPhone-версія (лайт) ---------- */
-if(PZLITE){document.documentElement.classList.add('lite');
- const nv=document.querySelector('nav');
- if(nv)nv.innerHTML=`<button data-a="tab" data-t="recipes">${nv.querySelector('[data-t=recipes]').innerHTML}</button><button data-a="progs" class="ltpg"><svg viewBox="0 0 24 24"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg><span>${L(['Программы','Програми','Programs'])}</span></button>`;
- const st=document.createElement('style');st.textContent='html.lite #datebar,html.lite [data-a=mnAdd],html.lite [data-a=progAdd],html.lite [data-a=addRecipe2],html.lite [data-a=addRecipe],html.lite #mealSeg{display:none!important}html.lite nav{grid-template-columns:1fr 1fr!important}';
- document.head.appendChild(st);
- S.tab='recipes';render();
- // не iPhone (Android, компьютер): сторінка відкривається всередині основного застосунку — даємо вихід назад у повну версію
- if(!/iP(hone|ad|od)/.test(navigator.userAgent)&&!(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)){
-  const b=document.createElement('button');b.id='pzFull';b.type='button';b.textContent=L(['← Вернуться в полное приложение','← Повернутися в повний застосунок','← Back to the full app']);
-  b.style.cssText='position:sticky;top:0;z-index:2147482000;display:block;width:100%;border:0;background:#e3000f;color:#fff;font:800 15px system-ui,sans-serif;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;cursor:pointer';
-  b.onclick=()=>location.replace(new URL('/app/',location.origin).href);document.body.prepend(b)}}
+/* ---------- iPhone-версія: усе застосунок відкритий, преміум (меню на 4 тижні, готові програми) — під замком з посиланням на Telegram Premium ---------- */
+if(PZLITE)document.documentElement.classList.add('lite');
 premCheck(false);
 PREM.last=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-PREM.last>36e5){PREM.last=Date.now();premCheck(false)}});
 
