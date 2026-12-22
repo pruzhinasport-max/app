@@ -2977,7 +2977,12 @@ if(PZLITE){document.documentElement.classList.add('lite');
  if(nv)nv.innerHTML=`<button data-a="tab" data-t="recipes">${nv.querySelector('[data-t=recipes]').innerHTML}</button><button data-a="progs" class="ltpg"><svg viewBox="0 0 24 24"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg><span>${L(['Программы','Програми','Programs'])}</span></button>`;
  const st=document.createElement('style');st.textContent='html.lite #datebar,html.lite [data-a=mnAdd],html.lite [data-a=progAdd],html.lite [data-a=addRecipe2],html.lite [data-a=addRecipe],html.lite #mealSeg{display:none!important}html.lite nav{grid-template-columns:1fr 1fr!important}';
  document.head.appendChild(st);
- S.tab='recipes';render()}
+ S.tab='recipes';render();
+ // не iPhone (Android, компьютер): сторінка відкривається всередині основного застосунку — даємо вихід назад у повну версію
+ if(!/iP(hone|ad|od)/.test(navigator.userAgent)&&!(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)){
+  const b=document.createElement('button');b.id='pzFull';b.type='button';b.textContent=L(['← Вернуться в полное приложение','← Повернутися в повний застосунок','← Back to the full app']);
+  b.style.cssText='position:sticky;top:0;z-index:2147482000;display:block;width:100%;border:0;background:#e3000f;color:#fff;font:800 15px system-ui,sans-serif;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;cursor:pointer';
+  b.onclick=()=>location.replace(new URL('/app/',location.origin).href);document.body.prepend(b)}}
 premCheck(false);
 PREM.last=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-PREM.last>36e5){PREM.last=Date.now();premCheck(false)}});
 
