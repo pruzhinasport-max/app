@@ -2805,19 +2805,24 @@ setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{
 })();
 /* ---------- системная кнопка «Назад» телефона — навигация внутри приложения ---------- */
 (function(){
- const snap=()=>({tab:S.tab,ts:S.tsub,d:cur,sp:spCat});
- const key=s=>[s.tab,s.ts,+s.d||s.d,s.sp].join('|');
+ const MNo=()=>{try{return MN}catch(e){return null}},RCo=()=>{try{return recCat}catch(e){return ''}};
+ const snap=()=>{const m=MNo();return {tab:S.tab,ts:S.tsub,d:cur,sp:spCat,rv:S.recV,rc:RCo(),ms:S.mnSrc,mw:m?m.w:0,md:m?m.day:0}};
+ const key=s=>[s.tab,s.ts,+s.d||s.d,s.sp,s.rv,s.rc,s.ms,s.mw,s.md].join('|');
  let last=snap(),stack=[],restoring=false,exitAt=0;
  const r0=render;
  render=function(){r0.apply(this,arguments);const s=snap();
   if(key(s)!==key(last)){if(!restoring){stack.push(last);if(stack.length>50)stack.shift()}last=s}};
  try{history.replaceState({pz:0},'');history.pushState({pz:1},'')}catch(e){return}
+ const TGW=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
+ const goBk=()=>{
+  if(!$('#ov').hidden){close();return}
+  if(stack.length){const s=stack.pop();restoring=true;S.tab=s.tab;S.tsub=s.ts;cur=s.d;spCat=s.sp;S.recV=s.rv;S.mnSrc=s.ms;try{recCat=s.rc}catch(e){}const m=MNo();if(m){m.w=s.mw;m.day=s.md}save();render();restoring=false;last=snap();scrollTo(0,0);return}
+  const home=(typeof V!=='undefined'&&V.train)?'train':(typeof V!=='undefined'&&V.food?'food':S.tab);if(S.tab!==home){restoring=true;S.tab=home;save();render();restoring=false;last=snap();scrollTo(0,0);return}
+  exitAt=Date.now();toast(S.lang==='uk'?'Натисніть «Назад» ще раз, щоб вийти':S.lang==='en'?'Press Back again to exit':'Нажмите «Назад» ещё раз, чтобы выйти')};
  addEventListener('popstate',()=>{
   if(Date.now()-exitAt<2500&&!stack.length&&$('#ov').hidden){history.back();return} // второе нажатие — выход
-  history.pushState({pz:1},'');
-  if(!$('#ov').hidden){close();return}
-  if(stack.length){const s=stack.pop();restoring=true;S.tab=s.tab;S.tsub=s.ts;cur=s.d;spCat=s.sp;save();render();restoring=false;last=snap();scrollTo(0,0);return}
-  exitAt=Date.now();toast(S.lang==='uk'?'Натисніть «Назад» ще раз, щоб вийти':S.lang==='en'?'Press Back again to exit':'Нажмите «Назад» ещё раз, чтобы выйти')});
+  history.pushState({pz:1},'');goBk()});
+ if(TGW&&TGW.BackButton){TGW.BackButton.onClick(()=>{goBk();tgUpd()});const tgUpd=()=>{try{const home=V.train?'train':'food';(stack.length||!$('#ov').hidden||S.tab!==home)?TGW.BackButton.show():TGW.BackButton.hide()}catch(e){}};window.__tgUpd=tgUpd;const r1=render;render=function(){r1.apply(this,arguments);tgUpd()};new MutationObserver(tgUpd).observe($('#ov'),{attributes:true,attributeFilter:['hidden']});tgUpd()}
 })();
 /* ---------- голосовой ввод в поиске (упражнения, питание, спортпит) ---------- */
 (function(){
