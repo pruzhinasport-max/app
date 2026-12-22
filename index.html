@@ -2810,12 +2810,12 @@ setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{
  const snap=()=>{const m=MNo();return {tab:S.tab,ts:S.tsub,d:cur,sp:spCat,rv:S.recV,rc:RCo(),ms:S.mnSrc,mw:m?m.w:0,md:m?m.day:0}};
  const key=s=>[s.tab,s.ts,+s.d||s.d,s.sp,s.rv,s.rc,s.ms,s.mw,s.md].join('|');
  /* при запуске всегда открываем главную вкладку: Chrome не даёт перехватить «Назад», пока человек ничего не нажал */
- try{const HOME=V.train?'train':'food';if(S.tab!==HOME&&V[HOME]){S.tab=HOME;render()}}catch(e){}
+ try{const M=['train','food'].filter(t=>V[t]);if(!M.includes(S.tab)){S.tab=M.includes(S.pTab)?S.pTab:(M.includes('food')?'food':M[0]);render()}}catch(e){}
  let last=snap(),stack=[],restoring=false,ign=0,ovPushed=false,byBack=false;
  const pushH=()=>{try{history.pushState({pz:Date.now()},'')}catch(e){}};
  const TGW=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
  const r0=render;
- render=function(){r0.apply(this,arguments);const s=snap();
+ render=function(){if(S.tab==='train'||S.tab==='food')S.pTab=S.tab;r0.apply(this,arguments);const s=snap();
   if(key(s)!==key(last)){if(!restoring){stack.push(last);if(stack.length>60)stack.shift();if(!TGW)pushH()}last=s}tgUpd()};
  const restore=s=>{restoring=true;S.tab=s.tab;S.tsub=s.ts;cur=s.d;spCat=s.sp;S.recV=s.rv;S.mnSrc=s.ms;try{recCat=s.rc}catch(e){}const m=MNo();if(m){m.w=s.mw;m.day=s.md}save();render();restoring=false;last=snap();scrollTo(0,0)};
  const goBk=()=>{if(!$('#ov').hidden){byBack=true;close();byBack=false;return true}
