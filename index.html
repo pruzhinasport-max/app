@@ -1490,7 +1490,7 @@ V.stats=()=>{
 function render(){
  document.documentElement.lang=S.lang;
  $('#langBtn').textContent=({ru:'RU',uk:'UA',en:'EN'})[S.lang];
- document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t===S.tab);b.querySelector('span').textContent=t(b.dataset.t)});
+ document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t===S.tab);if(b.dataset.t)b.querySelector('span').textContent=t(b.dataset.t)});
  $('#datebar').style.display=(S.tab==='food'||(S.tab==='train'&&['log','meas'].includes(S.tsub||'log')))?'':'none';
  $('#dateLbl').textContent=fmtDate(cur);
  try{$('#main').innerHTML=V[S.tab]()}catch(e){console.error(e);$('#main').innerHTML='<p class="empty">⚠️ '+esc(e.message)+'</p>'}
@@ -2810,7 +2810,7 @@ setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{
  const snap=()=>{const m=MNo();return {tab:S.tab,ts:S.tsub,d:cur,sp:spCat,rv:S.recV,rc:RCo(),ms:S.mnSrc,mw:m?m.w:0,md:m?m.day:0}};
  const key=s=>[s.tab,s.ts,+s.d||s.d,s.sp,s.rv,s.rc,s.ms,s.mw,s.md].join('|');
  /* при запуске всегда открываем главную вкладку: Chrome не даёт перехватить «Назад», пока человек ничего не нажал */
- try{const M=['train','food'].filter(t=>V[t]);if(!M.includes(S.tab)){S.tab=M.includes(S.pTab)?S.pTab:(M.includes('food')?'food':M[0]);render()}}catch(e){}
+ try{const M=['train','food'].filter(t=>V[t]);if(!(window.PZ_LITE||/\/iphone\//.test(location.pathname))&&!M.includes(S.tab)){S.tab=M.includes(S.pTab)?S.pTab:(M.includes('food')?'food':M[0]);render()}}catch(e){}
  let last=snap(),stack=[],restoring=false,ign=0,ovPushed=false,byBack=false;
  const pushH=()=>{try{history.pushState({pz:Date.now()},'')}catch(e){}};
  const TGW=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
@@ -2881,7 +2881,10 @@ const isPrem=()=>PREM.ok;
 const PREM_WEB_LOCK=false;
 // Поки false — замок вимкнено і в застосунку (йде тестування); увімкнути перед запуском
 const PREM_APP_LOCK=false;
-const premLocked=()=>!PREM.ok&&((!!PREM.svc&&PREM_APP_LOCK)||PREM_WEB_LOCK);
+// iPhone-версія (лайт, папка iphone/): лише рецепти, меню на 4 тижні та готові програми; замок веде в Telegram Premium (Tribute)
+const PZLITE=!!window.PZ_LITE||/\/iphone\//.test(location.pathname);
+const TRIB_PREM='https://t.me/tribute/app?startapp=s1efV',TG_FULL='https://t.me/Pruzhinasportbot/app';
+const premLocked=()=>PZLITE||(!PREM.ok&&((!!PREM.svc&&PREM_APP_LOCK)||PREM_WEB_LOCK));
 const premT={
  title:['Pruzhina Premium','Pruzhina Premium','Pruzhina Premium'],
  sub:['Авторские программы и меню тренера Pruzhina Sport','Авторські програми та меню тренера Pruzhina Sport','Coach-made programs and meal plans by Pruzhina Sport'],
@@ -2899,7 +2902,10 @@ const premT={
  fail:['Не удалось подтвердить оплату. Если деньги списались — нажми «Восстановить покупку».','Не вдалося підтвердити оплату. Якщо гроші списалися — натисни «Відновити покупку».','Could not confirm the payment. If you were charged, tap “Restore purchase”.'],
  none:['Активной подписки не найдено','Активної підписки не знайдено','No active subscription found'],
  active:['Премиум активен','Преміум активний','Premium is active'],
- manage:['Управлять подпиской','Керувати підпискою','Manage subscription']};
+ manage:['Управлять подпиской','Керувати підпискою','Manage subscription'],
+ lt:['Доступно в Telegram-канале Pruzhina Sport Premium. Там же — полная версия приложения: дневник тренировок, счётчик калорий, программы и меню.','Доступно в Telegram-каналі Pruzhina Sport Premium. Там же — повна версія застосунку: щоденник тренувань, лічильник калорій, програми та меню.','Available in the Pruzhina Sport Premium Telegram channel, together with the full app: workout log, calorie counter, programs and meal plans.'],
+ ltBuy:['Оформить Premium в Telegram','Оформити Premium у Telegram','Get Premium in Telegram'],
+ ltHave:['Уже есть подписка? Открыть полную версию','Вже є підписка? Відкрити повну версію','Already subscribed? Open the full app']};
 const pt=k=>L(premT[k]);
 function premSave(until){PREM.ok=true;try{localStorage.setItem('pz-prem',JSON.stringify({until}))}catch(e){}}
 function premDrop(){PREM.ok=false;try{localStorage.removeItem('pz-prem')}catch(e){}}
@@ -2941,18 +2947,18 @@ function premWall(){
  const inApp=!!PREM.svc;
  return `<section class="card pz-prem"><div class="pz-lock">🔒</div><h2>${pt('title')}</h2><p class="mute">${pt('sub')}</p>
  <ul>${['f1','f2','f3','f4'].map(k=>`<li>✓ ${pt(k)}</li>`).join('')}</ul>
- <div class="pz-price"><b>${esc(PREM.price)}</b> <span>${pt('mo')}</span></div>
+ ${PZLITE?`<p class="note">${pt('lt')}</p><a class="btn red wide" href="${TRIB_PREM}" target="_blank" rel="noopener">${pt('ltBuy')}</a><a class="btn wide" style="margin-top:10px" href="${TG_FULL}" target="_blank" rel="noopener">${pt('ltHave')}</a></section>`:`<div class="pz-price"><b>${esc(PREM.price)}</b> <span>${pt('mo')}</span></div>
  ${inApp?`<button class="btn red wide" data-a="premBuy">${pt('buy')}</button><p class="mute" style="font-size:12px;text-align:center;margin:8px 0 0">${pt('cancel')}</p>`
   :`<p class="note">${pt('web')}</p><a class="btn red wide" href="https://play.google.com/store/apps/details?id=${PREM.pkg}" target="_blank" rel="noopener">${pt('open')}</a>`}
- ${inApp?`<button class="link" data-a="premRestore" style="margin-top:10px;width:100%">${pt('restore')}</button>`:''}</section>`}
+ ${inApp?`<button class="link" data-a="premRestore" style="margin-top:10px;width:100%">${pt('restore')}</button>`:''}</section>`}`}
 function premModal(){modal(premWall())}
 A.premBuy=()=>premBuy();
 A.premRestore=()=>premCheck(true);
 A.premManage=()=>{window.open(`https://play.google.com/store/account/subscriptions?sku=${PREM.sku}&package=${PREM.pkg}`,'_blank')};
 // замки: готові програми і всі меню на 4 тижні
-{const VR=V.recipes;V.recipes=()=>{if(S.recV==='menu'&&premLocked()){const h=VR();const i=h.indexOf('</div>');return h.slice(0,i+6)+premWall()}return VR()}}
+{const VR=V.recipes;V.recipes=()=>{if(S.recV==='menu'&&premLocked()){const h=VR();let i=h.indexOf('</div>');const j=h.indexOf('<div class="seg mn-sw">');if(j>=0)i=h.indexOf('</div>',j);return h.slice(0,i+6)+premWall()}return VR()}}
 {const PO=A.progOpen;A.progOpen=ds=>premLocked()?premModal():PO(ds)}
-{const PS=A.progs;A.progs=()=>{PS();if(premLocked()){const h=$('#sh');if(h)h.insertAdjacentHTML('afterbegin',`<button class="btn red wide" data-a="premShow" style="margin:0 48px 10px 0;width:calc(100% - 48px)">🔒 ${pt('title')} · ${esc(PREM.price)} ${pt('mo')}</button>`)}}}
+{const PS=A.progs;A.progs=()=>{PS();if(premLocked()){const h=$('#sh');if(h)h.insertAdjacentHTML('afterbegin',`<button class="btn red wide" data-a="premShow" style="margin:0 48px 10px 0;width:calc(100% - 48px)">🔒 ${pt('title')}${PZLITE?'':` · ${esc(PREM.price)} ${pt('mo')}`}</button>`)}}}
 A.premShow=()=>premModal();
 // статус у налаштуваннях
 {const ST=A.settings;A.settings=()=>{ST();const h=$('#sh');if(!h)return;
@@ -2964,6 +2970,14 @@ A.premShow=()=>premModal();
  '.pz-price{margin:14px 0}.pz-price b{font-size:30px}.pz-price span{color:var(--mute,#999)}'+
  '.pz-prem-row{display:flex;gap:8px;align-items:center;margin-bottom:10px;padding:10px 12px;border-radius:12px;background:rgba(46,204,143,.12)}';
  document.head.appendChild(st)}
+
+/* ---------- iPhone-версія (лайт) ---------- */
+if(PZLITE){document.documentElement.classList.add('lite');
+ const nv=document.querySelector('nav');
+ if(nv)nv.innerHTML=`<button data-a="tab" data-t="recipes">${nv.querySelector('[data-t=recipes]').innerHTML}</button><button data-a="progs" class="ltpg"><svg viewBox="0 0 24 24"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></svg><span>${L(['Программы','Програми','Programs'])}</span></button>`;
+ const st=document.createElement('style');st.textContent='html.lite #datebar,html.lite [data-a=mnAdd],html.lite [data-a=progAdd],html.lite [data-a=addRecipe2],html.lite [data-a=addRecipe],html.lite #mealSeg{display:none!important}html.lite nav{grid-template-columns:1fr 1fr!important}';
+ document.head.appendChild(st);
+ S.tab='recipes';render()}
 premCheck(false);
 PREM.last=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-PREM.last>36e5){PREM.last=Date.now();premCheck(false)}});
 

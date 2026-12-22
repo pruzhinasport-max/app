@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pruzhina Sport</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pruzhina Sport">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>html,body{margin:0;background:#0b0b0b;color:#fff;font:16px/1.5 system-ui,-apple-system,sans-serif}
+.b{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+.b img{width:120px;height:120px;border-radius:28px}
+.sp{width:34px;height:34px;border:4px solid #333;border-top-color:#e3000f;border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+button{background:#e3000f;color:#fff;border:0;border-radius:12px;padding:12px 22px;font:800 15px system-ui,sans-serif}</style></head>
+<body><div class="b" id="box"><img src="../icon-512.png" alt=""><div class="sp"></div></div>
+<script>
+/* Pruzhina Sport для iPhone: рецепты бесплатно, меню на 4 недели и программы — под замком (Premium в Telegram) */
+(()=>{
+const APP_BASE=new URL('../',location.href).href;
+const uk=/^uk/.test(navigator.language||'');
+function hint(){
+ const ios=/iP(hone|ad|od)/.test(navigator.userAgent),st=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ if(!ios||st)return;try{if(localStorage.getItem('pz-lite-hint'))return}catch(e){}
+ const d=document.createElement('div');
+ d.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147483000;background:#e3000f;color:#fff;border-radius:14px;padding:12px 40px 12px 14px;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';
+ d.innerHTML=(uk?'📲 Щоб додати іконку: натисніть «Поділитися» <b>⬆️</b> внизу Safari → «На екран „Додому“».':'📲 Чтобы добавить иконку: нажмите «Поделиться» <b>⬆️</b> внизу Safari → «На экран „Домой“».')+'<span style="position:absolute;right:12px;top:8px;font-size:20px;cursor:pointer">×</span>';
+ d.querySelector('span').onclick=()=>{d.remove();try{localStorage.setItem('pz-lite-hint','1')}catch(e){}};
+ document.body.appendChild(d)}
+function show(html){
+ html=html.replace(/<link[^>]*rel=["']manifest["'][^>]*>/ig,'').replace(/<link[^>]*rel=["']apple-touch-icon["'][^>]*>/ig,'')
+  .replace(/<head([^>]*)>/i,`<head$1><base href="${APP_BASE}"><script>window.PZ_LITE=1<\/script><link rel="apple-touch-icon" href="${APP_BASE}icon-180.png">`);
+ document.open();document.write(html);document.close();setTimeout(hint,1500)}
+function go(){fetch(APP_BASE+'index.html').then(r=>{if(!r.ok)throw 0;return r.text()}).then(show).catch(()=>{
+ document.getElementById('box').innerHTML=`<img src="../icon-512.png" alt=""><p>${uk?'Немає зв’язку з інтернетом':'Нет связи с интернетом'}</p><button onclick="location.reload()">${uk?'Спробувати ще раз':'Попробовать ещё раз'}</button>`})}
+go();
+})();
+</script></body></html>
