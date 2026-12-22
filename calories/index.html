@@ -2293,6 +2293,8 @@ setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{
  const MNo=()=>{try{return MN}catch(e){return null}},RCo=()=>{try{return recCat}catch(e){return ''}};
  const snap=()=>{const m=MNo();return {tab:S.tab,ts:S.tsub,d:cur,sp:spCat,rv:S.recV,rc:RCo(),ms:S.mnSrc,mw:m?m.w:0,md:m?m.day:0}};
  const key=s=>[s.tab,s.ts,+s.d||s.d,s.sp,s.rv,s.rc,s.ms,s.mw,s.md].join('|');
+ /* при запуске всегда открываем главную вкладку: Chrome не даёт перехватить «Назад», пока человек ничего не нажал */
+ try{const HOME=V.train?'train':'food';if(S.tab!==HOME&&V[HOME]){S.tab=HOME;render()}}catch(e){}
  let last=snap(),stack=[],restoring=false,ign=0,ovPushed=false,byBack=false;
  const pushH=()=>{try{history.pushState({pz:Date.now()},'')}catch(e){}};
  const TGW=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
