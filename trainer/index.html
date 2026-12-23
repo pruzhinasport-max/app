@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pruzhina Sport — Курс тренера</title>
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Курс тренера">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--card:#151518;--card2:#1c1c20;--line:#3a1416;--txt:#f3f3f3;--mute:#a3a3a8;--red:#e3000f;--red2:#ff3b44;--ok:#34c66a}
+html.lt{--bg:#f3f3f5;--card:#fff;--card2:#f6f6f8;--line:#f0c9cb;--txt:#141416;--mute:#6b6b72}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{min-height:100vh;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180'%3E%3Ctext x='10' y='110' transform='rotate(-30 130 90)' font-family='Arial' font-size='20' font-weight='700' fill='%23ff3b44'%3E© PRUZHINA SPORT%3C/text%3E%3C/svg%3E")}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(var(--bg),var(--bg) 70%,transparent)}
+header img{width:44px;height:44px;border-radius:12px}
+.brand{flex:1;font:700 italic 22px Oswald,sans-serif;letter-spacing:.5px;line-height:1}.brand b{color:var(--red2)}.brand small{display:block;font:600 12px Inter,sans-serif;color:var(--mute);font-style:normal;letter-spacing:0;margin-top:3px}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-weight:800;font-size:14px}
+main{max-width:720px;margin:0 auto;padding:4px 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 0 18px rgba(227,0,15,.08)}
+h1{font:700 28px/1.15 Oswald,sans-serif;margin:6px 0 4px}h2{font:700 22px/1.2 Oswald,sans-serif;margin:0 0 6px}
+.mute{color:var(--mute)}
+.hero{display:flex;align-items:center;gap:16px}
+.ring{--p:0;width:96px;height:96px;flex:none;border-radius:50%;background:conic-gradient(var(--red2) calc(var(--p)*1%),rgba(255,255,255,.08) 0);display:grid;place-items:center}
+html.lt .ring{background:conic-gradient(var(--red2) calc(var(--p)*1%),rgba(0,0,0,.08) 0)}
+.ring i{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 22px Oswald,sans-serif;font-style:normal}
+.mod{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.num{width:40px;height:40px;flex:none;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font:700 18px Oswald,sans-serif;box-shadow:0 0 12px rgba(227,0,15,.5)}
+.mod .tt{flex:1;min-width:0}.mod b{display:block;font-size:16px}.mod small{color:var(--mute);font-size:13px}
+.bar{height:6px;border-radius:3px;background:rgba(128,128,128,.2);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red2);border-radius:3px}
+.chev{color:var(--mute);font-size:22px}
+.les{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:8px 0}
+.les .st{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;border:2px solid var(--line)}
+.les .st.ok{background:var(--ok);border-color:var(--ok);color:#fff}.les .st.rd{border-color:var(--red2);color:var(--red2)}
+.les.soon{opacity:.55}.les .tt{flex:1}.les small{display:block;color:var(--mute);font-size:12px}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--red2);font-weight:700;padding:6px 0}
+.lesson{user-select:none;-webkit-user-select:none;font-size:16.5px;line-height:1.6}
+.lesson h3{font:700 20px Oswald,sans-serif;color:var(--red2);margin:18px 0 6px}.lesson p{margin:0 0 10px}
+.lesson ul{margin:0 0 12px;padding-left:20px}.lesson li{margin:4px 0}.lesson li::marker{color:var(--red2)}
+.lesson img{max-width:100%;border-radius:12px;margin:6px 0}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-weight:800;margin-top:10px;text-align:center}
+.btn.red{background:linear-gradient(#ff2a35,#c4000d);border-color:#ff3b44;color:#fff;box-shadow:0 0 16px rgba(227,0,15,.45)}
+.btn:disabled{opacity:.45}
+.soonbox{text-align:center;padding:30px 10px}.soonbox div{font-size:46px}
+.qn{font-size:13px;color:var(--mute);font-weight:700}
+.qq{font-size:18px;font-weight:800;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);margin:8px 0;font-weight:600}
+.opt.good{border-color:var(--ok);background:rgba(52,198,106,.15)}.opt.bad{border-color:var(--red2);background:rgba(255,59,68,.15)}
+.why{border-left:3px solid var(--red2);padding:6px 10px;margin:10px 0;color:var(--mute);font-size:14px}
+.res{text-align:center}.res .big{font:700 54px Oswald,sans-serif;color:var(--red2)}.res .big.ok{color:var(--ok)}
+input.name{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font:inherit;margin-top:8px}
+canvas{width:100%;height:auto;border-radius:12px;margin-top:12px;border:1px solid var(--line)}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:700}.seg button.on{background:var(--red);border-color:var(--red2);color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}
+.lock{font-size:13px;color:var(--mute);margin-top:6px}
+</style></head>
+<body>
+<header><img src="../icon-192.png" alt=""><div class="brand">PRUZHINA <b>SPORT</b><small id="sub"></small></div><button class="ib" id="th" aria-label="Тема">☀️</button><button class="ib" id="lg">RU</button></header>
+<main id="app"></main>
+<script src="course.js"></script>
+<script>
+/* ---------- состояние ---------- */
+const KEY='pz-trainer-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S.done=S.done||{};S.read=S.read||{};S.lang=S.lang||(/^uk/.test(navigator.language||'')?'uk':'ru');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const li=()=>S.lang==='uk'?1:0;
+const T=a=>Array.isArray(a)?(a[li()]||a[0]||''):a||'';
+const L=(ru,uk)=>S.lang==='uk'?uk:ru;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s),app=$('#app');
+const PASS=80;
+/* ---------- помощники по курсу ---------- */
+const allL=()=>COURSE.flatMap(m=>m.lessons.map(l=>({...l,m})));
+const ready=l=>!!(T(l.body)||'').trim();
+const isDone=l=>l.quiz&&l.quiz.length?(S.done[l.id]||0)>=PASS:!!S.read[l.id];
+const modStat=m=>{const r=m.lessons.filter(ready);return {all:m.lessons.length,ready:r.length,done:r.filter(isDone).length}};
+const totStat=()=>{const r=allL().filter(ready);return {ready:r.length,done:r.filter(isDone).length,all:allL().length}};
+const examQ=()=>allL().filter(l=>l.m.id!=='m0').flatMap(l=>l.quiz||[]);
+const examOpen=()=>{const ls=allL().filter(l=>l.m.id!=='m0');return ls.every(ready)&&ls.every(isDone)&&examQ().length>=10};
+const findL=id=>allL().find(l=>l.id===id);
+const modNo=m=>COURSE.indexOf(m);
+/* ---------- простая разметка урока ---------- */
+function md(src){const out=[];let ul=null;
+ const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/!\[\]\((.+?)\)/g,'<img src="$1" alt="">');
+ src.split('\n').forEach(line=>{const t=line.trim();
+  if(/^- /.test(t)){if(!ul){ul=[];out.push(ul)}ul.push('<li>'+inl(t.slice(2))+'</li>');return}
+  ul=null;if(!t)return;
+  if(/^## /.test(t))out.push('<h3>'+inl(t.slice(3))+'</h3>');else out.push('<p>'+inl(t)+'</p>')});
+ return out.map(x=>Array.isArray(x)?'<ul>'+x.join('')+'</ul>':x).join('')}
+/* ---------- экраны ---------- */
+const V={};
+V.home=()=>{const s=totStat(),p=s.ready?Math.round(s.done/s.ready*100):0;
+ return `<section class="card hero"><div class="ring" style="--p:${p}"><i>${p}%</i></div><div><h1>${L('Курс персонального тренера','Курс персонального тренера')}</h1>
+ <div class="mute">${L('Пройдено уроков','Пройдено уроків')}: <b>${s.done}</b> / ${s.ready}${s.ready<s.all?` · ${L('ещё','ще')} ${s.all-s.ready} ${L('скоро','незабаром')}`:''}</div></div></section>
+ ${COURSE.map((m,i)=>{const st=modStat(m),pp=st.ready?st.done/st.ready*100:0;
+  return `<button class="mod" data-go="#/m/${m.id}"><span class="num">${i}</span><span class="tt"><b>${esc(T(m.t))}</b><small>${st.ready?`${st.done} / ${st.ready} ${L('уроков','уроків')}`:L('Скоро','Незабаром')}${st.ready&&st.ready<st.all?` · +${st.all-st.ready} ${L('скоро','незабаром')}`:''}</small><span class="bar"><i style="width:${pp}%"></i></span></span><span class="chev">›</span></button>`}).join('')}
+ <button class="mod" data-go="#/exam"><span class="num">🎓</span><span class="tt"><b>${L('Итоговый экзамен и сертификат','Підсумковий іспит і сертифікат')}</b><small>${S.exam>=PASS?L('Сдан','Складено')+` · ${S.exam}%`:examOpen()?L('Открыт','Відкрито'):L('Откроется после всех уроков','Відкриється після всіх уроків')}</small></span><span class="chev">›</span></button>`};
+V.m=id=>{const m=COURSE.find(x=>x.id===id);if(!m)return V.home();
+ return `<button class="back" data-go="#/">‹ ${L('Все модули','Усі модулі')}</button><h1>${modNo(m)}. ${esc(T(m.t))}</h1>
+ ${m.lessons.map((l,i)=>{const r=ready(l),d=r&&isDone(l),q=l.quiz&&l.quiz.length;
+  return `<button class="les${r?'':' soon'}" data-go="#/l/${l.id}"><span class="st ${d?'ok':r?'rd':''}">${d?'✓':i+1}</span><span class="tt">${esc(T(l.t))}<small>${!r?L('Скоро','Незабаром'):d?(q?L('Тест сдан','Тест складено')+` · ${S.done[l.id]}%`:L('Прочитано','Прочитано')):q?L('Урок + тест','Урок + тест')+` (${l.quiz.length})`:L('Урок','Урок')}</small></span><span class="chev">›</span></button>`}).join('')}`};
+V.l=id=>{const l=findL(id);if(!l)return V.home();const q=l.quiz&&l.quiz.length;
+ const head=`<button class="back" data-go="#/m/${l.m.id}">‹ ${esc(T(l.m.t))}</button><h2>${esc(T(l.t))}</h2>`;
+ if(!ready(l))return head+`<section class="card soonbox"><div>⏳</div><b>${L('Урок скоро появится','Урок незабаром з’явиться')}</b><p class="mute">${L('Материал готовится автором курса.','Матеріал готує автор курсу.')}</p></section>`;
+ if(!S.read[l.id]){S.read[l.id]=1;save()}
+ const ls=l.m.lessons,i=ls.indexOf(l),nx=ls.slice(i+1).find(ready);
+ return head+`<section class="card lesson">${md(T(l.body))}</section>
+ ${q?`<button class="btn red" data-go="#/q/${l.id}">📝 ${isDone(l)?L('Пройти тест ещё раз','Пройти тест ще раз'):L('Пройти тест','Пройти тест')} (${l.quiz.length})</button>`:''}
+ ${nx&&(!q||isDone(l))?`<button class="btn" data-go="#/l/${nx.id}">${L('Следующий урок','Наступний урок')} ›</button>`:''}`};
+/* ---------- тест ---------- */
+let QZ=null;
+function startQuiz(list,kind,id){QZ={list,kind,id,i:0,ok:0,ans:null}}
+V.q=id=>{const l=findL(id);if(!l||!l.quiz||!l.quiz.length)return V.home();
+ if(!QZ||QZ.kind!=='l'||QZ.id!==id)startQuiz(l.quiz.map((x,k)=>({...x,_k:k})),'l',id);return quizView(`#/l/${id}`)};
+function quizView(back){const z=QZ,n=z.list.length;
+ if(z.i>=n){const p=Math.round(z.ok/n*100),ok=p>=PASS;
+  if(z.kind==='l'){S.done[z.id]=Math.max(S.done[z.id]||0,p)}else{S.exam=Math.max(S.exam||0,p)}save();
+  const l=z.kind==='l'?findL(z.id):null,nx=l?l.m.lessons.slice(l.m.lessons.indexOf(l)+1).find(ready):null;
+  return `<section class="card res"><div class="big ${ok?'ok':''}">${p}%</div><b>${ok?L('Сдано! 💪','Складено! 💪'):L('Не сдано — нужно 80%','Не складено — потрібно 80%')}</b><p class="mute">${L('Правильных ответов','Правильних відповідей')}: ${z.ok} / ${n}</p>
+  ${!ok?`<button class="btn red" data-a="retry">${L('Пройти ещё раз','Пройти ще раз')}</button><button class="btn" data-go="${back}">${L('Перечитать урок','Перечитати урок')}</button>`:
+   z.kind==='exam'?`<button class="btn red" data-go="#/cert">🎓 ${L('Получить сертификат','Отримати сертифікат')}</button>`:
+   nx?`<button class="btn red" data-go="#/l/${nx.id}">${L('Следующий урок','Наступний урок')} ›</button>`:`<button class="btn red" data-go="#/m/${l.m.id}">${L('К модулю','До модуля')}</button>`}</section>`}
+ const x=z.list[z.i],a=z.ans;
+ return `<button class="back" data-go="${back}">‹ ${L('Выйти из теста','Вийти з тесту')}</button><section class="card"><div class="qn">${L('Вопрос','Питання')} ${z.i+1} / ${n}</div><div class="bar"><i style="width:${z.i/n*100}%"></i></div>
+ <div class="qq">${esc(T(x.q))}</div>${x.a.map((o,k)=>`<button class="opt ${a==null?'':k===x.ok?'good':k===a?'bad':''}" data-a="ans" data-k="${k}" ${a!=null?'disabled':''}>${esc(T(o))}</button>`).join('')}
+ ${a!=null?`${x.why?`<div class="why">${esc(T(x.why))}</div>`:''}<button class="btn red" data-a="nextQ">${z.i+1<n?L('Дальше','Далі'):L('Результат','Результат')} ›</button>`:''}</section>`}
+/* ---------- экзамен и сертификат ---------- */
+V.exam=()=>{const head=`<button class="back" data-go="#/">‹ ${L('Все модули','Усі модулі')}</button><h1>🎓 ${L('Итоговый экзамен','Підсумковий іспит')}</h1>`;
+ if(!examOpen()&&!(S.exam>=PASS)){const s=totStat();return head+`<section class="card soonbox"><div>🔒</div><b>${L('Экзамен пока закрыт','Іспит поки закритий')}</b><p class="mute">${L('Он откроется, когда все уроки курса будут опубликованы и пройдены на 80% и выше.','Він відкриється, коли всі уроки курсу будуть опубліковані й пройдені на 80% і вище.')}</p><p class="mute">${L('Сейчас пройдено','Зараз пройдено')}: ${s.done} / ${s.all}</p></section>`}
+ const n=Math.min(30,examQ().length);
+ return head+`<section class="card"><p>${L(`Случайные ${n} вопросов из всех тестов курса. Для сдачи нужно 80%.`,`Випадкові ${n} питань з усіх тестів курсу. Для складання потрібно 80%.`)}</p>${S.exam?`<p class="mute">${L('Лучший результат','Найкращий результат')}: ${S.exam}%</p>`:''}
+ <button class="btn red" data-a="examGo">${L('Начать экзамен','Почати іспит')}</button>${S.exam>=PASS?`<button class="btn" data-go="#/cert">${L('Мой сертификат','Мій сертифікат')}</button>`:''}</section>`};
+V.ex=()=>QZ&&QZ.kind==='exam'?quizView('#/exam'):V.exam();
+V.cert=()=>{if(!(S.exam>=PASS))return V.exam();
+ return `<button class="back" data-go="#/exam">‹ ${L('Экзамен','Іспит')}</button><h1>${L('Сертификат','Сертифікат')}</h1><section class="card">
+ <label class="mute">${L('Имя и фамилия для сертификата','Ім’я та прізвище для сертифіката')}<input class="name" id="nm" value="${esc(S.name||'')}" placeholder="${L('Иван Иванов','Іван Іваненко')}"></label>
+ <canvas id="cv" width="1600" height="1130"></canvas><button class="btn red" data-a="dl">⬇️ ${L('Скачать сертификат','Завантажити сертифікат')}</button></section>`};
+const LOGO=new Image();LOGO.src='../icon-512.png';LOGO.onload=()=>drawCert();
+function drawCert(){const c=$('#cv');if(!c)return;const g=c.getContext('2d'),W=1600,H=1130;
+ const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#160304');bg.addColorStop(.5,'#0b0b0c');bg.addColorStop(1,'#1a0204');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.strokeStyle='#e3000f';g.lineWidth=10;g.strokeRect(40,40,W-80,H-80);g.strokeStyle='rgba(255,59,68,.4)';g.lineWidth=2;g.strokeRect(62,62,W-124,H-124);
+ if(LOGO.complete&&LOGO.naturalWidth)g.drawImage(LOGO,W/2-90,105,180,180);
+ g.textAlign='center';g.font='italic 700 54px Oswald, Arial';{const a='PRUZHINA ',b='SPORT',wa=g.measureText(a).width,wb=g.measureText(b).width,x0=W/2-(wa+wb)/2;g.textAlign='left';g.fillStyle='#fff';g.fillText(a,x0,350);g.fillStyle='#ff3b44';g.fillText(b,x0+wa,350);g.textAlign='center'}
+ g.fillStyle='#fff';g.font='700 92px Oswald, Arial';g.fillText(L('СЕРТИФИКАТ','СЕРТИФІКАТ'),W/2,480);
+ g.fillStyle='#bbb';g.font='32px Arial';g.fillText(L('подтверждает, что','підтверджує, що'),W/2,560);
+ g.fillStyle='#fff';g.font='700 70px Arial';g.fillText(S.name||L('Имя Фамилия','Ім’я Прізвище'),W/2,660);
+ g.fillStyle='#ff3b44';g.fillRect(W/2-300,690,600,4);
+ g.fillStyle='#ddd';g.font='34px Arial';g.fillText(L('успешно прошёл(-ла) курс персонального тренера','успішно пройшов(-ла) курс персонального тренера'),W/2,770);
+ g.fillText(L('Pruzhina Sport и сдал(-а) итоговый экзамен','Pruzhina Sport і склав(-ла) підсумковий іспит')+` — ${S.exam}%`,W/2,822);
+ const d=new Date(S.examDate||Date.now());g.fillStyle='#aaa';g.font='28px Arial';g.textAlign='left';g.fillText(L('Дата','Дата')+': '+d.toLocaleDateString(S.lang==='uk'?'uk-UA':'ru-RU'),140,980);
+ g.textAlign='right';g.fillText('№ PS-'+(S.certNo||'')+' · © PRUZHINA SPORT',W-140,980)}
+/* ---------- роутер ---------- */
+function render(){const h=location.hash||'#/',[,r,id]=h.split('/');
+ document.documentElement.lang=S.lang==='uk'?'uk':'ru';$('#lg').textContent=S.lang==='uk'?'UA':'RU';$('#sub').textContent=L('Курс для тренеров','Курс для тренерів');
+ app.innerHTML=(r==='m'?V.m(id):r==='l'?V.l(id):r==='q'?V.q(id):r==='exam'?V.exam():r==='ex'?V.ex():r==='cert'?V.cert():V.home());
+ if(r==='cert')drawCert()}
+addEventListener('hashchange',()=>{if(!/^#\/(q\/|ex$)/.test(location.hash))QZ=null;render();scrollTo(0,0)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='ans'&&QZ.ans==null){QZ.ans=+b.dataset.k;if(QZ.ans===QZ.list[QZ.i].ok)QZ.ok++;render()}
+ else if(a==='nextQ'){QZ.i++;QZ.ans=null;render();scrollTo(0,0)}
+ else if(a==='retry'){if(QZ.kind==='exam'){examStart()}else{QZ=null;render()}}
+ else if(a==='examGo')examStart();
+ else if(a==='dl'){const c=$('#cv');c.toBlob(bl=>{const u=URL.createObjectURL(bl),x=document.createElement('a');x.href=u;x.download='Pruzhina-Sport-certificate.png';x.click();setTimeout(()=>URL.revokeObjectURL(u),2000)},'image/png')}});
+function examStart(){const all=examQ().slice().sort(()=>Math.random()-.5).slice(0,30);startQuiz(all,'exam','');location.hash='#/ex';render()}
+document.addEventListener('input',e=>{if(e.target.id==='nm'){S.name=e.target.value.slice(0,60);save();drawCert()}});
+const _q=quizView;quizView=function(back){const r=_q(back);if(QZ&&QZ.kind==='exam'&&QZ.i>=QZ.list.length&&S.exam>=PASS){if(!S.certNo)S.certNo=String(Date.now()).slice(-6);if(!S.examDate)S.examDate=Date.now();save()}return r};
+$('#lg').onclick=()=>{S.lang=S.lang==='uk'?'ru':'uk';save();render()};
+const thSet=()=>{document.documentElement.classList.toggle('lt',S.theme==='light');$('#th').textContent=S.theme==='light'?'🌙':'☀️'};
+$('#th').onclick=()=>{S.theme=S.theme==='light'?'dark':'light';save();thSet()};
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.lesson'))e.preventDefault()});
+thSet();render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
