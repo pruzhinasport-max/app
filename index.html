@@ -502,13 +502,11 @@ html.lt .mn-mh{background:linear-gradient(90deg,#e1251b,#b0121a)}html.lt .mn-mea
 .mzf{position:relative}.mzf.own{background-size:cover!important;background-position:center top!important}
 .mzpb{position:absolute;bottom:6px;display:flex;gap:6px;left:6px;right:6px;justify-content:space-between}
 .mzpb label,.mzpb button{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.65);border:1.5px solid #ff3b44;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 0 8px rgba(255,59,68,.5)}
-.mzpb img{width:22px;height:22px}.mzpb button{color:#fff;font-size:18px;font-weight:800}
-.mzmi{position:absolute;top:6px;right:6px;width:42%;aspect-ratio:447/915;border-radius:8px;border:1px solid #ff3b44;background:#0b0b0c url(img/ui/meas-man3.webp) center/100% 100% no-repeat;cursor:pointer;transition:width .2s}
-.mzmi.fem{aspect-ratio:468/1043;background-image:url(img/ui/meas-woman.webp)}
-.mzmi.big{width:calc(100% - 12px)}
+.mzpb img{width:22px;height:22px}.mzfw{width:43%;flex:none}.mzfw .mzf{width:100%}.mzhow{display:block;width:100%;margin-top:8px;padding:9px 4px;border-radius:12px;border:1.5px solid #ff3b44;background:rgba(0,0,0,.4);color:#fff;font-weight:800;font-size:13px;box-shadow:0 0 8px rgba(255,59,68,.35);cursor:pointer}
+.mzhl{margin:0 0 10px;padding-left:4px;list-style:none;display:grid;gap:7px;font-size:14px;line-height:1.35}.mzhl b{color:var(--red2)}.mzpb button{color:#fff;font-size:18px;font-weight:800}
 
 .mzx{margin-top:10px}.mzx summary{cursor:pointer;color:var(--red2);font-weight:700;font-size:14px;padding:6px 0}
-@media (max-width:370px){.mzf{width:38%}.mzr input{width:54px}.mzlr input{width:46px}}
+@media (max-width:370px){.mzfw{width:38%}.mzr input{width:54px}.mzlr input{width:46px}}
 html.lt .mzr,html.lt .mzb{background:#fff;border-color:#f0c9cb}html.lt .mzr input,html.lt .mzb input{background:#fff}
 .btn.plsb{margin-top:8px;min-height:40px;font-size:14px;justify-content:center!important}
 .plv{width:100%;accent-color:#e11d2a;margin:6px 0 2px}
@@ -2678,14 +2676,36 @@ A.fqM=ds=>{document.querySelectorAll('#ov .fqm .btn').forEach(b=>b.classList.tog
 const MZK='pz-mz-photo';
 const mzGet=fem=>{try{return localStorage.getItem(MZK+(fem?'-f':'-m'))||''}catch(e){return ''}};
 function mzFig(fem){const ph=mzGet(fem);
- return `<div class="mzf${fem?' fem':''}${ph?' own':''}" role="img" aria-label="${L(['Где мерить','Де міряти','Where to measure'])}"${ph?` style="background-image:url(${ph})"`:''}>
- ${ph?`<div class="mzmi${fem?' fem':''}" data-a="mzMini" title="${L(['Где мерить','Де міряти','Where to measure'])}"></div>`:''}
+ return `<div class="mzfw"><div class="mzf${fem?' fem':''}${ph?' own':''}" role="img" aria-label="${L(['Где мерить','Де міряти','Where to measure'])}"${ph?` style="background-image:url(${ph})"`:''}>
  <div class="mzpb"><label aria-label="${L(['Своё фото','Своє фото','Your photo'])}"><img src="img/ui/cam3.svg" alt=""><input type="file" accept="image/*" data-c="mzPh" data-f="${fem?1:0}" hidden></label>
- ${ph?`<button data-a="mzReset" data-f="${fem?1:0}" aria-label="${L(['Вернуть модель','Повернути модель','Restore model'])}">↺</button>`:''}</div></div>`}
+ ${ph?`<button data-a="mzReset" data-f="${fem?1:0}" aria-label="${L(['Вернуть модель','Повернути модель','Restore model'])}">↺</button>`:''}</div></div>
+ <button class="mzhow" data-a="mzHow" data-f="${fem?1:0}">📏 ${L(['Как мерить','Як міряти','How to measure'])}</button></div>`}
 C.mzPh=(ds,el)=>{const f=el.files&&el.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const W=600,sc=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  try{localStorage.setItem(MZK+(ds.f==='1'?'-f':'-m'),c.toDataURL('image/jpeg',.82));toast(L(['Фото добавлено','Фото додано','Photo added']))}catch(e){toast(L(['Не хватает места для фото','Бракує місця для фото','Not enough storage']))}render()};im.src=fr.result};fr.readAsDataURL(f)};
 A.mzReset=ds=>{try{localStorage.removeItem(MZK+(ds.f==='1'?'-f':'-m'))}catch(e){}render()};
-A.mzMini=(ds,el)=>{el.classList.toggle('big')};
+A.mzHow=ds=>{const f=ds.f==='1';
+ const M=[['Рост','Зріст','Height','без обуви, стоя спиной к стене, пятки вместе','без взуття, спиною до стіни, п’яти разом','barefoot, back to the wall, heels together'],
+ ['Шея','Шия','Neck','под кадыком, лента горизонтально','під кадиком, стрічка горизонтально','just below the Adam’s apple, tape level'],
+ ['Грудь','Груди','Chest','по самым выступающим точкам, под подмышками, на спокойном выдохе','по найбільш виступаючих точках, під пахвами, на спокійному видиху','at the fullest point, under the armpits, on a relaxed exhale'],
+ ['Бицепс','Біцепс','Biceps','самая широкая часть руки, рука расслаблена и опущена','найширша частина руки, рука розслаблена й опущена','widest part of the arm, arm relaxed and down'],
+ ['Талия','Талія','Waist','самое узкое место (2–3 см выше пупка), на выдохе, живот не втягивать','найвужче місце (на 2–3 см вище пупка), на видиху, живіт не втягувати','narrowest point (2–3 cm above the navel), on exhale, don’t suck in'],
+ ['Живот','Живіт','Belly','по линии пупка','по лінії пупка','at the navel line'],
+ ['Бедро','Стегно','Thigh','самая широкая часть, сразу под ягодичной складкой','найширша частина, одразу під сідничною складкою','widest part, just below the glute fold'],
+ ['Голень','Гомілка','Calf','самая широкая часть икры','найширша частина литки','widest part of the calf'],
+ ['Предплечье','Передпліччя','Forearm','самая широкая часть, чуть ниже локтя','найширша частина, трохи нижче ліктя','widest part, just below the elbow']];
+ const F=[['Талия','Талія','Waist','самое узкое место, на выдохе, живот не втягивать','найвужче місце, на видиху, живіт не втягувати','narrowest point, on exhale, don’t suck in'],
+ ['Бёдра','Стегна','Hips','по выступающим тазовым косточкам','по виступаючих тазових кісточках','over the protruding hip bones'],
+ ['Ягодицы','Сідниці','Glutes','по самой выступающей точке ягодиц, ноги вместе','по найбільш виступаючій точці сідниць, ноги разом','at the fullest point of the glutes, feet together'],
+ ['Грудь','Груди','Chest','по выступающим точкам груди, сзади лента по лопаткам','по виступаючих точках грудей, ззаду стрічка по лопатках','at the fullest point of the bust, tape across the shoulder blades'],
+ ['Руки (бицепс)','Руки (біцепс)','Arms (biceps)','самая широкая часть плеча, рука расслаблена','найширша частина плеча, рука розслаблена','widest part of the upper arm, arm relaxed'],
+ ['Бедро','Стегно','Thigh','самая широкая часть, под ягодичной складкой','найширша частина, під сідничною складкою','widest part, below the glute fold'],
+ ['Голень','Гомілка','Calf','самая широкая часть икры','найширша частина литки','widest part of the calf']];
+ const li=(f?F:M).map((r,i)=>`<li><b>${i+1}. ${L([r[0],r[1],r[2]])}</b> — ${L([r[3],r[4],r[5]])}</li>`).join('');
+ modal(`<h3>📏 ${L(['Как правильно мерить','Як правильно міряти','How to measure'])}</h3>
+ <img src="img/ui/${f?'meas-woman':'meas-man3'}.webp" alt="" style="display:block;width:62%;margin:0 auto 12px;border-radius:12px;border:1px solid #4a1014">
+ <ul class="mzhl">${li}</ul>
+ <p class="note">${L(['<b>Правила:</b> мерить утром натощак, до еды и тренировки, раз в 1–2 недели в одинаковых условиях. Мягкая сантиметровая лента — плотно, но не перетягивая кожу, параллельно полу. Мышцы расслаблены, стоять прямо. Руки и ноги — с обеих сторон.','<b>Правила:</b> міряти вранці натщесерце, до їжі й тренування, раз на 1–2 тижні в однакових умовах. М’яка сантиметрова стрічка — щільно, але не перетягуючи шкіру, паралельно підлозі. М’язи розслаблені, стояти рівно. Руки й ноги — з обох боків.','<b>Rules:</b> measure in the morning on an empty stomach, before eating or training, every 1–2 weeks under the same conditions. Soft tape — snug but not squeezing, parallel to the floor. Muscles relaxed, stand straight. Arms and legs — both sides.'])}</p>
+ <button class="btn red wide" data-a="close">${L(['Понятно','Зрозуміло','Got it'])}</button>`)};
 
 render();
 /* переименование: отведение на задние дельты — гантели сидя в наклоне (обновляем и сохранённые тренировки) */
