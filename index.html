@@ -618,6 +618,7 @@ html.lt .card,html.lt .fcard,html.lt .fml,html.lt .fqa button{background:rgba(25
 .frgo{position:sticky;bottom:0;margin-top:10px;z-index:2}.frgo:disabled{opacity:.5}
 html.lt .frt{background:#fff}html.lt .frc{border-color:#eee}
 .fcopy{flex:1 0 100%;min-height:40px;justify-content:center!important;font-size:14px}
+.nwarn{margin:10px 0;padding:10px 12px;border:1px solid var(--red);border-radius:12px;font-size:14px;line-height:1.45;color:var(--ink);background:rgba(225,37,27,.1)}.nsafe{margin:8px 4px 12px;font-size:12.5px;line-height:1.45;color:var(--mute,#9a9aa2)}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e0f"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pruzhina"><meta name="author" content="Олексій Пружина · PRUZHINA SPORT">
 <meta name="copyright" content="© 2026 PRUZHINA SPORT. Усі права захищено.">
@@ -1861,8 +1862,17 @@ const woKcal=(d,w)=>(d?.wo||[]).reduce((s,x)=>s+woK(x,w),0);
 function calc(s){const d=peek(s),w=wOn(s),f=sumFood(d),bmr=BMR(w),tef=f.k*.1,st=stepsK(d?.steps,w),wo=woKcal(d,w);
  return {date:s,has:!!(d&&d.food.length),in:f.k,p:f.p,bmr,tef,st,wo,out:bmr+tef+st+wo}}
 // желаемый вес: при снижении — не выше текущего и не ниже −10 кг; при наборе — не ниже текущего и не выше +10 кг
-function goalW(){const w=+wOn(cur)||0,p=P(),g=p.goal??1,tw=+p.tw||0;if(!tw||!w||g===1)return w;return g===0?Math.min(w,Math.max(w-10,tw)):Math.max(w,Math.min(w+10,tw))}
-function autoTarget(){const w=wOn(cur),p=P(),g=p.goal??1,b=goalW();return Math.round((g===0?24*b:g===2?35*b:30*w)/10)*10}
+/* защита нормы: не ниже 1200 (ж) / 1500 (м) ккал автоматически; до 18 лет — без цели «снизить % жира» */
+const KMIN=()=>P().sex==='f'?1200:1500,isTeen=()=>{const a=+P().age;return a>0&&a<18},gEf=()=>{const g=P().goal??1;return g===0&&isTeen()?1:g};
+function goalW(){const w=+wOn(cur)||0,p=P(),g=gEf(),tw=+p.tw||0;if(!tw||!w||g===1)return w;return g===0?Math.min(w,Math.max(w-10,tw)):Math.max(w,Math.min(w+10,tw))}
+function rawTarget(){const w=+wOn(cur)||0,g=gEf(),b=goalW();return Math.round((g===0?24*b:g===2?35*b:30*w)/10)*10}
+function autoTarget(){const r=rawTarget();return r?Math.max(r,KMIN()):r}
+const normSafe=()=>L(['Ориентир для здоровых взрослых. При беременности, кормлении грудью, диабете, болезнях почек или сердца норму калорий, БЖУ и воды определяет врач.','Орієнтир для здорових дорослих. Під час вагітності, годування груддю, при діабеті, хворобах нирок або серця норму калорій, БЖВ і води визначає лікар.','A guide for healthy adults. If you are pregnant, breastfeeding, or have diabetes, kidney or heart disease, your calorie, macro and water targets should be set by a doctor.']);
+function normWarn(){const lo=KMIN(),n=fmt(lo),x=[];
+ if(isTeen())x.push(L(['До 18 лет приложение не рассчитывает норму для снижения веса. Питание подростка лучше обсудить с родителями и врачом.','До 18 років застосунок не розраховує норму для зниження ваги. Харчування підлітка краще обговорити з батьками та лікарем.','Under 18 the app does not calculate a weight-loss target. Please discuss a teenager’s diet with parents and a doctor.']));
+ if(target()>0&&target()<lo)x.push(L([`Ваша норма ниже ${n} ккал. Так питаться можно только под наблюдением врача или диетолога.`,`Ваша норма нижча за ${n} ккал. Так харчуватися можна лише під наглядом лікаря або дієтолога.`,`Your target is below ${n} kcal. Eating this little is only safe under a doctor’s or dietitian’s supervision.`]));
+ else if(!custOn()&&rawTarget()>0&&rawTarget()<lo)x.push(L([`Норма поднята до ${n} ккал: меньше приложение не предлагает. Если нужно меньше, решайте это с врачом или диетологом.`,`Норму піднято до ${n} ккал: менше застосунок не пропонує. Якщо потрібно менше, вирішуйте це з лікарем або дієтологом.`,`Target raised to ${n} kcal: the app does not suggest less. If you need less, decide it with a doctor or dietitian.`]));
+ return x.length?`<p class="nwarn" role="note">⚠️ ${x.join('<br>')}</p>`:''}
 const custOn=()=>{const c=P().cust;return !!(c&&c.on&&(c.k>0||c.p>0||c.f>0||c.c>0))};
 const custExOn=()=>{const c=P().cust;return !!(c&&c.on&&(c.su>0||c.fi>0||c.na>0))};
 function target(){if(custOn()){const c=P().cust;if(c.k>0)return Math.round(c.k);const a=autoMacros(),v=(x,d)=>x>0?x:d[1];const k=4*v(c.p,a.p)+9*v(c.f,a.f)+4*v(c.c,a.c);return Math.round(k/10)*10}return autoTarget()}
@@ -1889,8 +1899,8 @@ function waterCard(d,w){const base=Math.round(30*w/50)*50,hasWo=(d?.wo||[]).some
  <label class="wvol"><span class="mute">💧 ${L(['Громкость','Гучність','Volume'])}</span><input type="range" id="wV" min="10" max="100" step="10" value="${Math.round(wVol()*100)}" ${S.wRem?.snd===0?'disabled':''} aria-label="${L(['Громкость капли','Гучність краплі','Drop volume'])}"><b id="wVv">${Math.round(wVol()*100)}%</b></label></section>`}
 const gTxt=g=>g[0]===g[1]?fmt(g[1]):fmt(g[0])+'–'+fmt(g[1]);
 function macroGoals(){const a=autoMacros();if(!custOn())return a;const c=P().cust,m=(x,d)=>x>0?[x,x]:d;return {p:m(c.p,a.p),f:m(c.f,a.f),c:m(c.c,a.c)}}
-function autoMacros(){const p=P(),g=p.goal??1,w=wOn(cur),b=g===1?w:goalW();
- return g===0?{p:[2*b,2*b],c:[2*b,2*b],f:[0.7*b,b]}:g===2?{p:[2*w,2*w],f:[1.2*b,1.2*b],c:[3*b,5*b]}:(()=>{const rc=Math.max(0,(autoTarget()-2.5*4*w-0.6*9*w)/4);return{p:[2.5*w,2.5*w],f:[0.6*w,0.6*w],c:[rc,rc]}})()}
+function autoMacros(){const p=P(),g=gEf(),w=wOn(cur),b=g===1?w:goalW();
+ const up=g===0?Math.max(0,autoTarget()-rawTarget())/4:0;return g===0?{p:[2*b,2*b],c:[2*b+up,2*b+up],f:[0.7*b,b]}:g===2?{p:[2*w,2*w],f:[1.2*b,1.2*b],c:[3*b,5*b]}:(()=>{const rc=Math.max(0,(autoTarget()-2.5*4*w-0.6*9*w)/4);return{p:[2.5*w,2.5*w],f:[0.6*w,0.6*w],c:[rc,rc]}})()}
 // белок: перебором считается только больше 2,5 г на кг веса
 function pLim(){const w=+wOn(cur)||0,g=macroGoals().p[1]||0;return Math.max(g,2.5*w)}
 function daySummary(d,tot,tg,pg,fg,cg){
@@ -1918,11 +1928,11 @@ V.food=()=>{
   ${opn?`<div class="fmb">${items.map(([x,j])=>{const m=mult(x);return `<div class="fi ffi" data-a="editFood" data-i="${j}" data-sw="food" data-del="${t('swDel')}"><div><div class="fin">${esc(L(x.n))}</div><small class="fim">${x.u?r1(x.g)+' '+t('portionsN'):(x.pc?r1(x.pc)+' '+pcU(x)+' · ':'')+fmt(x.g)+' '+t('g')} · <i class="cp">${t('pS')} ${r1(x.p*m)} ${t('g')}</i> · <i class="cf">${t('fS')} ${r1(x.f*m)} ${t('g')}</i> · <i class="cc">${t('cS')} ${r1(x.c*m)} ${t('g')}</i></small></div><b class="fik">${fmt(x.k*m)} <small>${t('kcal')}</small></b></div>`}).join('')}${items.length>1?`<div class="ftot"><span>${L(['Итого','Разом','Total'])} (${mn.toLowerCase()}):</span><i class="cp">💪 ${t('pS')} ${fmt(pp)} ${t('g')}</i><i class="cf">💧 ${t('fS')} ${fmt(ff)} ${t('g')}</i><i class="cc">🌾 ${t('cS')} ${fmt(cc)} ${t('g')}</i><b>🔥 ${fmt(k)} ${t('kcal')}</b></div>`:''}<div class="fact">${fphRow(i)}<button class="btn red fadd" data-a="addFood" data-m="${i}">+ ${L(['Добавить','Додати','Add'])}</button><button class="btn fcopy" data-a="foodRepPick" data-m="${i}">🔁 ${L(['Из прошлых дней','З минулих днів','From past days'])}</button></div></div>`:''}</section>`}).join('');
  return `<div class="fdash"><div class="fring${over?' over':''}"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" class="bg"/><circle cx="80" cy="80" r="70" class="fg" stroke-dasharray="${(4.398*Math.min(100,pc)).toFixed(1)} 440"/></svg><div class="fc"><span>🔥</span><b>${fmt(tot.k)}</b><small>${L(['из','з','of'])} ${fmt(tg)} ${t('kcal')}</small><em>${Math.round(pc)}%</em></div></div>
  <div><div class="fcard fst"><div><small>🍴</small><b>${fmt(tot.k)}</b><small>${t('eaten')}</small></div><div><small>🎯</small><b>${fmt(tg)}</b><small>${L(['Норма','Норма','Goal'])}</small></div><div class="rm"><small>🔥</small><b>${fmt(Math.abs(rem))}</b><small>${rem<0?t('over'):t('left')}</small></div></div>
- <div class="fcard fbars">${fb('protein','💪',tot.p,pg,pLim())}${fb('fat','💧',tot.f,fg)}${fb('carbs','🌾',tot.c,cg)}</div>${custOn()?`<small class="fown">${t('nmOwnTag')}</small>`:''}</div></div>
+ <div class="fcard fbars">${fb('protein','💪',tot.p,pg,pLim())}${fb('fat','💧',tot.f,fg)}${fb('carbs','🌾',tot.c,cg)}</div>${custOn()?`<small class="fown">${t('nmOwnTag')}</small>`:''}</div></div>${normWarn()}
  <div class="fqa"><button data-a="scan">${FQI.scan}${L(['Сканер','Сканер','Scan'])}</button><button data-a="addFood" data-m="-1">${FQI.find}${L(['Найти','Знайти','Search'])}</button><button data-a="fqPhoto">${FQI.cam}${L(['Фото еды','Фото їжі','Food photo'])}</button><button data-a="tab" data-t="recipes">${FQI.rec}${L(['Рецепты','Рецепти','Recipes'])}</button><button data-a="foodRepPick">${FQI.rep}${L(['Копировать меню','Копіювати меню','Copy menu'])}</button></div>
  ${meals}${d&&d.food.length?`<p class="mute swh">${t('swFood')}</p>`:''}
  ${daySummary(d,tot,tg,pg,fg,cg)}
- ${waterCard(d,w)}
+ ${waterCard(d,w)}<p class="nsafe">${normSafe()}</p>
  <div class="wrem frem"><button class="btn${S.fRem?.on?' on':''}" data-a="fRemT">${S.fRem?.on?'🔔':'🔕'} ${L(['Напоминать записать питание','Нагадувати записати харчування','Remind me to log food'])} <small class="mute">12:00 · 18:00 · 22:00</small></button><button class="btn${S.fRem?.on&&S.fRem?.snd!==0?' on':''}" data-a="fSndT" ${S.fRem?.on?'':'disabled'} aria-label="${L(['Звук','Звук','Sound'])}">${S.fRem?.snd===0?'🔇':'🔊'}</button></div>
  ${d&&d.food.length?`<button class="btn wide" style="margin:4px 0 12px" data-a="dvExp" data-d="${cur}">📄 ${t('dv_expFood')}</button>`:''}
  <p class="note">${t('approx')}</p>`};
@@ -2868,6 +2878,7 @@ A.how=()=>modal(`<h3>${t('howCalc')}</h3>${t('howText')}`);
 A.settings=()=>settings();
 A.saveProfile=()=>{const v=id=>$(id).value;const p={sex:v('#pSex'),age:+v('#pAge')||30,height:+v('#pH')||175,weight:+v('#pW')||75,goal:+v('#pG'),tw:+v('#pTW')||0};
  const cm=$('#pNm');if(cm){const n=id=>Math.max(0,+(($(id)||{}).value)||0);p.cust={on:cm.value==='1',k:n('#cK'),p:n('#cP'),f:n('#cF'),c:n('#cC'),su:n('#cSu'),fi:n('#cFi'),na:n('#cNa')}}else if(S.profile&&S.profile.cust)p.cust=S.profile.cust;
+ if(p.age>0&&p.age<18&&p.goal===0){p.goal=1;setTimeout(()=>toast(L(['До 18 лет — без цели «снизить % жира»','До 18 років — без цілі «знизити % жиру»','Under 18: no fat-loss goal'])),400)}
  S.profile=p;if(!S.weights[today()])S.weights[today()]=p.weight;save();close();render()};
 A.export=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`pruzhina-sport-${today()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 A.import=()=>$('#fileIn').click();
@@ -2881,7 +2892,7 @@ function settings(first){const p=P();
  <label class="fl">${t('weight')}<input id="pW" type="number" inputmode="decimal" step="0.1" value="${wOn(today())}"></label></div>
  <label class="fl">${t('goalL')}<select id="pG">${t('goals').map((g,i)=>`<option value="${i}"${(p.goal??1)===i?' selected':''}>${g}</option>`).join('')}</select></label>
  <label class="fl">${t('tWeight')}<input id="pTW" type="number" inputmode="decimal" step="0.1" value="${p.tw||''}" placeholder="${r1(wOn(today()))}"></label>
- <p class="mute" style="font-size:13px;margin:0">${t('normNote')}</p>
+ <p class="mute" style="font-size:13px;margin:0">${t('normNote')}</p><p class="nsafe" style="margin:0">${normSafe()}</p>
  ${custBlock(p)}
  <button class="btn red wide" data-a="saveProfile">${t('save')}</button></div>
  ${first?'':`<p class="cat">${t('backup')}</p><div class="row2" style="margin-top:6px"><button class="btn" data-a="export">${t('export')}</button><button class="btn" data-a="import">${t('import')}</button></div>
