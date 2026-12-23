@@ -2348,6 +2348,7 @@ function mEmbSync(){const m=MU();
   else f.style.cssText='position:fixed;left:0;bottom:0;width:300px;height:80px;margin:0;z-index:-1;opacity:0.01;pointer-events:none'}}
 {const r0=render;render=function(){r0.apply(this,arguments);mEmbSync();setTimeout(mEmbSync,350)}}
 addEventListener('resize',()=>mEmbSync());addEventListener('load',()=>mEmbSync());
+if(S.tab==='train'&&S.tsub==='music')render();/*fix*/
 new MutationObserver(()=>{clearTimeout(mEmbSync.t);mEmbSync.t=setTimeout(mEmbSync,120)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open']});
 /* клики внутри мини-плеера (он вне основного экрана) */
 mpEl.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;e.stopPropagation();const f=A[el.dataset.a];if(f)f(el.dataset,el)});
