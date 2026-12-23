@@ -3364,37 +3364,37 @@ A.mzHow=ds=>{const f=ds.f==='1';
  <button class="btn red wide" data-a="close">${L(['Понятно','Зрозуміло','Got it'])}</button>`)};
 
 /* ---------- экран на тренировке: телефон не блокируется; лежит — чёрный экран с таймером, взяли в руки — сразу загорается ---------- */
-const SCD={wl:null,ask:false,dim:false,last:Date.now(),g:null,wasRest:false};window.PZ_SCD=SCD;
+const SCD={wl:null,ask:false,dim:false,last:Date.now(),act:Date.now(),g:null,wasRest:false,err:''};window.PZ_SCD=SCD;
 const scrEl=document.createElement('div');scrEl.className='scrd';scrEl.hidden=true;scrEl.innerHTML='<small id="scrL"></small><b id="scrT"></b><small id="scrN"></small>';document.body.appendChild(scrEl);
 const scrWo=()=>{const d=S.days[today()];return d&&d.wo?d.wo.find(x=>x.st&&!x.fin&&x.st>Date.now()-4*3600e3):null};
-const scrNeed=()=>!!S.scrOn&&(!!TM.iv||!!scrWo());
-function scrLock(){if(SCD.wl||SCD.ask||document.hidden||!navigator.wakeLock)return;SCD.ask=true;navigator.wakeLock.request('screen').then(l=>{SCD.ask=false;SCD.wl=l;l.addEventListener('release',()=>{if(SCD.wl===l)SCD.wl=null})}).catch(()=>{SCD.ask=false})}
+const scrNeed=()=>!!S.scrOn&&(!!TM.iv||!!scrWo()||Date.now()-SCD.act<20*60e3);
+function scrLock(){if(SCD.wl||SCD.ask||(SCD.retry||0)>Date.now()||document.hidden||!navigator.wakeLock)return;SCD.ask=true;navigator.wakeLock.request('screen').then(l=>{SCD.ask=false;SCD.wl=l;SCD.err='';SCD.told=false;l.addEventListener('release',()=>{if(SCD.wl===l)SCD.wl=null})}).catch(e=>{SCD.ask=false;SCD.retry=Date.now()+5000;SCD.err=String(e&&e.name||e);if(!SCD.told){SCD.told=true;modal(`<h3>📱 ${L(['Телефон не даёт держать экран','Телефон не дає тримати екран','The phone won’t keep the screen on'])}</h3><p>${L(['Скорее всего, включён режим энергосбережения. Выключите его в шторке или в настройках батареи и вернитесь в приложение.','Найімовірніше, увімкнено режим енергозбереження. Вимкніть його у шторці або в налаштуваннях батареї та поверніться в застосунок.','Battery saver is probably on. Turn it off in quick settings or battery settings and come back.'])}</p><p class="mute" style="font-size:12px">${esc(SCD.err)}</p>`)}})}
 function scrFree(){const l=SCD.wl;SCD.wl=null;if(l)l.release().catch(()=>{})}
-function scrWake(){SCD.last=Date.now();if(!SCD.dim)return;SCD.dim=false;scrEl.hidden=true}
+function scrWake(){SCD.last=Date.now();if(!SCD.dim)return;SCD.act=Date.now();SCD.dim=false;scrEl.hidden=true}
 function scrDraw(){const w=scrWo(),rest=!!TM.iv,sec=rest?Math.max(0,Math.ceil((TM.end-Date.now())/1000)):w?Math.floor((Date.now()-w.st)/1000):0;scrEl.classList.toggle('rs',rest);
- $('#scrL').textContent=rest?t('rest'):L(['Тренировка','Тренування','Workout']);$('#scrT').textContent=rest?Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'):hms(sec);$('#scrN').textContent=L(['Возьмите телефон или коснитесь экрана','Візьміть телефон або торкніться екрана','Pick up the phone or tap']);
+ $('#scrL').textContent=rest?t('rest'):w?L(['Тренировка','Тренування','Workout']):'';$('#scrT').textContent=rest?Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'):w?hms(sec):new Date().toTimeString().slice(0,5);$('#scrN').textContent=L(['Возьмите телефон или коснитесь экрана','Візьміть телефон або торкніться екрана','Pick up the phone or tap']);
  /* цифры понемногу сдвигаются, чтобы не выжигать экран */const k=Math.floor(Date.now()/20000)%9;scrEl.style.padding=`${[0,60,120,0,0,60,0,120,30][k]}px ${[0,0,30,60,0,30,0,0,60][k]}px ${[0,0,0,60,120,0,90,30,0][k]}px 0`}
-function scrBusy(){const a=document.activeElement;return (a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||!$('#ov').hidden||TB.iv||RUN.on||[...document.querySelectorAll('video')].some(v=>!v.paused)}
+function scrBusy(){return TB.iv||RUN.on||[...document.querySelectorAll('video')].some(v=>!v.paused)}
 function scrTick(){const need=scrNeed();if(!need){if(SCD.wl)scrFree();scrWake();SCD.wasRest=false;return}
  scrLock();const rest=!!TM.iv;if(SCD.wasRest&&!rest)scrWake();SCD.wasRest=rest;
- if(document.hidden)return;if(!SCD.dim&&SCD.wl&&Date.now()-SCD.last>25000&&!scrBusy()){SCD.dim=true;SCD.at=Date.now();SCD.g=null;scrEl.hidden=false}
+ if(document.hidden)return;if(!SCD.dim&&SCD.wl&&Date.now()-SCD.last>15000&&!scrBusy()){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))a.blur();SCD.dim=true;SCD.at=Date.now();SCD.g=null;scrEl.hidden=false}
  if(SCD.dim)scrDraw()}
 setInterval(scrTick,500);
-['pointerdown','keydown','scroll','input'].forEach(e=>addEventListener(e,()=>{if(!SCD.dim)SCD.last=Date.now()},{capture:true,passive:true}));
+['pointerdown','keydown','scroll','input'].forEach(e=>addEventListener(e,()=>{if(!SCD.dim)SCD.last=SCD.act=Date.now()},{capture:true,passive:true}));
 /* касание чёрного экрана только зажигает его и ничего под ним не нажимает */
 scrEl.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();scrWake()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){scrWake();scrTick()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){SCD.act=Date.now();SCD.retry=0;scrWake();scrTick()}});
 function scrMove(e){if(!S.scrOn)return;const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;const v=[a.x,a.y,a.z],g=SCD.g;if(!g){SCD.g=v;return}
  const df=Math.hypot(v[0]-g[0],v[1]-g[1],v[2]-g[2]);SCD.g=g.map((z,i)=>z*.9+v[i]*.1);
- if(SCD.dim){if(Date.now()-SCD.at>700&&df>1.3)scrWake()}else if(df>.45)SCD.last=Date.now()}
+ if(SCD.dim){if(Date.now()-SCD.at>700&&df>1.3)scrWake()}else if(df>.45)SCD.last=SCD.act=Date.now()}
 addEventListener('devicemotion',scrMove,{passive:true});
 let scrAsk=false;function scrPerm(){if(scrAsk||!(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission))return;scrAsk=true;try{DeviceMotionEvent.requestPermission().catch(()=>{scrAsk=false})}catch(e){scrAsk=false}}
 /* айфон спрашивает доступ к датчику движения заново после каждого запуска — просим при первом касании */
 document.addEventListener('click',()=>{if(S.scrOn)scrPerm()},true);
 A.scrTog=()=>{if(S.scrOn){S.scrOn=0;save();scrTick();render();return}
  if(!navigator.wakeLock){modal(`<h3>📱 ${L(['Экран на тренировке','Екран на тренуванні','Workout screen'])}</h3><p>${L(['Этот браузер не умеет держать экран включённым. Откройте приложение в Chrome (на айфоне — в Safari, iOS 16.4 или новее).','Цей браузер не вміє тримати екран увімкненим. Відкрийте застосунок у Chrome (на айфоні — у Safari, iOS 16.4 або новіша).','This browser cannot keep the screen on. Open the app in Chrome (on iPhone, Safari with iOS 16.4 or newer).'])}</p>`);return}
- S.scrOn=1;SCD.last=Date.now();save();scrPerm();scrTick();render();
- modal(`<h3>📱 ${L(['Экран ждёт на тренировке','Екран чекає на тренуванні','Workout screen is on'])}</h3><ul style="padding-left:20px;line-height:1.5;margin:8px 0">${[L(['Пока идёт тренировка или таймер отдыха, телефон не блокируется.','Поки триває тренування або таймер відпочинку, телефон не блокується.','While a workout or rest timer is running, the phone does not lock.']),L(['Положили телефон — через 25 секунд экран чернеет, видны только цифры таймера.','Поклали телефон — через 25 секунд екран чорніє, видно лише цифри таймера.','Put the phone down and after 25 seconds the screen goes black, showing only the timer.']),L(['Взяли в руки или коснулись — экран сразу загорается, разблокировать не нужно.','Взяли в руки або торкнулися — екран одразу загоряється, розблоковувати не треба.','Pick it up or tap and the screen lights up at once, no unlocking.']),L(['Кнопку блокировки сбоку не нажимайте и приложение не сворачивайте.','Кнопку блокування збоку не натискайте й застосунок не згортайте.','Don’t press the side lock button or leave the app.'])].map(z=>`<li>${z}</li>`).join('')}</ul><button class="btn red wide" data-a="close">${L(['Понятно','Зрозуміло','Got it'])}</button>`)};
+ S.scrOn=1;SCD.last=SCD.act=Date.now();SCD.retry=0;SCD.told=false;save();scrPerm();scrTick();render();
+ modal(`<h3>📱 ${L(['Экран ждёт на тренировке','Екран чекає на тренуванні','Workout screen is on'])}</h3><ul style="padding-left:20px;line-height:1.5;margin:8px 0">${[L(['Пока приложение открыто, телефон не блокируется.','Поки застосунок відкритий, телефон не блокується.','While the app is open, the phone does not lock.']),L(['Положили телефон — через 15 секунд экран чернеет, видны только цифры таймера.','Поклали телефон — через 15 секунд екран чорніє, видно лише цифри таймера.','Put the phone down and after 15 seconds the screen goes black, showing only the timer.']),L(['Взяли в руки или коснулись — экран сразу загорается, разблокировать не нужно.','Взяли в руки або торкнулися — екран одразу загоряється, розблоковувати не треба.','Pick it up or tap and the screen lights up at once, no unlocking.']),L(['Кнопку блокировки сбоку не нажимайте и приложение не сворачивайте.','Кнопку блокування збоку не натискайте й застосунок не згортайте.','Don’t press the side lock button or leave the app.'])].map(z=>`<li>${z}</li>`).join('')}</ul><button class="btn red wide" data-a="close">${L(['Понятно','Зрозуміло','Got it'])}</button>`)};
 
 setTimeout(restRestore,0);
 render();
