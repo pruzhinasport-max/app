@@ -2678,11 +2678,14 @@ const mzGet=fem=>{try{return localStorage.getItem(MZK+(fem?'-f':'-m'))||''}catch
 function mzFig(fem){const ph=mzGet(fem);
  return `<div class="mzfw"><div class="mzf${fem?' fem':''}${ph?' own':''}" role="img" aria-label="${L(['Где мерить','Де міряти','Where to measure'])}"${ph?` style="background-image:url(${ph})"`:''}>
  <div class="mzpb"><label aria-label="${L(['Своё фото','Своє фото','Your photo'])}"><img src="img/ui/cam3.svg" alt=""><input type="file" accept="image/*" data-c="mzPh" data-f="${fem?1:0}" hidden></label>
- ${ph?`<button data-a="mzReset" data-f="${fem?1:0}" aria-label="${L(['Вернуть модель','Повернути модель','Restore model'])}">↺</button>`:''}</div></div>
+ ${ph?`<button data-a="mzDel" data-f="${fem?1:0}" aria-label="${L(['Удалить фото','Видалити фото','Delete photo'])}"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:#ff3b44;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>`:''}</div></div>
  <button class="mzhow" data-a="mzHow" data-f="${fem?1:0}">📏 ${L(['Как мерить','Як міряти','How to measure'])}</button></div>`}
 C.mzPh=(ds,el)=>{const f=el.files&&el.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const W=600,sc=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  try{localStorage.setItem(MZK+(ds.f==='1'?'-f':'-m'),c.toDataURL('image/jpeg',.82));toast(L(['Фото добавлено','Фото додано','Photo added']))}catch(e){toast(L(['Не хватает места для фото','Бракує місця для фото','Not enough storage']))}render()};im.src=fr.result};fr.readAsDataURL(f)};
 A.mzReset=ds=>{try{localStorage.removeItem(MZK+(ds.f==='1'?'-f':'-m'))}catch(e){}render()};
+A.mzDel=ds=>modal(`<h3>${L(['Удалить своё фото?','Видалити своє фото?','Delete your photo?'])}</h3><p class="mute">${L(['Вместо него снова будет модель. Замеры не удалятся.','Замість нього знову буде модель. Заміри не видаляться.','The model will be shown again. Your measurements stay.'])}</p>
+ <div class="two" style="margin-top:12px"><button class="btn" data-a="close">${L(['Отмена','Скасувати','Cancel'])}</button><button class="btn red" data-a="mzDelOk" data-f="${ds.f}">${L(['Удалить','Видалити','Delete'])}</button></div>`);
+A.mzDelOk=ds=>{try{localStorage.removeItem(MZK+(ds.f==='1'?'-f':'-m'))}catch(e){}try{knPlay()}catch(e){}close();toast(L(['Фото удалено','Фото видалено','Photo deleted']));render()};
 A.mzHow=ds=>{const f=ds.f==='1';
  const M=[['Рост','Зріст','Height','без обуви, стоя спиной к стене, пятки вместе','без взуття, спиною до стіни, п’яти разом','barefoot, back to the wall, heels together'],
  ['Шея','Шия','Neck','под кадыком, лента горизонтально','під кадиком, стрічка горизонтально','just below the Adam’s apple, tape level'],
