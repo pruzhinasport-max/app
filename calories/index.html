@@ -1853,6 +1853,15 @@ Object.assign(T.ru,{spSearch:'Поиск: креатин, магний, сон, 
 
 A.water=ds=>{const d=day();d.water=Math.max(0,(d.water||0)+(+ds.v));if(+ds.v>0){S.wLast=Date.now();const b=document.getElementById('wRemB');if(b)b.remove()}save();render()};
 /* напоминание пить воду: каждый час (8:00–22:00), пока не выпита норма; баннер «Выпей воды», звук капли (можно выключить) */
+/* короткие звуки через Web Audio — чтобы не останавливать музыку из «Моего плейлиста» (телефон ставит обычный плеер на паузу, когда начинает играть другой) */
+let SFXC=null;const SFXB={};
+function sfxGo(b,v){const s=SFXC.createBufferSource(),g=SFXC.createGain();g.gain.value=v;s.buffer=b;s.connect(g).connect(SFXC.destination);s.start()}
+function sfx(el,v){if(v===undefined)v=1;
+ let mus=false;try{mus=!!(window.PZ_MA&&!window.PZ_MA.paused)}catch(e){}
+ if(!mus){try{el.volume=v;el.currentTime=0;el.play().catch(()=>{})}catch(e){}return}
+ try{SFXC=SFXC||new (window.AudioContext||window.webkitAudioContext)();if(SFXC.state==='suspended')SFXC.resume();const u=el.src,b=SFXB[u];
+  if(b&&b!==1){sfxGo(b,v);return}if(b===1)return;SFXB[u]=1;
+  fetch(u).then(r=>r.arrayBuffer()).then(a=>SFXC.decodeAudioData(a,bf=>{SFXB[u]=bf;sfxGo(bf,v)},()=>{delete SFXB[u]})).catch(()=>{delete SFXB[u]})}catch(e){}}
 const WSND=new Audio('https://pruzhinasport-max.github.io/app/sounds/drop.mp3');WSND.preload='auto';
 /* громкость капли: Web Audio (на iPhone обычная громкость звука не меняется) */
 const wVol=()=>{const v=S.wRem&&S.wRem.v;return v===undefined?.8:v};
@@ -1860,7 +1869,7 @@ let WAC=null,WBUF=null,WLD=false;
 function wLoad(){try{WAC=WAC||new (window.AudioContext||window.webkitAudioContext)();if(WAC.state==='suspended')WAC.resume();if(WBUF||WLD)return;WLD=true;
  fetch(WSND.src).then(r=>r.arrayBuffer()).then(a=>WAC.decodeAudioData(a,b=>{WBUF=b},()=>{WLD=false})).catch(()=>{WLD=false})}catch(e){}}
 function wPlay(){const v=wVol();try{if(WAC&&WBUF){if(WAC.state==='suspended')WAC.resume();const s=WAC.createBufferSource(),g=WAC.createGain();g.gain.value=v;s.buffer=WBUF;s.connect(g).connect(WAC.destination);s.start();return}}catch(e){}
- try{WSND.volume=v;WSND.currentTime=0;WSND.play().catch(()=>{})}catch(e){}}
+ try{sfx(WSND,v)}catch(e){}}
 document.addEventListener('pointerdown',wLoad,{passive:true});
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='wV'){S.wRem=S.wRem||{};S.wRem.v=+e.target.value/100;const b=document.getElementById('wVv');if(b)b.textContent=e.target.value+'%';save()}});
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='wV')wPlay()});
@@ -2280,7 +2289,7 @@ document.addEventListener('pointerup',dgEnd);document.addEventListener('pointerc
 let MDB=null;const mDb=()=>MDB||(MDB=new Promise((ok,no)=>{try{const r=indexedDB.open('pruzhina-music',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
 const mTx=(m,f)=>mDb().then(db=>new Promise((ok,no)=>{const tx=db.transaction('t',m),q=f(tx.objectStore('t'));tx.oncomplete=()=>ok(q&&q.result);tx.onerror=()=>no(tx.error)}));
 const MU=()=>{const m=S.mus||(S.mus={});m.list=m.list||[];if(m.rp===undefined)m.rp=1;return m};
-const mA=document.createElement('audio');mA.preload='auto';mA.setAttribute('playsinline','');document.body.appendChild(mA);
+const mA=document.createElement('audio');mA.preload='auto';mA.setAttribute('playsinline','');document.body.appendChild(mA);window.PZ_MA=mA;
 const mpEl=document.createElement('div');mpEl.className='mp';mpEl.hidden=true;document.body.appendChild(mpEl);
 let mCur=null,mUrl=null;
 const muLbl={add:['Добавить треки с телефона','Додати треки з телефону','Add tracks from phone'],none:['Плейлист пуст — добавьте свои треки (mp3, m4a…) из памяти телефона','Плейлист порожній — додайте свої треки (mp3, m4a…) з памʼяті телефону','Playlist is empty — add your tracks (mp3, m4a…) from phone storage'],
@@ -2669,7 +2678,7 @@ A.foodRepSel=()=>{const add=[...document.querySelectorAll('#ov .frc input:checke
 
 /* напоминание записать питание: 12:00, 18:00, 22:00 — звук укуса яблока (можно выключить) */
 const APS=new Audio('https://pruzhinasport-max.github.io/app/sounds/apple.mp3');APS.preload='auto';
-function apPlay(){if(S.fRem&&S.fRem.snd===0)return;try{APS.currentTime=0;APS.play().catch(()=>{})}catch(e){}}
+function apPlay(){if(S.fRem&&S.fRem.snd===0)return;try{sfx(APS)}catch(e){}}
 const FRT=[12,18,22];
 A.fRemT=()=>{S.fRem=S.fRem||{};S.fRem.on=!S.fRem.on;if(S.fRem.on){const h=new Date().getHours();S.fRem.d={[today()]:FRT.filter(x=>x<=h)};apPlay();if(window.Notification&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});toast(L(['Напомню в 12:00, 18:00 и 22:00 🍽','Нагадаю о 12:00, 18:00 і 22:00 🍽','I’ll remind you at 12:00, 18:00 and 22:00 🍽']))}save();render()};
 A.fSndT=()=>{S.fRem=S.fRem||{};S.fRem.snd=S.fRem.snd===0?1:0;if(S.fRem.snd)apPlay();save();render()};
