@@ -575,7 +575,7 @@ camErr:'Камера недоступна. Разрешите доступ к к
 netErr:'Нет связи с базой продуктов. Можно внести продукт вручную.',loading:'Ищу…',nothing:'Ничего не найдено. Попробуйте поиск в интернете или создайте свой продукт.',
 barcode:'Штрих-код',steps:'Шаги за день',weightToday:'Вес сегодня, кг',stepsNote:'Пока шаги вводятся вручную. В Android-версии они будут приходить с браслета Mi Fitness.',
 burned:'Потрачено за день',startWo:'Добавить тренировку',minutes:'мин',addEx:'Добавить упражнение',addSet:'+ подход',kg:'кг',reps:'повт',last:'Прошлый раз',
-noWo:'Тренировок за этот день нет. Добавьте силовую или кардио — калории посчитаются сами.',customEx:'Своё упражнение',delWo:'Удалить тренировку',exSearch:'Поиск упражнения',
+noWo:'Тренировок за этот день нет. Добавьте силовую или кардио — калории посчитаются сами.',customEx:'Своё упражнение',delWo:'Удалить тренировку',exSearch:'Поиск: название или мышца',
 portion:'порция',portionsN:'порц.',min:'мин',ingredients:'Ингредиенты',cooking:'Приготовление',addPortion:'Добавить 1 порцию в дневник',perPortion:'на порцию',
 what:'Что это',how:'Как принимать',when:'Когда',evidence:'Доказательность',evH:'высокая',evM:'средняя',evL:'низкая',addServing:'Добавить порцию в дневник',all:'Все',
 day:'День',week:'Неделя',month:'Месяц',intake:'Приход — еда',outgo:'Расход',bmr:'Базовый обмен',tef:'Переваривание пищи',stepsK:'Шаги',woK:'Тренировки',
@@ -595,7 +595,7 @@ camErr:'Камера недоступна. Дозвольте доступ до 
 netErr:'Немає зв\'язку з базою продуктів. Можна внести продукт вручну.',loading:'Шукаю…',nothing:'Нічого не знайдено. Спробуйте пошук в інтернеті або створіть свій продукт.',
 barcode:'Штрих-код',steps:'Кроки за день',weightToday:'Вага сьогодні, кг',stepsNote:'Поки що кроки вводяться вручну. В Android-версії вони надходитимуть з браслета Mi Fitness.',
 burned:'Витрачено за день',startWo:'Додати тренування',minutes:'хв',addEx:'Додати вправу',addSet:'+ підхід',kg:'кг',reps:'повт',last:'Минулого разу',
-noWo:'Тренувань за цей день немає. Додайте силове або кардіо — калорії порахуються самі.',customEx:'Своя вправа',delWo:'Видалити тренування',exSearch:'Пошук вправи',
+noWo:'Тренувань за цей день немає. Додайте силове або кардіо — калорії порахуються самі.',customEx:'Своя вправа',delWo:'Видалити тренування',exSearch:'Пошук: назва або м’яз',
 portion:'порція',portionsN:'порц.',min:'хв',ingredients:'Інгредієнти',cooking:'Приготування',addPortion:'Додати 1 порцію в щоденник',perPortion:'на порцію',
 what:'Що це',how:'Як приймати',when:'Коли',evidence:'Доказовість',evH:'висока',evM:'середня',evL:'низька',addServing:'Додати порцію в щоденник',all:'Усі',
 day:'День',week:'Тиждень',month:'Місяць',intake:'Прихід — їжа',outgo:'Витрата',bmr:'Базовий обмін',tef:'Перетравлення їжі',stepsK:'Кроки',woK:'Тренування',
@@ -619,7 +619,7 @@ camErr:'Camera unavailable. Allow camera access or type the barcode digits.',not
 netErr:'No connection to the food database. You can add the food manually.',loading:'Searching…',nothing:'Nothing found. Try searching online or create your own food.',
 barcode:'Barcode',steps:'Steps today',weightToday:'Weight today, kg',
 burned:'Burned today',startWo:'Add workout',minutes:'min',addEx:'Add exercise',addSet:'+ set',kg:'kg',reps:'reps',last:'Last time',
-noWo:'No workouts this day. Add strength or cardio and calories will be calculated automatically.',customEx:'Custom exercise',delWo:'Delete workout',exSearch:'Search exercise',
+noWo:'No workouts this day. Add strength or cardio and calories will be calculated automatically.',customEx:'Custom exercise',delWo:'Delete workout',exSearch:'Search: name or muscle',
 portion:'serving',portionsN:'serv.',min:'min',ingredients:'Ingredients',cooking:'Method',addPortion:'Add 1 serving to diary',perPortion:'per serving',
 what:'What it is',how:'How to take',when:'When',evidence:'Evidence',evH:'strong',evM:'moderate',evL:'weak',addServing:'Add a serving to diary',all:'All',
 day:'Day',week:'Week',month:'Month',intake:'In — food',outgo:'Out',bmr:'Basal metabolism',tef:'Digesting food',stepsK:'Steps',woK:'Workouts',
@@ -969,7 +969,26 @@ const fDateS=s=>new Date(s+'T12:00').toLocaleDateString(loc(),{day:'numeric',mon
 const musTxt=x=>[...x.p,...x.s].map(m=>M3(MUS[m])).join(', ');
 const exRow=(x,act)=>`<button class="exr" data-a="${act}" data-id="${esc(x.id)}">${miniSvg(x.p,x.s)}<div><b>${esc(nm(x))}</b><small class="mute">${musTxt(x)||'&nbsp;'}</small><span class="gchip">${M3(GR[x.g]||GR[0])}${x.custom?' · '+t('ownMark'):''}${x.v?' · ▶ '+t('video'):x.ph?' · 📷 '+L(['фото','фото','photo']):''}</span></div></button>`;
 let libQ='',libG=-1,libM='',newMus=[];
-const filtEx=(q,g,m)=>{q=(q||'').trim().toLowerCase();return allEx().filter(x=>!x.cx&&(g<0||x.g===g)&&(!m||x.p.includes(m)||x.s.includes(m))&&(!q||(Array.isArray(x.n)?x.n.join(' '):x.n).toLowerCase().includes(q)))};
+/* поиск упражнений: по названию и по мышечной группе («трицепс», «спина», «на ноги»…) */
+const MQ=[[['трицепс','triceps','трицуха'],['triceps']],[['бицепс бедр','біцепс стегн','задняя поверхность','задня поверхня','hamstring'],['hamstrings']],[['бицепс','біцепс','biceps','бицуха','біцуха'],['biceps']],
+[['предплеч','передпліч','forearm'],['forearms']],[['плеч','плеч','дельт','shoulder','delt'],['delts']],[['груд','chest','pec'],['chest']],
+[['широчайш','найширш','крыл','крил','lats'],['lats']],[['середина спин','middle back','mid back'],['midback']],[['трапец','trap'],['traps']],[['поясниц','поперек','lower back'],['lowerback']],[['спин','back'],['lats','midback','traps','lowerback']],
+[['квадрицепс','quad'],['quads']],[['икр','икроножн','литк','голен','гомілк','calf','calves'],['calves']],[['ягодиц','ягодичн','сідниц','сідничн','поп','glute','butt'],['glutes']],[['бедр','стегн','thigh'],['quads','hamstrings','glutes']],[['ног','ніг','leg'],['quads','hamstrings','calves','glutes']],
+[['косые','косі','oblique'],['obliques']],[['пресс','прес','живот','живіт','abs'],['abs','obliques']],[['рук','arms'],['biceps','triceps','forearms']]];
+const exNq=q=>String(q||'').toLowerCase().replace(/ё/g,'е').replace(/[’`ʼ]/g,"'").replace(/\s+/g,' ').trim();
+/* {m:[мышцы],full:слово введено целиком} или null */
+const musQ=q0=>{const q=exNq(q0).split(' ').filter(w=>!/^(упражнени[еяй]|вправ[аи]?|упр|на|для|мышц[аыу]?|м'яз[иа]?|exercises?|for|the|muscles?)$/.test(w)).join(' ');if(q.length<3)return null;
+ let b=null,bl=0;for(const [w,m] of MQ)for(const z of w)if(q.startsWith(z)&&z.length>bl&&/^[а-яіїєґa-z]{0,3}$/.test(q.slice(z.length))){b=m;bl=z.length}
+ if(b)return {m:b,full:true};
+ const pr=MQ.filter(([w])=>w.some(z=>z.startsWith(q)));return pr.length?{m:[...new Set(pr.flatMap(z=>z[1]))],full:false}:null};
+const filtEx=(q,g,m)=>{const Q=exNq(q),mq=Q?musQ(Q):null,mf=mq&&mq.full;
+ const base=allEx().filter(x=>!x.cx&&(mf||((g<0||x.g===g)&&(!m||(x.p||[]).includes(m)||(x.s||[]).includes(m)))));if(!Q)return base;
+ const nmHit=x=>{const nn=exNq(Array.isArray(x.n)?x.n.join(' '):x.n);return Q.split(' ').every(w=>nn.includes(w))};if(!mq)return base.filter(nmHit);
+ const P=x=>(x.p||[]).some(z=>mq.m.includes(z)),A2=x=>(x.s||[]).some(z=>mq.m.includes(z));
+ if(!mf){const a=base.filter(nmHit);return a.concat(base.filter(x=>!a.includes(x)&&P(x)))}
+ const a=base.filter(P),n=base.filter(x=>!P(x)&&nmHit(x)&&!A2(x)),c=base.filter(x=>!P(x)&&A2(x)),r=a.concat(n,c);if(c.length&&r.length>c.length)r.sec=a.length+n.length;return r};
+/* подпись перед упражнениями, где мышца только помогает */
+const exSecH=(l,k)=>l.sec===k?`<p class="mute" style="font-size:13px;font-weight:700;margin:14px 0 6px">${L(['Также работает в этих упражнениях:','Також працює в цих вправах:','Also works in these exercises:'])}</p>`:'';
 /* ---------- вкладка тренировок ---------- */
 const TV={};
 const MI={kcal:'<svg viewBox="0 0 24 24" class="mic"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="currentColor"/></svg>',
@@ -1063,7 +1082,7 @@ const synFor=()=>{const keys=libM?[libM]:libG>=0?GK[libG]:[];return Object.keys(
 const synCard=()=>{const ks=synFor();if(!ks.length)return '';if(libS&&!ks.includes(libS))libS='';
  return `<section class="card syn"><h3>${L(['Мышцы-синергисты','М’язи-синергісти','Synergist muscles'])}</h3><p class="mute" style="font-size:13px;margin:2px 0 8px">${L(['Мелкие мышцы, которые помогают основной. Нажми, чтобы увидеть упражнения, где они работают.','Дрібні м’язи, що допомагають основному. Натисни, щоб побачити вправи, де вони працюють.','Smaller muscles that assist the main one. Tap to see exercises where they work.'])}</p>
  <div class="chips">${ks.map(k=>`<button class="chip ${libS===k?'on':''}" data-a="libS" data-k="${k}">${M3(SYN[k].n)}</button>`).join('')}</div>${libS?`<p class="synd"><b>${M3(SYN[libS].n)}</b> — ${M3(SYN[libS].d)}</p>`:''}</section>`};
-const libList=()=>{let l=filtEx(libQ,libS?-1:libG,libS?'':libM);if(libS)l=l.filter(x=>SYN[libS].ex.includes(x.id));return l.length?l.map(x=>exRow(x,'exInfo')).join(''):`<p class="empty">${t('nothing')}</p>`};
+const libList=()=>{let l=filtEx(libQ,libS?-1:libG,libS?'':libM);if(libS)l=l.filter(x=>SYN[libS].ex.includes(x.id));return l.length?l.map((x,k)=>exSecH(l,k)+exRow(x,'exInfo')).join(''):`<p class="empty">${t('nothing')}</p>`};
 TV.lib=()=>`<section class="card bodyc">${bodySvg(libM?[libM]:libG>=0?GK[libG]:[],[],true,libM)}<p class="mute" style="text-align:center;font-size:13px;margin:6px 0 0">${libM?`<b style="color:var(--ink)">${esc(M3(MUS[libM]))}</b> · <button class="link" style="min-height:0;padding:0" data-a="mus" data-m="">${t('reset')}</button>`:libG>=0?`<b style="color:var(--ink)">${esc(M3(GR[libG]))}</b> · <button class="link" style="min-height:0;padding:0" data-a="libG" data-g="-1">${t('reset')}</button>`:t('tapMuscle')}</p></section>
  <div class="row" style="margin-bottom:8px"><input id="libQ" type="search" placeholder="${t('exSearch')}" value="${esc(libQ)}" autocomplete="off"><button class="btn red" data-a="newEx">+ ${t('own')}</button></div>
  <div class="chips hs"><button class="chip ${libG<0?'on':''}" data-a="libG" data-g="-1">${t('all')}</button>${GR.map((g,i)=>`<button class="chip ${libG===i?'on':''}" data-a="libG" data-g="${i}">${M3(g)}</button>`).join('')}</div>
@@ -1256,7 +1275,7 @@ A.addEx=ds=>{repEx=null;curWo=+ds.i;exSel=[];
  $('#exMB').onclick=()=>{exMulti=!exMulti;try{localStorage.setItem('pz-exmulti',exMulti?'1':'')}catch(e){}const b=$('#exMB');b.classList.toggle('red',exMulti);b.textContent=(exMulti?'☑ ':'☐ ')+L(['Выбрать несколько упражнений','Обрати кілька вправ','Select several exercises']);draw();upd()};
  $('#exMA').onclick=()=>{const ids=exSel.slice();exSel=[];ids.forEach(id=>{const x=exById(id);if(x)pushEx(x)});close();render();toast(L(['Добавлено упражнений: ','Додано вправ: ','Exercises added: '])+ids.length)};
  exUpd=upd;
- const q=$('#exQ'),draw=()=>{const l=filtEx(q.value,-1,'');$('#exL').innerHTML=(l.length?l.map(x=>{let h=exRow(x,'exPick');if(exMulti)h=h.replace('data-a="exPick"','data-a="exTog"').replace('class="exr','class="exr'+(exSel.includes(x.id)?' exsel':''));return h}).join(''):`<p class="empty">${t('nothing')}</p>`)+(q.value.trim()&&!l.some(x=>L(x.n).toLowerCase()===q.value.trim().toLowerCase())?`<button class="btn red wide" style="margin-top:8px" data-a="newEx" data-add="1">+ ${t('newExT')}: «${esc(q.value.trim())}»</button>`:'')};q.oninput=draw;draw()};
+ const q=$('#exQ'),draw=()=>{const l=filtEx(q.value,-1,'');$('#exL').innerHTML=(l.length?l.map((x,k)=>{let h=exRow(x,'exPick');if(exMulti)h=h.replace('data-a="exPick"','data-a="exTog"').replace('class="exr','class="exr'+(exSel.includes(x.id)?' exsel':''));return exSecH(l,k)+h}).join(''):`<p class="empty">${t('nothing')}</p>`)+(q.value.trim()&&!l.some(x=>L(x.n).toLowerCase()===q.value.trim().toLowerCase())?`<button class="btn red wide" style="margin-top:8px" data-a="newEx" data-add="1">+ ${t('newExT')}: «${esc(q.value.trim())}»</button>`:'')};q.oninput=draw;draw()};
 function pushEx(x){const pv=prevSets(x.n),d=day();if(repEx){const e=d.wo[repEx.i]&&d.wo[repEx.i].ex[repEx.j];repEx=null;if(e){e.id=x.id;e.n=x.n;save();toast(t('repDone'))}return}let w=d.wo[curWo];
  if(!w||!w.t.startsWith('str')){w=d.wo.slice().reverse().find(z=>z.t.startsWith('str'));if(!w){w={t:'str_mid',min:60,ex:[]};d.wo.push(w)}}
  w.ex.push({id:x.id,n:x.n,s:pv?pv.map(s=>({w:s.w,r:''})):[{w:'',r:''}]});save()}
