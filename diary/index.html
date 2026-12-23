@@ -458,6 +458,14 @@ html.lt .mn-mh{background:linear-gradient(90deg,#e1251b,#b0121a)}html.lt .mn-mea
 .mzb span{flex:1;white-space:nowrap}.mzb input{width:66px;flex:none;padding:7px 4px;text-align:center;font-weight:800;border-radius:9px;background:#060606}
 .mzf.fem{aspect-ratio:468/1043;background-image:url(https://pruzhinasport-max.github.io/app/img/ui/meas-woman.webp)}
 .mzsx{margin-bottom:12px}
+.mzf{position:relative}.mzf.own{background-size:cover!important;background-position:center top!important}
+.mzpb{position:absolute;bottom:6px;display:flex;gap:6px;left:6px;right:6px;justify-content:space-between}
+.mzpb label,.mzpb button{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.65);border:1.5px solid #ff3b44;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 0 8px rgba(255,59,68,.5)}
+.mzpb img{width:22px;height:22px}.mzpb button{color:#fff;font-size:18px;font-weight:800}
+.mzmi{position:absolute;top:6px;right:6px;width:42%;aspect-ratio:447/915;border-radius:8px;border:1px solid #ff3b44;background:#0b0b0c url(https://pruzhinasport-max.github.io/app/img/ui/meas-man3.webp) center/100% 100% no-repeat;cursor:pointer;transition:width .2s}
+.mzmi.fem{aspect-ratio:468/1043;background-image:url(https://pruzhinasport-max.github.io/app/img/ui/meas-woman.webp)}
+.mzmi.big{width:calc(100% - 12px)}
+
 .mzx{margin-top:10px}.mzx summary{cursor:pointer;color:var(--red2);font-weight:700;font-size:14px;padding:6px 0}
 @media (max-width:370px){.mzf{width:38%}.mzr input{width:54px}.mzlr input{width:46px}}
 html.lt .mzr,html.lt .mzb{background:#fff;border-color:#f0c9cb}html.lt .mzr input,html.lt .mzb input{background:#fff}
@@ -1044,7 +1052,7 @@ TV.meas=()=>{
  const rowsF=`${row(1,nm0('waist'),mi('waist'))}${row(2,L(['Бёдра','Стегна','Hips']),mi('pelvis'))}${row(3,L(['Ягодицы','Сідниці','Glutes']),mi('hips'))}${row(4,nm0('chest'),mi('chest'))}
  ${row(5,L(['Руки (бицепс)','Руки (біцепс)','Arms (biceps)']),LR('armL','armR'),1)}${row(6,nm0('thigh'),LR('thighL','thighR'),1)}${row(7,nm0('calf'),mi('calf'))}`;
  const form=`<section class="card mzc">${sxT}<h3 class="mzh"><svg viewBox="0 0 24 24"><circle cx="9" cy="11" r="7"/><circle cx="9" cy="11" r="2"/><path d="M9 18h13v-4h-6M13 18v-2M16 18v-2.5M19 18v-2"/></svg>${t('body')} — ${fmtDate(cur)}</h3>
- <div class="mzg"><div class="mzf${fem?' fem':''}" role="img" aria-label="${L(['Где мерить','Де міряти','Where to measure'])}"></div><div class="mzls">
+ <div class="mzg">${mzFig(fem)}<div class="mzls">
  ${fem?rowsF:rowsM}
  <p class="mute mzu">${L(['Все объёмы — в см','Усі об’єми — у см','All girths in cm'])}</p></div></div>
  <div class="two mzw"><label class="mzb"><span>⚖️ ${t('weight')}</span>${mi('w',r1(w))}</label><label class="mzb"><span>💧 ${t('bf')}</span>${mi('bf')}</label></div>
@@ -2035,6 +2043,19 @@ function gymVisCheck(){const q=gymVis();if(!q||q.left>2)return;const st=q.left<=
  let b=document.getElementById('gymB');if(b)b.remove();b=document.createElement('div');b.id='gymB';
  b.innerHTML=`<b>🎫 ${L(['Абонемент в зал','Абонемент у зал','Gym membership'])}</b><div>${txt}</div><div class="r"><button class="btn" data-a="gymOpen">${L(['Продлить / изменить','Продовжити / змінити','Renew / edit'])}</button><button class="btn" data-a="gymX">OK</button></div>`;document.body.appendChild(b);alPlay();if(navigator.vibrate)navigator.vibrate([150,80,150])}
 setTimeout(gymCheck,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)gymCheck()});setInterval(gymCheck,3600e3);
+
+/* ---------- замеры: своё фото вместо модели ---------- */
+const MZK='pz-mz-photo';
+const mzGet=fem=>{try{return localStorage.getItem(MZK+(fem?'-f':'-m'))||''}catch(e){return ''}};
+function mzFig(fem){const ph=mzGet(fem);
+ return `<div class="mzf${fem?' fem':''}${ph?' own':''}" role="img" aria-label="${L(['Где мерить','Де міряти','Where to measure'])}"${ph?` style="background-image:url(${ph})"`:''}>
+ ${ph?`<div class="mzmi${fem?' fem':''}" data-a="mzMini" title="${L(['Где мерить','Де міряти','Where to measure'])}"></div>`:''}
+ <div class="mzpb"><label aria-label="${L(['Своё фото','Своє фото','Your photo'])}"><img src="https://pruzhinasport-max.github.io/app/img/ui/cam3.svg" alt=""><input type="file" accept="image/*" data-c="mzPh" data-f="${fem?1:0}" hidden></label>
+ ${ph?`<button data-a="mzReset" data-f="${fem?1:0}" aria-label="${L(['Вернуть модель','Повернути модель','Restore model'])}">↺</button>`:''}</div></div>`}
+C.mzPh=(ds,el)=>{const f=el.files&&el.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const W=600,sc=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ try{localStorage.setItem(MZK+(ds.f==='1'?'-f':'-m'),c.toDataURL('image/jpeg',.82));toast(L(['Фото добавлено','Фото додано','Photo added']))}catch(e){toast(L(['Не хватает места для фото','Бракує місця для фото','Not enough storage']))}render()};im.src=fr.result};fr.readAsDataURL(f)};
+A.mzReset=ds=>{try{localStorage.removeItem(MZK+(ds.f==='1'?'-f':'-m'))}catch(e){}render()};
+A.mzMini=(ds,el)=>{el.classList.toggle('big')};
 
 render();
 
