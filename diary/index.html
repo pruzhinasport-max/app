@@ -249,6 +249,15 @@ body.mpOn{padding-bottom:calc(146px + env(safe-area-inset-bottom))}
 .mxbot button{display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 4px;border-radius:14px;border:1px solid #3a3a3e;background:linear-gradient(#202023,#121214);color:#fff;font-weight:700;font-size:12.5px;white-space:nowrap}
 .mxbot button.on{border-color:#ff2a35;box-shadow:0 0 10px rgba(255,30,40,.4)}.mxbot svg{width:18px;height:18px;flex:none}
 .mxmenu{display:grid;gap:8px}.mxmenu button{text-align:left;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:700;color:inherit}.mxmenu button.red{color:#ff3b44}
+.sheet:has(.mm2){background:linear-gradient(160deg,#17171a,#09090a 55%);border:1px solid #4a4a50;border-top-color:#ff3b44;box-shadow:0 0 30px rgba(255,30,40,.35)}
+.sheet:has(.mm2) .x{width:46px;height:46px;border-radius:50%;border:2px solid #ff2a35;background:#0d0d0f;color:#fff;box-shadow:0 0 14px rgba(255,30,40,.7),inset 0 0 8px rgba(255,30,40,.35)}
+.mmh{display:flex;align-items:center;gap:10px;margin:2px 50px 18px 0;min-height:44px;color:#fff}.mmh h3{flex:0 1 auto;min-width:0;margin:0!important;padding:0!important;color:#fff!important;font:700 20px/1.2 Oswald,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.mmn{width:36px;height:36px;flex:none;filter:drop-shadow(0 0 6px rgba(255,30,40,.8))}
+.mmw{display:flex;align-items:center;gap:3px;flex:none;margin-left:auto}.mmw i{width:2.5px;border-radius:2px;background:#ff2a35;box-shadow:0 0 6px #ff2a35}
+.mm2{gap:11px}.mm2 button{position:relative;display:flex;align-items:center;gap:16px;min-height:66px;padding:8px 14px 8px 12px;border-radius:18px;border:1px solid #3c3c42;border-top-color:#77777f;background:linear-gradient(180deg,#232327,#111113 45%,#0b0b0c);color:#fff;font:700 17px/1.2 Oswald,sans-serif;letter-spacing:.2px;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.mm2 button::after{content:'';position:absolute;right:26px;bottom:-1.5px;width:42%;height:3px;border-radius:50%;background:radial-gradient(closest-side,#ff5a62,#ff1522 45%,transparent);filter:drop-shadow(0 0 5px #ff1522);pointer-events:none}
+.mm2 button:active{background:linear-gradient(180deg,#3a1013,#16090a)}.mm2 button span:last-child{min-width:0;overflow-wrap:anywhere}
+.mmi{flex:none;width:50px;height:50px;display:grid;place-items:center;border-radius:14px;border:1.5px solid #ff2a35;background:radial-gradient(circle at 50% 40%,#251013,#0c0c0e);box-shadow:0 0 12px rgba(255,30,40,.55),inset 0 0 9px rgba(255,30,40,.3)}.mmi svg{width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
 .mxsrc h3{display:flex;align-items:center;gap:8px}.mxsrc .mxlg{width:26px;height:26px}
 .mtr{display:flex;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}.mtr:last-child{border-bottom:0}
 .mtr .n{width:26px;text-align:center;color:var(--mute);font-weight:800;flex:none}.mtr b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
@@ -1689,7 +1698,7 @@ TV.meas=()=>{
 function exInfo(id,canAdd){const x=exById(id);if(!x)return;const tech=typeof x.t==='string'?x.t:M3(x.t),hist=exHist(x);
  modal(`<h3>${esc(nm(x))}</h3>${x.v?`<video class="exvid" src="${BASE}videos/${x.v}.mp4" controls playsinline loop muted autoplay preload="metadata"></video>`:x.ph?`<img class="exvid" style="object-fit:contain" src="${BASE}videos/${x.ph}.jpg" alt="${esc(nm(x))}">`:''}<div class="bodyc">${bodySvg(x.p,x.s)}</div>
  <p class="cat">${t('primary')}</p><p style="margin:2px 0">${x.p.map(m=>M3(MUS[m])).join(', ')||(x.id==='adduct'?M3(SYN.adduct.n):'—')}</p>
- ${x.s.length?`<p class="cat">${t('secondary')}</p><p style="margin:2px 0">${x.s.map(m=>M3(MUS[m])).join(', ')}</p>`:''}${(()=>{const sy=Object.keys(SYN).filter(k=>SYN[k].ex.includes(x.id));return sy.length?`<p class="cat">${L(['Мышцы-синергисты','М’язи-синергісти','Synergists'])}</p><p style="margin:2px 0">${sy.map(k=>M3(SYN[k].n)).join(', ')}</p>`:''})()}
+ ${x.s.length?`<p class="cat">${t('secondary')}</p><p style="margin:2px 0">${x.s.map(m=>M3(MUS[m])).join(', ')}</p>`:''}${(()=>{const sy=Object.keys(SYN).filter(k=>SYN[k].ex.includes(x.id)&&x.id!==k);return sy.length?`<p class="cat">${L(['Мышцы-синергисты','М’язи-синергісти','Synergists'])}</p><p style="margin:2px 0">${sy.map(k=>M3(SYN[k].n)).join(', ')}</p>`:''})()}
  ${tech?`<p class="cat">${t('technique')}</p><ol class="steps">${tech.split('|').filter(z=>z.trim()).map(z=>`<li>${esc(z.trim())}</li>`).join('')}</ol>`:''}
  ${hist.length?`<p class="cat">${t('history')}</p>${hist.map(h=>`<div class="ing"><span>${fDateS(h.d)}</span><span class="mute">${esc(h.best)} · ${fmt(h.ton)} ${t('kg')}</span></div>`).join('')}`:''}
  <div class="row2">${canAdd?`<button class="btn red" data-a="exAdd" data-id="${esc(x.id)}">${t('addToWo')}</button>`:''}${x.custom?`<button class="btn ghost" data-a="delMyEx" data-id="${esc(x.id)}">${t('del')}</button>`:''}</div>`)}
@@ -2526,19 +2535,34 @@ A.mDel=ds=>{const x=MU().list.find(z=>z.id===ds.id);if(!x)return;
  modal(`<h3>${L(['Удалить трек?','Видалити трек?','Delete track?'])}</h3><p class="mute">«${esc(x.name)}» ${L(['будет удалён из приложения и всех плейлистов.','буде видалено із застосунку та всіх плейлистів.','will be removed from the app and all playlists.'])}</p>
  <div class="two" style="margin-top:12px"><button class="btn" data-a="close">${L(['Отмена','Скасувати','Cancel'])}</button><button class="btn red" data-a="mDelOk" data-id="${x.id}">${L(['Удалить','Видалити','Delete'])}</button></div>`)};
 A.mDelOk=ds=>{const m=MU(),id=ds.id;if(mCur===id)A.mStop();m.list=m.list.filter(z=>z.id!==id);(m.pls||[]).forEach(p=>p.ids=p.ids.filter(z=>z!==id));mTx('readwrite',st=>st.delete(id)).catch(()=>{});save();try{knPlay()}catch(e){}close();render()};
-A.mMenu=ds=>{const m=MU(),x=m.list.find(z=>z.id===(ds.id||mCur));if(!x)return;const pl=(m.pls||[]).find(z=>z.id===m.cur);
- modal(`<h3 style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">🎵 ${esc(x.name)}</h3><div class="mxmenu">
- <button data-a="mFav" data-id="${x.id}">${x.fav?'💔 '+L(['Убрать из избранного','Прибрати з обраного','Remove from favourites']):'❤️ '+L(['В избранное','В обране','Add to favourites'])}</button>
- <button data-a="mToPl" data-id="${x.id}">➕ ${L(['Добавить в плейлист','Додати в плейлист','Add to playlist'])}</button>
- ${mQ().findIndex(z=>z.id===x.id)>0?`<button data-a="mUp" data-id="${x.id}">⬆️ ${L(['Поднять выше в списке','Підняти вище у списку','Move up in the list'])}</button>`:''}
- <button data-a="mRen" data-id="${x.id}">✏️ ${L(['Переименовать','Перейменувати','Rename'])}</button>
- ${pl?`<button data-a="mOut" data-id="${x.id}">➖ ${L(['Убрать из плейлиста «','Прибрати з плейлиста «','Remove from “'])+esc(pl.name)}»</button>`:''}
- <button data-a="mDel" data-id="${x.id}" class="red">🗑 ${L(['Удалить трек','Видалити трек','Delete track'])}</button></div>`)};
+/* значки меню трека: неон, металл */
+const MXM=(()=>{const W=b=>`<span class="mmi"><svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">${b}</svg></span>`,H='M16 27S4.6 20.3 4.6 12.4C4.6 8.5 7.5 6 10.6 6c2.4 0 4.3 1.3 5.4 3.4C17.1 7.3 19 6 21.4 6c3.1 0 6 2.5 6 6.400C27.4 20.3 16 27 16 27z';return {
+ fav:W(`<path d="${H}" fill="url(#mmR)" stroke="#ff8a8f" stroke-width="1.2"/><path d="M8.3 11.800c.2-1.7 1.3-2.7 2.8-2.8" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/>`),
+ unfav:W(`<path d="${H}" fill="#2a0a0c" stroke="url(#mmR)" stroke-width="2"/><path d="M16.5 9.5 13.5 14l4.5 3-3 5" stroke="#ff4a52" stroke-width="2"/>`),
+ add:W(`<path d="M5 8h18M5 14.500h13M5 21h8" stroke="url(#mmS)" stroke-width="3"/><circle cx="22.5" cy="21.5" r="6.5" fill="url(#mmR)" stroke="#0d0d0f" stroke-width="1.5"/><path d="M22.5 18.500v6M19.5 21.500h6" stroke="#fff" stroke-width="2"/>`),
+ up:W(`<path d="M16 21V6.500M9.5 12.5 16 6l6.5 6.5" stroke="url(#mmS)" stroke-width="3.6"/><path d="M6.5 26.500h19" stroke="url(#mmS)" stroke-width="3"/>`),
+ ren:W(`<path d="m8 19.5 13-13a2.1 2.1 0 0 1 3 0l1.5 1.500a2.1 2.1 0 0 1 0 3l-13 13z" fill="url(#mmS)"/><path d="m8 19.5 4.5 4.500L5.5 26.500z" fill="#e8c9b0"/><path d="m6.3 23.9 1.8 1.8-2.6.8z" fill="#ff2a35"/><path d="m19 8.5 4.5 4.5" stroke="#ff2a35" stroke-width="2"/>`),
+ out:W(`<path d="M5 8h18M5 14.500h13M5 21h8" stroke="url(#mmS)" stroke-width="3"/><circle cx="22.5" cy="21.5" r="6.5" fill="url(#mmR)" stroke="#0d0d0f" stroke-width="1.5"/><path d="M19.5 21.500h6" stroke="#fff" stroke-width="2"/>`),
+ del:W(`<path d="M8 11.500h16l-1.3 14a2 2 0 0 1-2 1.800h-9.400a2 2 0 0 1-2-1.800z" fill="url(#mmR)" stroke="#ff8a8f" stroke-width="1"/><path d="M5.5 8.500h21M12.5 8V5.500h7V8" stroke="url(#mmS)" stroke-width="2.6"/><path d="M12.8 15v8M16 15v8M19.2 15v8" stroke="#5a0006" stroke-width="1.8"/>`),
+ pl:on=>W(`<rect x="5" y="5" width="22" height="22" rx="6" fill="${on?'url(#mmR)':'#141417'}" stroke="${on?'#ff8a8f':'url(#mmS)'}" stroke-width="2"/>${on?'<path d="m10.5 16.5 4 4 7.5-8.5" stroke="#fff" stroke-width="3"/>':''}`),
+ note:'<svg class="mmn" viewBox="0 0 32 32"><path d="M11.5 7.5 26.5 4v17.200a4 4 0 1 1-2.8-3.800V10.600L14.3 12.800v11.400a4 4 0 1 1-2.8-3.800z" fill="url(#mmR)"/></svg>',
+ defs:'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mmR" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff5a62"/><stop offset=".5" stop-color="#f0121f"/><stop offset="1" stop-color="#a3000b"/></linearGradient><linearGradient id="mmS" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="28"><stop stop-color="#fff"/><stop offset=".5" stop-color="#d5d5da"/><stop offset="1" stop-color="#8d8d95"/></linearGradient></defs></svg>'}})();
+/* градиенты лежат в body постоянно: в скрытом блоке они бы не рисовались */
+document.body.insertAdjacentHTML('beforeend',MXM.defs);
+const mmHead=n=>`<div class="mmh">${MXM.note}<h3>${esc(n)}</h3><span class="mmw" aria-hidden="true">${[3,7,12,8,17,24,15,20,10,14,6,3].map(h=>`<i style="height:${h}px"></i>`).join('')}</span></div>`;
+A.mMenu=ds=>{const m=MU(),x=m.list.find(z=>z.id===(ds.id||mCur));if(!x)return;const pl=(m.pls||[]).find(z=>z.id===m.cur),B=(a,ic,tx,c)=>`<button data-a="${a}" data-id="${x.id}"${c?` class="${c}"`:''}>${MXM[ic]}<span>${tx}</span></button>`;
+ modal(`${mmHead(x.name)}<div class="mxmenu mm2">
+ ${x.fav?B('mFav','unfav',L(['Убрать из избранного','Прибрати з обраного','Remove from favourites'])):B('mFav','fav',L(['В избранное','В обране','Add to favourites']))}
+ ${B('mToPl','add',L(['Добавить в плейлист','Додати в плейлист','Add to playlist']))}
+ ${mQ().findIndex(z=>z.id===x.id)>0?B('mUp','up',L(['Поднять выше','Підняти вище','Move up'])):''}
+ ${B('mRen','ren',L(['Переименовать','Перейменувати','Rename']))}
+ ${pl?B('mOut','out',L(['Убрать из плейлиста «','Прибрати з плейлиста «','Remove from “'])+esc(pl.name)+'»'):''}
+ ${B('mDel','del',L(['Удалить трек','Видалити трек','Delete track']),'red')}</div>`)};
 A.mRen=ds=>{const x=MU().list.find(z=>z.id===ds.id);if(!x)return;modal(`<h3>${L(['Название трека','Назва треку','Track name'])}</h3><input id="mxRn" value="${esc(x.name)}" maxlength="80"><button class="btn red wide" style="margin-top:12px" data-a="mRenOk" data-id="${x.id}">${L(['Сохранить','Зберегти','Save'])}</button>`)};
 A.mRenOk=ds=>{const x=MU().list.find(z=>z.id===ds.id),v=($('#mxRn')||{}).value;if(x&&v&&v.trim()){x.name=v.trim();save()}close();render()};
 A.mToPl=ds=>{const m=MU(),P=m.pls||[];
- modal(`<h3>${L(['В какой плейлист?','У який плейлист?','Which playlist?'])}</h3><div class="mxmenu">${P.map(p=>`<button data-a="mPlTog" data-id="${ds.id}" data-p="${p.id}">${p.ids.includes(ds.id)?'✅':'⬜'} ${esc(p.name)}</button>`).join('')}
- <button data-a="mNewPl" data-id="${ds.id}">＋ ${L(['Новый плейлист','Новий плейлист','New playlist'])}</button></div>`)};
+ modal(`${mmHead(L(['В какой плейлист?','У який плейлист?','Which playlist?']))}<div class="mxmenu mm2">${P.map(p=>`<button data-a="mPlTog" data-id="${ds.id}" data-p="${p.id}">${MXM.pl(p.ids.includes(ds.id))}<span>${esc(p.name)}</span></button>`).join('')}
+ <button data-a="mNewPl" data-id="${ds.id}">${MXM.add}<span>${L(['Новый плейлист','Новий плейлист','New playlist'])}</span></button></div>`)};
 A.mPlTog=ds=>{const p=(MU().pls||[]).find(z=>z.id===ds.p);if(!p)return;const i=p.ids.indexOf(ds.id);i<0?p.ids.push(ds.id):p.ids.splice(i,1);save();A.mToPl(ds);render()};
 A.mOut=ds=>{const m=MU(),p=(m.pls||[]).find(z=>z.id===m.cur);if(p){p.ids=p.ids.filter(z=>z!==ds.id);save()}close();render()};
 A.mNewPl=ds=>{modal(`<h3>${L(['Новый плейлист','Новий плейлист','New playlist'])}</h3><input id="mxPn" placeholder="${L(['Например: Ноги, Кардио, Разминка','Наприклад: Ноги, Кардіо, Розминка','e.g. Legs, Cardio, Warm-up'])}" maxlength="40"><button class="btn red wide" style="margin-top:12px" data-a="mNewPlOk" data-id="${ds.id||''}">${L(['Создать','Створити','Create'])}</button>`);setTimeout(()=>{const i=$('#mxPn');if(i)i.focus()},50)};
