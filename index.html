@@ -2967,7 +2967,7 @@ const MXI={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="curr
  newpl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h13M3 11h13M3 16h8M18 13v8M14 17h8"/></svg>',
  sp:'<svg class="mxlg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M6 9.2c4-1.2 8.6-.8 12 1.2M6.7 12.4c3.4-1 7.3-.6 10.2 1.1M7.4 15.4c2.8-.8 5.8-.5 8.2.9" stroke="#000" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>',
  am:'<svg class="mxlg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#fa2d48"/><path d="M15.5 5.5v9.2a2.3 2.3 0 1 1-1.5-2.2V8.3l-5 1.1v6.8a2.3 2.3 0 1 1-1.5-2.2V7.4z" fill="#fff"/></svg>'};
-const MXCOVER=`${BASE}img/ui/mus-cover.webp`;
+const MXCOVER=`${BASE}img/ui/mus-cover.webp?v=2`;
 const mCov=x=>x&&x.art?x.art:MXCOVER;
 TV.music=()=>{const m=MU(),Q=mQ(),x=m.list.find(z=>z.id===mCur)||Q[0]||null,pl=(m.pls||[]).find(z=>z.id===m.cur),playing=!!mCur&&!mA.paused,vol=Math.round((m.vol===undefined?1:m.vol)*100);
  setTimeout(mMetaAll,300);setTimeout(()=>{const r=document.getElementById('mxRows');if(r&&window._mxST!==undefined&&window._mxSC===mCur)r.scrollTop=window._mxST;else mRowsScroll();if(r){r.onscroll=()=>{window._mxST=r.scrollTop;window._mxSC=mCur}}},0);
