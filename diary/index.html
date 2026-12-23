@@ -232,7 +232,7 @@ body.mpOn{padding-bottom:calc(146px + env(safe-area-inset-bottom))}
 .mxctl button{position:relative;width:54px;height:44px;border-radius:14px;border:1px solid #3a3a3e;background:linear-gradient(#232326,#121214);color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 3px 8px rgba(0,0,0,.5)}
 .mxctl button svg{width:22px;height:22px}.mxctl button.on{color:#ff3b44;border-color:#ff2a35}.mxctl em{position:absolute;right:7px;top:4px;font:800 10px sans-serif;font-style:normal;color:#ff3b44}
 .mxctl .mxpp{width:72px;height:72px;border-radius:50%;border:3px solid #ff2a35;background:radial-gradient(#2a0a0c,#0b0b0c);box-shadow:0 0 22px rgba(255,30,40,.75),inset 0 0 12px rgba(255,30,40,.35)}.mxctl .mxpp svg{width:32px;height:32px}
-.mxvol{display:flex;align-items:center;gap:10px;margin:6px 6px 0;color:#ddd}.mxvol svg{width:22px;height:22px;flex:none}
+.mxvol{display:flex;align-items:center;gap:10px;margin:6px 6px 0;color:#ddd}.mxvol svg{width:22px;height:22px;flex:none}.mxmute{flex:none;width:44px;height:44px;margin:-6px 0 -6px -8px;padding:0;border:0;background:none;color:inherit;display:flex;align-items:center;justify-content:center;border-radius:50%}.mxmute.on{color:#ff3b46}.mxmute.on~input{opacity:.45}
 .mxlist{padding:8px 8px 12px}
 .mxtabs{display:flex;gap:6px;overflow-x:auto;padding:4px 4px 10px;scrollbar-width:none}.mxtabs::-webkit-scrollbar{display:none}
 .mxtabs button{flex:none;padding:7px 12px;border-radius:999px;border:1px solid #3a3a3e;background:#18181b;color:#ccc;font-weight:700;font-size:13px;white-space:nowrap}.mxtabs button.on{background:#e0101c;border-color:#ff4a52;color:#fff}
@@ -1867,7 +1867,7 @@ const mTx=(m,f)=>mDb().then(db=>new Promise((ok,no)=>{const tx=db.transaction('t
 const MU=()=>{const m=S.mus||(S.mus={});m.list=m.list||[];if(m.rp===undefined)m.rp=1;return m};
 const mA=document.createElement('audio');mA.preload='auto';mA.setAttribute('playsinline','');document.body.appendChild(mA);window.PZ_MA=mA;
 const mpEl=document.createElement('div');mpEl.className='mp';mpEl.hidden=true;document.body.appendChild(mpEl);
-let mCur=null,mUrl=null;
+let mCur=null,mUrl=null,mMt=false;
 const muLbl={add:['Добавить треки с телефона','Додати треки з телефону','Add tracks from phone'],none:['Плейлист пуст — добавьте свои треки (mp3, m4a…) из памяти телефона','Плейлист порожній — додайте свої треки (mp3, m4a…) з памʼяті телефону','Playlist is empty — add your tracks (mp3, m4a…) from phone storage'],
  miss:['Файл трека не найден на этом устройстве — добавьте его снова','Файл треку не знайдено на цьому пристрої — додайте його знову','Track file not found on this device — add it again']};
 function mSess(x){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:x.name,artist:'Pruzhina Sport',artwork:[{src:BASE+'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}
@@ -1883,7 +1883,7 @@ function mPrep(){const x=MU().rp===2?MU().list.find(z=>z.id===mCur):mPickNext(1)
 let mUP=false,mRes=[];
 mA.addEventListener('pause',()=>{if(mUP||!mCur||mA.ended)return;setTimeout(()=>{if(mUP||!mCur||!mA.paused||mA.ended||document.hidden)return;const t=Date.now();mRes=mRes.filter(z=>t-z<20000);if(mRes.length>=4)return;mRes.push(t);mA.play().catch(()=>{})},300)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!mUP&&mCur&&mA.paused&&!mA.ended)mA.play().catch(()=>{})});
-function mStart(x,url){mUP=false;if(mUrl&&mUrl!==url)URL.revokeObjectURL(mUrl);mUrl=url;mA.src=url;mCur=x.id;const v=MU().vol;mA.volume=v===undefined?1:v;mA.play().catch(()=>{});mSess(x);mBar();mPrep();mUi(true);mMeta(x)}
+function mStart(x,url){mUP=false;if(mUrl&&mUrl!==url)URL.revokeObjectURL(mUrl);mUrl=url;mA.src=url;mCur=x.id;const v=MU().vol;mA.volume=v===undefined?1:v;mA.muted=mMt;mA.play().catch(()=>{});mSess(x);mBar();mPrep();mUi(true);mMeta(x)}
 function mPlay(id){const x=MU().list.find(z=>z.id===id);if(!x)return;
  if(mNx&&mNx.id===id&&mNx.url){const u=mNx.url;mNx=null;mStart(x,u);return}
  mTx('readonly',st=>st.get(id)).then(b=>{if(!b){toast(L(muLbl.miss));return}mStart(x,URL.createObjectURL(b))}).catch(()=>toast(L(muLbl.miss)))}
@@ -1922,7 +1922,12 @@ A.mGo=()=>{S.tab='train';S.tsub='music';save();close();render();scrollTo(0,0)};
 A.mPick=ds=>{if(ds.id===mCur){A.mTog();return}mPlay(ds.id)};
 A.mSh=()=>{const m=MU();m.sh=m.sh?0:1;save();render()};
 A.mRp=()=>{const m=MU();m.rp=((m.rp||0)+1)%3;save();render()};
-A.mUp=ds=>{const m=MU(),pl=(m.pls||[]).find(z=>z.id===m.cur),Ls=pl?pl.ids:m.list,i=pl?Ls.indexOf(ds.id):Ls.findIndex(z=>z.id===ds.id);if(i>0){[Ls[i-1],Ls[i]]=[Ls[i],Ls[i-1]];save();close();render()}};
+A.mUp=ds=>{const m=MU(),Q=mQ(),q=Q.findIndex(z=>z.id===ds.id);
+ if(q<1){close();toast(L(['Трек уже первый в списке','Трек уже перший у списку','Track is already first']));return}
+ /* меняем местами с соседом, который виден в открытом списке (в «Избранном» между ними могут быть скрытые треки) */
+ const pl=(m.pls||[]).find(z=>z.id===m.cur),Ls=pl?pl.ids:m.list,ix=id=>pl?Ls.indexOf(id):Ls.findIndex(z=>z.id===id),i=ix(ds.id),p=ix(Q[q-1].id);
+ Ls.splice(p,0,Ls.splice(i,1)[0]);save();close();render();if(mCur)mPrep();
+ toast(L(['Трек поднят на место ','Трек піднято на місце ','Track moved to position '])+q)};
 A.mFav=ds=>{const x=MU().list.find(z=>z.id===(ds.id||mCur));if(!x)return;x.fav=x.fav?0:1;save();render()};
 A.mDel=ds=>{const x=MU().list.find(z=>z.id===ds.id);if(!x)return;
  modal(`<h3>${L(['Удалить трек?','Видалити трек?','Delete track?'])}</h3><p class="mute">«${esc(x.name)}» ${L(['будет удалён из приложения и всех плейлистов.','буде видалено із застосунку та всіх плейлистів.','will be removed from the app and all playlists.'])}</p>
@@ -1932,7 +1937,7 @@ A.mMenu=ds=>{const m=MU(),x=m.list.find(z=>z.id===(ds.id||mCur));if(!x)return;co
  modal(`<h3 style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">🎵 ${esc(x.name)}</h3><div class="mxmenu">
  <button data-a="mFav" data-id="${x.id}">${x.fav?'💔 '+L(['Убрать из избранного','Прибрати з обраного','Remove from favourites']):'❤️ '+L(['В избранное','В обране','Add to favourites'])}</button>
  <button data-a="mToPl" data-id="${x.id}">➕ ${L(['Добавить в плейлист','Додати в плейлист','Add to playlist'])}</button>
- <button data-a="mUp" data-id="${x.id}">⬆️ ${L(['Поднять выше','Підняти вище','Move up'])}</button>
+ ${mQ().findIndex(z=>z.id===x.id)>0?`<button data-a="mUp" data-id="${x.id}">⬆️ ${L(['Поднять выше в списке','Підняти вище у списку','Move up in the list'])}</button>`:''}
  <button data-a="mRen" data-id="${x.id}">✏️ ${L(['Переименовать','Перейменувати','Rename'])}</button>
  ${pl?`<button data-a="mOut" data-id="${x.id}">➖ ${L(['Убрать из плейлиста «','Прибрати з плейлиста «','Remove from “'])+esc(pl.name)}»</button>`:''}
  <button data-a="mDel" data-id="${x.id}" class="red">🗑 ${L(['Удалить трек','Видалити трек','Delete track'])}</button></div>`)};
@@ -1952,9 +1957,14 @@ A.mPlDelOk=ds=>{const m=MU();m.pls=(m.pls||[]).filter(z=>z.id!==ds.p);m.cur='all
 A.mSeekTo=()=>{};
 function mRowsScroll(){const r=document.getElementById('mxRows');if(!r)return;if(r.dataset.sc===String(mCur))return;const o=r.querySelector('.mxr.on');if(o)r.scrollTop=Math.max(0,o.offsetTop-r.offsetTop-r.clientHeight/2+o.clientHeight/2);r.dataset.sc=String(mCur)}
 C.mSeek=(ds,el)=>{if(mA.duration)mA.currentTime=+el.value;delete el.dataset.drag};
+/* выключить/включить звук: трек продолжает идти, громкость запоминается; движение ползунка включает звук обратно */
+function mMute(v){mMt=!!v;mA.muted=mMt;const b=document.getElementById('mxMute');if(b){b.classList.toggle('on',mMt);b.innerHTML=mMt?MXI.vx:MXI.v0;b.setAttribute('aria-pressed',mMt);b.setAttribute('aria-label',mMuteL())}}
+const mMuteL=()=>mMt?L(['Включить звук','Увімкнути звук','Unmute']):L(['Выключить звук','Вимкнути звук','Mute']);
+A.mMute=()=>{if(mMt&&!mA.volume){mA.volume=.5;MU().vol=.5;save();const s=document.getElementById('mxVol');if(s){s.value=50;s.style.setProperty('--p','50%')}}
+ mMute(!mMt);toast(mMt?L(['Звук выключен','Звук вимкнено','Sound off']):L(['Звук включён','Звук увімкнено','Sound on']))};
 C.mVol=(ds,el)=>{const v=+el.value/100;mA.volume=v;MU().vol=v;save()};
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='mxSeek'){t.dataset.drag=1;t.style.setProperty('--p',(t.value/(t.max||1)*100)+'%');const a=document.getElementById('mxCt');if(a)a.textContent=mT(+t.value)}
- else if(t.id==='mxVol'){mA.volume=+t.value/100;t.style.setProperty('--p',t.value+'%')}});
+ else if(t.id==='mxVol'){mA.volume=+t.value/100;if(mMt!==!+t.value)mMute(!+t.value);t.style.setProperty('--p',t.value+'%')}});
 /* обложка из mp3 (ID3) и длительность — для списка треков */
 function mArt(b){return b.slice(0,Math.min(b.size,3e6)).arrayBuffer().then(buf=>{const u=new Uint8Array(buf);if(u[0]!==73||u[1]!==68||u[2]!==51)return null;const ver=u[3],end=10+((u[6]<<21)|(u[7]<<14)|(u[8]<<7)|u[9]);let i=10;
  while(i+10<end&&i+10<u.length){const id=String.fromCharCode(u[i],u[i+1],u[i+2],u[i+3]);const sz=ver===4?((u[i+4]<<21)|(u[i+5]<<14)|(u[i+6]<<7)|u[i+7]):((u[i+4]<<24)|(u[i+5]<<16)|(u[i+6]<<8)|u[i+7]);if(!sz||!/^[A-Z0-9]{4}$/.test(id))break;
@@ -1985,7 +1995,7 @@ A.mImp=ds=>{const k=ds.k,o=mSrc[k],v=MU()[k];if(v){const e=document.getElementBy
  <p class="mute">${L(['Откройте свой плейлист в ','Відкрийте свій плейлист у ','Open your playlist in '])}${o.nm} → «${L(['Поделиться','Поділитися','Share'])}» → «${L(['Скопировать ссылку','Копіювати посилання','Copy link'])}» ${L(['и вставьте сюда:','і вставте сюди:','and paste it here:'])}</p>
  <div class="msrc"><input data-c="mLink" data-k="${k}" type="url" inputmode="url" placeholder="${k==='sp'?'https://open.spotify.com/playlist/…':'https://music.apple.com/…'}"></div>
  <p class="mute" style="font-size:13px;margin-top:10px">${L(['Полностью играет, если вы вошли в свой аккаунт в этом браузере, иначе — 30-секундные отрывки. Плеер продолжает играть, пока вы ведёте дневник.','Повністю грає, якщо ви увійшли у свій акаунт у цьому браузері, інакше — 30-секундні фрагменти. Плеєр продовжує грати, поки ви ведете щоденник.','Plays in full if you are signed in to your account in this browser, otherwise 30-second previews. Keeps playing while you log your workout.'])}</p>`)};
-const MXI={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>',
+const MXI={vx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>',
  prev:'<svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5.5v13L9.5 12z" fill="currentColor"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM5 5.5v13L14.5 12z" fill="currentColor"/></svg>',
  sh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',
  rp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
@@ -2014,7 +2024,7 @@ TV.music=()=>{const m=MU(),Q=mQ(),x=m.list.find(z=>z.id===mCur)||Q[0]||null,pl=(
   <div class="mxctl"><button class="${m.sh?'on':''}" data-a="mSh" aria-label="shuffle">${MXI.sh}</button><button data-a="mPrev" aria-label="prev">${MXI.prev}</button>
    <button class="mxpp" id="mxPP" data-a="mTog" aria-label="play">${playing?MXI.pause:MXI.play}</button><button data-a="mNext" aria-label="next">${MXI.next}</button>
    <button class="${m.rp?'on':''}" data-a="mRp" aria-label="repeat">${MXI.rp}${m.rp===2?'<em>1</em>':''}</button></div>
-  <div class="mxvol">${MXI.v0}<input id="mxVol" type="range" min="0" max="100" value="${vol}" data-c="mVol" style="--p:${vol}%">${MXI.v1}</div></div>
+  <div class="mxvol"><button class="mxmute${mMt?' on':''}" id="mxMute" data-a="mMute" aria-pressed="${mMt}" aria-label="${mMuteL()}">${mMt?MXI.vx:MXI.v0}</button><input id="mxVol" type="range" min="0" max="100" value="${vol}" data-c="mVol" style="--p:${vol}%">${MXI.v1}</div></div>
  <div class="mxcard mxlist"><div class="mxtabs">${tabs.map(([k,n])=>`<button class="${(m.cur||'all')===k?'on':''}" data-a="mCur" data-p="${k}">${n}</button>`).join('')}</div>
   ${Q.length?`<div class="mxrows" id="mxRows">`+Q.map((t,i)=>`<div class="mxr${t.id===mCur?' on':''}" data-a="mPick" data-id="${t.id}"><span class="mxn">${t.id===mCur?`<span class="mxbars${playing?' on':''}"><i></i><i></i><i></i></span>`:i+1}</span><img src="${mCov(t)}" alt=""><b>${esc(t.name)}</b><small>${t.d?mT(t.d):''}</small>
    <button class="mxic" data-a="mFav" data-id="${t.id}" aria-label="fav">${MXI.heart(t.fav)}</button><button class="mxic" data-a="mMenu" data-id="${t.id}" aria-label="menu">${MXI.dots}</button></div>`).join('')+`</div>`
