@@ -1890,6 +1890,17 @@ function mPlay(id){const x=MU().list.find(z=>z.id===id);if(!x)return;
 function mNext(d){const x=mPickNext(d===undefined?1:d)||mQ()[0];if(x)mPlay(x.id)}
 mA.addEventListener('ended',()=>{const m=MU();if(m.rp===2){mA.currentTime=0;mA.play().catch(()=>{});return}const x=mPickNext(1);if(!x){mBar();mUi(true);return}
  if(mNx&&mNx.id===x.id&&mNx.url){const u=mNx.url;mNx=null;mStart(x,u)}else mPlay(x.id)});
+/* страховка: раз в 1,5 с проверяем — если музыка должна играть, но стоит, включаем; состояние плеера сохраняем, чтобы продолжить после перезапуска страницы */
+const MSK='pz-mstate';
+function mSaveSt(){try{localStorage.setItem(MSK,JSON.stringify(mCur?{id:mCur,t:Math.floor(mA.currentTime||0),p:mUP?0:1,at:Date.now()}:{}))}catch(e){}}
+setInterval(()=>{if(mCur&&!mA.paused)mSaveSt();if(!mUP&&mCur&&mA.paused&&!mA.ended&&!document.hidden&&mA.src){mA.play().catch(()=>{})}},1500);
+['play','pause'].forEach(ev=>mA.addEventListener(ev,mSaveSt));
+(function mRestore(){let st={};try{st=JSON.parse(localStorage.getItem(MSK))||{}}catch(e){}
+ if(!st.id||Date.now()-(st.at||0)>6*3600e3)return;const x=MU().list.find(z=>z.id===st.id);if(!x)return;
+ mTx('readonly',q=>q.get(st.id)).then(b=>{if(!b||mCur)return;mUrl=URL.createObjectURL(b);mA.src=mUrl;mCur=st.id;mUP=!st.p;
+  mA.addEventListener('loadedmetadata',function f(){mA.removeEventListener('loadedmetadata',f);try{mA.currentTime=st.t||0}catch(e){}});
+  mSess(x);mBar();mPrep();if(S.tab==='train'&&S.tsub==='music')render();
+  if(st.p){const go=()=>{document.removeEventListener('pointerdown',go,true);if(!mUP&&mCur&&mA.paused)mA.play().catch(()=>{})};document.addEventListener('pointerdown',go,true);mA.play().catch(()=>{})}}).catch(()=>{})})();
 ['play','pause'].forEach(ev=>mA.addEventListener(ev,()=>{mBar();mUi(false);try{navigator.mediaSession.playbackState=mA.paused?'paused':'playing'}catch(e){}}));
 const mT=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 mA.addEventListener('timeupdate',()=>{const r=mpEl.querySelector('.mpr');if(r&&mA.duration)r.style.width=(mA.currentTime/mA.duration*100)+'%';
@@ -1906,7 +1917,7 @@ function mBar(){const x=MU().list.find(z=>z.id===mCur);if(!x||(S.tab==='train'&&
  <div class="mpt" data-a="mGo"><b>${esc(x.name)}</b><small>🎵 ${L(['Мой плейлист','Мій плейлист','My playlist'])}</small></div><button class="mpx" data-a="mStop" aria-label="stop">×</button><i class="mpr"></i>`}
 A.mTog=()=>{if(!mCur){mUP=false;const f=mQ()[0];if(f)mPlay(f.id);return}if(mA.paused){mUP=false;mA.play().catch(()=>{})}else{mUP=true;mA.pause()}};
 A.mPrev=()=>{if(mA.currentTime>4){mA.currentTime=0;return}mNext(-1)};A.mNext=()=>mNext(1);
-A.mStop=()=>{mUP=true;mA.pause();mCur=null;mBar();if(S.tab==='train'&&S.tsub==='music')render()};A.mTogBig=A.mTog;
+A.mStop=()=>{mUP=true;mA.pause();mCur=null;try{localStorage.removeItem(MSK)}catch(e){};mBar();if(S.tab==='train'&&S.tsub==='music')render()};A.mTogBig=A.mTog;
 A.mGo=()=>{S.tab='train';S.tsub='music';save();close();render();scrollTo(0,0)};
 A.mPick=ds=>{if(ds.id===mCur){A.mTog();return}mPlay(ds.id)};
 A.mSh=()=>{const m=MU();m.sh=m.sh?0:1;save();render()};
