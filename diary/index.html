@@ -1871,7 +1871,7 @@ let mCur=null,mUrl=null;
 const muLbl={add:['Добавить треки с телефона','Додати треки з телефону','Add tracks from phone'],none:['Плейлист пуст — добавьте свои треки (mp3, m4a…) из памяти телефона','Плейлист порожній — додайте свої треки (mp3, m4a…) з памʼяті телефону','Playlist is empty — add your tracks (mp3, m4a…) from phone storage'],
  miss:['Файл трека не найден на этом устройстве — добавьте его снова','Файл треку не знайдено на цьому пристрої — додайте його знову','Track file not found on this device — add it again']};
 function mSess(x){if(!('mediaSession' in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:x.name,artist:'Pruzhina Sport',artwork:[{src:BASE+'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}
- [['play',()=>mA.play()],['pause',()=>mA.pause()],['previoustrack',()=>mNext(-1)],['nexttrack',()=>mNext(1)]].forEach(([a,f])=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}})}
+ [['play',()=>{mUP=false;mA.play()}],['pause',()=>{mUP=true;mA.pause()}],['stop',()=>{mUP=true;mA.pause()}],['previoustrack',()=>mNext(-1)],['nexttrack',()=>mNext(1)]].forEach(([a,f])=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}})}
 const mQ=()=>{const m=MU(),c=m.cur||'all';if(c==='fav')return m.list.filter(z=>z.fav);const pl=(m.pls||[]).find(z=>z.id===c);if(pl)return pl.ids.map(id=>m.list.find(z=>z.id===id)).filter(Boolean);return m.list};
 let mNx=null;/* заранее подготовленный следующий трек: {id,url} — чтобы песни шли одна за другой даже при выключенном экране */
 function mPickNext(d){const Q=mQ(),m=MU();if(!Q.length)return null;let i=Q.findIndex(z=>z.id===mCur);
@@ -1879,7 +1879,11 @@ function mPickNext(d){const Q=mQ(),m=MU();if(!Q.length)return null;let i=Q.findI
  if(d>0&&!m.rp&&i===Q.length-1)return null;return Q[(i+d+Q.length)%Q.length]}
 function mPrep(){const x=MU().rp===2?MU().list.find(z=>z.id===mCur):mPickNext(1);if(mNx&&mNx.url&&(!x||mNx.id!==x.id)){URL.revokeObjectURL(mNx.url);mNx=null}
  if(!x||(mNx&&mNx.id===x.id))return;const id=x.id;mNx={id};mTx('readonly',st=>st.get(id)).then(b=>{if(b&&mNx&&mNx.id===id)mNx.url=URL.createObjectURL(b)}).catch(()=>{})}
-function mStart(x,url){if(mUrl&&mUrl!==url)URL.revokeObjectURL(mUrl);mUrl=url;mA.src=url;mCur=x.id;const v=MU().vol;mA.volume=v===undefined?1:v;mA.play().catch(()=>{});mSess(x);mBar();mPrep();mUi(true);mMeta(x)}
+/* музыку выключает только сам человек (кнопкой паузы / стоп / на наушниках). Если телефон или браузер поставил на паузу сам — включаем обратно */
+let mUP=false,mRes=[];
+mA.addEventListener('pause',()=>{if(mUP||!mCur||mA.ended)return;setTimeout(()=>{if(mUP||!mCur||!mA.paused||mA.ended||document.hidden)return;const t=Date.now();mRes=mRes.filter(z=>t-z<20000);if(mRes.length>=4)return;mRes.push(t);mA.play().catch(()=>{})},300)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!mUP&&mCur&&mA.paused&&!mA.ended)mA.play().catch(()=>{})});
+function mStart(x,url){mUP=false;if(mUrl&&mUrl!==url)URL.revokeObjectURL(mUrl);mUrl=url;mA.src=url;mCur=x.id;const v=MU().vol;mA.volume=v===undefined?1:v;mA.play().catch(()=>{});mSess(x);mBar();mPrep();mUi(true);mMeta(x)}
 function mPlay(id){const x=MU().list.find(z=>z.id===id);if(!x)return;
  if(mNx&&mNx.id===id&&mNx.url){const u=mNx.url;mNx=null;mStart(x,u);return}
  mTx('readonly',st=>st.get(id)).then(b=>{if(!b){toast(L(muLbl.miss));return}mStart(x,URL.createObjectURL(b))}).catch(()=>toast(L(muLbl.miss)))}
@@ -1900,9 +1904,9 @@ function mBar(){const x=MU().list.find(z=>z.id===mCur);if(!x||(S.tab==='train'&&
  mpEl.hidden=false;document.body.classList.add('mpOn');
  mpEl.innerHTML=`<button data-a="mPrev" aria-label="prev">⏮</button><button class="pp" data-a="mTog" aria-label="play">${mA.paused?'▶':'⏸'}</button><button data-a="mNext" aria-label="next">⏭</button>
  <div class="mpt" data-a="mGo"><b>${esc(x.name)}</b><small>🎵 ${L(['Мой плейлист','Мій плейлист','My playlist'])}</small></div><button class="mpx" data-a="mStop" aria-label="stop">×</button><i class="mpr"></i>`}
-A.mTog=()=>{if(!mCur){const f=mQ()[0];if(f)mPlay(f.id);return}mA.paused?mA.play().catch(()=>{}):mA.pause()};
+A.mTog=()=>{if(!mCur){mUP=false;const f=mQ()[0];if(f)mPlay(f.id);return}if(mA.paused){mUP=false;mA.play().catch(()=>{})}else{mUP=true;mA.pause()}};
 A.mPrev=()=>{if(mA.currentTime>4){mA.currentTime=0;return}mNext(-1)};A.mNext=()=>mNext(1);
-A.mStop=()=>{mA.pause();mCur=null;mBar();if(S.tab==='train'&&S.tsub==='music')render()};A.mTogBig=A.mTog;
+A.mStop=()=>{mUP=true;mA.pause();mCur=null;mBar();if(S.tab==='train'&&S.tsub==='music')render()};A.mTogBig=A.mTog;
 A.mGo=()=>{S.tab='train';S.tsub='music';save();close();render();scrollTo(0,0)};
 A.mPick=ds=>{if(ds.id===mCur){A.mTog();return}mPlay(ds.id)};
 A.mSh=()=>{const m=MU();m.sh=m.sh?0:1;save();render()};
