@@ -2828,7 +2828,7 @@ C.mLink=(ds,el)=>{const k=ds.k,v=el.value.trim();if(v&&!mSrc[k].re.test(v)){toas
 A.mUnlink=ds=>{MU()[ds.k]='';save();render()};
 function mSrcCard(k){const o=mSrc[k],v=MU()[k]||'',m=v&&v.match(o.re);
  return `<div class="card"><h3>${k==='sp'?'🟢':'🍎'} ${o.nm}</h3>
- ${m?`<iframe class="mem" style="height:${o.h}px" src="${esc(o.emb(m))}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+ ${m?`<div class="mem memslot" data-k="${k}" style="height:${o.h}px"></div>
   <div class="row2" style="margin-top:10px"><a class="btn red" href="${esc(v)}" target="_blank" rel="noopener">▶ ${L(['Открыть в ','Відкрити в ','Open in '])}${o.nm}</a><button class="btn" data-a="mUnlink" data-k="${k}">${L(['Сменить ссылку','Змінити посилання','Change link'])}</button></div>`
  :`<p class="mute">${L(['Вставьте ссылку на свой плейлист: в ','Вставте посилання на свій плейлист: у ','Paste a link to your playlist: in '])}${o.nm} → «${L(['Поделиться','Поділитися','Share'])}» → «${L(['Скопировать ссылку','Копіювати посилання','Copy link'])}».</p>
   <div class="msrc"><input data-c="mLink" data-k="${k}" type="url" inputmode="url" placeholder="${k==='sp'?'https://open.spotify.com/playlist/…':'https://music.apple.com/…'}"></div>`}</div>`}
@@ -2841,6 +2841,21 @@ TV.music=()=>{const m=MU(),Ls=m.list;
  :`<p class="mute" style="margin-top:12px">${L(muLbl.none)}</p>`}</div>
  ${mSrcCard('sp')}${mSrcCard('am')}
  <p class="mute" style="font-size:13px">${L(['Spotify и Apple Music играют здесь полностью, если вы вошли в свой аккаунт в этом браузере, иначе — 30-секундные отрывки. Кнопка «Открыть» запускает плейлист в самом приложении Spotify / Apple Music — музыка продолжит играть, пока вы ведёте дневник.','Spotify і Apple Music грають тут повністю, якщо ви увійшли у свій акаунт у цьому браузері, інакше — 30-секундні фрагменти. Кнопка «Відкрити» запускає плейлист у самому застосунку Spotify / Apple Music — музика гратиме, поки ви ведете щоденник.','Spotify and Apple Music play in full here if you are signed in in this browser, otherwise 30-second previews. “Open” starts the playlist in the Spotify / Apple Music app itself — it keeps playing while you log your workout.'])}</p>`};
+
+/* Spotify / Apple Music: плеер живёт вне экрана вкладки, поэтому музыка не прерывается при переходе в дневник и другие вкладки */
+const embBox=document.createElement('div');embBox.id='mEmbBox';document.body.appendChild(embBox);const embF={};
+function mEmbSync(){const m=MU();
+ for(const k of Object.keys(mSrc)){const v=m[k]||'',mm=v&&v.match(mSrc[k].re),url=mm?mSrc[k].emb(mm):'';let f=embF[k];
+  if(!url){if(f){f.remove();delete embF[k]}continue}
+  const slot=document.querySelector(`.memslot[data-k="${k}"]`);
+  if(!f&&!slot)continue;
+  if(!f){f=document.createElement('iframe');f.className='mem';f.setAttribute('allow','autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');f.src=url;f.dataset.u=url;embBox.appendChild(f);embF[k]=f}
+  else if(f.dataset.u!==url){f.src=url;f.dataset.u=url}
+  if(slot){const r=slot.getBoundingClientRect();f.style.cssText=`position:absolute;left:${r.left+scrollX}px;top:${r.top+scrollY}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:1;opacity:1;pointer-events:auto`}
+  else f.style.cssText='position:fixed;left:0;bottom:0;width:300px;height:80px;margin:0;z-index:-1;opacity:0.01;pointer-events:none'}}
+{const r0=render;render=function(){r0.apply(this,arguments);mEmbSync();setTimeout(mEmbSync,350)}}
+addEventListener('resize',()=>mEmbSync());addEventListener('load',()=>mEmbSync());
+new MutationObserver(()=>{clearTimeout(mEmbSync.t);mEmbSync.t=setTimeout(mEmbSync,120)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open']});
 /* клики внутри мини-плеера (он вне основного экрана) */
 mpEl.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;e.stopPropagation();const f=A[el.dataset.a];if(f)f(el.dataset,el)});
 if(!S.profile)settings(true);
