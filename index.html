@@ -3777,6 +3777,18 @@ setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{
    requestAnimationFrame(()=>{m.classList.add('dslide');m.classList.remove('dout');m.style.transform='';setTimeout(()=>m.classList.remove('dslide'),200)})},180)});
  document.addEventListener('touchcancel',()=>{if(D){D=null;$('#main').style.transform=''}});
 })();
+/* ---------- 3D Анатомия (папка anatomy/) ----------
+   Чтобы спрятать раздел: A3D_ON=false. Карта мышц с монстром от него не зависит. */
+const A3D_ON=true,PZ3={open:false,v:null,hist:false,
+ close(){if(!this.open)return;this.open=false;document.body.classList.remove('lock');if(this.v)this.v.destroy();this.v=null}};
+if(A3D_ON){
+ const u3=new URL('anatomy/ui.js?v=1',/^https?:/.test(document.baseURI)?document.baseURI:'https://pruzhinasport-max.github.io/app/').href;
+ const lib0=TV.lib;TV.lib=()=>lib0().replace('</section>',`</section><button class="btn red wide" data-a="anat3d" style="margin:0 0 10px;display:flex;align-items:center;justify-content:center;gap:10px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20.5 7v10L12 22 3.5 17V7zM3.5 7 12 12l8.5-5M12 12v10"/></svg>${L(['3D Анатомия','3D Анатомія','3D Anatomy'])}</button>`);
+ A.anat3d=async()=>{if(PZ3.open)return;const tg=!!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData);
+  PZ3.open=true;document.body.classList.add('lock');if(!tg){try{history.pushState({pz:Date.now()},'')}catch(e){}}
+  try{const m=await import(u3);if(!PZ3.open)return;
+   PZ3.v=m.open({lang:S.lang,exName:id=>{const x=exById(id);return x?M3(x.n):''},onClose:()=>{if(tg)PZ3.close();else history.back()}})}
+  catch(e){if(PZ3.open){if(tg)PZ3.close();else history.back()}toast(L(['Не удалось открыть 3D. Проверьте интернет','Не вдалося відкрити 3D. Перевірте інтернет','Could not open 3D. Check your connection']))}}}
 /* ---------- системная кнопка «Назад» телефона — навигация внутри приложения ----------
    Запись в историю браузера добавляется только по нажатию пользователя (иначе Chrome её пропускает и «Назад» закрывает приложение). */
 (function(){
@@ -3793,11 +3805,12 @@ setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{
   if(key(s)!==key(last)){if(!restoring){stack.push(last);if(stack.length>60)stack.shift();if(!TGW)pushH()}last=s}tgUpd()};
  const restore=s=>{restoring=true;S.tab=s.tab;S.tsub=s.ts;cur=s.d;spCat=s.sp;S.recV=s.rv;S.mnSrc=s.ms;try{recCat=s.rc}catch(e){}const m=MNo();if(m){m.w=s.mw;m.day=s.md}save();render();restoring=false;last=snap();scrollTo(0,0)};
  const goBk=()=>{if(!$('#ov').hidden){byBack=true;close();byBack=false;return true}
+  if(PZ3.open){PZ3.close();return true}
   if(stack.length){restore(stack.pop());return true}return false};
  const ov=$('#ov');
  new MutationObserver(()=>{if(!ov.hidden&&!ovPushed){ovPushed=true;if(!TGW)pushH()}else if(ov.hidden&&ovPushed){ovPushed=false;if(!byBack&&!TGW){ign++;history.back()}}tgUpd()}).observe(ov,{attributes:true,attributeFilter:['hidden']});
  addEventListener('popstate',()=>{if(ign){ign--;return}goBk()});
- function tgUpd(){if(!TGW||!TGW.BackButton)return;try{(stack.length||!ov.hidden)?TGW.BackButton.show():TGW.BackButton.hide()}catch(e){}}
+ function tgUpd(){if(!TGW||!TGW.BackButton)return;try{(stack.length||!ov.hidden||PZ3.open)?TGW.BackButton.show():TGW.BackButton.hide()}catch(e){}}
  if(TGW&&TGW.BackButton){TGW.BackButton.onClick(()=>{goBk();tgUpd()});tgUpd()}
 })();
 /* ---------- голосовой ввод в поиске (упражнения, питание, спортпит) ---------- */
