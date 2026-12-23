@@ -1141,12 +1141,21 @@ function boingSynth(at){try{audioUnlock();const c=AC,t0=c.currentTime+(at||0),o=
  g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.55,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+.85);
  o.connect(g);g.connect(c.destination);o.start(t0);l.start(t0);o.stop(t0+.9);l.stop(t0+.9)}catch(e){}}
 function restCredit(){if(!TM.t0)return;const s=Math.min((Date.now()-TM.t0)/1000,TM.dur+1),d=S.days[today()],w=d&&(d.wo.find(woLive)||d.wo.slice().reverse().find(z=>z.t.startsWith('str')));if(w){w.rs=(w.rs||0)+s;save()}TM.t0=0}
-function startRest(sec){audioUnlock();restCredit();TM.t0=Date.now();S.rest=sec;save();TM.dur=sec;TM.end=Date.now()+sec*1000;
+/* таймер отдыха запоминается: свернули или закрыли приложение, страница перезапустилась — отсчёт продолжается с верного места */
+const RSK='pz-rest:'+location.pathname.replace(/index\.html$/,'');
+function restKeep(){try{TM.iv?localStorage.setItem(RSK,JSON.stringify({end:TM.end,dur:TM.dur,t0:TM.t0})):localStorage.removeItem(RSK)}catch(e){}}
+function restRestore(){let o=null;try{o=JSON.parse(localStorage.getItem(RSK))}catch(e){}if(!o||!o.end||TM.iv)return;TM.t0=o.t0||0;TM.dur=o.dur||90;TM.end=o.end;
+ if(o.end>Date.now()){restShow(S.rest||o.dur);return}
+ restCredit();restKeep();const ago=Math.round((Date.now()-o.end)/1000);if(ago<1800){render();toast(restAgo(ago))}}
+const restAgo=s=>s<3?t('restDone'):L(['Отдых закончился ','Відпочинок закінчився ','Rest ended '])+(s<60?s+L([' сек',' с',' s']):Math.floor(s/60)+L([' мин',' хв',' min']))+L([' назад — следующий подход!',' тому — наступний підхід!',' ago — next set!']);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&TM.iv)tick()});
+function startRest(sec){audioUnlock();restCredit();TM.t0=Date.now();S.rest=sec;save();TM.dur=sec;TM.end=Date.now()+sec*1000;restShow(sec)}
+function restShow(sec){
  const el=$('#timer');el.innerHTML=`<i id="tmBar"></i><div class="tmr"><span>${t('rest')} <b id="tmT"></b></span><button data-a="restAdd" data-d="-15">−15</button><button data-a="restAdd" data-d="15">+15</button><button data-a="restStop" aria-label="stop">×</button></div><div class="tmr tmc">${[60,90,120,180,300].map(v=>`<button data-a="restSet" data-v="${v}" class="${v===sec?'on':''}">${mmss(v)}</button>`).join('')}</div>`;
- el.hidden=false;clearInterval(TM.iv);TM.iv=setInterval(tick,250);tick();document.querySelectorAll('.restb').forEach(b=>b.textContent='⏱ '+mmss(sec))}
-function stopRest(){clearInterval(TM.iv);TM.iv=null;$('#timer').hidden=true;restCredit();const ae=document.activeElement;if(S.tab==='train'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render()}
+ el.hidden=false;clearInterval(TM.iv);TM.iv=setInterval(tick,250);restKeep();tick();document.querySelectorAll('.restb').forEach(b=>b.textContent='⏱ '+mmss(sec))}
+function stopRest(){clearInterval(TM.iv);TM.iv=null;restKeep();$('#timer').hidden=true;restCredit();const ae=document.activeElement;if(S.tab==='train'&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))render()}
 function tick(){const left=Math.ceil((TM.end-Date.now())/1000);
- if(left<=0){stopRest();boing(0);boing(.5);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}toast(t('restDone'));return}
+ if(left<=0){stopRest();if(document.hidden)try{window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(g=>g&&g.showNotification('⏱ '+t('restDone'),{tag:'pz-rest',vibrate:[200,100,200]}))}catch(e){}boing(0);boing(.5);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}toast(restAgo(-left));return}
  $('#tmT').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;$('#tmBar').style.width=`${(1-left/TM.dur)*100}%`}
 
 function rc(r){let g=0,k=0,p=0,f=0,c=0;r.ing.forEach(([id,gr])=>{const b=FB[id];g+=gr;k+=b.k*gr/100;p+=b.p*gr/100;f+=b.f*gr/100;c+=b.c*gr/100});
@@ -1655,7 +1664,7 @@ A.restSet=ds=>startRest(+ds.v);
 A.restStop=()=>stopRest();
 A.restPick=()=>modal(`<h3>${t('restTimer')}</h3><div class="rpick">${[60,90,120,180,300].map(v=>`<button class="btn${v===(S.rest||90)?' red':''}" data-a="restGo" data-v="${v}">${mmss(v)}</button>`).join('')}</div><p class="mute" style="font-size:13px;margin:12px 0 0">${t('restPickNote')}</p>`);
 A.restGo=ds=>{close();if(woStartAuto())render();startRest(+ds.v)};
-A.restAdd=ds=>{if(!TM.iv)return;const left=Math.ceil((TM.end-Date.now())/1000),nl=Math.max(5,Math.min(300,left+(+ds.d)));TM.end=Date.now()+nl*1000;TM.dur=Math.max(TM.dur,nl);S.rest=Math.max(30,Math.min(300,S.rest+(+ds.d)));save();tick()};
+A.restAdd=ds=>{if(!TM.iv)return;const left=Math.ceil((TM.end-Date.now())/1000),nl=Math.max(5,Math.min(300,left+(+ds.d)));TM.end=Date.now()+nl*1000;TM.dur=Math.max(TM.dur,nl);S.rest=Math.max(30,Math.min(300,S.rest+(+ds.d)));save();restKeep();tick()};
 A.delEx=ds=>{const ex=day().wo[+ds.i].ex,j=+ds.j,e=ex.splice(j,1)[0];save();render();undoBar(L(['Упражнение удалено','Вправу видалено','Exercise deleted']),()=>{ex.splice(Math.min(j,ex.length),0,e);save();render()})};
 A.delSet=ds=>{const e=day().wo[+ds.i].ex[+ds.j],k=+ds.k,x=e.s.splice(k,1)[0];save();render();knPlay();undoBar(t('delSetD'),()=>{e.s.splice(Math.min(k,e.s.length),0,x);save();render()})};
 /* ---------- прогрессия +5% и калькулятор разового максимума ---------- */
@@ -2275,6 +2284,7 @@ A.mzHow=ds=>{const f=ds.f==='1';
  <p class="note">${L(['<b>Правила:</b> мерить утром натощак, до еды и тренировки, раз в 1–2 недели в одинаковых условиях. Мягкая сантиметровая лента — плотно, но не перетягивая кожу, параллельно полу. Мышцы расслаблены, стоять прямо. Руки и ноги — с обеих сторон.','<b>Правила:</b> міряти вранці натщесерце, до їжі й тренування, раз на 1–2 тижні в однакових умовах. М’яка сантиметрова стрічка — щільно, але не перетягуючи шкіру, паралельно підлозі. М’язи розслаблені, стояти рівно. Руки й ноги — з обох боків.','<b>Rules:</b> measure in the morning on an empty stomach, before eating or training, every 1–2 weeks under the same conditions. Soft tape — snug but not squeezing, parallel to the floor. Muscles relaxed, stand straight. Arms and legs — both sides.'])}</p>
  <button class="btn red wide" data-a="close">${L(['Понятно','Зрозуміло','Got it'])}</button>`)};
 
+setTimeout(restRestore,0);
 render();
 
 if(!S.profile)settings(true);
