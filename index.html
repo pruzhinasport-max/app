@@ -236,6 +236,8 @@ body.mpOn{padding-bottom:calc(146px + env(safe-area-inset-bottom))}
 .mxlist{padding:8px 8px 12px}
 .mxtabs{display:flex;gap:6px;overflow-x:auto;padding:4px 4px 10px;scrollbar-width:none}.mxtabs::-webkit-scrollbar{display:none}
 .mxtabs button{flex:none;padding:7px 12px;border-radius:999px;border:1px solid #3a3a3e;background:#18181b;color:#ccc;font-weight:700;font-size:13px;white-space:nowrap}.mxtabs button.on{background:#e0101c;border-color:#ff4a52;color:#fff}
+.mxrows{max-height:296px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -2px;padding:0 2px;scrollbar-width:thin;scrollbar-color:#ff2a35 transparent;mask:linear-gradient(#000 calc(100% - 14px),transparent);-webkit-mask:linear-gradient(#000 calc(100% - 14px),transparent)}
+.mxrows::-webkit-scrollbar{width:4px}.mxrows::-webkit-scrollbar-thumb{background:#ff2a35;border-radius:2px}
 .mxr{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid #26262a;cursor:pointer}.mxr:last-of-type{border-bottom:0}
 .mxr.on{background:linear-gradient(90deg,rgba(225,16,28,.35),rgba(225,16,28,.08));border-radius:12px;border-bottom-color:transparent}
 .mxn{width:22px;text-align:center;color:#bbb;font-weight:800;flex:none}
@@ -2903,6 +2905,7 @@ A.mPlDel=ds=>{const m=MU(),p=(m.pls||[]).find(z=>z.id===ds.p);if(!p)return;
  modal(`<h3>${L(['Удалить плейлист «','Видалити плейлист «','Delete playlist “'])+esc(p.name)}»?</h3><p class="mute">${L(['Сами треки останутся во «Всех треках».','Самі треки залишаться у «Всіх треках».','The tracks stay in “All tracks”.'])}</p><div class="two" style="margin-top:12px"><button class="btn" data-a="close">${L(['Отмена','Скасувати','Cancel'])}</button><button class="btn red" data-a="mPlDelOk" data-p="${p.id}">${L(['Удалить','Видалити','Delete'])}</button></div>`)};
 A.mPlDelOk=ds=>{const m=MU();m.pls=(m.pls||[]).filter(z=>z.id!==ds.p);m.cur='all';save();close();render()};
 A.mSeekTo=()=>{};
+function mRowsScroll(){const r=document.getElementById('mxRows');if(!r)return;if(r.dataset.sc===String(mCur))return;const o=r.querySelector('.mxr.on');if(o)r.scrollTop=Math.max(0,o.offsetTop-r.offsetTop-r.clientHeight/2+o.clientHeight/2);r.dataset.sc=String(mCur)}
 C.mSeek=(ds,el)=>{if(mA.duration)mA.currentTime=+el.value;delete el.dataset.drag};
 C.mVol=(ds,el)=>{const v=+el.value/100;mA.volume=v;MU().vol=v;save()};
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='mxSeek'){t.dataset.drag=1;t.style.setProperty('--p',(t.value/(t.max||1)*100)+'%');const a=document.getElementById('mxCt');if(a)a.textContent=mT(+t.value)}
@@ -2952,7 +2955,7 @@ const MXI={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="curr
 const MXCOVER=`${BASE}img/ui/mus-cover.webp`;
 const mCov=x=>x&&x.art?x.art:MXCOVER;
 TV.music=()=>{const m=MU(),Q=mQ(),x=m.list.find(z=>z.id===mCur)||Q[0]||null,pl=(m.pls||[]).find(z=>z.id===m.cur),playing=!!mCur&&!mA.paused,vol=Math.round((m.vol===undefined?1:m.vol)*100);
- setTimeout(mMetaAll,300);
+ setTimeout(mMetaAll,300);setTimeout(()=>{const r=document.getElementById('mxRows');if(r&&window._mxST!==undefined&&window._mxSC===mCur)r.scrollTop=window._mxST;else mRowsScroll();if(r){r.onscroll=()=>{window._mxST=r.scrollTop;window._mxSC=mCur}}},0);
  const tabs=[['all',L(['Все треки','Усі треки','All tracks'])+` · ${m.list.length}`],['fav','❤ '+L(['Избранное','Обране','Favourites'])],...(m.pls||[]).map(p=>[p.id,esc(p.name)+` · ${p.ids.length}`])];
  return `<div class="mxhero" style="--hero:url(${BASE}img/ui/mus-hero.webp)">
   <button class="mximp" data-a="mImp" data-k="sp">${MXI.sp}<span><b>Spotify</b><small>${m.sp?'✓ '+L(['Подключено','Підключено','Connected']):'🔗 '+L(['Импорт','Імпорт','Import'])}</small></span></button>
@@ -2968,8 +2971,8 @@ TV.music=()=>{const m=MU(),Q=mQ(),x=m.list.find(z=>z.id===mCur)||Q[0]||null,pl=(
    <button class="${m.rp?'on':''}" data-a="mRp" aria-label="repeat">${MXI.rp}${m.rp===2?'<em>1</em>':''}</button></div>
   <div class="mxvol">${MXI.v0}<input id="mxVol" type="range" min="0" max="100" value="${vol}" data-c="mVol" style="--p:${vol}%">${MXI.v1}</div></div>
  <div class="mxcard mxlist"><div class="mxtabs">${tabs.map(([k,n])=>`<button class="${(m.cur||'all')===k?'on':''}" data-a="mCur" data-p="${k}">${n}</button>`).join('')}</div>
-  ${Q.length?Q.map((t,i)=>`<div class="mxr${t.id===mCur?' on':''}" data-a="mPick" data-id="${t.id}"><span class="mxn">${t.id===mCur?`<span class="mxbars${playing?' on':''}"><i></i><i></i><i></i></span>`:i+1}</span><img src="${mCov(t)}" alt=""><b>${esc(t.name)}</b><small>${t.d?mT(t.d):''}</small>
-   <button class="mxic" data-a="mFav" data-id="${t.id}" aria-label="fav">${MXI.heart(t.fav)}</button><button class="mxic" data-a="mMenu" data-id="${t.id}" aria-label="menu">${MXI.dots}</button></div>`).join('')
+  ${Q.length?`<div class="mxrows" id="mxRows">`+Q.map((t,i)=>`<div class="mxr${t.id===mCur?' on':''}" data-a="mPick" data-id="${t.id}"><span class="mxn">${t.id===mCur?`<span class="mxbars${playing?' on':''}"><i></i><i></i><i></i></span>`:i+1}</span><img src="${mCov(t)}" alt=""><b>${esc(t.name)}</b><small>${t.d?mT(t.d):''}</small>
+   <button class="mxic" data-a="mFav" data-id="${t.id}" aria-label="fav">${MXI.heart(t.fav)}</button><button class="mxic" data-a="mMenu" data-id="${t.id}" aria-label="menu">${MXI.dots}</button></div>`).join('')+`</div>`
   :`<p class="mute" style="padding:14px 6px;margin:0">${m.cur==='fav'?L(['Нажмите ♡ у трека, чтобы добавить его в избранное.','Натисніть ♡ біля треку, щоб додати його в обране.','Tap ♡ on a track to add it to favourites.']):pl?L(['Плейлист пуст — добавьте треки через ⋮ → «Добавить в плейлист».','Плейлист порожній — додайте треки через ⋮ → «Додати в плейлист».','Playlist is empty — add tracks via ⋮ → “Add to playlist”.']):L(muLbl.none)}</p>`}
   <div class="mxbot"><button class="${m.sh?'on':''}" data-a="mSh">${MXI.sh}<span>${L(['Вперемешку','Впереміш','Shuffle'])}</span></button><button class="${m.rp?'on':''}" data-a="mRp">${MXI.rp}<span>${m.rp===2?L(['Один трек','Один трек','Repeat one']):m.rp?L(['По кругу','По колу','Repeat']):L(['Без повтора','Без повтору','No repeat'])}</span></button><button data-a="mNewPl">${MXI.newpl}<span>${L(['Новый плейлист','Новий плейлист','New playlist'])}</span></button></div>
   ${pl?`<button class="link" style="display:block;margin:10px auto 0" data-a="mPlDel" data-p="${pl.id}">🗑 ${L(['Удалить плейлист','Видалити плейлист','Delete playlist'])}</button>`:''}</div>
