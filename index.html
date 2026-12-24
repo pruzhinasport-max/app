@@ -3916,6 +3916,7 @@ const premT={
  manage:['Управлять подпиской','Керувати підпискою','Manage subscription'],
  lt:['Доступно в Telegram-канале Pruzhina Sport Premium. Там же — полная версия приложения: дневник тренировок, счётчик калорий, программы и меню.','Доступно в Telegram-каналі Pruzhina Sport Premium. Там же — повна версія застосунку: щоденник тренувань, лічильник калорій, програми та меню.','Available in the Pruzhina Sport Premium Telegram channel, together with the full app: workout log, calorie counter, programs and meal plans.'],
  ltBuy:['Оформить Premium в Telegram','Оформити Premium у Telegram','Get Premium in Telegram'],
+ vid:['Видеоинструкция','Відеоінструкція','Video guide'],
  s1:['Оплата','Оплата','Pay'],s2:['Код','Код','Code'],s3:['Готово','Готово','Done'],
  s1t:['Оформите подписку в Telegram. После оплаты вернитесь сюда, здесь появится следующий шаг.','Оформіть підписку в Telegram. Після оплати поверніться сюди, тут з’явиться наступний крок.','Subscribe in Telegram. After paying, come back here for the next step.'],
  s1b:['Я уже оплатил(а)','Я вже оплатив(-ла)','I have already paid'],
@@ -3975,7 +3976,7 @@ const lpSet=n=>{try{localStorage.setItem('pz-step',JSON.stringify({n,t:Date.now(
 function lpWall(){const n=LP.n||lpStep(),bar=`<ol class="lps">${['s1','s2','s3'].map((k,i)=>`<li class="${i+1<n?'dn':i+1===n?'on':''}"${i+1===n?' aria-current="step"':''}><b>${i+1<n?'✓':i+1}</b>${pt(k)}</li>`).join('')}</ol>`,go=(k,m)=>`<button class="link" data-a="lpStep" data-n="${m}">${pt(k)}</button>`;
  return `<div class="lp">${bar}${n===1?`<p>${pt('s1t')}</p><a class="btn red wide" data-lpn="2" href="${TRIB_PREM}" target="_blank" rel="noopener">${pt('ltBuy')}</a>${go('s1b',2)}`
  :n===2?`<p>${pt('s2t')}</p><a class="btn red wide" data-lpn="3" href="${TG_CODE}" target="_blank" rel="noopener">${pt('ltGet')}</a>${go('s2b',1)}`
- :`<p>${pt('s3t')}</p><div class="lpr"><input id="lpK" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${pt('ltPh')}" aria-label="${pt('ltPh')}" value="${esc(LP.k)}">${navigator.clipboard&&navigator.clipboard.readText?`<button class="btn" data-a="lpPaste">${pt('ltPaste')}</button>`:''}</div><button class="btn red wide" id="lpGo" data-a="lpGo">${pt('ltOpen')}</button><p class="lpe" id="lpE" role="alert"></p>${go('s3b',2)}`}</div>`}
+ :`<p>${pt('s3t')}</p><div class="lpr"><input id="lpK" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${pt('ltPh')}" aria-label="${pt('ltPh')}" value="${esc(LP.k)}">${navigator.clipboard&&navigator.clipboard.readText?`<button class="btn" data-a="lpPaste">${pt('ltPaste')}</button>`:''}</div><button class="btn red wide" id="lpGo" data-a="lpGo">${pt('ltOpen')}</button><p class="lpe" id="lpE" role="alert"></p>${go('s3b',2)}`}<button class="btn wide" data-a="lpVid">${IC.vid} ${pt('vid')}</button></div>`}
 function premWall(){
  const inApp=!!PREM.svc;
  return `<section class="card pz-prem"><div class="pz-lock">🔒</div><h2>${pt('title')}</h2><p class="mute">${pt('sub')}</p>
@@ -3988,6 +3989,10 @@ function premModal(){modal(premWall())}
 A.premBuy=()=>premBuy();
 document.addEventListener('click',e=>{const x=e.target.closest('[data-lpn]');if(x)setTimeout(()=>lpSet(+x.dataset.lpn),400)}); // посилання відкриє Telegram, а тут уже чекає наступний крок
 A.lpStep=ds=>lpSet(+ds.n);
+// відео поверх вікна преміуму: після закриття людина лишається на своєму кроці
+A.lpVid=()=>{if($('#lpv'))return;const o=document.createElement('div');o.id='lpv';o.style.cssText='position:fixed;inset:0;z-index:9999;background:#070707;padding:calc(env(safe-area-inset-top,0px) + 60px) 0 env(safe-area-inset-bottom,0px);box-sizing:border-box';
+ o.innerHTML=`<video src="${BASE}videos/premium_iphone_${S.lang==='ru'?'ru':'uk'}.mp4" controls playsinline autoplay muted style="display:block;width:100%;height:100%;object-fit:contain"></video><button aria-label="${L(['Закрыть','Закрити','Close'])}" style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#2a2a2c;color:#fff;font-size:26px;line-height:44px;cursor:pointer">×</button>`;
+ o.querySelector('button').onclick=()=>{o.querySelector('video').pause();o.remove()};document.body.appendChild(o);o.querySelector('video').play().catch(()=>{})};
 A.lpPaste=async()=>{try{const v=await navigator.clipboard.readText();const i=$('#lpK');if(i&&v)i.value=v.trim()}catch(e){const i=$('#lpK');if(i)i.focus()}};
 A.lpGo=async()=>{if(LP.busy)return;const i=$('#lpK'),say=m=>{const e=$('#lpE');if(e)e.textContent=m};if(!i)return;
  const m=/(\d{1,15}\.[0-9a-f]{40})(?![0-9a-f])/i.exec(i.value);if(!m){say(pt('ltBad'));return}
