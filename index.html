@@ -3916,11 +3916,17 @@ const premT={
  manage:['Управлять подпиской','Керувати підпискою','Manage subscription'],
  lt:['Доступно в Telegram-канале Pruzhina Sport Premium. Там же — полная версия приложения: дневник тренировок, счётчик калорий, программы и меню.','Доступно в Telegram-каналі Pruzhina Sport Premium. Там же — повна версія застосунку: щоденник тренувань, лічильник калорій, програми та меню.','Available in the Pruzhina Sport Premium Telegram channel, together with the full app: workout log, calorie counter, programs and meal plans.'],
  ltBuy:['Оформить Premium в Telegram','Оформити Premium у Telegram','Get Premium in Telegram'],
- ltHow:['Уже оплатили? Откройте премиум здесь, все записи останутся на месте:','Вже оплатили? Відкрийте преміум тут, усі записи залишаться на місці:','Already subscribed? Unlock premium right here and keep all your records:'],
- ltGet:['1. Получить код в Telegram','1. Отримати код у Telegram','1. Get your code in Telegram'],
- ltPh:['2. Вставьте код сюда','2. Вставте код сюди','2. Paste the code here'],
+ s1:['Оплата','Оплата','Pay'],s2:['Код','Код','Code'],s3:['Готово','Готово','Done'],
+ s1t:['Оформите подписку в Telegram. После оплаты вернитесь сюда, здесь появится следующий шаг.','Оформіть підписку в Telegram. Після оплати поверніться сюди, тут з’явиться наступний крок.','Subscribe in Telegram. After paying, come back here for the next step.'],
+ s1b:['Я уже оплатил(а)','Я вже оплатив(-ла)','I have already paid'],
+ s2t:['Оплата прошла? Получите личный код: бот покажет его сразу. Скопируйте код и вернитесь сюда.','Оплата пройшла? Отримайте особистий код: бот покаже його одразу. Скопіюйте код і поверніться сюди.','Payment done? Get your personal code: the bot shows it right away. Copy it and come back here.'],
+ s2b:['Назад к оплате','Назад до оплати','Back to payment'],
+ s3t:['Вставьте код и откройте премиум. Все записи останутся на месте.','Вставте код і відкрийте преміум. Усі записи залишаться на місці.','Paste the code and unlock premium. All your records stay in place.'],
+ s3b:['Получить код ещё раз','Отримати код ще раз','Get the code again'],
+ ltGet:['Получить код','Отримати код','Get the code'],
+ ltPh:['Код из Telegram','Код із Telegram','Code from Telegram'],
  ltPaste:['Вставить','Вставити','Paste'],
- ltOpen:['3. Открыть премиум','3. Відкрити преміум','3. Unlock premium'],
+ ltOpen:['Открыть премиум','Відкрити преміум','Unlock premium'],
  ltBad:['Код неполный. Скопируйте его в боте ещё раз','Код неповний. Скопіюйте його в боті ще раз','The code is incomplete. Copy it from the bot again'],
  ltAuth:['Код не подошёл. Получите новый в боте','Код не підійшов. Отримайте новий у боті','This code did not work. Get a new one from the bot'],
  ltMem:['Подписка не найдена или закончилась. Оформите Premium и нажмите ещё раз','Підписку не знайдено або вона закінчилася. Оформіть Premium і натисніть ще раз','Subscription not found or expired. Subscribe and try again'],
@@ -3963,21 +3969,30 @@ async function premBuy(){
   else{await res.complete('fail');toast(pt('fail'))}
  }catch(e){/* користувач закрив вікно оплати */}
  PREM.busy=false}
+// шлях покупки на iPhone: 1 оплата → 2 код у боті → 3 вставити код. Крок пам'ятається, доки людина ходить у Telegram
+const lpStep=()=>{try{const c=JSON.parse(localStorage.getItem('pz-step')||'null');if(c&&Date.now()-c.t<864e5)return c.n}catch(e){}return LP.k?3:1};
+const lpSet=n=>{try{localStorage.setItem('pz-step',JSON.stringify({n,t:Date.now()}))}catch(e){}LP.n=n;document.querySelectorAll('.lp').forEach(e=>{e.outerHTML=lpWall()})};
+function lpWall(){const n=LP.n||lpStep(),bar=`<ol class="lps">${['s1','s2','s3'].map((k,i)=>`<li class="${i+1<n?'dn':i+1===n?'on':''}"${i+1===n?' aria-current="step"':''}><b>${i+1<n?'✓':i+1}</b>${pt(k)}</li>`).join('')}</ol>`,go=(k,m)=>`<button class="link" data-a="lpStep" data-n="${m}">${pt(k)}</button>`;
+ return `<div class="lp">${bar}${n===1?`<p>${pt('s1t')}</p><a class="btn red wide" data-lpn="2" href="${TRIB_PREM}" target="_blank" rel="noopener">${pt('ltBuy')}</a>${go('s1b',2)}`
+ :n===2?`<p>${pt('s2t')}</p><a class="btn red wide" data-lpn="3" href="${TG_CODE}" target="_blank" rel="noopener">${pt('ltGet')}</a>${go('s2b',1)}`
+ :`<p>${pt('s3t')}</p><div class="lpr"><input id="lpK" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${pt('ltPh')}" aria-label="${pt('ltPh')}" value="${esc(LP.k)}">${navigator.clipboard&&navigator.clipboard.readText?`<button class="btn" data-a="lpPaste">${pt('ltPaste')}</button>`:''}</div><button class="btn red wide" id="lpGo" data-a="lpGo">${pt('ltOpen')}</button><p class="lpe" id="lpE" role="alert"></p>${go('s3b',2)}`}</div>`}
 function premWall(){
  const inApp=!!PREM.svc;
  return `<section class="card pz-prem"><div class="pz-lock">🔒</div><h2>${pt('title')}</h2><p class="mute">${pt('sub')}</p>
  <ul>${['f1','f2','f3','f4'].map(k=>`<li>✓ ${pt(k)}</li>`).join('')}</ul>
- ${PZLITE?`<p class="note">${pt('lt')}</p><a class="btn red wide" href="${TRIB_PREM}" target="_blank" rel="noopener">${pt('ltBuy')}</a><div class="lp"><p>${pt('ltHow')}</p><a class="btn wide" href="${TG_CODE}" target="_blank" rel="noopener">${pt('ltGet')}</a><div class="lpr"><input id="lpK" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${pt('ltPh')}" aria-label="${pt('ltPh')}" value="${esc(LP.k)}">${navigator.clipboard&&navigator.clipboard.readText?`<button class="btn" data-a="lpPaste">${pt('ltPaste')}</button>`:''}</div><button class="btn red wide" id="lpGo" data-a="lpGo">${pt('ltOpen')}</button><p class="lpe" id="lpE" role="alert"></p></div></section>`:`<div class="pz-price"><b>${esc(PREM.price)}</b> <span>${pt('mo')}</span></div>
+ ${PZLITE?`${lpWall()}</section>`:`<div class="pz-price"><b>${esc(PREM.price)}</b> <span>${pt('mo')}</span></div>
  ${inApp?`<button class="btn red wide" data-a="premBuy">${pt('buy')}</button><p class="mute" style="font-size:12px;text-align:center;margin:8px 0 0">${pt('cancel')}</p>`
   :`<p class="note">${pt('web')}</p><a class="btn red wide" href="https://play.google.com/store/apps/details?id=${PREM.pkg}" target="_blank" rel="noopener">${pt('open')}</a>`}
  ${inApp?`<button class="link" data-a="premRestore" style="margin-top:10px;width:100%">${pt('restore')}</button>`:''}</section>`}`}
 function premModal(){modal(premWall())}
 A.premBuy=()=>premBuy();
+document.addEventListener('click',e=>{const x=e.target.closest('[data-lpn]');if(x)setTimeout(()=>lpSet(+x.dataset.lpn),400)}); // посилання відкриє Telegram, а тут уже чекає наступний крок
+A.lpStep=ds=>lpSet(+ds.n);
 A.lpPaste=async()=>{try{const v=await navigator.clipboard.readText();const i=$('#lpK');if(i&&v)i.value=v.trim()}catch(e){const i=$('#lpK');if(i)i.focus()}};
 A.lpGo=async()=>{if(LP.busy)return;const i=$('#lpK'),say=m=>{const e=$('#lpE');if(e)e.textContent=m};if(!i)return;
  const m=/(\d{1,15}\.[0-9a-f]{40})(?![0-9a-f])/i.exec(i.value);if(!m){say(pt('ltBad'));return}
  const k=m[1].toLowerCase(),b=$('#lpGo');LP.busy=true;b.disabled=true;say(pt('ltWait'));const a=await lpAsk(k);LP.busy=false;b.disabled=false;
- if(a==='ok'){LP.k=k;LP.ok=true;lpSave(Date.now()+7*864e5);if(!$('#ov').hidden)close();render();toast(pt('thanks'));return}
+ if(a==='ok'){LP.k=k;LP.ok=true;lpSave(Date.now()+7*864e5);LP.n=0;try{localStorage.removeItem('pz-step')}catch(e){}if(!$('#ov').hidden)close();render();toast(pt('thanks'));return}
  if(a==='member'){LP.k=k;LP.ok=false;lpSave(0)}say(pt(a==='member'?'ltMem':a==='auth'?'ltAuth':'ltNet'))};
 A.premRestore=()=>premCheck(true);
 A.premManage=()=>{window.open(`https://play.google.com/store/account/subscriptions?sku=${PREM.sku}&package=${PREM.pkg}`,'_blank')};
@@ -3994,13 +4009,15 @@ A.premShow=()=>premModal();
  '.pz-prem{text-align:center;padding:22px 18px}.pz-prem h2{margin:6px 0 4px;color:var(--red)}.pz-lock{font-size:40px}'+
  '.pz-prem ul{list-style:none;padding:0;margin:14px 0;text-align:left;display:grid;gap:8px}.pz-prem li{font-size:15px}'+
  '.pz-price{margin:14px 0}.pz-price b{font-size:30px}.pz-price span{color:var(--mute,#999)}'+
- '.lp a.btn{color:var(--ink);text-decoration:none}.lp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line,#444);display:grid;gap:10px;text-align:left}.lp p{margin:0;font-size:14px}.lpr{display:flex;gap:8px}.lpr input{flex:1;min-width:0;font-size:16px}.lpr .btn{flex:none}.lpe{color:var(--red);font-weight:600}.lpe:empty{display:none}'+
+ '.lp a.btn{text-decoration:none}.lp .link{justify-self:center;min-height:44px}.lps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 4px;padding:0;gap:6px}.lps li{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--mute,#999)}.lps b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor;font-size:14px}.lps .on{color:var(--ink);font-weight:700}.lps .on b{background:var(--red);border-color:var(--red);color:#fff}.lps .dn{color:#2ecc8f}.lp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line,#444);display:grid;gap:10px;text-align:left}.lp p{margin:0;font-size:14px}.lpr{display:flex;gap:8px}.lpr input{flex:1;min-width:0;font-size:16px}.lpr .btn{flex:none}.lpe{color:var(--red);font-weight:600}.lpe:empty{display:none}'+
  '.pz-prem-row{display:flex;gap:8px;align-items:center;margin-bottom:10px;padding:10px 12px;border-radius:12px;background:rgba(46,204,143,.12)}';
  document.head.appendChild(st)}
 
 /* ---------- iPhone-версія: усе застосунок відкритий, преміум (меню на 4 тижні, готові програми) — під замком з посиланням на Telegram Premium ---------- */
 if(PZLITE)document.documentElement.classList.add('lite');
 premCheck(false);lpCheck();
+// iPhone міг закрити застосунок, поки людина платила: показуємо крок, на якому вона зупинилась
+if(PZLITE&&!LP.ok)try{const c=JSON.parse(localStorage.getItem('pz-step')||'null');if(c&&c.n>1&&Date.now()-c.t<36e5){const tm=setInterval(()=>{if(LP.ok)clearInterval(tm);else if($('#ov').hidden){clearInterval(tm);premModal()}},600);setTimeout(()=>clearInterval(tm),9e4)}}catch(e){}
 PREM.last=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-PREM.last>36e5){PREM.last=Date.now();premCheck(false);lpCheck()}});
 
 }
