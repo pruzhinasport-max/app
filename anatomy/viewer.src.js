@@ -44,15 +44,17 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.5,.0)*mix(.7,1.1,fb),uSel);`)
   if(id==='_bones'){o.material=rim(st({color:0x4a4444,roughness:.5,metalness:.35}),.12,4);base.push(o)}
   else if(id==='_skin'){o.material=rim(st({color:0x151213,roughness:.45,metalness:.3,side:2}),.45,4);base.push(o)}
   else if(id==='_head'){o.material=rim(st({color:0x1b1718,roughness:.36,metalness:.55,envMap:env,envMapIntensity:.45,side:2}),.5,5);base.push(o)}
-  else if(id==='_chrome'){o.material=st({color:0xe9e6e6,roughness:.17,metalness:1,envMap:env,envMapIntensity:1.25});base.push(o)}
-  else if(id==='_eyes'){o.material=new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false,side:2})}
-  else if(id==='_halo'){o.material=new THREE.MeshBasicMaterial({color:0xe01008,toneMapped:false,side:2})}
+  else if(id==='_chrome'||id==='_edge'){o.material=st({color:0xc9c5c5,roughness:.2,metalness:1,envMap:env,envMapIntensity:1.25});base.push(o)}
+  else if(id==='_mask'){o.material=st({color:0x232326,roughness:.42,metalness:.5,envMap:env,envMapIntensity:.6,side:2});base.push(o)}
+  else if(id==='_gold'){o.material=st({color:0xffb400,roughness:.4,metalness:.1,emissive:0x8a5600,side:2});base.push(o)}
+  else if(id==='_eyes'){o.material=new THREE.MeshBasicMaterial({color:0xffd428,toneMapped:false,side:2})}
+  else if(id==='_halo'){o.material=new THREE.MeshBasicMaterial({color:0xd97400,toneMapped:false,side:2})}
   else if(id==='_fascia'){o.material=mat('itb',side,o);o.userData.fas=1;(mus._f=mus._f||[]).push(o)}
   else{o.material=mat(id,side,o);o.userData.mid=id;(mus[id]=mus[id]||{m:[],layer:o.userData.layer}).m.push(o)}}
  const fas=mus._f||[];delete mus._f;sc.add(gl.scene);
  let layer=0,sel='',hid=new Set();
  const app=()=>{for(const k in mus){const M=mus[k],v=!hid.has(k)&&!(layer===1&&M.layer===0&&k!==sel);for(const o of M.m){o.visible=v;o.material.userData.U.uSel.value=k===sel?1:0}}fas.forEach(o=>o.visible=!!(mus.lats&&mus.lats.m[0].visible));need=true;ask()};
- let fly=null;const C=new THREE.Vector3(0,.885,0);const dist=()=>{const h=1.88/2/Math.tan(cam.fov*Math.PI/360);return Math.max(h,h*.47/cam.aspect)};
+ let fly=null;const C=new THREE.Vector3(0,.885,0);const dist=()=>{const h=1.90/2/Math.tan(cam.fov*Math.PI/360);return Math.max(h,h*.47/cam.aspect)};
  const go=(tgt,th,ph,d,ms=520)=>{const s=new THREE.Spherical().setFromVector3(cam.position.clone().sub(ct.target));let dt=th-s.theta;dt=Math.atan2(Math.sin(dt),Math.cos(dt));fly={t0:performance.now(),ms,a:[ct.target.clone(),s.theta,s.phi,s.radius],b:[tgt.clone(),s.theta+dt,ph,d]};ask()};
  const anim=()=>{if(!fly)return 0;let k=Math.min(1,(performance.now()-fly.t0)/fly.ms);k=1-Math.pow(1-k,3);const{a,b}=fly,l=(x,y)=>x+(y-x)*k;ct.target.lerpVectors(a[0],b[0],k);cam.position.setFromSpherical(new THREE.Spherical(l(a[3],b[3]),l(a[2],b[2]),l(a[1],b[1]))).add(ct.target);if(k>=1)fly=null;return 1};
  const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();need=true;ask()};const ro=new ResizeObserver(size);ro.observe(box);size();
