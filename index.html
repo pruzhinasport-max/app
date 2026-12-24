@@ -3874,15 +3874,28 @@ const PREM={sku:'pruzhina_premium_monthly',pkg:'com.pruzhinasport.app',
  api:'https://pruzhina-billing.pruzhinasport.workers.dev',
  ok:false,svc:null,price:'800 ₴',busy:false};
 try{const c=JSON.parse(localStorage.getItem('pz-prem')||'null');if(c&&c.until>Date.now())PREM.ok=true}catch(e){}
-const isPrem=()=>PREM.ok;
+const isPrem=()=>PREM.ok||LP.ok;
 // Поки false — замок діє лише в застосунку з Google Play; true — і на сайті
 const PREM_WEB_LOCK=false;
 // Поки false — замок вимкнено і в застосунку (йде тестування); увімкнути перед запуском
 const PREM_APP_LOCK=false;
 // iPhone-версія (папка iphone/): увесь застосунок, але меню на 4 тижні та готові програми під замком; замок веде в Telegram Premium (Tribute)
 const PZLITE=!!window.PZ_LITE||/\/iphone\//.test(location.pathname);
-const TRIB_PREM='https://t.me/tribute/app?startapp=s1efV',TG_FULL='https://t.me/Pruzhinasportbot/app';
-const premLocked=()=>PZLITE||(!PREM.ok&&((!!PREM.svc&&PREM_APP_LOCK)||PREM_WEB_LOCK));
+const TRIB_PREM='https://t.me/tribute/app?startapp=s1efV',TG_FULL='https://t.me/Pruzhinasportbot/app',TG_CODE=TG_FULL+'?startapp=code';
+// Преміум за особистим кодом з бота: відкривається в тій самій іконці, записи лишаються. Підписку перевіряє pruzhina-app (той самий, що й у боті)
+const LP={ok:false,k:'',busy:false,gate:'https://pruzhina-app.pruzhinasport.workers.dev'};
+if(PZLITE)try{const c=JSON.parse(localStorage.getItem('pz-pass')||'null');if(c&&c.k){LP.k=c.k;LP.at=c.at||0;LP.ok=c.until>Date.now()}}catch(e){}
+const lpSave=until=>{LP.at=until?Date.now():0;try{localStorage.setItem('pz-pass',JSON.stringify({k:LP.k,until,at:LP.at}))}catch(e){}};
+async function lpAsk(k){const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000);
+ try{const r=await fetch(LP.gate,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k}),signal:c.signal});
+  if(r.status===200){clearTimeout(tm);c.abort();return 'ok'} // сам застосунок з відповіді не потрібен
+  const j=await r.json().catch(()=>null);return r.status===403&&j&&j.reason==='member'?'member':r.status===401?'auth':'net'}catch(e){return 'net'}finally{clearTimeout(tm)}}
+// немає зв'язку — доступ тримається до 7 днів від останньої вдалої перевірки
+async function lpCheck(){if(!PZLITE||!LP.k||LP.busy||(LP.ok&&Date.now()-LP.at<864e5))return;LP.busy=true;
+ let a=await lpAsk(LP.k);if(a==='member'){await new Promise(z=>setTimeout(z,3000));a=await lpAsk(LP.k)}LP.busy=false;const was=LP.ok;
+ if(a==='ok'){LP.ok=true;lpSave(Date.now()+7*864e5)}else if(a!=='net'){LP.ok=false;lpSave(0)}
+ if(was!==LP.ok&&$('#ov').hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))render()}
+const premLocked=()=>PZLITE?!LP.ok:(!PREM.ok&&((!!PREM.svc&&PREM_APP_LOCK)||PREM_WEB_LOCK));
 const premT={
  title:['Pruzhina Premium','Pruzhina Premium','Pruzhina Premium'],
  sub:['Авторские программы и меню тренера Pruzhina Sport','Авторські програми та меню тренера Pruzhina Sport','Coach-made programs and meal plans by Pruzhina Sport'],
@@ -3903,7 +3916,16 @@ const premT={
  manage:['Управлять подпиской','Керувати підпискою','Manage subscription'],
  lt:['Доступно в Telegram-канале Pruzhina Sport Premium. Там же — полная версия приложения: дневник тренировок, счётчик калорий, программы и меню.','Доступно в Telegram-каналі Pruzhina Sport Premium. Там же — повна версія застосунку: щоденник тренувань, лічильник калорій, програми та меню.','Available in the Pruzhina Sport Premium Telegram channel, together with the full app: workout log, calorie counter, programs and meal plans.'],
  ltBuy:['Оформить Premium в Telegram','Оформити Premium у Telegram','Get Premium in Telegram'],
- ltHave:['Уже есть подписка? Открыть полную версию','Вже є підписка? Відкрити повну версію','Already subscribed? Open the full app']};
+ ltHow:['Уже оплатили? Откройте премиум здесь, все записи останутся на месте:','Вже оплатили? Відкрийте преміум тут, усі записи залишаться на місці:','Already subscribed? Unlock premium right here and keep all your records:'],
+ ltGet:['1. Получить код в Telegram','1. Отримати код у Telegram','1. Get your code in Telegram'],
+ ltPh:['2. Вставьте код сюда','2. Вставте код сюди','2. Paste the code here'],
+ ltPaste:['Вставить','Вставити','Paste'],
+ ltOpen:['3. Открыть премиум','3. Відкрити преміум','3. Unlock premium'],
+ ltBad:['Код неполный. Скопируйте его в боте ещё раз','Код неповний. Скопіюйте його в боті ще раз','The code is incomplete. Copy it from the bot again'],
+ ltAuth:['Код не подошёл. Получите новый в боте','Код не підійшов. Отримайте новий у боті','This code did not work. Get a new one from the bot'],
+ ltMem:['Подписка не найдена или закончилась. Оформите Premium и нажмите ещё раз','Підписку не знайдено або вона закінчилася. Оформіть Premium і натисніть ще раз','Subscription not found or expired. Subscribe and try again'],
+ ltNet:['Не удалось проверить код. Проверьте интернет и попробуйте ещё раз','Не вдалося перевірити код. Перевірте інтернет і спробуйте ще раз','Could not check the code. Check your connection and try again'],
+ ltWait:['Проверяю…','Перевіряю…','Checking…']};
 const pt=k=>L(premT[k]);
 function premSave(until){PREM.ok=true;try{localStorage.setItem('pz-prem',JSON.stringify({until}))}catch(e){}}
 function premDrop(){PREM.ok=false;try{localStorage.removeItem('pz-prem')}catch(e){}}
@@ -3945,12 +3967,18 @@ function premWall(){
  const inApp=!!PREM.svc;
  return `<section class="card pz-prem"><div class="pz-lock">🔒</div><h2>${pt('title')}</h2><p class="mute">${pt('sub')}</p>
  <ul>${['f1','f2','f3','f4'].map(k=>`<li>✓ ${pt(k)}</li>`).join('')}</ul>
- ${PZLITE?`<p class="note">${pt('lt')}</p><a class="btn red wide" href="${TRIB_PREM}" target="_blank" rel="noopener">${pt('ltBuy')}</a><a class="btn wide" style="margin-top:10px" href="${TG_FULL}" target="_blank" rel="noopener">${pt('ltHave')}</a></section>`:`<div class="pz-price"><b>${esc(PREM.price)}</b> <span>${pt('mo')}</span></div>
+ ${PZLITE?`<p class="note">${pt('lt')}</p><a class="btn red wide" href="${TRIB_PREM}" target="_blank" rel="noopener">${pt('ltBuy')}</a><div class="lp"><p>${pt('ltHow')}</p><a class="btn wide" href="${TG_CODE}" target="_blank" rel="noopener">${pt('ltGet')}</a><div class="lpr"><input id="lpK" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${pt('ltPh')}" aria-label="${pt('ltPh')}" value="${esc(LP.k)}">${navigator.clipboard&&navigator.clipboard.readText?`<button class="btn" data-a="lpPaste">${pt('ltPaste')}</button>`:''}</div><button class="btn red wide" id="lpGo" data-a="lpGo">${pt('ltOpen')}</button><p class="lpe" id="lpE" role="alert"></p></div></section>`:`<div class="pz-price"><b>${esc(PREM.price)}</b> <span>${pt('mo')}</span></div>
  ${inApp?`<button class="btn red wide" data-a="premBuy">${pt('buy')}</button><p class="mute" style="font-size:12px;text-align:center;margin:8px 0 0">${pt('cancel')}</p>`
   :`<p class="note">${pt('web')}</p><a class="btn red wide" href="https://play.google.com/store/apps/details?id=${PREM.pkg}" target="_blank" rel="noopener">${pt('open')}</a>`}
  ${inApp?`<button class="link" data-a="premRestore" style="margin-top:10px;width:100%">${pt('restore')}</button>`:''}</section>`}`}
 function premModal(){modal(premWall())}
 A.premBuy=()=>premBuy();
+A.lpPaste=async()=>{try{const v=await navigator.clipboard.readText();const i=$('#lpK');if(i&&v)i.value=v.trim()}catch(e){const i=$('#lpK');if(i)i.focus()}};
+A.lpGo=async()=>{if(LP.busy)return;const i=$('#lpK'),say=m=>{const e=$('#lpE');if(e)e.textContent=m};if(!i)return;
+ const m=/(\d{1,15}\.[0-9a-f]{40})(?![0-9a-f])/i.exec(i.value);if(!m){say(pt('ltBad'));return}
+ const k=m[1].toLowerCase(),b=$('#lpGo');LP.busy=true;b.disabled=true;say(pt('ltWait'));const a=await lpAsk(k);LP.busy=false;b.disabled=false;
+ if(a==='ok'){LP.k=k;LP.ok=true;lpSave(Date.now()+7*864e5);if(!$('#ov').hidden)close();render();toast(pt('thanks'));return}
+ if(a==='member'){LP.k=k;LP.ok=false;lpSave(0)}say(pt(a==='member'?'ltMem':a==='auth'?'ltAuth':'ltNet'))};
 A.premRestore=()=>premCheck(true);
 A.premManage=()=>{window.open(`https://play.google.com/store/account/subscriptions?sku=${PREM.sku}&package=${PREM.pkg}`,'_blank')};
 // замки: готові програми і всі меню на 4 тижні
@@ -3966,13 +3994,14 @@ A.premShow=()=>premModal();
  '.pz-prem{text-align:center;padding:22px 18px}.pz-prem h2{margin:6px 0 4px;color:var(--red)}.pz-lock{font-size:40px}'+
  '.pz-prem ul{list-style:none;padding:0;margin:14px 0;text-align:left;display:grid;gap:8px}.pz-prem li{font-size:15px}'+
  '.pz-price{margin:14px 0}.pz-price b{font-size:30px}.pz-price span{color:var(--mute,#999)}'+
+ '.lp a.btn{color:var(--ink);text-decoration:none}.lp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line,#444);display:grid;gap:10px;text-align:left}.lp p{margin:0;font-size:14px}.lpr{display:flex;gap:8px}.lpr input{flex:1;min-width:0;font-size:16px}.lpr .btn{flex:none}.lpe{color:var(--red);font-weight:600}.lpe:empty{display:none}'+
  '.pz-prem-row{display:flex;gap:8px;align-items:center;margin-bottom:10px;padding:10px 12px;border-radius:12px;background:rgba(46,204,143,.12)}';
  document.head.appendChild(st)}
 
 /* ---------- iPhone-версія: усе застосунок відкритий, преміум (меню на 4 тижні, готові програми) — під замком з посиланням на Telegram Premium ---------- */
 if(PZLITE)document.documentElement.classList.add('lite');
-premCheck(false);
-PREM.last=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-PREM.last>36e5){PREM.last=Date.now();premCheck(false)}});
+premCheck(false);lpCheck();
+PREM.last=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-PREM.last>36e5){PREM.last=Date.now();premCheck(false);lpCheck()}});
 
 }
 

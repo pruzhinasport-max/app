@@ -19,6 +19,7 @@ const APP_BASE='https://pruzhinasport-max.github.io/app/';
 const TG=window.Telegram&&Telegram.WebApp;
 const uk=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user&&/^uk/.test(TG.initDataUnsafe.user.language_code||'');
 const T=(ru,ua)=>uk?ua:ru;
+const wantCode=!!(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param==='code');
 function screen(text,retry){
  document.getElementById('box').innerHTML=`<img src="../icon-512.png" alt=""><h1>Pruzhina Sport</h1><p>${text}</p>
  ${retry?`<button onclick="pzGo()">${T('Проверить ещё раз','Перевірити ще раз')}</button>`:''}
@@ -28,20 +29,33 @@ function screen(text,retry){
 function show(html){
  html=html.replace(/<head([^>]*)>/i,`<head$1><base href="${APP_BASE}">`);
  document.open();document.write(html);document.close()}
+function copy(v,b){const ok=()=>{b.textContent=T('✓ Код скопирован','✓ Код скопійовано')},old=()=>{const a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,999);let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();if(r)ok();else b.textContent=T('Выделите код и скопируйте','Виділіть код і скопіюйте')};
+ try{navigator.clipboard.writeText(v).then(ok,old)}catch(e){old()}}
+// екран з особистим кодом: ним преміум відкривається у вже встановленій іконці на iPhone
+function codeScreen(j){
+ const box=document.getElementById('box');
+ box.innerHTML=`<img src="../icon-512.png" alt="" style="width:96px;height:96px;border-radius:22px"><h1>${T('Ваш код Premium','Ваш код Premium')}</h1>
+ <p>${T('Скопируйте код, вернитесь в приложение Pruzhina Sport и вставьте его в окно с замком. Записи останутся на месте.','Скопіюйте код, поверніться в застосунок Pruzhina Sport і вставте його у вікно із замком. Записи залишаться на місці.')}</p>
+ <div id="cd" style="user-select:all;-webkit-user-select:all;word-break:break-all;background:#1a1a1a;border:1px solid #444;border-radius:12px;padding:12px;font:600 14px/1.5 ui-monospace,Menlo,monospace"></div>
+ <button id="cp">${T('Скопировать код','Скопіювати код')}</button><button class="g" id="op">${T('Открыть приложение в Telegram','Відкрити застосунок у Telegram')}</button>
+ <small style="font-size:13px;color:#aaa">${T('Код личный, работает, пока действует подписка. Не передавайте его другим.','Код особистий, працює, поки діє підписка. Не передавайте його іншим.')}</small>`;
+ document.getElementById('cd').textContent=j.pass;const b=document.getElementById('cp');b.onclick=()=>copy(j.pass,b);
+ document.getElementById('op').onclick=()=>{show(j.html);setTimeout(()=>iosBtn(j.pass),1500)}}
 function iosBtn(pass){
  const ios=(TG&&TG.platform==='ios')||/iP(hone|ad|od)/.test(navigator.userAgent);if(!ios)return;
  const url='https://pruzhinasport-max.github.io/app/ios/?k='+encodeURIComponent(pass);
- const b=document.createElement('button');b.textContent=T('📲 Иконка на iPhone','📲 Іконка на iPhone');
- b.style.cssText='position:fixed;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147483000;background:#e3000f;color:#fff;border:0;border-radius:999px;padding:10px 14px;font:800 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.5)';
- b.onclick=()=>{try{TG.openLink(url,{try_instant_view:false})}catch(e){location.href=url}};
- const x=document.createElement('span');x.textContent=' ×';x.style.cssText='margin-left:6px;opacity:.8';x.onclick=e=>{e.stopPropagation();b.remove()};b.appendChild(x);
- document.body.appendChild(b)}
+ const w=document.createElement('div');w.style.cssText='position:fixed;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147483000;display:flex;flex-direction:column;gap:8px;align-items:flex-end';
+ const mk=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='background:#e3000f;color:#fff;border:0;border-radius:999px;padding:12px 14px;font:800 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.5)';b.onclick=()=>f(b);w.appendChild(b);return b};
+ mk(T('🔑 Код для iPhone','🔑 Код для iPhone'),b=>copy(pass,b));
+ const b=mk(T('📲 Иконка на iPhone','📲 Іконка на iPhone'),()=>{try{TG.openLink(url,{try_instant_view:false})}catch(e){location.href=url}});
+ const x=document.createElement('span');x.textContent=' ×';x.style.cssText='margin-left:6px;opacity:.8';x.onclick=e=>{e.stopPropagation();w.remove()};b.appendChild(x);
+ document.body.appendChild(w)}
 function go(){
  if(!TG||!TG.initData){screen(T('Приложение открывается только через бота Pruzhina Sport в Telegram — для подписчиков канала.','Застосунок відкривається лише через бота Pruzhina Sport у Telegram — для підписників каналу.')+'<br><br><a href="https://t.me/Pruzhinasportbot/app">'+T('Открыть в Telegram','Відкрити в Telegram')+'</a>');return}
  try{TG.ready();TG.expand()}catch(e){}
  fetch(GATE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData})})
  .then(r=>r.json().catch(()=>({reason:'http'+r.status}))).then(j=>{
-  if(j&&j.ok&&j.html){show(j.html);if(j.pass)setTimeout(()=>iosBtn(j.pass),1500);return}
+  if(j&&j.ok&&j.html){if(j.pass&&wantCode){codeScreen(j);return}show(j.html);if(j.pass)setTimeout(()=>iosBtn(j.pass),1500);return}
   if(j&&j.reason==='member')screen(T('Приложение доступно подписчикам канала Pruzhina Sport. Оформите доступ и откройте снова.','Застосунок доступний підписникам каналу Pruzhina Sport. Оформіть доступ і відкрийте знову.'),true);
   else screen(T('Не удалось проверить доступ. Попробуйте ещё раз.','Не вдалося перевірити доступ. Спробуйте ще раз.')+'<br><small style="color:#666">код: '+((j&&j.reason)||'?')+'</small>',true)})
  .catch(()=>screen(T('Нет связи. Проверьте интернет и попробуйте ещё раз.','Немає зв’язку. Перевірте інтернет і спробуйте ще раз.'),true))}
