@@ -1,8 +1,8 @@
 /* © PRUZHINA SPORT — раздел «3D Анатомия». Экран поверх приложения; движок и модель грузятся только здесь.
    Модель тела: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, доработано PRUZHINA SPORT.
    Женская модель: положить female.glb рядом и передать model:'female'. */
-import {create} from './anat3d.js?v=2';
-const B=new URL('./',import.meta.url).href,SIZE={male:1663932};
+import {create} from './anat3d.js?v=3';
+const B=new URL('./',import.meta.url).href,SIZE={male:1679308};
 const T={
  t:['3D Анатомия','3D Анатомія','3D Anatomy'],s:['Поверхностные','Поверхневі','Surface'],d:['Глубокие','Глибокі','Deep'],
  fr:['Спереди','Спереду','Front'],sd:['Сбоку','Збоку','Side'],bk:['Сзади','Ззаду','Back'],rs:['Сброс','Скинути','Reset'],
@@ -35,7 +35,7 @@ let data=null;const glb={};
 async function load(model,prog){
  if(!data)data=await(await fetch(B+'muscles.json?v=1')).json();
  if(glb[model])return glb[model];
- const r=await fetch(B+model+'.glb?v=2');if(!r.ok)throw Error('net');
+ const r=await fetch(B+model+'.glb?v=3');if(!r.ok)throw Error('net');
  if(!r.body||!r.body.getReader)return glb[model]=await r.arrayBuffer();
  const rd=r.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;prog(Math.min(1,n/(SIZE[model]||n)))}
  const u=new Uint8Array(n);let o=0;for(const c of ch){u.set(c,o);o+=c.length}return glb[model]=u.buffer}

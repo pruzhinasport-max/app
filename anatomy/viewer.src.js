@@ -44,7 +44,7 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.5,.0)*mix(.7,1.1,fb),uSel);`)
   if(id==='_bones'){o.material=rim(st({color:0x4a4444,roughness:.5,metalness:.35}),.12,4);base.push(o)}
   else if(id==='_skin'){o.material=rim(st({color:0x151213,roughness:.45,metalness:.3,side:2}),.45,4);base.push(o)}
   else if(id==='_head'){o.material=rim(st({color:0x1b1718,roughness:.36,metalness:.55,envMap:env,envMapIntensity:.45,side:2}),.5,5);base.push(o)}
-  else if(id==='_chrome'||id==='_edge'){o.material=st({color:0xc9c5c5,roughness:.2,metalness:1,envMap:env,envMapIntensity:1.25});base.push(o)}
+  else if(id==='_chrome'||id==='_edge'){o.material=id==='_chrome'?new THREE.MeshPhysicalMaterial({color:0x9c0408,roughness:.26,metalness:1,envMap:env,envMapIntensity:1.15,clearcoat:.85,clearcoatRoughness:.07}):st({color:0xc9c5c5,roughness:.2,metalness:1,envMap:env,envMapIntensity:1.25});base.push(o)}
   else if(id==='_mask'){o.material=st({color:0x232326,roughness:.42,metalness:.5,envMap:env,envMapIntensity:.6,side:2});base.push(o)}
   else if(id==='_gold'){o.material=st({color:0xffb400,roughness:.4,metalness:.1,emissive:0x8a5600,side:2});base.push(o)}
   else if(id==='_eyes'){o.material=new THREE.MeshBasicMaterial({color:0xffd428,toneMapped:false,side:2})}
