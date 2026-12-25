@@ -2166,7 +2166,7 @@ function exInfo(id,canAdd){const x=exById(id);if(!x)return;const tech=typeof x.t
    X3BAD — под этими упражнениями пока чужой ролик: показываем только 3D, а ролик остаётся запасным, если 3D не загрузилось. */
 const X3_ON=true,X3BAD={hammer:1,hack:1,calf:1,french:1},X3={bench:'bench',incdb:'incline_db',dips:'dips',pushup:'pushup',pullup:'pullup',latpd:'pulldown',bbrow:'bb_row',tbar:'tbar',dbrow:'db_row',cablerow:'cable_row',deadlift:'deadlift',squat:'squat',legpress:'leg_press',legext:'leg_ext',legcurl:'leg_curl',rdl:'rdl',lunge:'lunges',calf:'calf_press',hamshould:'machine_shoulder_press',dbpress:'db_press',lateral:'lat_raise',reardelt:'rear_fly',reardelt_m:'reverse_pecdeck',bridge:'bridge',step_squat:'step_squat',kickback:'cable_kickback',shrug:'shrug',curl:'bb_curl',hammer:'hammer',french:'skull',pushdown:'pushdown',hack:'hack',crossover:'crossover',incline_bench:'incline_bench',lever_row:'lever_row',db_rdl:'db_rdl',calf_seat:'calf_seat',upright_row:'upright_row',db_curl:'db_curl',incline_db_curl:'incline_db_curl',cable_overhead_ext:'cable_overhead_ext',burpee:'burpee'};
 async function x3go(id){const w=$('#x3w');if(!X3_ON||!w||!X3[id])return;const v=w.querySelector('video'),bad=!!X3BAD[id];if(bad){w.className='dark';v.style.display='none'}
- let ok=false;try{ok=await (await import(new URL('anatomy/ex.js?v=4',/^https?:/.test(document.baseURI)?document.baseURI:'https://pruzhinasport-max.github.io/app/').href)).mount(w,{id:X3[id],lang:S.lang,keep:!bad})}catch(e){}
+ let ok=false;try{ok=await (await import(new URL('anatomy/ex.js?v=5',/^https?:/.test(document.baseURI)?document.baseURI:'https://pruzhinasport-max.github.io/app/').href)).mount(w,{id:X3[id],lang:S.lang,keep:!bad})}catch(e){}
  if(!ok&&w.isConnected){w.className='';if(v)v.style.display=''}}
 /* ---------- таймер отдыха + звук пружинки ---------- */
 let AC=null;const TM={end:0,dur:0,iv:null};
@@ -3799,7 +3799,7 @@ setInterval(woAskCheck,30000);document.addEventListener('visibilitychange',()=>{
 const A3D_ON=true,PZ3={open:false,v:null,hist:false,
  close(){if(!this.open)return;this.open=false;document.body.classList.remove('lock');if(this.v)this.v.destroy();this.v=null}};
 if(A3D_ON){
- const u3=new URL('anatomy/ui.js?v=3',/^https?:/.test(document.baseURI)?document.baseURI:'https://pruzhinasport-max.github.io/app/').href;
+ const u3=new URL('anatomy/ui.js?v=4',/^https?:/.test(document.baseURI)?document.baseURI:'https://pruzhinasport-max.github.io/app/').href;
  const lib0=TV.lib;TV.lib=()=>lib0().replace('</section>',`</section><button class="btn red wide" data-a="anat3d" style="margin:0 0 10px;display:flex;align-items:center;justify-content:center;gap:10px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20.5 7v10L12 22 3.5 17V7zM3.5 7 12 12l8.5-5M12 12v10"/></svg>${L(['3D Анатомия','3D Анатомія','3D Anatomy'])}</button>`);
  A.anat3d=async()=>{if(PZ3.open)return;const tg=!!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData);
   PZ3.open=true;document.body.classList.add('lock');if(!tg){try{history.pushState({pz:Date.now()},'')}catch(e){}}
