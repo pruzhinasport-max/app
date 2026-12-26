@@ -107,7 +107,7 @@ main{max-width:720px;margin:0 auto;padding:14px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-weight:800;padding:10px 14px;text-align:center}
 .btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;flex:none}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.plc{display:grid;gap:8px}.plc>small{color:var(--mute)}.plc>b{font-size:18px}.plc .link{justify-self:start}main .plc .btn.wide{justify-content:center}
+.plc{display:grid;gap:8px}.plc>small{color:var(--mute)}.plc>b{font-size:18px}.plc .link{justify-self:start}main .plc .btn.wide{justify-content:center}.fpb{display:grid;gap:6px;margin-top:8px;font-size:14px}.fpb .chip{justify-self:start}.fpr{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.fpr .chip{min-height:44px;font-size:15px}.fpr .chip.on{background:var(--red);border-color:var(--red);color:#fff}
 .btn.ghost{background:transparent}
 .btn.wide{width:100%}
 .mh{display:flex;align-items:center;gap:10px}.mh h3{flex:1}
@@ -2942,8 +2942,59 @@ document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(
 /* ---------- Меню на 4 недели (PRUZHINA SPORT) ---------- */
 const MN={d:null,w:0,day:(new Date().getDay()+6)%7,RAT:null,k:'menu4',all:{}};
 // два меню: menu4 — из книги NBLD, fs — реальное меню тренера из дневника FatSecret (28 дней)
-function mnUse(){const k=S.mnSrc==='fs'?'fs':'menu4',x=MN.all[k];MN.k=k;MN.d=x?x.d:null;MN.RAT=x?x.RAT:null}
+function mnUse(){const k=S.mnSrc==='fs'?'fs':'menu4',x=fpMenu(k);MN.k=k;MN.d=x?x.d:null;MN.RAT=x?x.RAT:null}
 function mnLoad(k,file){fetch(BASE+file).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.weeks){MN.all[k]={d:j,RAT:j.weeks.map(wk=>wk.map(d=>d.map(m=>{const v=[0,0,0,0];m.i.forEach(([kk,g])=>{const x=j.ing[kk].v;for(let q=0;q<4;q++)v[q]+=x[q]*g/100});return m.t.map((tt,q)=>v[q]?tt/v[q]:1)})))};mnUse();if(S.tab==='recipes'&&S.recV==='menu')render()}}).catch(()=>{})}
+
+/* ---------- предпочтения в еде: S.fp={ex,lk} — чего не ем / что люблю. Меню собирается заново из блюд без исключённых продуктов ---------- */
+// проверяется всё сразу: название, продукты и текст рецепта
+const FPX={m:[/говяд|телят|баран|свин|ветчин|колбас/i,['Красное мясо','Червоне м’ясо','Red meat']],c:[/куриц|курин|курич|курк|шашлык|цыпл/i,['Курица','Курка','Chicken']],t:[/индейк|індич/i,['Индейка','Індичка','Turkey']],f:[/лосос|хек|тунец|тунц|минта|карп|рыб|рыбн/i,['Рыба','Риба','Fish']],e:[/яйц|яич|яйк|котлет|зефир|novus/i,['Яйца','Яйця','Eggs']],d:[/молок|молоч|творог|творож|сыр(?!о[йемг]|ы[ехм]|ую|ые)|сметан|йогурт|кефир|кефір|протеин|сливоч|сливк|батончик|зефир|\bwhey\b/i,['Молочное и протеин','Молочне і протеїн','Dairy and whey']],n:[/орех|миндал|арахис|батончик|novus/i,['Орехи и арахис','Горіхи та арахіс','Nuts and peanuts']],h:[/шампин|гриб/i,['Грибы','Гриби','Mushrooms']],l:[/чечев|фасол|горох|нутов/i,['Бобовые','Бобові','Legumes']],w:[/хлеб|лаваш|макарон|булгур|овся|мук[аиоу]|мукой|тост|панировк|котлет|отбивн|батончик|вафл|печенье/i,['Хлеб, макароны, овсянка (глютен)','Хліб, макарони, вівсянка (глютен)','Bread, pasta, oats (gluten)']]};
+const FPL={m:FPX.m,c:FPX.c,t:FPX.t,f:FPX.f,e:[/яйц|яич|омлет|шакшук/i,FPX.e[1]],d:[/творог|творож|йогурт|сырник|кефир/i,['Творог и йогурт','Сир і йогурт','Cottage cheese and yogurt']],k:[/овся|гречк|рис(?!у)|булгур/i,['Каши и крупы','Каші та крупи','Grains']],b:[/ягод|банан|яблок|груш|апельсин/i,['Фрукты и ягоды','Фрукти та ягоди','Fruit and berries']],s:[/шоколад|мусс|морожен|печенье|кекс|запеканк|сырник/i,['Сладкое, но ПП','Солодке, але ПП','Healthy sweets']]};
+const FPB=[ // запасные простые блюда: [приём пищи, названия, продукты в граммах, рецепт]
+[0,['Овсянка на воде с бананом и арахисовой пастой','Вівсянка на воді з бананом і арахісовою пастою','Oatmeal on water with banana and peanut butter'],[['oats',60],['banana',100],['pb',15]],['Сварите хлопья на воде 3–5 мин, добавьте банан и пасту.','Зваріть пластівці на воді 3–5 хв, додайте банан і пасту.','Simmer the oats in water 3–5 min, add banana and peanut butter.']],
+[0,['Рисовая каша с ягодами и мёдом','Рисова каша з ягодами та медом','Rice porridge with berries and honey'],[['rice',70],['berries',150],['honey',10]],['Сварите рис на воде до мягкости, добавьте ягоды и мёд.','Зваріть рис на воді до м’якості, додайте ягоди й мед.','Cook the rice in water until soft, add berries and honey.']],
+[0,['Гречка с авокадо и помидором','Гречка з авокадо і помідором','Buckwheat with avocado and tomato'],[['buck',70],['avocado',60],['tomato',150]],['Сварите гречку 1:2, подавайте с авокадо и помидором.','Зваріть гречку 1:2, подавайте з авокадо й помідором.','Cook the buckwheat 1:2, serve with avocado and tomato.']],
+[2,['Яблоко с миндалём','Яблуко з мигдалем','Apple with almonds'],[['apple',150],['almond',20]],['Нарежьте яблоко, подавайте с миндалём.','Наріжте яблуко, подавайте з мигдалем.','Slice the apple, serve with almonds.']],
+[2,['Творог с бананом','Сир з бананом','Cottage cheese with banana'],[['cottage',150],['banana',80]],['Смешайте творог с нарезанным бананом.','Змішайте сир з нарізаним бананом.','Mix the cottage cheese with sliced banana.']],
+[2,['Греческий йогурт с ягодами','Грецький йогурт з ягодами','Greek yogurt with berries'],[['greek',200],['berries',150]],['Смешайте йогурт с ягодами.','Змішайте йогурт з ягодами.','Mix the yogurt with berries.']],
+[2,['Яйца с огурцом','Яйця з огірком','Eggs with cucumber'],[['eggs',110],['cucumb',150]],['Сварите яйца 9–10 мин, подавайте с огурцом.','Зваріть яйця 9–10 хв, подавайте з огірком.','Boil the eggs 9–10 min, serve with cucumber.']],
+[2,['Авокадо с огурцом и помидором','Авокадо з огірком і помідором','Avocado with cucumber and tomato'],[['avocado',80],['cucumb',100],['tomato',100]],['Нарежьте овощи и авокадо, посолите.','Наріжте овочі та авокадо, посоліть.','Chop the vegetables and avocado, add salt.']],
+[1,['Говядина с рисом и овощами','Яловичина з рисом та овочами','Beef with rice and vegetables'],[['beef',170],['rice',70],['veg',200],['oil',10]],['Сварите рис. Говядину нарежьте и тушите до мягкости, подавайте с овощами.','Зваріть рис. Яловичину наріжте й тушкуйте до м’якості, подавайте з овочами.','Cook the rice. Dice the beef and stew until tender, serve with vegetables.']],
+[1,['Чечевица с рисом и овощами','Сочевиця з рисом та овочами','Lentils with rice and vegetables'],[['lentil',80],['rice',40],['vegmix',200],['oil',10]],['Отварите чечевицу и рис, смешайте с тушёными овощами.','Відваріть сочевицю й рис, змішайте з тушкованими овочами.','Boil the lentils and rice, mix with stewed vegetables.']],
+[1,['Фасоль с гречкой и овощами','Квасоля з гречкою та овочами','Beans with buckwheat and vegetables'],[['beans',200],['buck',50],['veg',200],['oil',10]],['Сварите гречку, прогрейте фасоль, подавайте с овощами.','Зваріть гречку, прогрійте квасолю, подавайте з овочами.','Cook the buckwheat, warm the beans, serve with vegetables.']],
+[1,['Рис с овощами и авокадо','Рис з овочами та авокадо','Rice with vegetables and avocado'],[['rice',80],['vegmix',250],['avocado',60]],['Сварите рис, смешайте с тушёными овощами, сверху авокадо.','Зваріть рис, змішайте з тушкованими овочами, зверху авокадо.','Cook the rice, mix with stewed vegetables, top with avocado.']],
+[3,['Куриное филе с брокколи и рисом','Куряче філе з броколі та рисом','Chicken with broccoli and rice'],[['chicken',170],['broc',200],['rice',50],['oil',5]],['Обжарьте филе 6–8 мин до готовности, брокколи и рис отварите.','Обсмажте філе 6–8 хв до готовності, броколі та рис відваріть.','Fry the chicken 6–8 min until done, boil the broccoli and rice.']],
+[3,['Говядина с картофелем и салатом','Яловичина з картоплею та салатом','Beef with potato and salad'],[['beef',170],['potato',200],['veg',200],['oil',5]],['Говядину тушите до мягкости, картофель запеките, подавайте с салатом.','Яловичину тушкуйте до м’якості, картоплю запечіть, подавайте з салатом.','Stew the beef until tender, bake the potato, serve with salad.']],
+[3,['Омлет с овощами','Омлет з овочами','Vegetable omelette'],[['eggs',165],['whites',100],['vegmix',200],['oil',5]],['Обжарьте овощи, залейте взбитыми яйцами, готовьте под крышкой 5–7 мин.','Обсмажте овочі, залийте збитими яйцями, готуйте під кришкою 5–7 хв.','Fry the vegetables, pour in the beaten eggs, cook covered 5–7 min.']],
+[3,['Картофель с фасолью и салатом','Картопля з квасолею та салатом','Potato with beans and salad'],[['potato',200],['beans',150],['veg',200],['oil',10]],['Картофель запеките, фасоль прогрейте, подавайте с салатом.','Картоплю запечіть, квасолю прогрійте, подавайте з салатом.','Bake the potato, warm the beans, serve with salad.']],
+[3,['Картофель с овощами','Картопля з овочами','Potato with vegetables'],[['potato',300],['vegmix',250],['oil',10]],['Запеките картофель и овощи с маслом 30–35 мин при 200 °C.','Запечіть картоплю та овочі з олією 30–35 хв при 200 °C.','Bake the potato and vegetables with oil 30–35 min at 200 °C.']]];
+const FPC={rice:['c_rice',2.6],buck:['c_buck',2.5],lentil:['c_lentil',2.5],chicken:['c_chicken',.72],beef:['c_beef',.65]}; // меню в готовом виде: те же блюда в готовом весе
+const fpClean=(s,o)=>[...new Set(String(s||''))].filter(k=>o[k]).join('');
+const fpGet=()=>{const f=S.fp||{},ex=fpClean(f.ex,FPX);return{ex,lk:fpClean(f.lk,FPL).split('').filter(k=>!ex.includes(k)).join('')}};
+const fpKey=()=>{const f=fpGet();return f.ex+'/'+f.lk};
+const fpNames=(s,o)=>s.split('').map(k=>L(o[k][1])).join(', ');
+function fpRat(J,W){return W.map(wk=>wk.map(d=>d.map(m=>{const v=[0,0,0,0];m.i.forEach(([k,g])=>{const x=J.ing[k].v;for(let q=0;q<4;q++)v[q]+=x[q]*g/100});return m.t.map((t,q)=>v[q]?t/v[q]:1)})))}
+function fpWeeks(J,W,fp){
+ const hay=m=>(m.hay=m.hay||[m.n[0],...m.i.map(([k])=>J.ing[k].n[0]+(/whey/.test(k)?' протеин':'')),...((m.r&&m.r[0])||[])].join(' | ')),bad=m=>[...fp.ex].some(k=>FPX[k][0].test(hay(m))),like=m=>[...fp.lk].some(k=>FPL[k][0].test(m.n[0]+' '+m.i.map(([k2])=>J.ing[k2].n[0]).join(' '))),sl=(m,i)=>m.s??i;
+ const all={};W.forEach(w=>w.forEach(d=>d.forEach((m,i)=>{const s=sl(m,i);(all[s]=all[s]||new Map()).set(m.n[0],m)})));const pool={};
+ Object.keys(all).forEach(s=>{let a=[...all[s].values()].filter(m=>!bad(m));if(a.length<4){const bs=+s>3?2:+s;
+   FPB.filter(b=>b[0]===bs).forEach(b=>{const i=b[2].map(([k,g])=>J.ing[k]?[k,g]:FPC[k]&&J.ing[FPC[k][0]]?[FPC[k][0],Math.round(g*FPC[k][1]/5)*5]:null);if(i.some(x=>!x))return;
+    const t=[0,0,0,0];i.forEach(([k,g])=>J.ing[k].v.forEach((x,q)=>t[q]+=x*g/100));const m={n:b[1],i,t,r:b[3].map(z=>[z])};if(W[0][0].some(z=>z.s!=null))m.s=+s;if(!bad(m))a.push(m)})}pool[s]=a});
+ const use={},cnt=m=>use[m.n[0]]||0;W.forEach(w=>w.forEach(d=>d.forEach(m=>{if(!bad(m))use[m.n[0]]=cnt(m)+1})));
+ const prev={},flip={},out=W.map(w=>w.map(d=>{const day=[];d.forEach((m,i)=>{const s=sl(m,i);let x=m;const b=bad(m),lk=fp.lk&&!like(m)&&pool[s].some(like);if(lk)flip[s]=(flip[s]||0)+1;
+   if(b||(lk&&flip[s]%2)){const same=z=>z.n[0]===prev[s]||day.some(q=>q&&q.n[0]===z.n[0]);let c=pool[s];const L1=fp.lk?c.filter(like):[];if(L1.length>1&&(!b||flip[s]%2))c=L1;
+    const c2=c.filter(z=>!same(z));if(c2.length)c=c2;if(c.length)x=c.slice().sort((p,q)=>cnt(p)-cnt(q))[0];else if(b)x=null;if(x&&x!==m){use[x.n[0]]=cnt(x)+1;if(!b)use[m.n[0]]=cnt(m)-1}}
+   if(x)prev[s]=x.n[0];day.push(x)});return day.filter(Boolean)}));return out}
+const FPM={};
+function fpMenu(k){const x=MN.all[k],fp=fpGet();if(!x||!(fp.ex||fp.lk))return x;const key=k+'|'+fpKey();if(FPM[key])return FPM[key];
+ const J=Object.assign({},x.d,{weeks:fpWeeks(x.d,x.d.weeks,fp)});if(x.d.gain)J.gain=fpWeeks(x.d,x.d.gain,fp);return FPM[key]={d:J,RAT:fpRat(J,J.weeks)}}
+let FPE=null;
+const fpRow=(o,w)=>`<div class="fpr">${Object.keys(o).map(k=>`<button class="chip${FPE[w].includes(k)?' on':''}" aria-pressed="${FPE[w].includes(k)}" data-a="fpT" data-w="${w}" data-k="${k}">${esc(L(o[k][1]))}</button>`).join('')}</div>`;
+function fpDraw(){const y=$('.sheet').scrollTop;modal(`<h3>${L(['Мои предпочтения в еде','Мої вподобання в їжі','My food preferences'])}</h3><b>${L(['Чего не ем','Чого не їм','I don’t eat'])}</b>${fpRow(FPX,'ex')}<b>${L(['Что люблю','Що люблю','I like'])}</b>${fpRow(FPL,'lk')}
+ <p class="nsafe">${L(['При аллергии всё равно проверяй состав каждого блюда и упаковки: приложение подбирает по списку продуктов, но следов аллергенов не видит.','При алергії однаково перевіряй склад кожної страви та упаковки: застосунок підбирає за списком продуктів, але слідів алергенів не бачить.','If you have an allergy, still check every dish and label: the app goes by the ingredient list and cannot see traces.'])}</p><button class="btn red wide" data-a="fpOk">${L(['Собрать меню под меня','Скласти меню під мене','Build my menu'])}</button>`);$('.sheet').scrollTop=y}
+A.fpOpen=()=>{FPE=fpGet();fpDraw()};
+A.fpT=ds=>{const w=ds.w,k=ds.k;FPE[w]=FPE[w].includes(k)?FPE[w].replace(k,''):FPE[w]+k;const o=w==='ex'?'lk':'ex';if(FPE[w].includes(k))FPE[o]=FPE[o].replace(k,'');fpDraw()};
+A.fpOk=()=>{S.fp={ex:FPE.ex,lk:FPE.lk};save();close();mnUse();render();toast(L(['Меню пересобрано','Меню складено заново','Menu rebuilt']))};
+const fpBar=()=>{const f=fpGet();return `<div class="fpb">${f.ex?`<div>${L(['Без','Без','Without'])}: <b>${esc(fpNames(f.ex,FPX))}</b></div>`:''}${f.lk?`<div>${L(['Чаще','Частіше','More often'])}: <b>${esc(fpNames(f.lk,FPL))}</b></div>`:''}${[...'mctf'].every(k=>f.ex.includes(k))?`<div class="mute">${L(['Без мяса и рыбы белка может не хватать. Обсуди меню с тренером.','Без м’яса та риби білка може бракувати. Обговори меню з тренером.','Without meat and fish you may lack protein. Discuss the menu with your coach.'])}</div>`:''}<button class="chip" data-a="fpOpen">${f.ex||f.lk?L(['Изменить предпочтения','Змінити вподобання','Change preferences']):L(['Чего не ем и что люблю','Чого не їм і що люблю','What I don’t eat and like'])}</button></div>`};
 mnLoad('menu4','menu4.json');mnLoad('fs','menu_fs.json');
 const mnT=a=>a[S.lang==='uk'?1:S.lang==='en'?2:0];
 const MN_SLOT=[0,1,5,2];const mnSl=x=>x.m.s??x.mi;
@@ -2953,7 +3004,7 @@ function mnRound(k,g,grp){if(k==='whey')return 30*Math.min(2,Math.max(1,Math.rou
 function mnScale(wi,di){const[a,b]=mnSub(wi,di);return mnRaw(a,b)}
 // рекомпозиция: только дни, которые попадают в норму (±5% ккал) при жирах 0,6 г/кг
 let MN_RG=null;const mnRecOn=()=>(P().goal??1)===1&&!custOn();
-function mnGood(){const tg=mnTarget(),key=MN.k+'|'+tg.K+'|'+Math.round(tg.F);if(MN_RG&&MN_RG.key===key)return MN_RG.g;const g=new Set();
+function mnGood(){const tg=mnTarget(),key=MN.k+'|'+fpKey()+'|'+tg.K+'|'+Math.round(tg.F);if(MN_RG&&MN_RG.key===key)return MN_RG.g;const g=new Set();
  for(let w=0;w<4;w++)for(let d=0;d<7;d++){const k=mnRaw(w,d).reduce((a,x)=>a+x.tot[0],0);if(Math.abs(k-tg.K)<=tg.K*.05)g.add(w+'-'+d)}
  if(!g.size)for(let w=0;w<4;w++)for(let d=0;d<7;d++)g.add(w+'-'+d);MN_RG={key,g};return g}
 function mnSub(w,d){if(!MN.d||!mnRecOn())return[w,d];const g=mnGood();if(g.has(w+'-'+d))return[w,d];
@@ -3029,7 +3080,7 @@ function V_menu4(){
  const sd=mt('sd'),ml=mt('meals');
  return sw+(MN.k==='fs'?`<p class="note" style="margin:0 0 10px">${mt('fsInfo')}</p>`:'')+`<section class="card mn-top"><div class="mute" style="margin-bottom:6px">${mt('calc')}:</div>
  <div class="mn-tg"><div class="mc-kcal">${MI.kcal}<b>${fmt(tg.K)}</b><small>${t('kcal')}</small></div><div class="mc-protein">${MI.protein}<b>${fmt(tg.P)}</b><small>${t('protein')}, ${t('g')}</small></div><div class="mc-fat">${MI.fat}<b>${fmt(tg.F)}</b><small>${t('fat')}, ${t('g')}</small></div><div class="mc-carbs">${MI.carbs}<b>${fmt(tg.C)}</b><small>${t('carbs')}, ${t('g')}</small></div></div>
- <button class="chip" data-a="settings" style="margin-top:10px">${mt('change')}</button><div class="mn-raw">${MN.d.note?esc(mnT(MN.d.note)):mt('raw')}</div></section>
+ <button class="chip" data-a="settings" style="margin-top:10px">${mt('change')}</button>${fpBar()}<div class="mn-raw">${MN.d.note?esc(mnT(MN.d.note)):mt('raw')}</div></section>
  <div class="seg">${[0,1,2,3].map(i=>`<button data-a="mnW" data-w="${i}" class="${i===wi?'on':''}">${mt('week')} ${i+1}</button>`).join('')}</div>
  <div class="mn-days">${sd.map((d,i)=>`<button data-a="mnD" data-d="${i}" class="${i===di?'on':''}">${d}</button>`).join('')}</div>
  <h2 class="mn-h">${mt('week')} ${wi+1} · ${esc(mt('days')[di])}</h2>${(()=>{const[a,b]=mnSub(wi,di);return a!==wi||b!==di?`<div class="mn-raw" style="background:#00251a;border-color:#2ecc8f;color:#b9f5dc;margin:0 0 12px">${esc(mt('subn').replace('{x}',mt('week')+' '+(a+1)+' · '+mt('days')[b]))}</div>`:''})()}
@@ -3100,8 +3151,8 @@ A.progAdd=ds=>{if(cur<today()){toast(L(['В прошедший день вста
 
 
 /* ---------- план от тренера (онлайн-ведение): приходит ссылкой startapp=plan_… из кабинета, без данных о здоровье ---------- */
-function planParse(c){const m=/^plan_([fm])_(\d{2})_(\d{3})_(\d{3,4})_(\d{1,4})_([012])_([a-z0-9]{1,5})_([1-7])_([ru])(?:_([ny])([wa]))?$/.exec(String(c||''));if(!m)return null;
- const x={code:m[0],sex:m[1],age:+m[2],height:+m[3],weight:+m[4]/10,tw:+m[5]/10,goal:+m[6],prog:PROGS.some(p=>p.id===m[7])?m[7]:'',per:+m[8],lang:m[9]==='u'?'uk':'ru',nax:m[10]==='n'?1:0,cd:m[11]||'a'};
+function planParse(c){const m=/^plan_([fm])_(\d{2})_(\d{3})_(\d{3,4})_(\d{1,4})_([012])_([a-z0-9]{1,5})_([1-7])_([ru])(?:_([ny])([wa]))?(?:_e([a-z]+))?(?:_l([a-z]+))?$/.exec(String(c||''));if(!m)return null;
+ const x={code:m[0],sex:m[1],age:+m[2],height:+m[3],weight:+m[4]/10,tw:+m[5]/10,goal:+m[6],prog:PROGS.some(p=>p.id===m[7])?m[7]:'',per:+m[8],lang:m[9]==='u'?'uk':'ru',nax:m[10]==='n'?1:0,cd:m[11]||'a',ex:fpClean(m[12],FPX),lk:fpClean(m[13],FPL)};
  return x.age<18||x.height<120||x.height>230||x.weight<30||x.weight>300?null:x}
 let PLN=null;
 // вправи з осьовим навантаженням: у плані «без осьових» їх прибираємо, програма в загальному списку лишається повною
@@ -3119,14 +3170,14 @@ function planOffer(x){PLN=x;if(!S.profile)S.lang=x.lang;
  const K=target(),g=macroGoals();S.profile=op;if(ow===undefined)delete S.weights[today()];else S.weights[today()]=ow;cur=oc;
  const p=PROGS.find(q=>q.id===x.prog);render();
  modal(`<h3>${L(['Твой план от тренера','Твій план від тренера','Your plan from the coach'])}</h3><p class="mute" style="margin-top:-4px">${esc(t('goals')[x.goal])}</p>
- <section class="card" style="padding:12px"><b>${t('food')}: ${fmt(K)} ${t('kcal')}</b><div style="margin-top:4px">${t('pS')} ${gTxt(g.p)} · ${t('fS')} ${gTxt(g.f)} · ${t('cS')} ${gTxt(g.c)} ${t('g')}</div><div class="mute" style="margin-top:4px;font-size:14px">${L(['Меню на 4 недели пересчитается под эту норму.','Меню на 4 тижні перерахується під цю норму.','The 4-week menu will be recalculated for this target.'])}</div></section>
+ <section class="card" style="padding:12px"><b>${t('food')}: ${fmt(K)} ${t('kcal')}</b><div style="margin-top:4px">${t('pS')} ${gTxt(g.p)} · ${t('fS')} ${gTxt(g.f)} · ${t('cS')} ${gTxt(g.c)} ${t('g')}</div><div class="mute" style="margin-top:4px;font-size:14px">${L(['Меню на 4 недели пересчитается под эту норму.','Меню на 4 тижні перерахується під цю норму.','The 4-week menu will be recalculated for this target.'])}${x.ex?`<br>${L(['Без','Без','Without'])}: ${esc(fpNames(x.ex,FPX))}`:''}${x.lk?`<br>${L(['Чаще','Частіше','More often'])}: ${esc(fpNames(x.lk,FPL))}`:''}</div></section>
  ${p?`<section class="card" style="padding:12px"><b>${esc(PG2(p.title))}</b><div class="mute" style="margin-top:4px;font-size:14px">${L(['Тренировок в неделю','Тренувань на тиждень','Workouts per week'])}: ${x.per}${x.nax?`<br>${L(['Без упражнений с осевой нагрузкой','Без вправ з осьовим навантаженням','No spine-loading exercises'])}`:''}</div></section>`:''}
  <section class="card" style="padding:12px"><b>${L(['Кардио','Кардіо','Cardio'])}</b><div class="mute" style="margin-top:4px;font-size:14px">${x.cd==='w'?L(['Ходьба на дорожке или орбитрек','Ходьба на доріжці або орбітрек','Treadmill walking or elliptical']):L(['На выбор','На вибір','Your choice'])}</div></section>
- <p class="nsafe">${L(['Есть аллергия или что-то болит? Напиши тренеру до начала. Продукты, на которые аллергия, в меню нужно заменить: само приложение их не убирает.','Є алергія або щось болить? Напиши тренеру до початку. Продукти, на які алергія, у меню треба замінити: сам застосунок їх не прибирає.','Any allergy or pain? Tell your coach before you start. Replace foods you are allergic to: the app does not remove them.'])} ${normSafe()}</p>
+ <p class="nsafe">${L(['Есть аллергия или что-то болит? Напиши тренеру до начала. При аллергии проверяй состав каждого блюда и упаковки.','Є алергія або щось болить? Напиши тренеру до початку. При алергії перевіряй склад кожної страви та упаковки.','Any allergy or pain? Tell your coach before you start. With an allergy, check every dish and label.'])} ${normSafe()}</p>
  ${op?`<p class="mute" style="font-size:14px">${L(['Вес, рост и цель в профиле заменятся на эти. Записи в дневнике останутся.','Вага, зріст і мета у профілі заміняться на ці. Записи в щоденнику залишаться.','Weight, height and goal in your profile will be replaced. Your records stay.'])}</p>`:''}
  <button class="btn red wide" data-a="planOk">${L(['Принять план','Прийняти план','Accept the plan'])}</button>`)}
 A.planOk=()=>{const x=PLN;if(!x)return;const old=S.profile||{};S.profile={sex:x.sex,age:x.age,height:x.height,weight:x.weight,goal:x.goal,tw:x.tw};if(old.cust)S.profile.cust=Object.assign({},old.cust,{on:false});
- S.weights[today()]=x.weight;S.plan={code:x.code,prog:x.prog,per:x.per,nax:x.nax,cd:x.cd,from:today()};PLN=null;cur=today();S.tab='train';S.tsub='log';save();close();render();scrollTo(0,0);toast(L(['План принят','План прийнято','Plan accepted']))};
+ S.weights[today()]=x.weight;S.plan={code:x.code,prog:x.prog,per:x.per,nax:x.nax,cd:x.cd,from:today()};S.fp={ex:x.ex,lk:x.lk};mnUse();PLN=null;cur=today();S.tab='train';S.tsub='log';save();close();render();scrollTo(0,0);toast(L(['План принят','План прийнято','Plan accepted']))};
 // кардіо з плану: «w» — лише ходьба на доріжці або орбітрек, інакше на вибір
 function planCd(){if(!S.plan||cur<today())return'';const b=(x,n)=>`<button class="btn" data-a="planCdAdd" data-t="${x}">${n}</button>`;return `<section class="card plc"><small>${L(['Кардио по плану','Кардіо за планом','Cardio plan'])}</small>${S.plan.cd==='w'?`<div class="two">${b('walk',L(['Ходьба на дорожке','Ходьба на доріжці','Treadmill walk']))}${b('ellip',L(['Орбитрек','Орбітрек','Elliptical']))}</div>`:`<button class="btn wide" data-a="addWo">${L(['Выбрать кардио','Обрати кардіо','Choose cardio'])}</button>`}</section>`}
 A.planCdAdd=ds=>{if(cur<today()||!['walk','ellip'].includes(ds.t))return;day().wo.push({t:ds.t,min:30,ex:[],name:ds.t==='walk'?L(['Ходьба на дорожке','Ходьба на доріжці','Treadmill walk']):L(['Орбитрек','Орбітрек','Elliptical'])});save();render();toast(L(['Кардио добавлено, поправь минуты','Кардіо додано, виправ хвилини','Cardio added, set your minutes']))};
