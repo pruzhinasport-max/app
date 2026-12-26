@@ -6,7 +6,7 @@ const TG=window.Telegram&&Telegram.WebApp,inTg=!!(TG&&TG.initData),ios=/iP(hone|
 const LG=['ru','uk','en'];let li=LG.indexOf(st.get('lang'));if(li<0)li=/^uk/.test((inTg&&TG.initDataUnsafe.user||{}).language_code||navigator.language||'')?1:0;
 const T={full:['Анатомия силовых упражнений','Анатомія силових вправ','Strength exercise anatomy'],ttl:['Анатомия упражнений','Анатомія вправ','Exercise anatomy'],m:['3D-модель','3D-модель','3D model'],e:['Упражнения','Вправи','Exercises'],
  q:['Поиск упражнения','Пошук вправи','Search exercises'],all:['Все','Усі','All'],d3:['С 3D','З 3D','With 3D'],
- n:['Упражнений','Вправ','Exercises'],no:['Ничего не нашлось. Попробуй другое слово или группу.','Нічого не знайшлося. Спробуй інше слово або групу.','Nothing found. Try another word or group.'],
+ h1:['С 3D и видео','З 3D і відео','With 3D and video'],h2:['Остальные упражнения','Інші вправи','Other exercises'],n:['Упражнений','Вправ','Exercises'],no:['Ничего не нашлось. Попробуй другое слово или группу.','Нічого не знайшлося. Спробуй інше слово або групу.','Nothing found. Try another word or group.'],
  bk:['Все упражнения','Усі вправи','All exercises'],tech:['Техника','Техніка','Technique'],mw:['Мышцы на 3D-модели','М’язи на 3D-моделі','Muscles on the 3D model'],mh:['Нажми на мышцу, она подсветится на модели.','Натисни на м’яз, він підсвітиться на моделі.','Tap a muscle to highlight it on the model.'],
  pr:['Основные','Основні','Primary'],se:['Вспомогательные','Допоміжні','Secondary'],
  md:['Информация для тренировок, не заменяет консультацию врача.','Інформація для тренувань, не замінює консультацію лікаря.','For training information only, not a substitute for medical advice.'],
@@ -42,7 +42,10 @@ function list(){const q=$('#q').value.trim().toLowerCase();
  $('#ch').innerHTML=[['all',t('all')],['3d',t('d3')],...GR.map((g,i)=>[String(i),g[li]])].map(([k,n])=>`<button data-a="grp" data-id="${k}" class="${grp===k?'on':''}" aria-pressed="${grp===k}">${n}</button>`).join('');
  const r=EX.filter(x=>(grp==='all'||(grp==='3d'?x.x3:x.g===+grp))&&(!q||x.n.join(' ').toLowerCase().includes(q)));
  $('#ct').textContent=r.length?`${t('n')}: ${r.length}`:t('no');
- $('#ls').innerHTML=r.map(x=>{const im=x.x3?`t/${x.x3}.webp`:x.ph?`../videos/${x.ph}.jpg`:'';return`<button class="it${im?'':' np'}" data-a="exInfo" data-id="${x.id}">${im?`<img src="${im}" alt="" loading="lazy" width="76" height="76">`:''}<span><b>${esc(name(x))}</b><small>${esc(x.p.map(mu).join(', '))}</small></span>${x.x3?'<em>3D</em>':''}</button>`}).join('')}
+ const card=x=>{const im=x.x3?`t/${x.x3}.webp`:x.ph?`../videos/${x.ph}.jpg`:'';return`<button class="it${im?'':' np'}" data-a="exInfo" data-id="${x.id}">${im?`<img src="${im}" alt="" loading="lazy" width="76" height="76">`:''}<span><b>${esc(name(x))}</b><small>${esc(x.p.map(mu).join(', '))}</small></span>${x.x3?'<em>3D</em>':''}</button>`};
+ /* сначала упражнения с 3D и видео (есть x3), потом остальные: новое с x3 само встанет наверх */
+ const A=r.filter(x=>x.x3),B=r.filter(x=>!x.x3),h=(k,a)=>a.length&&A.length&&B.length?`<h2 class="gh">${t(k)} <small>${a.length}</small></h2>`:'';
+ $('#ls').innerHTML=h('h1',A)+A.map(card).join('')+h('h2',B)+B.map(card).join('')}
 async function exercise(id){const x=by[id];if(!x)return;cur=id;const my=++tok;show();
  let a=x.a.slice(),b=x.b.filter(k=>!a.includes(k));if(!a.length)a=x.p.map(k=>FB[k]).filter(k=>!b.includes(k));if(!x.a.length&&!x.b.length)b=x.s.map(k=>FB[k]).filter(k=>!a.includes(k));
  const bt=(k,c)=>M&&M[k]?`<button class="${c}" data-a="mus" data-id="${k}">${esc(M[k].n[li])}</button>`:'';
