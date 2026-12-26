@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Анкета клієнта — Pruzhina Sport</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#070707">
+<meta property="og:title" content="Анкета клієнта — PRUZHINA SPORT"><meta property="og:description" content="Онлайн-ведення з тренером Олексієм. 5 хвилин — і починаємо."><meta property="og:image" content="https://pruzhinasport-max.github.io/app/icon-512.png">
+<link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070707;--card:#151112;--ink:#f4f1ea;--mut:#b3aca0;--line:#4a2320;--red:#d81f16;--hot:#ff5a4d;--soft:#2a0f0d;--bot:env(safe-area-inset-bottom,0px)}
+html.lt{color-scheme:light;--bg:#f3f3f5;--card:#fff;--ink:#151517;--mut:#5c5c64;--line:#d9bfc0;--hot:#b3140c;--soft:#fbe4e2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+h1,h2,.br{font-family:"Exo 2",Inter,sans-serif;font-style:italic;font-weight:900;line-height:1.12;margin:0;text-wrap:balance}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px}
+.hr{display:flex;align-items:center;gap:10px;max-width:640px;margin:auto}.hr img{width:40px;height:40px;border-radius:10px}.br{flex:1;font-size:18px}.br i{color:var(--hot)}
+.hr button{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;display:grid;place-items:center}
+.hr svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.bar{max-width:640px;margin:8px auto 0;height:5px;border-radius:5px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+main{max-width:640px;margin:auto;padding:18px 14px calc(110px + var(--bot))}
+.hero{position:relative;border-radius:18px;overflow:hidden;background:#120606;color:#fff;margin-bottom:18px;min-height:210px;display:flex;align-items:flex-end}
+.hero img{position:absolute;right:0;top:0;height:100%;width:100%;object-fit:cover;object-position:right center}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0303 18%,#0a0303b0 50%,#0a030300 78%)}
+.hero div{position:relative;z-index:1;padding:18px;max-width:72%}.hero h1{font-size:27px}.hero p{margin:8px 0 0;color:#e8dcd6;font-size:15px}
+.st{color:var(--hot);font-weight:700;font-size:14px;margin:0 0 4px}h2{font-size:25px;margin-bottom:16px}
+.f{margin:0 0 20px;border:0;padding:0;min-width:0}.f>label,.f>legend{display:block;font-weight:600;margin-bottom:7px;padding:0}.f small,.nt{color:var(--mut);font-size:14px}.f>small{display:block;margin:-3px 0 7px}
+input:not([type=checkbox]),textarea{width:100%;border:1px solid var(--line);border-radius:13px;background:var(--card);padding:12px 14px;min-height:50px;font-size:16px}textarea{min-height:96px;resize:vertical;display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g2 .f{margin-bottom:16px}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op button{min-height:46px;padding:9px 15px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;text-align:left}.op [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.op.col{display:grid}.g2 .op button{flex:1;text-align:center;padding:9px 8px}
+.er{color:var(--hot);font-size:14px;font-weight:600;margin:6px 0 0}.bad input,.bad textarea{border-color:var(--hot)}
+.al{border-radius:13px;background:var(--soft);border:1px solid var(--line);padding:12px 14px;margin:0 0 20px;font-size:15px}
+.f>label.ck{display:flex;font-weight:400;margin:0;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}.ck input{width:26px;height:26px;flex:none;accent-color:var(--red);margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Inter,system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 16px;-webkit-user-select:text;user-select:text}
+ol{margin:0 0 16px;padding-left:22px}ol li{margin:5px 0}
+.go{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:16px;padding:12px;text-align:center;text-decoration:none}.go.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}.go+.go{margin-top:10px}
+footer{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px calc(10px + var(--bot))}footer div{max-width:640px;margin:auto;display:flex;gap:10px}footer .go{margin:0!important}footer .g{flex:0 0 36%}
+.cp{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
+#wm{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180'%3E%3Ctext x='10' y='110' transform='rotate(-30 130 90)' font-family='Arial' font-size='18' font-weight='700' fill='%23ff3b44'%3E© PRUZHINA SPORT%3C/text%3E%3C/svg%3E")}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="hr"><img src="../icon-192.png" alt=""><div class="br">PRUZHINA <i>SPORT</i></div><button id="lng" type="button"></button><button id="thm" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div><div class="bar"><i id="pb"></i></div></header>
+<main id="m"></main><footer><div id="ft"></div></footer><div id="wm"></div>
+<script>
+/* © PRUZHINA SPORT — анкета клієнта. Відповіді нікуди не відправляються самі: лише копіюються на телефоні клієнта. */
+const CHAT='https://t.me/alekseipruzhina',K='pz-anketa';
+let li=/^ru/i.test(navigator.language||'')&&new URLSearchParams(location.search).get('l')!=='uk'?1:0;if(new URLSearchParams(location.search).get('l')==='ru')li=1;
+let D={},P=0,done=false;try{const s=JSON.parse(localStorage.getItem(K)||'{}');D=s.d||{};if(s.l!=null)li=s.l;if(s.lt)document.documentElement.classList.add('lt')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify({d:D,l:li,lt:document.documentElement.classList.contains('lt')}))}catch(e){}};
+const L=a=>Array.isArray(a)?a[li]:a,esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const U={step:['Крок','Шаг'],of:['з','из'],next:['Далі','Далее'],back:['Назад','Назад'],fin:['Перевірити анкету','Проверить анкету'],req:['Заповніть це поле','Заполните это поле'],pick:['Оберіть варіант','Выберите вариант'],rng:['Перевірте число: від {a} до {b}','Проверьте число: от {a} до {b}'],opt:['необов’язково','необязательно'],lng:['RU','UA'],thm:['Світла або темна тема','Светлая или тёмная тема'],lnt:['Русский язык','Українська мова']};
+// t: n число, s рядок, a текст, o один варіант, m кілька; r — обов'язкове
+const S=[
+{h:['Про вас','О вас'],f:[
+ {k:'name',t:'s',r:1,l:['Ім’я','Имя'],max:60},
+ {k:'age',t:'n',r:1,l:['Вік, років','Возраст, лет'],a:10,b:99,g:1},{k:'sex',t:'o',r:1,l:['Стать','Пол'],o:[['Жінка','Женщина'],['Чоловік','Мужчина']],g:1},
+ {k:'h',t:'n',r:1,l:['Зріст, см','Рост, см'],a:120,b:230,g:1},{k:'w',t:'n',r:1,l:['Вага, кг','Вес, кг'],a:30,b:300,g:1,d:1},
+ {k:'city',t:'s',l:['Місто або країна','Город или страна'],max:60}]},
+{h:['Ваша ціль','Ваша цель'],f:[
+ {k:'goal',t:'o',r:1,c:1,l:['Що хочете отримати?','Что хотите получить?'],o:[['Знизити % підшкірного жиру','Снизить % подкожного жира'],['Рекомпозиція: менше жиру, більше м’язів','Рекомпозиция: меньше жира, больше мышц'],['Набрати якісну м’язову масу','Набрать качественную мышечную массу'],['Бути в тонусі та краще почуватися','Быть в тонусе и лучше себя чувствовать']]},
+ {k:'ww',t:'n',l:['Бажана вага, кг','Желаемый вес, кг'],a:30,b:300,d:1},
+ {k:'term',t:'o',l:['За який час?','За какой срок?'],o:[['1 місяць','1 месяц'],['2–3 місяці','2–3 месяца'],['Пів року','Полгода'],['Без поспіху','Без спешки']]},
+ {k:'why',t:'a',l:['Чому це важливо для вас зараз?','Почему это важно для вас сейчас?']}]},
+{h:['Тренування','Тренировки'],f:[
+ {k:'exp',t:'o',r:1,l:['Досвід','Опыт'],o:[['Ще не тренувалися','Ещё не тренировались'],['До року','До года'],['1–3 роки','1–3 года'],['Понад 3 роки','Больше 3 лет'],['Була довга перерва','Был долгий перерыв']]},
+ {k:'days',t:'o',r:1,l:['Скільки разів на тиждень можете?','Сколько раз в неделю можете?'],o:['2','3','4',['5 і більше','5 и больше']]},
+ {k:'place',t:'m',r:1,l:['Де тренуєтеся?','Где тренируетесь?'],o:[['Зал','Зал'],['Удома','Дома'],['На вулиці','На улице']]},
+ {k:'eq',t:'a',l:['Які є тренажери або обладнання?','Какие есть тренажёры или оборудование?'],s:['Можна назвати зал або перелічити, що є вдома.','Можно назвать зал или перечислить, что есть дома.']}]},
+{h:['Здоров’я','Здоровье'],f:[
+ {k:'med',t:'m',r:1,x:0,l:['Чи є щось із цього?','Есть ли что-то из этого?'],s:['Можна обрати кілька.','Можно выбрать несколько.'],o:[['Нічого з цього','Ничего из этого'],['Спина, шия','Спина, шея'],['Коліна','Колени'],['Плечі','Плечи'],['Серце або тиск','Сердце или давление'],['Діабет','Диабет'],['Операції','Операции'],['Кила','Грыжа'],['Вагітність або годування','Беременность или кормление'],['Інше','Другое']]},
+ {al:1},
+ {k:'medt',t:'a',l:['Розкажіть докладніше','Расскажите подробнее'],s:['Травми, діагнози, що болить і під час яких рухів.','Травмы, диагнозы, что болит и при каких движениях.']},
+ {k:'pill',t:'s',l:['Ліки, які приймаєте постійно','Лекарства, которые принимаете постоянно'],max:200}]},
+{h:['Харчування','Питание'],f:[
+ {k:'meal',t:'o',l:['Скільки разів їсте на день?','Сколько раз едите в день?'],o:['1–2','3','4–5',['Коли як','Как получится']]},
+ {k:'eat',t:'a',r:1,l:['Що їли вчора за день?','Что ели вчера за день?'],s:['Коротко: сніданок, обід, вечеря, перекуси, напої.','Коротко: завтрак, обед, ужин, перекусы, напитки.']},
+ {k:'no',t:'a',l:['Чого не їсте? Чи є алергія?','Чего не едите? Есть ли аллергия?']},
+ {k:'sup',t:'s',l:['Спортпіт і вітаміни','Спортпит и витамины'],max:200}]},
+{h:['Режим','Режим'],f:[
+ {k:'slp',t:'o',r:1,l:['Скільки спите?','Сколько спите?'],o:[['До 6 годин','До 6 часов'],['6–7 годин','6–7 часов'],['7–8 годин','7–8 часов'],['Понад 8 годин','Больше 8 часов']]},
+ {k:'job',t:'o',r:1,l:['Робота','Работа'],o:[['Сидяча','Сидячая'],['На ногах','На ногах'],['Фізична','Физическая'],['Змінна або нічна','Сменная или ночная']]},
+ {k:'stp',t:'o',l:['Кроків на день','Шагов в день'],o:[['До 5 000','До 5 000'],'5 000–8 000','8 000–12 000',['Понад 12 000','Больше 12 000'],['Не знаю','Не знаю']]},
+ {k:'bar',t:'a',l:['Що раніше заважало дійти до результату?','Что раньше мешало дойти до результата?']},
+ {ok:1}]}];
+const V=(f,v)=>f.t==='o'?L(f.o[v]):f.t==='m'?v.map(i=>L(f.o[i])).join(', '):v;
+const has=v=>v!=null&&v!==''&&!(Array.isArray(v)&&!v.length);
+const num=v=>parseFloat(String(v).replace(',','.'));
+function alert_(){const m=D.med||[],w=[];if(m.some(i=>[4,5,6,7,8].includes(i)))w.push(L(['Перед початком порадьтеся з лікарем і візьміть його рекомендації. Програму складемо з їх урахуванням.','Перед началом посоветуйтесь с врачом и возьмите его рекомендации. Программу составим с их учётом.']));return w.length?`<div class="al" role="status">${w.join('<br>')}</div>`:''}
+function field(f){
+ if(f.al)return`<div id="al">${alert_()}</div>`;
+ if(f.ok){const y=num(D.age)<18;return`<div class="f" data-k="ok"><label class="ck"><input type="checkbox" id="ok"${D.ok?' checked':''}><span>${L(['Погоджуюся, щоб тренер використав ці відповіді, зокрема про здоров’я, для складання мого плану.','Согласен, чтобы тренер использовал эти ответы, в том числе о здоровье, для составления моего плана.'])}</span></label>${y?`<label class="ck"><input type="checkbox" id="par"${D.par?' checked':''}><span>${L(['Мені ще немає 18. Батьки знають і згодні.','Мне ещё нет 18. Родители знают и согласны.'])}</span></label>`:''}</div>`}
+ const v=D[f.k],o=f.r?'':` <small>(${L(U.opt)})</small>`,s=f.s?`<small id="s_${f.k}">${L(f.s)}</small>`:'';
+ if(f.t==='o'||f.t==='m')return`<fieldset class="f" data-k="${f.k}"><legend>${L(f.l)}${o}</legend>${s}<div class="op${f.c?' col':''}">${f.o.map((x,i)=>`<button type="button" data-o="${i}" aria-pressed="${f.t==='o'?v===i:(v||[]).includes(i)}">${L(x)}</button>`).join('')}</div></fieldset>`;
+ const at=`id="i_${f.k}" data-i="${f.k}"${f.s?` aria-describedby="s_${f.k}"`:''}`;
+ return`<div class="f" data-k="${f.k}"><label for="i_${f.k}">${L(f.l)}${o}</label>${s}${f.t==='a'?`<textarea ${at} maxlength="350">${esc(v)}</textarea>`:`<input ${at} ${f.t==='n'?`inputmode="${f.d?'decimal':'numeric'}" maxlength="5"`:`maxlength="${f.max||100}"`}${f.k==='name'?' autocomplete="given-name"':''} value="${esc(v)}">`}</div>`}
+function text(){let t='📋 '+L(['АНКЕТА — PRUZHINA SPORT','АНКЕТА — PRUZHINA SPORT'])+'\n';
+ S.forEach((s,i)=>{const r=s.f.filter(f=>f.k&&has(D[f.k])).map(f=>`• ${L(f.l).replace(/\?$/,'')}: ${V(f,D[f.k])}`);if(r.length)t+=`\n${i+1}. ${L(s.h).toUpperCase()}\n${r.join('\n')}\n`});
+ const h=num(D.h)/100,b=x=>(x/h/h).toFixed(1).replace('.',',');t+=`\n${L(['ІМТ зараз','ИМТ сейчас'])}: ${b(num(D.w))}`;if(has(D.ww))t+=`, ${L(['за бажаної ваги','при желаемом весе'])}: ${b(num(D.ww))}`;
+ t+='\n'+L(['Згода на використання відповідей: так','Согласие на использование ответов: да']);if(num(D.age)<18)t+='\n'+L(['Немає 18, батьки згодні: так','Нет 18, родители согласны: да']);return t}
+function draw(top=true){
+ document.documentElement.lang=li?'ru':'uk';document.title=L(['Анкета клієнта — Pruzhina Sport','Анкета клиента — Pruzhina Sport']);const q=s=>document.querySelector(s);
+ q('#lng').textContent=L(U.lng);q('#lng').setAttribute('aria-label',L(U.lnt));q('#thm').setAttribute('aria-label',L(U.thm));q('#pb').style.width=(done?100:P/S.length*100+6)+'%';
+ if(done){q('#m').innerHTML=`<h2 tabindex="-1">${L(['Анкета готова','Анкета готова'])}</h2><p>${L(['Перевірте відповіді. Щоб відправити їх Олексію:','Проверьте ответы. Чтобы отправить их Алексею:'])}</p><ol><li>${L(['Натисніть «Скопіювати».','Нажмите «Скопировать».'])}</li><li>${L(['Відкрийте чат у Telegram.','Откройте чат в Telegram.'])}</li><li>${L(['Утримуйте палець у полі повідомлення, оберіть «Вставити» й надішліть.','Удерживайте палец в поле сообщения, выберите «Вставить» и отправьте.'])}</li></ol><button class="go" id="cp" type="button">1. ${L(['Скопіювати анкету','Скопировать анкету'])}</button><a class="go g" id="ch" href="${CHAT}" target="_blank" rel="noopener">2. ${L(['Відкрити чат у Telegram','Открыть чат в Telegram'])}</a><p class="nt" id="cs" role="status">&nbsp;</p><pre id="tx">${esc(text())}</pre><p class="nt">${L(['Окремо надішліть у чат замірювання, фото спереду, збоку й ззаду, якщо готові, та відео 3–4 вправ.','Отдельно отправьте в чат замеры, фото спереди, сбоку и сзади, если готовы, и видео 3–4 упражнений.'])}</p><button class="go g" id="del" type="button">${L(['Стерти відповіді з цього телефона','Стереть ответы с этого телефона'])}</button><p class="cp">© PRUZHINA SPORT</p>`;
+  q('#ft').innerHTML=`<button class="go g" style="flex:1" id="bk" type="button">${L(['Змінити відповіді','Изменить ответы'])}</button>`}
+ else{const s=S[P];let h='';for(let i=0;i<s.f.length;i++){const f=s.f[i];if(f.g){let j=i;while(s.f[j]&&s.f[j].g)j++;h+=`<div class="g2">${s.f.slice(i,j).map(field).join('')}</div>`;i=j-1}else h+=field(f)}
+  q('#m').innerHTML=(P?'':`<div class="hero"><img src="../anatomiya/tile.webp" alt=""><div><h1>${L(['Онлайн-ведення','Онлайн-ведение'])}</h1><p>${L(['5 хвилин на анкету, і я складу план під вас. Олексій','5 минут на анкету, и я составлю план под вас. Алексей'])}</p></div></div>`)+`<p class="st">${L(U.step)} ${P+1} ${L(U.of)} ${S.length}</p><h2 tabindex="-1">${L(s.h)}</h2>${h}<p class="cp">${L(['Відповіді зберігаються лише на вашому телефоні, доки ви самі їх не надішлете.','Ответы хранятся только на вашем телефоне, пока вы сами их не отправите.'])}<br>© PRUZHINA SPORT</p>`;
+  q('#ft').innerHTML=(P?`<button class="go g" id="bk" type="button">${L(U.back)}</button>`:'')+`<button class="go" id="nx" type="button">${L(P<S.length-1?U.next:U.fin)}</button>`}
+ if(top){scrollTo(0,0);if(P||done)q('h2').focus({preventScroll:true})}}
+function err(k,t){const e=document.querySelector(`[data-k=${k}]`);e.classList.add('bad');e.querySelector('.er')?.remove();const p=document.createElement('p');p.className='er';p.setAttribute('role','alert');p.textContent=t;e.append(p);return e}
+function check(){let first=null;document.querySelectorAll('.er').forEach(e=>e.remove());document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));
+ for(const f of S[P].f){let e=null;if(f.ok){if(!D.ok||(num(D.age)<18&&!D.par))e=err('ok',L(['Поставте позначку, щоб продовжити','Поставьте отметку, чтобы продолжить']))}
+  else if(f.k){const v=typeof D[f.k]==='string'?D[f.k].trim():D[f.k];if(f.r&&!has(v))e=err(f.k,L(f.t==='o'||f.t==='m'?U.pick:U.req));else if(f.t==='n'&&has(v)&&!(/^\d+([.,]\d+)?$/.test(v)&&num(v)>=f.a&&num(v)<=f.b))e=err(f.k,L(U.rng).replace('{a}',f.a).replace('{b}',f.b))}
+  first=first||e}
+ if(first)first.scrollIntoView({block:'center'});return!first}
+addEventListener('input',e=>{const k=e.target.dataset.i;if(k){D[k]=e.target.value;save()}});
+addEventListener('change',e=>{if(e.target.id==='ok')D.ok=e.target.checked;if(e.target.id==='par')D.par=e.target.checked;if(e.target.checked)e.target.closest('.f').querySelector('.er')?.remove();save()});
+addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.o!=null){const fs=b.closest('[data-k]'),k=fs.dataset.k,i=+b.dataset.o,f=S[P].f.find(x=>x.k===k);
+  if(f.t==='o')D[k]=D[k]===i?null:i;else{let a=D[k]||[];if(a.includes(i))a=a.filter(x=>x!==i);else a=f.x===i?[i]:[...a.filter(x=>x!==f.x),i].sort((p,q)=>p-q);D[k]=a}
+  fs.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',f.t==='o'?D[k]===+x.dataset.o:D[k].includes(+x.dataset.o)));fs.querySelector('.er')?.remove();const al=document.querySelector('#al');if(al)al.innerHTML=alert_();save()}
+ else if(b.id==='nx'){if(check()){if(P<S.length-1)P++;else done=true;draw()}}
+ else if(b.id==='bk'){if(done)done=false;else P--;draw()}
+ else if(b.id==='lng'){li=1-li;save();draw(false)}
+ else if(b.id==='thm'){document.documentElement.classList.toggle('lt');save()}
+ else if(b.id==='cp'){let ok=false;try{await navigator.clipboard.writeText(text());ok=true}catch(x){const r=document.createRange();r.selectNodeContents(document.querySelector('#tx'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(y){}}
+  document.querySelector('#cs').textContent=ok?L(['Скопійовано. Тепер відкрийте чат і вставте.','Скопировано. Теперь откройте чат и вставьте.']):L(['Не вдалося скопіювати. Виділіть текст нижче й скопіюйте вручну.','Не удалось скопировать. Выделите текст ниже и скопируйте вручную.']);if(ok){b.classList.add('g');document.querySelector('#ch').classList.remove('g')}}
+ else if(b.id==='del'){if(b.dataset.s){D={};P=0;done=false;save();draw()}else{b.dataset.s=1;b.textContent=L(['Точно стерти? Натисніть ще раз','Точно стереть? Нажмите ещё раз'])}}});
+draw();
+</script></body></html>
