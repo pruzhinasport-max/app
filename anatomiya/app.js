@@ -54,9 +54,9 @@ async function exercise(id){const x=by[id];if(!x)return;cur=id;const my=++tok;sh
  <h3>${t('tech')}</h3><ol>${x.t[li].split('|').map(s=>`<li>${esc(s.trim())}</li>`).join('')}</ol>
  <h3>${t('mw')}</h3><p class="mt">${t('mh')}</p>${a.length?`<p class="mt">${t('pr')}</p><div class="ms">${a.map(k=>bt(k,'m')).join('')}</div>`:''}${b.length?`<p class="mt" style="margin-top:12px">${t('se')}</p><div class="ms">${b.map(k=>bt(k,'')).join('')}</div>`:''}
  <p class="cr">${t('md')}<br>© PRUZHINA SPORT</p>`;$('#ex').scrollTop=0;
- const w=$('#x3w');if(!w)return;let ok=false;try{ok=await(await import('../anatomy/ex.js?v=5')).mount(w,{id:x.x3,lang:LG[li],keep:!x.bad})}catch(e){}
+ const w=$('#x3w');if(!w)return;let ok=false;try{ok=await(await import('../anatomy/ex.js?v=6')).mount(w,{id:x.x3,lang:LG[li],keep:!x.bad})}catch(e){}
  if(my!==tok||ok||!w.isConnected)return;const v=w.querySelector('video');if(x.bad)w.innerHTML=`<p class="mt" style="padding:16px">${t('er')}</p>`;else if(v)v.style.display=''}
-async function model(){if(!ui){const m=await import('../anatomy/ui.js?v=5');if(ui)return;ui=m.open({lang:LG[li],exName:i=>by[i]?name(by[i]):''});ui.el.removeAttribute('role');ui.el.removeAttribute('aria-modal')}
+async function model(){if(!ui){const m=await import('../anatomy/ui.js?v=6');if(ui)return;ui=m.open({lang:LG[li],exName:i=>by[i]?name(by[i]):''});ui.el.removeAttribute('role');ui.el.removeAttribute('aria-modal')}
  ui.el.style.display=tab==='m'&&!cur?'':'none';if(pend){const k=pend,u=ui;let n=0;const go=()=>{if(u!==ui||pend!==k)return;if(u.engine){pend='';u.pick(k)}else if(n++<600)setTimeout(go,100)};go()}}
 function show(){const m=tab==='m'&&!cur;$('#li').hidden=m||!!cur;$('#ex').hidden=!cur;$('#n1').classList.toggle('on',tab==='m'&&!cur);$('#n2').classList.toggle('on',tab==='e'||!!cur);
  if(ui)ui.el.style.display=m?'':'none';if(m)model().catch(()=>{$('#li').hidden=false;$('#ct').textContent=t('er')});

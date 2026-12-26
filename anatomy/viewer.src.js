@@ -15,6 +15,8 @@ export async function create(box,{url,buffer,onPick}={}){
  const rig=new THREE.Group();const li=(c,i,x,y,z)=>{const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);rig.add(l,l.target)};li(0xfff3ee,2.6,1.7,2.2,1.9);li(0xff2a1a,1.2,-2.6,.8,-1.6);li(0xff2a1a,.9,2.6,.4,-1.8);li(0xffffff,.7,-2,.3,1.6);sc.add(rig);
  // отражения для стали: белые и красные полосы света
  const env=(()=>{const s=new THREE.Scene(),q=(c,k,x,y,z,w,h)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};s.background=new THREE.Color(0x060404);q(0xffffff,9,1,4,3,4,1.2);q(0xffffff,5,-3,1.5,3,.8,4);q(0xffffff,3,4,0,2,.5,4);q(0xff1408,4,-4,0,-2,2,4);q(0xff1408,4,4,-1,-3,2,4);q(0xff1408,3,0,-4,1,4,1.5);q(0xffffff,4,0,3,-4,4,.8);const g=new THREE.PMREMGenerator(R),t=g.fromScene(s,.03).texture;g.dispose();return t})();
+ // отдельное отражение для золотого визора: тёмная середина, жёлтые полосы по бокам
+ const envV=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x0a0402);for(const[a,w,c,k]of[[-62,.55,0xffd21a,7],[-44,.22,0xff7a10,3.2],[-82,.35,0xff8a10,1.3],[58,.32,0xff9a18,4.6],[76,.4,0xff6a10,1.5],[42,.12,0xffb030,2.2],[140,1,0xff5a10,1.6],[-140,1,0xff5a10,1.6],[180,1.2,0xffa020,2]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w*2.2,9),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:2}));m.position.set(Math.sin(a*Math.PI/180)*5,0,Math.cos(a*Math.PI/180)*5);m.lookAt(0,0,0);s.add(m)}const g=new THREE.PMREMGenerator(R),t=g.fromScene(s,.012).texture;g.dispose();return t})();
  const rim=(m,k,p)=>{m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',`float rm=pow(1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.),${p.toFixed(1)});outgoingLight+=vec3(1.,.05,.02)*rm*${k.toFixed(2)};\n#include <opaque_fragment>`)};m.customProgramCacheKey=()=>'rim'+k+p;return m};
  let need=true,raf=0,dead=false;const tick=()=>{raf=0;if(dead)return;const mv=anim()|ct.update();rig.quaternion.copy(cam.quaternion);rig.quaternion.x*=.35;rig.quaternion.z*=.35;rig.quaternion.normalize();R.render(sc,cam);if(mv||need){need=false;ask()}};const ask=()=>{if(!raf&&!dead)raf=requestAnimationFrame(tick)};ct.addEventListener('change',ask);ct.addEventListener('start',()=>{fly=null;ask()});
  const mat=(id,side,o)=>{const m=new THREE.MeshStandardMaterial({color:0xa30f0b,roughness:.4,metalness:.15,transparent:false});
@@ -44,11 +46,11 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.5,.0)*mix(.7,1.1,fb),uSel);`)
   if(id==='_bones'){o.material=rim(st({color:0x4a4444,roughness:.5,metalness:.35}),.12,4);base.push(o)}
   else if(id==='_skin'){o.material=rim(st({color:0x151213,roughness:.45,metalness:.3,side:2}),.45,4);base.push(o)}
   else if(id==='_head'){o.material=rim(st({color:0x1b1718,roughness:.36,metalness:.55,envMap:env,envMapIntensity:.45,side:2}),.5,5);base.push(o)}
-  else if(id==='_chrome'||id==='_edge'){o.material=id==='_chrome'?new THREE.MeshPhysicalMaterial({color:0x9c0408,roughness:.26,metalness:1,envMap:env,envMapIntensity:1.15,clearcoat:.85,clearcoatRoughness:.07}):st({color:0xc9c5c5,roughness:.2,metalness:1,envMap:env,envMapIntensity:1.25});base.push(o)}
+  else if(id==='_chrome'||id==='_edge'){o.material=id==='_chrome'?new THREE.MeshPhysicalMaterial({color:0x9c0408,roughness:.26,metalness:1,envMap:env,envMapIntensity:1.15,clearcoat:.85,clearcoatRoughness:.07}):st({color:0xa8a2a0,roughness:.42,metalness:.9,envMap:env,envMapIntensity:.7});base.push(o)}
   else if(id==='_mask'){o.material=st({color:0x232326,roughness:.42,metalness:.5,envMap:env,envMapIntensity:.6,side:2});base.push(o)}
   else if(id==='_gold'){o.material=st({color:0xffb400,roughness:.4,metalness:.1,emissive:0x8a5600,side:2});base.push(o)}
-  else if(id==='_eyes'){o.material=new THREE.MeshBasicMaterial({color:0xffd428,toneMapped:false,side:2})}
-  else if(id==='_halo'){o.material=new THREE.MeshBasicMaterial({color:0xd97400,toneMapped:false,side:2})}
+  else if(id==='_visor'){o.material=new THREE.MeshStandardMaterial({color:0xffa626,roughness:.1,metalness:1,envMap:envV,envMapIntensity:1,side:2});base.push(o)}
+  else if(id==='_rim'){o.material=st({color:0xe07a2c,roughness:.3,metalness:1,envMap:env,envMapIntensity:.85});base.push(o)}
   else if(id==='_fascia'){o.material=mat('itb',side,o);o.userData.fas=1;(mus._f=mus._f||[]).push(o)}
   else{o.material=mat(id,side,o);o.userData.mid=id;(mus[id]=mus[id]||{m:[],layer:o.userData.layer}).m.push(o)}}
  const fas=mus._f||[];delete mus._f;sc.add(gl.scene);
