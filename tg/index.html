@@ -22,6 +22,8 @@ const T=(ru,ua)=>uk?ua:ru;
 // t.me/Pruzhinasportbot/app?startapp=anatomy — окремий застосунок «Анатомія силових вправ» (папка anatomiya/)
 const wantAnat=!!(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param==='anatomy');
 const wantCode=!!(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param==='code');
+// startapp=plan_… — план від тренера з кабінету «Мои клиенты»; застосунок сам покаже його і попросить підтвердити
+const sp=(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param)||'';if(/^plan_[a-z0-9_]+$/.test(sp))window.PZ_PLAN=sp;
 function screen(text,retry){
  document.getElementById('box').innerHTML=`<img src="../icon-512.png" alt=""><h1>Pruzhina Sport</h1><p>${text}</p>
  ${retry?`<button onclick="pzGo()">${T('Проверить ещё раз','Перевірити ще раз')}</button>`:''}
