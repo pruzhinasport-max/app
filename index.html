@@ -3082,16 +3082,16 @@ A.progs=()=>{modal(`<h3>📚 ${L(['Готовые программы','Гото�
  return `<button class="pgc" data-a="progOpen" data-id="${p.id}" style="--pgi:url(${BASE}img/pg/${PGIMG[p.id]||(g==='f'?'fbf':'m1')}.webp)"><span class="pgi">${(IC[ic]||IC.db).replace(' class="bi"','')}</span><span class="pgt"><b>${esc(t1)}</b>${t2?`<b class="r">${esc(t2)}</b>`:''}<small>${esc(PG2(p.sub)||'')}</small></span><span class="pgn">${p.days.length} ${L(['трен.','трен.','days'])}</span></button>`}).join('')).join('')}`)};
 const PGIMG={g1:'g1',g2:'g2',g3:'g3',fbf:'fbf',m1:'m1',m2:'m2',m3:'m3',fbm:'m3',absf:'abs',absm:'abs'};
 const PGIC={g1:'db',g2:'db',g3:'prog',fbf:'fire',m1:'db',m2:'cal',m3:'prog',fbm:'fire',absf:'fire',absm:'fire'};
-A.progOpen=ds=>{const p=PROGS.find(x=>x.id===ds.id);if(!p)return;const past=cur<today();
+A.progOpen=ds=>{const p=pgBy(ds);if(!p)return;const past=cur<today();
  modal(`<button class="link" data-a="progs" style="margin:0 0 6px">← ${L(['Все программы','Усі програми','All programs'])}</button><h3>${esc(PG2(p.title))}</h3>${p.sub[0]?`<p class="mute" style="margin-top:-4px">${esc(PG2(p.sub))}</p>`:''}
  ${p.notes.length?`<ul class="mute" style="font-size:13px;padding-left:18px;margin:8px 0">${p.notes.map(n=>`<li>${esc(PG2(n))}</li>`).join('')}</ul>`:''}
  ${p.days.map((d,k)=>`<section class="card" style="margin-top:12px;padding:12px"><b>${esc(PG2(d.t))}${d.h[0]?' · '+esc(PG2(d.h)):''}</b>
   <div style="margin-top:6px">${d.rows.map(r=>`<div style="display:flex;gap:8px;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);font-size:14px"><span>${esc(PG2(r[0]))}${r[2][0]&&r[2][0]!=='—'?`<small class="mute" style="display:block">${L(['Пример веса','Приклад ваги','Sample weight'])}: ${esc(PG2(r[2]))}</small>`:''}</span><b style="flex:none;white-space:nowrap">${esc(PG2(r[1])||'—')}</b></div>`).join('')}</div>
   ${d.notes.length?`<ul class="mute" style="font-size:12px;padding-left:18px;margin:6px 0 0">${d.notes.map(n=>`<li>${esc(PG2(n))}</li>`).join('')}</ul>`:''}
-  <button class="btn red wide" style="margin-top:10px" data-a="progAdd" data-id="${p.id}" data-k="${k}"${past?' disabled':''}>➕ ${L(['Добавить в дневник','Додати в щоденник','Add to log'])}</button></section>`).join('')}
+  <button class="btn red wide" style="margin-top:10px" data-a="${ds.pl?'planWo':'progAdd'}" data-id="${p.id}" data-k="${k}"${past?' disabled':''}>➕ ${L(['Добавить в дневник','Додати в щоденник','Add to log'])}</button></section>`).join('')}
  ${past?`<p class="mute" style="text-align:center;margin-top:8px">${L(['В прошедший день добавить нельзя — выбери сегодня или будущий день','У минулий день додати не можна — обери сьогодні або майбутній день','Can’t add to a past day — pick today or a future day'])}</p>`:''}`)};
 A.progAdd=ds=>{if(cur<today()){toast(L(['В прошедший день вставить нельзя','У минулий день вставити не можна','Can’t paste into a past day']));return}
- const p=PROGS.find(x=>x.id===ds.id);if(!p)return;const d=p.days[+ds.k];if(!d)return;
+ const p=pgBy(ds);if(!p)return;const d=p.days[+ds.k];if(!d)return;
  const w={t:'str_mid',min:60,ex:[],name:PG2(d.t)+(d.h[0]?' · '+PG2(d.h):'')};
  d.rows.forEach(r=>{const ru=r[0][0].split(' + '),uk=r[0][1].split(' + '),sch=String(PG2(r[1])||'').split(' + ');
   ru.forEach((n,k)=>{const id=r[3][k],x=id&&exById(id);const nn=x?x.n:[n.trim().replace(/^./,c=>c.toUpperCase()),(uk[k]||n).trim().replace(/^./,c=>c.toUpperCase())];
@@ -3100,11 +3100,16 @@ A.progAdd=ds=>{if(cur<today()){toast(L(['В прошедший день вста
 
 
 /* ---------- план от тренера (онлайн-ведение): приходит ссылкой startapp=plan_… из кабинета, без данных о здоровье ---------- */
-function planParse(c){const m=/^plan_([fm])_(\d{2})_(\d{3})_(\d{3,4})_(\d{1,4})_([012])_([a-z0-9]{1,5})_([1-7])_([ru])$/.exec(String(c||''));if(!m)return null;
- const x={code:m[0],sex:m[1],age:+m[2],height:+m[3],weight:+m[4]/10,tw:+m[5]/10,goal:+m[6],prog:PROGS.some(p=>p.id===m[7])?m[7]:'',per:+m[8],lang:m[9]==='u'?'uk':'ru'};
+function planParse(c){const m=/^plan_([fm])_(\d{2})_(\d{3})_(\d{3,4})_(\d{1,4})_([012])_([a-z0-9]{1,5})_([1-7])_([ru])(?:_([ny])([wa]))?$/.exec(String(c||''));if(!m)return null;
+ const x={code:m[0],sex:m[1],age:+m[2],height:+m[3],weight:+m[4]/10,tw:+m[5]/10,goal:+m[6],prog:PROGS.some(p=>p.id===m[7])?m[7]:'',per:+m[8],lang:m[9]==='u'?'uk':'ru',nax:m[10]==='n'?1:0,cd:m[11]||'a'};
  return x.age<18||x.height<120||x.height>230||x.weight<30||x.weight>300?null:x}
 let PLN=null;
-const planProg=()=>S.plan&&PROGS.find(p=>p.id===S.plan.prog);
+// вправи з осьовим навантаженням: у плані «без осьових» їх прибираємо, програма в загальному списку лишається повною
+const PLAX=/присед|(?:^|[^о])станов|румынск|выпад|зашагив|журавль|^т-тяга|тяга штанги|^тяга к поясу в наклоне$|жим штанги стоя|шраги со штангой/i;
+function pgLight(p){return Object.assign({},p,{lt:1,days:p.days.map(d=>Object.assign({},d,{rows:d.rows.map(r=>{const ru=r[0][0].split(' + '),keep=ru.map((n,i)=>PLAX.test(n.trim())?-1:i).filter(i=>i>=0);if(keep.length===ru.length)return r;if(!keep.length)return null;
+ const cut=s=>{const a=String(s||'').split(' + ');return a.length===ru.length?keep.map(i=>a[i]).join(' + '):a[0]};return[r[0].map(cut),Array.isArray(r[1])?r[1].map(cut):cut(r[1]),['',''],keep.map(i=>r[3][i]||'')]}).filter(Boolean)})).filter(d=>d.rows.length)})}
+const planProg=()=>{const p=S.plan&&PROGS.find(p=>p.id===S.plan.prog);return p&&S.plan.nax?pgLight(p):p};
+const pgBy=ds=>ds.pl?planProg():PROGS.find(x=>x.id===ds.id);
 const planWos=(a,b)=>Object.keys(S.days).filter(k=>(!a||k>=a)&&(!b||k<=b)).reduce((n,k)=>n+(S.days[k].wo||[]).filter(w=>w.pl===S.plan.code).length,0);
 const planMon=s=>addDays(s,-((new Date(s+'T12:00').getDay()+6)%7));
 function planGet(){let c='';try{c=window.PZ_PLAN||new URLSearchParams(location.search).get('plan')||''}catch(e){}
@@ -3115,18 +3120,22 @@ function planOffer(x){PLN=x;if(!S.profile)S.lang=x.lang;
  const p=PROGS.find(q=>q.id===x.prog);render();
  modal(`<h3>${L(['Твой план от тренера','Твій план від тренера','Your plan from the coach'])}</h3><p class="mute" style="margin-top:-4px">${esc(t('goals')[x.goal])}</p>
  <section class="card" style="padding:12px"><b>${t('food')}: ${fmt(K)} ${t('kcal')}</b><div style="margin-top:4px">${t('pS')} ${gTxt(g.p)} · ${t('fS')} ${gTxt(g.f)} · ${t('cS')} ${gTxt(g.c)} ${t('g')}</div><div class="mute" style="margin-top:4px;font-size:14px">${L(['Меню на 4 недели пересчитается под эту норму.','Меню на 4 тижні перерахується під цю норму.','The 4-week menu will be recalculated for this target.'])}</div></section>
- ${p?`<section class="card" style="padding:12px"><b>${esc(PG2(p.title))}</b><div class="mute" style="margin-top:4px;font-size:14px">${L(['Тренировок в неделю','Тренувань на тиждень','Workouts per week'])}: ${x.per}</div></section>`:''}
+ ${p?`<section class="card" style="padding:12px"><b>${esc(PG2(p.title))}</b><div class="mute" style="margin-top:4px;font-size:14px">${L(['Тренировок в неделю','Тренувань на тиждень','Workouts per week'])}: ${x.per}${x.nax?`<br>${L(['Без упражнений с осевой нагрузкой','Без вправ з осьовим навантаженням','No spine-loading exercises'])}`:''}</div></section>`:''}
+ <section class="card" style="padding:12px"><b>${L(['Кардио','Кардіо','Cardio'])}</b><div class="mute" style="margin-top:4px;font-size:14px">${x.cd==='w'?L(['Ходьба на дорожке или орбитрек','Ходьба на доріжці або орбітрек','Treadmill walking or elliptical']):L(['На выбор','На вибір','Your choice'])}</div></section>
  <p class="nsafe">${L(['Есть аллергия или что-то болит? Напиши тренеру до начала. Продукты, на которые аллергия, в меню нужно заменить: само приложение их не убирает.','Є алергія або щось болить? Напиши тренеру до початку. Продукти, на які алергія, у меню треба замінити: сам застосунок їх не прибирає.','Any allergy or pain? Tell your coach before you start. Replace foods you are allergic to: the app does not remove them.'])} ${normSafe()}</p>
  ${op?`<p class="mute" style="font-size:14px">${L(['Вес, рост и цель в профиле заменятся на эти. Записи в дневнике останутся.','Вага, зріст і мета у профілі заміняться на ці. Записи в щоденнику залишаться.','Weight, height and goal in your profile will be replaced. Your records stay.'])}</p>`:''}
  <button class="btn red wide" data-a="planOk">${L(['Принять план','Прийняти план','Accept the plan'])}</button>`)}
 A.planOk=()=>{const x=PLN;if(!x)return;const old=S.profile||{};S.profile={sex:x.sex,age:x.age,height:x.height,weight:x.weight,goal:x.goal,tw:x.tw};if(old.cust)S.profile.cust=Object.assign({},old.cust,{on:false});
- S.weights[today()]=x.weight;S.plan={code:x.code,prog:x.prog,per:x.per,from:today()};PLN=null;cur=today();S.tab='train';S.tsub='log';save();close();render();scrollTo(0,0);toast(L(['План принят','План прийнято','Plan accepted']))};
+ S.weights[today()]=x.weight;S.plan={code:x.code,prog:x.prog,per:x.per,nax:x.nax,cd:x.cd,from:today()};PLN=null;cur=today();S.tab='train';S.tsub='log';save();close();render();scrollTo(0,0);toast(L(['План принят','План прийнято','Plan accepted']))};
+// кардіо з плану: «w» — лише ходьба на доріжці або орбітрек, інакше на вибір
+function planCd(){if(!S.plan||cur<today())return'';const b=(x,n)=>`<button class="btn" data-a="planCdAdd" data-t="${x}">${n}</button>`;return `<section class="card plc"><small>${L(['Кардио по плану','Кардіо за планом','Cardio plan'])}</small>${S.plan.cd==='w'?`<div class="two">${b('walk',L(['Ходьба на дорожке','Ходьба на доріжці','Treadmill walk']))}${b('ellip',L(['Орбитрек','Орбітрек','Elliptical']))}</div>`:`<button class="btn wide" data-a="addWo">${L(['Выбрать кардио','Обрати кардіо','Choose cardio'])}</button>`}</section>`}
+A.planCdAdd=ds=>{if(cur<today()||!['walk','ellip'].includes(ds.t))return;day().wo.push({t:ds.t,min:30,ex:[],name:ds.t==='walk'?L(['Ходьба на дорожке','Ходьба на доріжці','Treadmill walk']):L(['Орбитрек','Орбітрек','Elliptical'])});save();render();toast(L(['Кардио добавлено, поправь минуты','Кардіо додано, виправ хвилини','Cardio added, set your minutes']))};
 function planCard(){const p=planProg();if(!p||cur<today())return'';const k=planWos()%p.days.length,d=p.days[k],mo=planMon(cur),n=planWos(mo,addDays(mo,6)),has=((S.days[cur]||{}).wo||[]).some(w=>w.pl===S.plan.code);
- return `<section class="card plc"><small>${L(['План от тренера','План від тренера','Coach plan'])} · ${L(['на этой неделе','цього тижня','this week'])} ${n} ${L(['из','із','of'])} ${S.plan.per}</small>${has?`<b>${L(['Тренировка на этот день уже в дневнике','Тренування на цей день уже в щоденнику','This day’s workout is already in your log'])}</b>`:`<b>${esc(PG2(d.t))}${d.h[0]?' · '+esc(PG2(d.h)):''}</b><button class="btn red wide" data-a="planWo" data-k="${k}">${L(['Добавить в дневник','Додати в щоденник','Add to log'])}</button>`}<button class="link" data-a="progOpen" data-id="${p.id}">${L(['Вся программа','Уся програма','Full program'])} →</button></section>`}
-A.planWo=ds=>{const p=planProg();if(!p||cur<today())return;const a=day().wo,n=a.length;A.progAdd({id:p.id,k:ds.k});if(a.length>n){a[a.length-1].pl=S.plan.code;save();render()}};
+ return `<section class="card plc"><small>${L(['План от тренера','План від тренера','Coach plan'])} · ${L(['на этой неделе','цього тижня','this week'])} ${n} ${L(['из','із','of'])} ${S.plan.per}</small>${has?`<b>${L(['Тренировка на этот день уже в дневнике','Тренування на цей день уже в щоденнику','This day’s workout is already in your log'])}</b>`:`<b>${esc(PG2(d.t))}${d.h[0]?' · '+esc(PG2(d.h)):''}</b><button class="btn red wide" data-a="planWo" data-k="${k}">${L(['Добавить в дневник','Додати в щоденник','Add to log'])}</button>`}<button class="link" data-a="progOpen" data-pl="1" data-id="${p.id}">${L(['Вся программа','Уся програма','Full program'])} →</button></section>`}
+A.planWo=ds=>{const p=planProg();if(!p||cur<today())return;const a=day().wo,n=a.length;A.progAdd({id:p.id,k:ds.k,pl:1});if(a.length>n){a[a.length-1].pl=S.plan.code;save();render()}};
 function planFood(){if(!S.plan||cur<S.plan.from)return'';return `<button class="btn wide" style="margin-bottom:12px" data-a="planMenu">${L(['Меню от тренера на этот день','Меню від тренера на цей день','Coach menu for this day'])} →</button>`}
 A.planMenu=()=>{const n=Math.round((new Date(planMon(cur)+'T12:00')-new Date(planMon(S.plan.from)+'T12:00'))/6048e5);S.tab='recipes';S.recV='menu';S.mnSrc='menu4';MN.w=((n%4)+4)%4;MN.day=(new Date(cur+'T12:00').getDay()+6)%7;save();mnUse();render();scrollTo(0,0)};
-{const a=TV.log,b=V.food;TV.log=()=>planCard()+a();V.food=()=>planFood()+b()}
+{const a=TV.log,b=V.food;TV.log=()=>planCard()+planCd()+a();V.food=()=>planFood()+b()}
 
 
 /* ---------- видеоинструкция ---------- */
