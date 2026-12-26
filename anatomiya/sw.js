@@ -1,5 +1,5 @@
 /* © PRUZHINA SPORT — офлайн для «Анатомии». Меняешь файлы — подними V */
-const V='pz-anat-v7',CORE=['./','app.js?v=7','data.js?v=5','manifest.json','icon-192.png','icon-512.png'];
+const V='pz-anat-v8',CORE=['./','app.js?v=8','data.js?v=6','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pz-anat')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||/\.mp4$/.test(u.pathname))return;
