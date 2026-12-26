@@ -1,5 +1,5 @@
 /* © PRUZHINA SPORT — «Анатомия силовых упражнений». Общая 3D-модель и движения берутся из ../anatomy/, техника — из data.js */
-import {EX,MUS} from './data.js?v=2';
+import {EX,MUS} from './data.js?v=3';
 const $=q=>document.querySelector(q),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const st={get(k){try{return localStorage.getItem('pzan-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('pzan-'+k,v)}catch(e){}},del(k){try{localStorage.removeItem('pzan-'+k)}catch(e){}}};
 const TG=window.Telegram&&Telegram.WebApp,inTg=!!(TG&&TG.initData),ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(inTg&&TG.platform==='ios');
