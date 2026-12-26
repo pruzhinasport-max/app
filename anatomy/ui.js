@@ -69,4 +69,4 @@ export function open({lang='ru',model='male',exName=()=>'',onClose=()=>{}}={}){
   if(z==='ly'){pick('.ly',b);E.select('');show('');E.layer(+n)}else if(z==='vw'){pick('.vw',b);E.view(n)}
   else if(z==='un1'){E.select('');show('')}else if(z==='hd'){const k=sel;E.hide(k);show('');hid()}else if(z==='nr')E.focus(sel);
   else if(z==='un'){E.showAll();hid()}else if(z==='rs'){E.reset();show('');hid();pick('.ly',$('.ly button'));pick('.vw',$('.vw button'))}});
- const api={el,engine:null,destroy(){if(gone)return;gone=true;if(E)E.destroy();el.remove()}};start();return api}
+ const api={el,engine:null,pick(k){if(!E||!data||!data[k])return;E.select(k);show(k)},destroy(){if(gone)return;gone=true;if(E)E.destroy();el.remove()}};start();return api}

@@ -19,6 +19,8 @@ const APP_BASE='https://pruzhinasport-max.github.io/app/';
 const TG=window.Telegram&&Telegram.WebApp;
 const uk=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user&&/^uk/.test(TG.initDataUnsafe.user.language_code||'');
 const T=(ru,ua)=>uk?ua:ru;
+// t.me/Pruzhinasportbot/app?startapp=anatomy — окремий застосунок «Анатомія силових вправ» (папка anatomiya/)
+const wantAnat=!!(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param==='anatomy');
 const wantCode=!!(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param==='code');
 function screen(text,retry){
  document.getElementById('box').innerHTML=`<img src="../icon-512.png" alt=""><h1>Pruzhina Sport</h1><p>${text}</p>
@@ -55,6 +57,7 @@ function go(){
  try{TG.ready();TG.expand()}catch(e){}
  fetch(GATE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TG.initData})})
  .then(r=>r.json().catch(()=>({reason:'http'+r.status}))).then(j=>{
+  if(j&&j.ok&&j.pass&&wantAnat){location.replace('../anatomiya/?k='+encodeURIComponent(j.pass));return}
   if(j&&j.ok&&j.html){if(j.pass&&wantCode){codeScreen(j);return}show(j.html);if(j.pass)setTimeout(()=>iosBtn(j.pass),1500);return}
   if(j&&j.reason==='member')screen(T('Приложение доступно подписчикам канала Pruzhina Sport. Оформите доступ и откройте снова.','Застосунок доступний підписникам каналу Pruzhina Sport. Оформіть доступ і відкрийте знову.'),true);
   else screen(T('Не удалось проверить доступ. Попробуйте ещё раз.','Не вдалося перевірити доступ. Спробуйте ще раз.')+'<br><small style="color:#666">код: '+((j&&j.reason)||'?')+'</small>',true)})
