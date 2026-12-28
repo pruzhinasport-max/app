@@ -516,6 +516,17 @@ html.lt .mn-mh{background:linear-gradient(90deg,#e1251b,#b0121a)}html.lt .mn-mea
 
 .mzx{margin-top:10px}.mzx summary{cursor:pointer;color:var(--red2);font-weight:700;font-size:14px;padding:6px 0}
 @media (max-width:370px){.mzfw{width:38%}.mzr input{width:54px}.mzlr input{width:46px}}
+.mzg .mzfw{align-self:stretch;display:flex;flex-direction:column}
+.mzpv{flex:1 1 0;min-height:170px;margin-top:8px;display:flex;flex-direction:column;border-radius:12px;border:1px solid #4a1014;background:linear-gradient(rgba(26,26,29,.95),rgba(10,10,12,.95));overflow:hidden}
+.mzpv>b{display:flex;justify-content:space-between;gap:4px;padding:7px 9px;font-size:12.5px;color:var(--red2);border-bottom:1px solid #4a1014;white-space:nowrap}
+.mzpv>b span:first-child{overflow:hidden;text-overflow:ellipsis}@media (max-width:370px){.mzpv>b{font-size:10.5px;padding:7px 5px}.mzpv>b span+span{display:none}.mzpl>div{padding:6px 7px 8px}}
+.mzpl{position:relative;flex:1;min-height:0}
+.mzpl>div{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:6px 9px 8px;scrollbar-width:thin;scrollbar-color:var(--red) transparent}
+.mzpd{padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed #4a1014}.mzpd:last-child{border:0;margin:0;padding:0}
+.mzpd strong{display:block;font-size:14px;margin-bottom:3px}
+.mzpd p{display:flex;justify-content:space-between;gap:6px;margin:0;font-size:12.5px;line-height:1.55}.mzpd p span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mzpd p i{font-style:normal;font-weight:800;white-space:nowrap}
+.mzpe{margin:0;font-size:12.5px;color:var(--mute);line-height:1.4}
+html.lt .mzpv{background:#fff;border-color:#f0c9cb}html.lt .mzpv>b,html.lt .mzpd{border-color:#f0c9cb}
 html.lt .mzr,html.lt .mzb{background:#fff;border-color:#f0c9cb}html.lt .mzr input,html.lt .mzb input{background:#fff}
 .pzcb{height:46px;padding:0 16px 0 6px;border-radius:16px;border:2px solid #e11d2a;background:linear-gradient(180deg,#1c0d0e,#050303);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#fff;box-shadow:0 0 10px rgba(225,29,42,.55),inset 0 1px 0 rgba(255,255,255,.08)}
 .fpha img,.pzcb img{height:30px;width:auto;display:block;filter:drop-shadow(0 0 4px rgba(255,40,50,.7))}
@@ -2868,11 +2879,18 @@ setTimeout(gymCheck,2500);document.addEventListener('visibilitychange',()=>{if(!
 /* ---------- замеры: своё фото вместо модели ---------- */
 const MZK='pz-mz-photo';
 const mzGet=fem=>{try{return localStorage.getItem(MZK+(fem?'-f':'-m'))||''}catch(e){return ''}};
+/* прошлые замеры под кнопкой «Как мерить»: дата + цифры, листается вверх-вниз */
+let MZS={d:'',y:0};
+function mzPrev(){if(MZS.d!==cur)MZS={d:cur,y:0};else if(MZS.y)requestAnimationFrame(()=>{const e=document.querySelector('.mzpl>div');if(e)e.scrollTop=MZS.y});let ds=mDates().filter(d=>d<cur);const g=ds.filter(d=>S.bf[d]!=null||S.meas[d]);if(g.length)ds=g;ds=ds.reverse().slice(0,60);
+ const y=cur.slice(0,4),dt=d=>new Date(d+'T12:00').toLocaleDateString(loc(),d.slice(0,4)===y?{day:'numeric',month:'long'}:{day:'numeric',month:'short',year:'numeric'}),nm1=k=>mLbl(k).split(',')[0].replace(/ \(.*\)/,''),PR={armL:['armR',t('m_arm')],thighL:['thighR',t('m_thigh')],forearmL:['forearmR',L(['Предплечье','Передпліччя','Forearm'])]};
+ const ln=(n,v)=>`<p><span>${n}</span><i>${v}</i></p>`,one=d=>MF.map(k=>{if(PR[k]){const a=mv(d,k),b=mv(d,PR[k][0]);return a==null&&b==null?'':ln(PR[k][1],(a!=null?r1(a):'—')+' / '+(b!=null?r1(b):'—'))}if(/R$/.test(k))return'';const v=mv(d,k);return v==null?'':ln(k==='bf'?L(['Жир','Жир','Body fat']):nm1(k),r1(v)+(k==='bf'?' %':k==='w'?' '+t('kg'):''))}).join('');
+ return `<div class="mzpv"><b><span>${ds.length>1?L(['Прошлые замеры','Минулі заміри','Past entries']):L(['Прошлый замер','Минулий замір','Last entry'])}</span>${ds.length?'<span aria-hidden="true">↕</span>':''}</b><div class="mzpl"><div tabindex="0" data-mzs="1">${ds.length?ds.map(d=>`<div class="mzpd"><strong>${dt(d)}</strong>${one(d)}</div>`).join(''):`<p class="mzpe">${L(['Здесь будет дата прошлого замера и цифры.','Тут буде дата минулого заміру та цифри.','Your previous date and numbers will appear here.'])}</p>`}</div></div></div>`}
+document.addEventListener('scroll',e=>{const x=e.target;if(x&&x.dataset&&x.dataset.mzs)MZS.y=x.scrollTop},true);
 function mzFig(fem){const ph=mzGet(fem);
  return `<div class="mzfw"><div class="mzf${fem?' fem':''}${ph?' own':''}" role="img" aria-label="${L(['Где мерить','Де міряти','Where to measure'])}"${ph?` style="background-image:url(${ph})"`:''}>
  <div class="mzpb"><label aria-label="${L(['Своё фото','Своє фото','Your photo'])}"><img src="https://pruzhinasport-max.github.io/app/img/ui/cam3.svg" alt=""><input type="file" accept="image/*" data-c="mzPh" data-f="${fem?1:0}" hidden></label>
  ${ph?`<button data-a="mzDel" data-f="${fem?1:0}" aria-label="${L(['Удалить фото','Видалити фото','Delete photo'])}"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:#ff3b44;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>`:''}</div></div>
- <button class="mzhow" data-a="mzHow" data-f="${fem?1:0}">📏 ${L(['Как мерить','Як міряти','How to measure'])}</button></div>`}
+ <button class="mzhow" data-a="mzHow" data-f="${fem?1:0}">📏 ${L(['Как мерить','Як міряти','How to measure'])}</button>${mzPrev()}</div>`}
 C.mzPh=(ds,el)=>{const f=el.files&&el.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const W=600,sc=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  try{localStorage.setItem(MZK+(ds.f==='1'?'-f':'-m'),c.toDataURL('image/jpeg',.82));toast(L(['Фото добавлено','Фото додано','Photo added']))}catch(e){toast(L(['Не хватает места для фото','Бракує місця для фото','Not enough storage']))}render()};im.src=fr.result};fr.readAsDataURL(f)};
 A.mzReset=ds=>{try{localStorage.removeItem(MZK+(ds.f==='1'?'-f':'-m'))}catch(e){}render()};
