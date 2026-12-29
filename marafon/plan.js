@@ -33,7 +33,7 @@ const CG=[2,1.5,1],PG=2.2,FG=.7,MIN=1200;
 const calcW=w=>w<=50?w-5:w>=100?w-15:Math.max(45,w-10);
 function target(w,wk){const k=calcW(w),p=PG*k,f=FG*k;let c=CG[wk]*k,kc=4*p+9*f+4*c,up=0;if(kc<MIN){up=1;c+=(MIN-kc)/4;kc=MIN}return{k,p,f,c,kc,up}}
 function blockPlan(w,b){const T=target(w,b>>1),it=[];BL[b].forEach((d,m)=>DS[d][2].forEach(([a,r,g])=>it.push({m,a,r,g:FD[a][6]?g*FD[a][6]:g})));
- const q={p:1,c:1,f:1},G=i=>i.r==='x'?i.g:i.g*q[i.r],N=n=>it.reduce((s,i)=>s+G(i)*FD[i.a][n]/100,0),R={p:[2,T.p,.3,4],f:[3,T.f,.4,6],c:[4,T.c,.2,5]};
+ const q={p:1,c:1,f:1},G=i=>i.r==='x'?i.g:i.g*q[i.r],N=n=>it.reduce((s,i)=>s+G(i)*FD[i.a][n]/100,0),R={p:[2,T.p,.3,4],f:[3,T.f,.4,6],c:[4,T.c,.2,9]};
  for(let z=0;z<60;z++)for(const r of['p','c','f']){const[n,t,lo,hi]=R[r],own=it.reduce((s,i)=>s+(i.r===r?i.g*FD[i.a][n]/100:0),0);q[r]=Math.min(hi,Math.max(lo,(t-(N(n)-own*q[r]))/own))}
  it.forEach(i=>{const u=FD[i.a][6],g=G(i);i.v=u?Math.max(1,Math.min(5,Math.round(g/u)))*u:i.a==='oil'||i.a==='wal'?Math.max(2,Math.round(g)):Math.max(5,Math.round(g/5)*5)});
  // добор белка мясом после округлений
