@@ -3,6 +3,7 @@
 // Налаштування (Settings → Variables and Secrets):
 //   BOT_TOKEN  — секрет: токен бота @Pruzhinasportbot (з BotFather → API Token)
 //   CHANNELS   — текст: ID каналів через кому, напр. -1001234567890,-1009876543210
+//   MARAFON_CHANNEL — текст: ID закритого каналу марафону (пропуск лише на сторінку марафону)
 //   OWNER_IDS  — (необов'язково) Telegram ID, яким доступ відкритий завжди, через кому
 const APP = 'https://pruzhinasport-max.github.io/app/index.html';
 const ORIGIN = 'https://pruzhinasport-max.github.io';
@@ -65,6 +66,13 @@ export default {
 
     const owners = String(env.OWNER_IDS || '').split(',').map((s) => s.trim()).filter(Boolean);
     let ok = owners.includes(String(user.id));
+    // Марафон — окремий канал: доступ до нього не відкриває основний застосунок і навпаки
+    if (body.p === 'marafon') {
+      const ch = String(env.MARAFON_CHANNEL || '').trim();
+      if (!ok && ch) ok = await isMember(env.BOT_TOKEN, ch, user.id);
+      if (!ok) return json({ ok: false, reason: 'member' }, 403);
+      return json({ ok: true, pass: await makePass(env.BOT_TOKEN, user.id) });
+    }
     if (!ok) {
       const chats = String(env.CHANNELS || '').split(',').map((s) => s.trim()).filter(Boolean);
       for (const c of chats) { if (await isMember(env.BOT_TOKEN, c, user.id)) { ok = true; break; } }
