@@ -20,7 +20,8 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const today=()=>{const a=new Date(S.st+'T12:00:00'),t=new Date();t.setHours(12,0,0,0);return Math.round((t-a)/864e5)+1};
 const LOCK=true; // true — вход только участницам закрытого канала (через бота)
 const START='2027-02-15'; // общий старт набора, понедельник
-const ALL=new URLSearchParams(location.search).has('trener'),TEST=()=>ALL||S.test;if(new URLSearchParams(location.search).has('test')&&!S.test){S.test=1;save()}
+{const q=new URLSearchParams(location.search);if(q.has('trener')&&!sessionStorage.getItem('pz-tr')){S.tr=S.tro=1;save();try{sessionStorage.setItem('pz-tr',1)}catch(e){}}}
+const ALL=!!S.tr,TEST=()=>ALL||S.test||S.tro;if(new URLSearchParams(location.search).has('test')&&!S.test){S.test=1;save()}
 const OPEN_H=13,SHOP_D=4; // ?trener — тренер видит все дни
 const vis=()=>{if(ALL)return Array.from({length:21},(_,i)=>i+1);const t=today(),o=[];if(t>=1&&t<=21)o.push(t);if(t+1>=1&&t+1<=21&&new Date().getHours()>=OPEN_H)o.push(t+1);return o};
 const weeks=()=>{if(ALL)return[0,1,2];const t=today();if(t<1)return[0];if(t>21)return[0,1,2];const w=(t-1)/7|0,k=(t-1)%7>=SHOP_D&&w<2?w+1:w;return[0,1,2].slice(0,k+1)};
@@ -112,7 +113,7 @@ let SIG='';const sig=()=>S.ok&&S.st?vis()+'|'+weeks()+'|'+today():'';
 function draw(top=true){document.documentElement.lang=li?'uk':'ru';$('#lng').textContent=li?'RU':'UA';$('#lng').setAttribute('aria-label',li?'Русский язык':'Українська мова');$('#thm').setAttribute('aria-label',L(['Светлая или тёмная тема','Світла або темна тема']));
  if(!S.ok)$('#m').innerHTML=form();else if(stop())$('#m').innerHTML=stopped();else{const V=vis(),t=today(),end=t>21&&!ALL;if(!V.includes(day))day=V[0]||1;
   const body=!S.rul||tab==='r'?ruleV():tab==='f'?photoV():tab==='s'?shopV():end?endV():tab==='w'?workV():!V.length?waitV():tab==='c'?cookV():dayV();
-  $('#m').innerHTML=`<div class="tb t4">${[['d',['День','День']],['w',['Тренировка','Тренування']],['c',['Готовка','Готування']],['s',['Покупки','Покупки']]].map(x=>`<button type="button" data-t="${x[0]}" aria-pressed="${tab===x[0]}">${L(x[1])}</button>`).join('')}</div>${ALL?`<p class="nt">${L(['Режим тренера: видны все дни.','Режим тренера: видно всі дні.'])}</p>`:''}${body}<p style="margin:22px 0 0"></p>${tab==='d'?sendV():''}<button class="go g" id="ed" type="button">${L(['Изменить анкету','Змінити анкету'])}</button>${FT()}`;SIG=sig()}
+  $('#m').innerHTML=`<div class="tb t4">${[['d',['День','День']],['w',['Тренировка','Тренування']],['c',['Готовка','Готування']],['s',['Покупки','Покупки']]].map(x=>`<button type="button" data-t="${x[0]}" aria-pressed="${tab===x[0]}">${L(x[1])}</button>`).join('')}</div>${S.tro?`<p class="nt">${ALL?L(['Режим тренера: видны все дни.','Режим тренера: видно всі дні.']):L(['Вы видите марафон как участница.','Ви бачите марафон як учасниця.'])} <button class="lnk" id="trs" type="button">${ALL?L(['Показать как участнице','Показати як учасниці']):L(['Открыть все дни','Відкрити всі дні'])}</button></p>`:''}${body}<p style="margin:22px 0 0"></p>${tab==='d'?sendV():''}<button class="go g" id="ed" type="button">${L(['Изменить анкету','Змінити анкету'])}</button>${FT()}`;SIG=sig()}
  if(top)scrollTo(0,0)}
 // таймер
 let AC,BF={};async function snd(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();for(const n of['otschet','pruzhinka'])if(!BF[n])BF[n]=await AC.decodeAudioData(await(await fetch(n+'.mp3')).arrayBuffer())}catch(e){}}
@@ -140,12 +141,24 @@ addEventListener('click',async e=>{const v=e.target.closest('.ex video');if(v){v
  else if(b.id==='tw'){tab='w';draw()}else if(b.id==='go')startT();
  else if(b.id==='tc')closeT();else if(b.id==='tn'){mute();TT.run=true;TT.end=performance.now();next()}
  else if(b.id==='tp'){const T=TT;if(T.run){T.run=false;T.rem=T.end-performance.now();mute();$('#tm video')?.pause()}else{T.run=true;T.end=performance.now()+T.rem;arm();$('#tm video')?.play()}b.textContent=T.run?L(['Пауза','Пауза']):L(['Продолжить','Продовжити'])}
- else if(b.id==='lng'){li=1-li;save();draw(false)}else if(b.id==='thm'){document.documentElement.classList.toggle('lt');save()}
+ else if(b.id==='trs'){S.tr=S.tr?0:1;save();location.reload()}else if(b.id==='lng'){li=1-li;save();draw(false);insV()}else if(b.id==='thm'){document.documentElement.classList.toggle('lt');save()}
  else if(b.id==='cp'){try{await navigator.clipboard.writeText(info());b.textContent=L(['Скопировано','Скопійовано'])}catch(x){const r=document.createRange();let q=$('#tx');if(!q){q=document.createElement('pre');q.id='tx';q.textContent=info();b.after(q)}r.selectNodeContents(q);const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');b.textContent=L(['Скопировано','Скопійовано'])}catch(y){}}}});
 const GATE='https://pruzhina-app.pruzhinasport.workers.dev';
 const lockV=(m,r)=>{$('#m').innerHTML=`<h2 tabindex="-1">${L(['Марафон для девушек','Марафон для дівчат'])}</h2><div class="al">${L(m)}</div>${r?`<button class="go" type="button" onclick="location.reload()">${L(['Попробовать ещё раз','Спробувати ще раз'])}</button>`:''}<a class="go" href="https://t.me/Pruzhinasportbot/app?startapp=marafon">${L(['Войти через Telegram','Увійти через Telegram'])}</a><a class="go g" href="start/">${L(['О марафоне','Про марафон'])}</a>`;$('#lng').textContent=li?'RU':'UA'};
-async function enter(){if(!LOCK){draw();phLoad();return}const q=new URLSearchParams(location.search).get('k');if(q){S.k=q;save();history.replaceState(null,'',location.pathname)}const go=()=>{draw();phLoad()};if(!S.k)return lockV(['Марафон открывается участницам после оплаты.','Марафон відкривається учасницям після оплати.']);
+async function enter(){if(!LOCK){draw();phLoad();return}const q=new URLSearchParams(location.search).get('k');if(q){S.k=q;save();if(!IOS||APP)history.replaceState(null,'',location.pathname)}const go=()=>{draw();phLoad()};if(!S.k)return lockV(['Марафон открывается участницам после оплаты.','Марафон відкривається учасницям після оплати.']);
  if(S.kt&&Date.now()-S.kt<864e5)return go();
  try{const j=await(await fetch(GATE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:S.k,p:'marafon'})})).json();if(j.ok){S.kt=Date.now();save();return go()}lockV(['Доступ не подтверждён. Проверьте, что вы в закрытом канале марафона, и войдите ещё раз.','Доступ не підтверджено. Перевірте, що ви в закритому каналі марафону, і увійдіть ще раз.'])}
  catch(e){if(S.kt&&Date.now()-S.kt<7*864e5)return go();lockV(['Нет связи. Проверьте интернет.','Немає зв’язку. Перевірте інтернет.'],1)}}
-enter();
+// установка на телефон
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent),APP=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches;let BIP=null;
+if(IOS)document.querySelector('link[rel=manifest]')?.remove(); // iPhone сохраняет открытый адрес вместе с личным пропуском
+function insV(){const e=$('#ins'),own=new URLSearchParams(location.search).has('app')||IOS;if((APP&&own)||S.nin||(LOCK&&!S.k)){e.hidden=true;return}e.hidden=false;
+ const t=IOS?['Поставьте марафон на телефон до заполнения анкеты: в Safari нажмите «Поделиться» и выберите «На экран „Домой“». Дальше открывайте с иконки.','Поставте марафон на телефон до заповнення анкети: у Safari натисніть «Поділитися» та виберіть «На Початковий екран». Далі відкривайте з іконки.']
+ :BIP?['Поставьте марафон на телефон: будет отдельная иконка, меню откроется и без интернета.','Поставте марафон на телефон: буде окрема іконка, меню відкриється й без інтернету.']
+ :APP?['Марафон открылся внутри другого приложения. Нажмите ⋮ вверху и выберите «Открыть в Chrome», там появится кнопка установки.','Марафон відкрився всередині іншого застосунку. Натисніть ⋮ вгорі та виберіть «Відкрити в Chrome», там з’явиться кнопка встановлення.']
+ :['Поставьте марафон на телефон: в Chrome нажмите ⋮ вверху и выберите «Установить приложение» или «Добавить на главный экран».','Поставте марафон на телефон: у Chrome натисніть ⋮ вгорі та виберіть «Встановити застосунок» або «Додати на головний екран».'];
+ e.innerHTML=`<div class="al"><span>${L(t)}</span>${BIP?`<button class="go" id="insb" type="button">${L(['Установить на телефон','Встановити на телефон'])}</button>`:''}<button class="x" id="insx" type="button">${L(['Не сейчас','Не зараз'])}</button></div>`}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;insV()});addEventListener('appinstalled',()=>{BIP=null;S.nin=1;save();insV()});
+$('#ins').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='insx'){S.nin=1;save();insV();return}const x=BIP;BIP=null;x.prompt();const r=await x.userChoice;if(r.outcome!=='accepted')insV();else{S.nin=1;save();$('#ins').hidden=true}});
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+enter().then(insV);

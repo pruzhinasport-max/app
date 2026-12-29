@@ -1,0 +1,2 @@
+{"name":"Марафон для девушек Pruzhina Sport","short_name":"Марафон 21","id":"/app/marafon/","start_url":"/app/marafon/?app","scope":"/app/marafon/","display":"standalone","orientation":"portrait","background_color":"#070707","theme_color":"#070707",
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

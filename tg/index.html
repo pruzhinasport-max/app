@@ -23,7 +23,7 @@ const T=(ru,ua)=>uk?ua:ru;
 const wantAnat=!!(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param==='anatomy');
 const wantCode=!!(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param==='code');
 // startapp=plan_… — план від тренера з кабінету «Мои клиенты»; застосунок сам покаже його і попросить підтвердити
-const wantMar=!!(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param==='marafon');
+const marSp=(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param)||'',wantMar=marSp==='marafon'||marSp==='marafon_t';
 const sp=(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param)||'';if(/^plan_[a-z0-9_]+$/.test(sp))window.PZ_PLAN=sp;
 function screen(text,retry){
  document.getElementById('box').innerHTML=`<img src="../icon-512.png" alt=""><h1>Pruzhina Sport</h1><p>${text}</p>
@@ -47,7 +47,7 @@ function codeScreen(j){
  document.getElementById('cd').textContent=j.pass;const b=document.getElementById('cp');b.onclick=()=>copy(j.pass,b);
  document.getElementById('op').onclick=()=>{show(j.html);setTimeout(()=>iosBtn(j.pass),1500)}}
 // марафон відкриваємо у звичайному браузері: там зберігаються анкета, фото й PDF
-function marScreen(pass){const url=APP_BASE+'marafon/?k='+encodeURIComponent(pass);document.getElementById('box').innerHTML=`<img src="../icon-512.png" alt=""><h1>${T('Марафон для девушек','Марафон для дівчат')}</h1><p>${T('Доступ открыт. Марафон откроется в браузере: добавьте его в закладки или на главный экран.','Доступ відкрито. Марафон відкриється в браузері: додайте його в закладки або на головний екран.')}</p><button id="mo">${T('Открыть марафон','Відкрити марафон')}</button><small style="font-size:13px;color:#aaa">${T('Ссылка личная. Не передавайте её другим.','Посилання особисте. Не передавайте його іншим.')}</small>`;document.getElementById('mo').onclick=()=>{try{TG.openLink(url,{try_instant_view:false})}catch(e){location.href=url}}}
+function marScreen(pass){const url=APP_BASE+'marafon/?k='+encodeURIComponent(pass)+(marSp==='marafon_t'?'&trener':'');document.getElementById('box').innerHTML=`<img src="../icon-512.png" alt=""><h1>${T('Марафон для девушек','Марафон для дівчат')}</h1><p>${T('Доступ открыт. Марафон откроется в браузере, там его можно поставить на телефон.','Доступ відкрито. Марафон відкриється в браузері, там його можна поставити на телефон.')}</p><button id="mo">${T('Открыть марафон','Відкрити марафон')}</button><small style="font-size:13px;color:#aaa">${T('Ссылка личная. Не передавайте её другим.','Посилання особисте. Не передавайте його іншим.')}</small>`;document.getElementById('mo').onclick=()=>{try{TG.openLink(url,{try_instant_view:false})}catch(e){location.href=url}}}
 function marNo(){document.getElementById('box').innerHTML=`<img src="../icon-512.png" alt=""><h1>${T('Марафон для девушек','Марафон для дівчат')}</h1><p>${T('Марафон открывается участницам закрытого канала. После оплаты нажмите «Проверить ещё раз».','Марафон відкривається учасницям закритого каналу. Після оплати натисніть «Перевірити ще раз».')}</p><button onclick="pzGo()">${T('Проверить ещё раз','Перевірити ще раз')}</button><a class="g" href="${APP_BASE}marafon/start/">${T('О марафоне','Про марафон')}</a>`}
 function iosBtn(pass){
  const ios=(TG&&TG.platform==='ios')||/iP(hone|ad|od)/.test(navigator.userAgent);if(!ios)return;
