@@ -30,7 +30,7 @@ u6:['d5m4',['Котлеты на пару с салатом','Котлети н�
 const BL=[['o1','t1','l1','u1'],['o2','t2','l2','u2'],['om','ap','l3','u3'],['o3','t1','l4','u4'],['ob','t2','l5','u5'],['o2','t1','l6','u6']];
 const block=d=>{const w=(d-1)/7|0,i=(d-1)%7;return w*2+(i>2?1:0)},blockDays=b=>b%2?4:3;
 const CG=[2,1.5,1],PG=2.2,FG=.7,MIN=1200;
-const calcW=w=>w<=50?w-5:Math.max(45,w-10);
+const calcW=w=>w<=50?w-5:w>=100?w-15:Math.max(45,w-10);
 function target(w,wk){const k=calcW(w),p=PG*k,f=FG*k;let c=CG[wk]*k,kc=4*p+9*f+4*c,up=0;if(kc<MIN){up=1;c+=(MIN-kc)/4;kc=MIN}return{k,p,f,c,kc,up}}
 function blockPlan(w,b){const T=target(w,b>>1),it=[];BL[b].forEach((d,m)=>DS[d][2].forEach(([a,r,g])=>it.push({m,a,r,g:FD[a][6]?g*FD[a][6]:g})));
  const q={p:1,c:1,f:1},G=i=>i.r==='x'?i.g:i.g*q[i.r],N=n=>it.reduce((s,i)=>s+G(i)*FD[i.a][n]/100,0),R={p:[2,T.p,.3,4],f:[3,T.f,.4,6],c:[4,T.c,.2,5]};
