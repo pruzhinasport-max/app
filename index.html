@@ -4040,7 +4040,10 @@ const PREM_APP_LOCK=false;
 // З 01.01.2027 замок діє всюди (сайт, Android, iPhone). Без замка — лише відкрите через бота: там підписку вже перевірено
 const PZLITE=!!window.PZ_LITE||!/\/app\/(tg|ios)\//.test(location.pathname);
 // застосунок з Google Play: посилань на оплату поза Google Play там не показуємо, лише поле для коду
-const PZTWA=(()=>{try{if(/^android-app:\/\/com\.pruzhinasport\.app/.test(document.referrer))sessionStorage.setItem('pz-twa','1');return sessionStorage.getItem('pz-twa')==='1'}catch(e){return false}})();
+let PZTWA=(()=>{try{if(/^android-app:\/\/com\.pruzhinasport\.app/.test(document.referrer))sessionStorage.setItem('pz-twa','1');return sessionStorage.getItem('pz-twa')==='1'}catch(e){return false}})();
+// тестувальники (застосунок з Google Play): преміум під замком, навіть якщо встановили давно. Мітка 't' — щоб можна було повернути
+const pzTester=()=>{PZTWA=true;if(!PZOLD)return;PZOLD=false;try{sessionStorage.setItem('pz-twa','1');localStorage.setItem('pz-old','t')}catch(e){}};
+if(PZTWA)pzTester();
 const TRIB_PREM='https://t.me/tribute/app?startapp=s1efV',TG_FULL='https://t.me/Pruzhinasportbot/app',TG_CODE=TG_FULL+'?startapp=code';
 // Преміум за особистим кодом з бота: відкривається в тій самій іконці, записи лишаються. Підписку перевіряє pruzhina-app (той самий, що й у боті)
 const LP={ok:false,k:'',busy:false,gate:'https://pruzhina-app.pruzhinasport.workers.dev'};
@@ -4104,6 +4107,7 @@ async function premService(){
  if(PREM.svc!==null)return PREM.svc;
  PREM.svc=false;
  if('getDigitalGoodsService' in window){try{PREM.svc=await window.getDigitalGoodsService('https://play.google.com/billing')||false}catch(e){PREM.svc=false}}
+ if(PREM.svc)pzTester();
  return PREM.svc}
 // сервер Cloudflare перевіряє покупку в Google і підтверджує її (інакше Google поверне гроші через 3 дні)
 async function premVerify(token){
