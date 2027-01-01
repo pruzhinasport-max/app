@@ -1861,7 +1861,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const KEY='pruzhina-sport-v1';
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 // хто встановив застосунок до замка (01.01.2027) — для тих усе лишається відкритим; мітка ставиться один раз
-let PZOLD=false;try{let f=localStorage.getItem('pz-old');if(f===null){f=S?'1':'0';localStorage.setItem('pz-old',f)}PZOLD=f==='1'}catch(e){}
+const PZ_KEEP_OLD=false; // true — повернути безкоштовний доступ тим, хто встановив до замка
+let PZOLD=false;try{let f=localStorage.getItem('pz-old');if(f===null){f=S?'1':'0';localStorage.setItem('pz-old',f)}PZOLD=f==='1'&&PZ_KEEP_OLD}catch(e){}
 S=Object.assign({lang:'ru',tab:'food',per:'week',profile:null,days:{},custom:[],weights:{}},S||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 if(!T[S.lang])S.lang='ru';
@@ -4043,8 +4044,9 @@ const PZLITE=!!window.PZ_LITE||!/\/app\/(tg|ios)\//.test(location.pathname);
 let PZTWA=(()=>{try{if(/^android-app:\/\/com\.pruzhinasport\.app/.test(document.referrer))sessionStorage.setItem('pz-twa','1');return sessionStorage.getItem('pz-twa')==='1'}catch(e){return false}})();
 // тестувальники (застосунок з Google Play): преміум під замком, навіть якщо встановили давно. Мітка 't' — щоб можна було повернути
 // подарунок активним тестувальникам: записи за 5+ різних днів з 15.12 по 01.01 — преміум відкритий до 1 лютого включно. Рахується один раз, лише в телефоні
+const PZ_GIFT_ON=false; // подарунок вимкнено 01.01.2027
 let PZGIFT=false;const GIFT_END=+new Date(2027,1,2);
-const pzGift=()=>{try{let f=localStorage.getItem('pz-gift');if(f===null){const n=Object.keys(S.days||{}).filter(d=>d>='2026-12-15'&&d<='2027-01-01'&&((S.days[d].food||[]).length||(S.days[d].wo||[]).length)).length;f=n>=5?'1':'0';localStorage.setItem('pz-gift',f)}PZGIFT=f==='1'&&Date.now()<GIFT_END}catch(e){}};
+const pzGift=()=>{try{let f=localStorage.getItem('pz-gift');if(f===null){const n=Object.keys(S.days||{}).filter(d=>d>='2026-12-15'&&d<='2027-01-01'&&((S.days[d].food||[]).length||(S.days[d].wo||[]).length)).length;f=n>=5?'1':'0';localStorage.setItem('pz-gift',f)}PZGIFT=PZ_GIFT_ON&&f==='1'&&Date.now()<GIFT_END}catch(e){}};
 const pzTester=()=>{PZTWA=true;pzGift();if(!PZOLD)return;PZOLD=false;try{sessionStorage.setItem('pz-twa','1');localStorage.setItem('pz-old','t')}catch(e){}};
 if(PZTWA)pzTester();
 const TRIB_PREM='https://t.me/tribute/app?startapp=s1efV',TG_FULL='https://t.me/Pruzhinasportbot/app',TG_CODE=TG_FULL+'?startapp=code';
