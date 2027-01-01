@@ -4156,7 +4156,7 @@ function premWall(){
  const inApp=!!PREM.svc;
  return `<section class="card pz-prem"><div class="pz-lock">🔒</div><h2>${pt('title')}</h2><p class="mute">${pt('sub')}</p>
  <ul>${['f5','f6','f1','f2','f3','f4','f7'].map(k=>`<li>✓ ${pt(k)}</li>`).join('')}</ul>
- ${PZLITE?`${lpWall()}</section>`:`<div class="pz-price"><b>${esc(PREM.price)}</b> <span>${pt('mo')}</span></div>
+ ${PZLITE?`${lpWall()}${PZTWA?'':`<p style="text-align:center;margin:12px 0 0"><a href="${BASE}umovy.html#${S.lang==='ru'?'ru':'uk'}" target="_blank" rel="noopener" style="color:var(--mute,#999);font-size:14px;display:inline-block;padding:10px">${L(['Условия подписки и возврата денег','Умови підписки та повернення коштів','Subscription and refund terms'])}</a></p>`}</section>`:`<div class="pz-price"><b>${esc(PREM.price)}</b> <span>${pt('mo')}</span></div>
  ${inApp?`<button class="btn red wide" data-a="premBuy">${pt('buy')}</button><p class="mute" style="font-size:12px;text-align:center;margin:8px 0 0">${pt('cancel')}</p>`
   :`<p class="note">${pt('web')}</p><a class="btn red wide" href="https://play.google.com/store/apps/details?id=${PREM.pkg}" target="_blank" rel="noopener">${pt('open')}</a>`}
  ${inApp?`<button class="link" data-a="premRestore" style="margin-top:10px;width:100%">${pt('restore')}</button>`:''}</section>`}`}
