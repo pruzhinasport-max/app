@@ -1860,6 +1860,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='pruzhina-sport-v1';
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+// хто встановив застосунок до замка (01.01.2027) — для тих усе лишається відкритим; мітка ставиться один раз
+let PZOLD=false;try{let f=localStorage.getItem('pz-old');if(f===null){f=S?'1':'0';localStorage.setItem('pz-old',f)}PZOLD=f==='1'}catch(e){}
 S=Object.assign({lang:'ru',tab:'food',per:'week',profile:null,days:{},custom:[],weights:{}},S||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 if(!T[S.lang])S.lang='ru';
@@ -2195,7 +2197,7 @@ function exInfo(id,canAdd){const x=exById(id);if(!x)return;const tech=typeof x.t
 const X3_ON=true,X3BAD={hack:1,french:1,row_wide:1,lat_close:1,bulgar:1,around:1,legpress_high:1},X3={around:'around',legpress_high:'leg_press_high',bulgar:'bulgar',lat_close:'lat_close',row_wide:'row_wide',ham_pulld:'ham_pulldown',smith_btn:'smith_btn',upr_db:'db_upright',kb_curl:'kb_curl',hamchest:'ham_chest',cross_low:'crossover_low',legcurl_s:'leg_curl_seat',bench:'bench',legraise:'leg_raise',pecdeck:'pecdeck',incdb:'incline_db',dips:'dips',pushup:'pushup',pullup:'pullup',latpd:'pulldown',bbrow:'bb_row',tbar:'tbar',dbrow:'db_row',cablerow:'cable_row',deadlift:'deadlift',squat:'squat',legpress:'leg_press',legext:'leg_ext',legcurl:'leg_curl',rdl:'rdl',lunge:'lunges',calf:'calf_press',hamshould:'machine_shoulder_press',dbpress:'db_press',lateral:'lat_raise',reardelt:'rear_fly',reardelt_m:'reverse_pecdeck',bridge:'bridge',step_squat:'step_squat',kickback:'cable_kickback',shrug:'shrug',curl:'bb_curl',hammer:'hammer',french:'skull',pushdown:'pushdown',hack:'hack',crossover:'crossover',incline_bench:'incline_bench',lever_row:'lever_row',db_rdl:'db_rdl',calf_seat:'calf_seat',upright_row:'upright_row',db_curl:'db_curl',incline_db_curl:'incline_db_curl',cable_overhead_ext:'cable_overhead_ext',burpee:'burpee'};
 EXL.forEach(x=>{if(VID[x.id])x.v=VID[x.id]});
 async function x3go(id){const w=$('#x3w');if(!X3_ON||!w||!X3[id])return;const v=w.querySelector('video'),bad=!!X3BAD[id];
- if(premLocked()){if(bad)v.remove();w.insertAdjacentHTML('afterend',`<button class="btn wide" data-a="premShow" style="margin:0 0 12px">🔒 ${L(['3D-анатомия упражнения','3D-анатомія вправи','3D exercise anatomy'])}</button>`);if(bad)w.remove();return}if(bad){w.className='dark';v.style.display='none'}
+ if(premLockN()){if(bad)v.remove();w.insertAdjacentHTML('afterend',`<button class="btn wide" data-a="premShow" style="margin:0 0 12px">🔒 ${L(['3D-анатомия упражнения','3D-анатомія вправи','3D exercise anatomy'])}</button>`);if(bad)w.remove();return}if(bad){w.className='dark';v.style.display='none'}
  let ok=false;try{ok=await (await import(new URL('anatomy/ex.js?v=15',/^https?:/.test(document.baseURI)?document.baseURI:'https://pruzhinasport-max.github.io/app/').href)).mount(w,{id:X3[id],lang:S.lang,keep:!bad})}catch(e){}
  if(!ok&&bad&&w.isConnected){w.remove();return}
  if(!ok&&w.isConnected){w.className='';if(v)v.style.display=''}}
@@ -4053,7 +4055,8 @@ async function lpCheck(){if(!PZLITE||!LP.k||LP.busy||(LP.ok&&Date.now()-LP.at<86
  let a=await lpAsk(LP.k);if(a==='member'){await new Promise(z=>setTimeout(z,3000));a=await lpAsk(LP.k)}LP.busy=false;const was=LP.ok;
  if(a==='ok'){LP.ok=true;lpSave(Date.now()+7*864e5)}else if(a!=='net'){LP.ok=false;lpSave(0)}
  if(was!==LP.ok&&$('#ov').hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))render()}
-const premLocked=()=>PZLITE?!isPrem():(!PREM.ok&&((!!PREM.svc&&PREM_APP_LOCK)||PREM_WEB_LOCK));
+const premLocked=()=>PZLITE?!isPrem()&&!(PZOLD&&!window.PZ_LITE&&!/\/iphone\//.test(location.pathname)):(!PREM.ok&&((!!PREM.svc&&PREM_APP_LOCK)||PREM_WEB_LOCK));
+const premLockN=()=>premLocked()&&!PZOLD; // рецепти й 3D-анатомія: на iPhone вони теж були відкриті
 const premT={
  title:['Pruzhina Premium','Pruzhina Premium','Pruzhina Premium'],
  sub:['Авторские программы и меню тренера Pruzhina Sport','Авторські програми та меню тренера Pruzhina Sport','Coach-made programs and meal plans by Pruzhina Sport'],
@@ -4168,8 +4171,8 @@ A.premManage=()=>{window.open(`https://play.google.com/store/account/subscriptio
 {const PS=A.progs;A.progs=()=>{PS();if(premLocked()){const h=$('#sh');if(h)h.insertAdjacentHTML('afterbegin',`<button class="btn red wide" data-a="premShow" style="margin:0 48px 10px 0;width:calc(100% - 48px)">🔒 ${pt('title')}${PZLITE?'':` · ${esc(PREM.price)} ${pt('mo')}`}</button>`)}}}
 A.premShow=()=>premModal();
 // рецепти: список видно, сам рецепт під замком; 3D-анатомія — і розділ, і в картці вправи
-for(const k of ['recipe','recipe2','addRecipe','addRecipe2','anat3d'])if(A[k]){const F0=A[k];A[k]=function(){return premLocked()?premModal():F0.apply(this,arguments)}}
-{const VR=V.recipes;V.recipes=()=>{const h=VR();if(S.recV==='menu'||!premLocked())return h;const j=h.indexOf('<div class="seg mn-sw">'),i=h.indexOf('</div>',j);
+for(const k of ['recipe','recipe2','addRecipe','addRecipe2','anat3d'])if(A[k]){const F0=A[k];A[k]=function(){return premLockN()?premModal():F0.apply(this,arguments)}}
+{const VR=V.recipes;V.recipes=()=>{const h=VR();if(S.recV==='menu'||!premLockN())return h;const j=h.indexOf('<div class="seg mn-sw">'),i=h.indexOf('</div>',j);
  return j<0?h:h.slice(0,i+6)+`<button class="btn red wide" data-a="premShow" style="margin:0 0 12px">🔒 ${L(['Открыть все рецепты','Відкрити всі рецепти','Unlock all recipes'])}</button>`+h.slice(i+6)}}
 // статус у налаштуваннях
 {const ST=A.settings;A.settings=()=>{ST();const h=$('#sh');if(!h)return;
