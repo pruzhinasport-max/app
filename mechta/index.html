@@ -55,6 +55,8 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .pv.w{width:min(100%,330px);aspect-ratio:16/10}
 .ht{position:absolute;z-index:1;left:0;top:0;bottom:0;width:62%;padding:calc(14px + var(--t)) 0 0 14px;background:linear-gradient(90deg,rgb(0 0 0/.72),transparent);color:#fff}.ht img{width:88px;display:block}
 .ht b{display:block;margin-top:10px;font:italic 800 clamp(24px,7vw,32px)/1.05 "Roboto Condensed","Arial Narrow",sans-serif;text-transform:uppercase;text-shadow:0 2px 8px #000}.ht em{display:block;color:#ff2a1e}
+.tile.au2{padding:0;text-align:left;font-weight:400;border-color:#e5ac2c;box-shadow:0 0 14px rgb(255 190 50/.4)}.au2::before,.au2::after{background:linear-gradient(90deg,transparent,#ffe9a3,transparent);box-shadow:0 0 10px 1px rgb(255 195 60/.85)}
+.tile.au2 .ci img{height:56%;object-position:50% 50%}.tile.au2 .ci::after{inset:30% 0 0;background:linear-gradient(transparent,#08080a 38%)}.tile.au2 .tb{display:block;left:0;right:0;padding:0 10px;text-align:center;bottom:13px}
 /* шапка раздела */
 .hd{position:relative;margin:calc(-10px - var(--t)) -16px 10px;padding:calc(20px + var(--t)) 14px 18px;min-height:calc(104px + var(--t));display:flex;align-items:center;gap:14px;background:#070708;color:#fff;overflow:hidden}
 .hd .hi{position:absolute;right:16%;top:0;height:100%;width:56%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 70%,transparent);opacity:.85}
@@ -230,6 +232,8 @@ const S={
  wn:{t:'Нынешние',up:'wishes',img:'c-now',one:'Нынешнее желание'},
  wd:{t:'Исполненное',up:'done',img:'n-done'},
  media:{t:'Видео и музыка',d:'Ролики, песни и YouTube',img:'n-gm',ic:'play',p:'То, что меня заряжает',hi:'n-gm'},
+ itm:{t:'Итоги месяца',d:'Результаты, выводы, причины и действия',img:'n-itm',ic:'list'},
+ ity:{t:'Итоги года',d:'Результаты, выводы, причины и действия',img:'n-ity',ic:'list'},
  itogi:{t:'Итоги',d:'Что получилось, что нет и почему',img:'c-done',ic:'list',p:'Месяц и год: выводы',hi:'c-done'},
  cal:{t:'Календарь',img:'n-aff',p:'Мои дни и результаты',hi:'n-aff'},
  hero:{t:'Главная, фото вверху',img:'n-hero'},me:{t:'Профиль',img:'n-me'}};
@@ -379,7 +383,7 @@ function card(s){const t=today(),P=s==='gy'?t.slice(0,4):s==='gm'?t.slice(0,7):n
  <div class="ga">${left||!l.length?`<button data-go="${s}">Просмотр и редактирование ›</button>`:''}<button class="pl" data-a="addto" data-s="${s}" aria-label="Добавить">+</button>${pb(s)}</div></section>`}
 const V={
 home:()=>{const r=readSet().size,n=(...k)=>k.reduce((a,s)=>a+listOf(s).length,0),al=alerts().length;return`<div class="pg"><div class="hero"><img src="${esc(cover('hero'))}" alt="Pruzhina Sport. Моя жизнь — моя мечта"${cst('hero')}>${cst('hero')?'<div class="ht"><img src="img/n-logo.png" alt=""><b>Моя жизнь —<em>моя мечта</em></b></div>':''}${pb('hero')}<div class="hb"><button class="rb" data-a="bell" aria-label="Напоминания: ${al}">${ic('bell')}${al?`<span class="bd">${al}</span>`:''}</button><button class="rb" data-go="me" aria-label="Профиль и настройки">${ic('user')}</button></div></div>
- <div class="tiles">${tile('goals',n('gy','gm','gg'))}${tile('wishes',n('wg','wn'))}${tile('aff',0,r?`Сегодня проговорил ${r} из 10`:'')}${tile('done',n('wd'))}${tile('media',all('med').length)}${tile('itogi',0)}</div>${(()=>{const s=period(today().slice(0,7));return`<a class="mb one" href="#cal"><span>${ic('cal')}${mon(today().slice(0,7))}${pill(s.g[0]+s.w[0],'g')}${pill(s.g[1]+s.w[1],'n')}</span></a>`})()}
+ <div class="tiles">${tile('goals',n('gy','gm','gg'))}${tile('wishes',n('wg','wn'))}${tile('aff',0,r?`Сегодня проговорил ${r} из 10`:'')}${tile('done',n('wd'))}${['itm','ity'].map(s=>`<button class="tile nb au2" data-a="ito" data-p="${s==='itm'?today().slice(0,7):today().slice(0,4)}"><span class="ci"><img src="${esc(cover(s))}" alt=""${cst(s)}></span><span class="tb"><span><b>${S[s].t}</b><span class="d">${S[s].d}</span></span></span></button>`).join('')}${tile('media',all('med').length).replace('tile nb','tile wide nb')}</div>${(()=>{const s=period(today().slice(0,7));return`<a class="mb one" href="#cal"><span>${ic('cal')}${mon(today().slice(0,7))}${pill(s.g[0]+s.w[0],'g')}${pill(s.g[1]+s.w[1],'n')}</span></a>`})()}
  ${installed()?'':'<div class="ft"><button class="go" data-a="inst">Установить на телефон</button></div><p class="note" id="ih" hidden style="margin-top:10px"></p>'}<div class="cp">© PRUZHINA SPORT</div></div>`},
 cal:()=>`<div class="pg">${hs('cal')}<div id="cal">${calendar()}</div></div>`,
 goals:()=>`<div class="pg">${hs('goals')}${card('gy')}${card('gm')}${card('gg')}</div>`,
@@ -394,7 +398,7 @@ me:()=>{const m=dayMap(),t=today();let st=0;const d=new Date();if(!m[t])d.setDat
  <div class="ls"><button data-go="aff">${ic('lotus')}Аффирмации на день</button><button data-go="itogi">${ic('list')}Итоги</button><button data-go="media">${ic('play')}Видео и музыка</button><button data-go="copy">${ic('gear')}Настройки</button></div></div>`},
 copy:()=>`<div class="pg">${head('Настройки','','','me')}<div class="ls"><button id="th">${ic('sun')}${th==='dark'?'Включить светлую тему':'Включить тёмную тему'}</button><button data-a="exp">${ic('save')}Сохранить копию дневника</button><label class="btn">${ic('book')}Восстановить из копии<input type="file" id="imp" accept=".json,application/json" hidden></label><button data-a="old">${ic('book')}Открыть прежний дневник</button></div>
  <p class="note" style="margin-top:10px">Записи и фото хранятся только на этом телефоне. Раз в месяц сохраняй копию.</p>
- <h2 class="ch2">Фото заставки</h2><div class="ls">${['hero','goals','gy','gm','gg','wishes','wg','wn','aff','done','media','itogi','cal','me'].map(s=>`<button data-cov="${s}">${ic('pic')}${esc(S[s].t)}</button>`).join('')}</div></div>`};
+ <h2 class="ch2">Фото заставки</h2><div class="ls">${['hero','goals','gy','gm','gg','wishes','wg','wn','aff','done','itm','ity','itogi','media','cal','me'].map(s=>`<button data-cov="${s}">${ic('pic')}${esc(S[s].t)}</button>`).join('')}</div></div>`};
 const CK='<svg class="ck" viewBox="0 0 100 100" role="img" aria-label="Исполнено"><defs><linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b67a12"/><stop offset=".28" stop-color="#ffe88f"/><stop offset=".48" stop-color="#f5c542"/><stop offset=".7" stop-color="#c98d17"/><stop offset="1" stop-color="#ffeeaa"/></linearGradient></defs><circle cx="50" cy="50" r="45" fill="url(#au)" stroke="#fff3c4" stroke-width="2.5"/><path d="M27 52 L44 69 L75 33" fill="none" stroke="#3b2500" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function win(t){const w=$('win');w.innerHTML=CK.replace('class="ck" ','')+`<div>${t}</div>`;w.hidden=false;const end=()=>{w.hidden=true;clearTimeout(w._t)};w.onclick=end;clearTimeout(w._t);w._t=setTimeout(end,2200)}
 function slide(i,s,n,len){const u=src(i.photo),L=String(i.text||'').split('\n'),rest=L.slice(1).join('\n').trim(),ps=`style="object-position:${i.pos??50}% ${i.pos??50}%"`;
