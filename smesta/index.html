@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>С места событий</title>
+<meta name="robots" content="noindex">
+<meta name="author" content="© PRUZHINA SPORT">
+<meta name="theme-color" content="#111110">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="С места"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#111110;--card:#1c1c1a;--c2:#2a2a27;--ink:#f6f4ec;--mut:#aaa79b;--line:#383833;--y:#ffd21f;--yk:#171500;--r:#ff3b30;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--hd:"Dela Gothic One","Arial Black",Impact,sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#f1efe6;--card:#fff;--c2:#e6e3d7;--ink:#171715;--mut:#66645b;--line:#d3d0c3}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 "Golos Text",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--hd);font-weight:400;line-height:1.08;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;min-height:48px;border:0;border-radius:6px;padding:0 16px;background:var(--c2);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:inherit}
+input,select,textarea{width:100%;min-height:50px;border:2px solid var(--line);border-radius:6px;padding:11px 12px;background:var(--card);font-size:17px}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}[hidden]{display:none!important}
+.y{background:var(--y);color:var(--yk)}.ic{width:48px;padding:0;flex:none;font-size:20px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pg{overflow-x:clip;max-width:640px;margin:0 auto;padding:calc(14px + var(--t)) 16px calc(50px + var(--b))}
+.tape{background:var(--y);color:var(--yk);font:13px/30px var(--hd);white-space:nowrap;overflow:hidden;height:30px;letter-spacing:.03em}
+.tape::before{content:"С МЕСТА СОБЫТИЙ  ///  НЕ РАСХОДИМСЯ  ///  С МЕСТА СОБЫТИЙ  ///  НЕ РАСХОДИМСЯ  ///  С МЕСТА СОБЫТИЙ  ///  НЕ РАСХОДИМСЯ  ///  ";white-space:pre}
+/* главная */
+.rec{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px}.rec i{width:12px;height:12px;border-radius:50%;background:var(--r);animation:bl 1.4s steps(2) infinite}@keyframes bl{50%{opacity:.15}}
+.rec button{margin-left:auto}
+.ti{font-size:clamp(43px,14.2vw,78px);margin:12px 0 18px;text-transform:uppercase;line-height:.96}
+.tw{margin:0 -16px 20px;transform:rotate(-2.2deg) scaleX(1.03)}
+.sec{display:block;position:relative;width:100%;height:168px;margin:0 0 12px;padding:0;border-radius:8px;overflow:hidden;background:var(--card);text-decoration:none;color:#fff;text-align:left}
+.sec img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sec .dr{position:absolute;right:-6px;top:-4px;width:176px;height:176px;color:var(--y);stroke-width:1.1}
+.sec::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(14 14 13/.92) 12%,rgb(14 14 13/.5) 62%,rgb(14 14 13/.08))}.sec:not(.im){background:#1f1f1c}.sec:not(.im)::after{display:none}
+.sec div{position:absolute;z-index:1;left:16px;right:16px;bottom:14px}.sec h2{font-size:clamp(23px,7vw,31px);max-width:80%;text-shadow:0 2px 8px #000}.sec p{margin:6px 0 0;font-weight:600;font-size:15px;color:#e9e6da}
+.od{display:flex;justify-content:flex-start;gap:12px;align-items:center;width:100%;padding:10px;margin-bottom:12px;text-align:left;background:var(--y);color:var(--yk);height:auto;min-height:76px}.od img{width:64px;height:64px;object-fit:cover;border-radius:4px}
+.ft{text-align:center;color:var(--mut);font-size:13px;font-weight:600;margin-top:24px}
+/* шапка страницы */
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:16px}.hd h1{flex:1;font-size:clamp(23px,7vw,32px);overflow-wrap:anywhere}
+.add{display:flex;gap:8px;margin-bottom:16px}.add .y{flex:1;min-height:56px;font-size:18px}
+.mut{color:var(--mut);margin:0}.emp{padding:30px 10px;text-align:center}
+/* сезоны */
+.ss{display:grid;grid-template-columns:74px minmax(0,1fr) 92px;gap:12px;align-items:center;width:100%;height:96px;padding:0 0 0 6px;margin-bottom:9px;border-radius:8px;overflow:hidden;background:var(--card);text-align:left;text-decoration:none;color:inherit}
+.ss>b{font:46px/1 var(--hd);color:var(--y);text-align:center;letter-spacing:-.04em}:root[data-theme=light] .ss>b{color:#171500}
+.ss span{font-weight:700;font-size:18px;overflow-wrap:anywhere}.ss small{display:block;color:var(--mut);font-weight:600;font-size:14px;margin-top:2px}
+.ss img,.ss em{width:92px;height:96px;object-fit:cover;display:grid;place-items:center;background:repeating-linear-gradient(135deg,var(--c2) 0 12px,transparent 12px 24px)}
+/* сетка фото */
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 -12px}.gr a{text-decoration:none;position:relative;aspect-ratio:1;background:var(--c2);overflow:hidden;border-radius:3px;display:grid;place-items:center;color:#fff}.gr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gr .pl{position:relative;width:38px;height:38px;border-radius:50%;background:rgb(0 0 0/.6);display:grid;place-items:center;font-size:16px}.gr .ln{position:relative;padding:8px;font-size:14px;font-weight:700;color:var(--ink);text-align:center;overflow-wrap:anywhere}
+.gr a:first-child:nth-last-child(n+4){grid-column:span 2;grid-row:span 2}
+/* календарь */
+.ys{display:flex;gap:7px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px 4px;scrollbar-width:none}.ys button{flex:none;flex-direction:column;gap:0;min-height:54px;padding:0 14px;font:18px/1.15 var(--hd)}.ys small{font:600 12.5px "Golos Text",sans-serif;opacity:.75}.ys [aria-pressed=true]{background:var(--y);color:var(--yk)}
+.mh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.mh h2{flex:1;text-align:center;font-size:22px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 -8px 20px}.cg i{font-style:normal;text-align:center;font-size:14px;font-weight:700;color:var(--mut)}
+.cg button{position:relative;aspect-ratio:.86;min-height:0;padding:0;background:var(--card);border-radius:5px;overflow:hidden;font-size:16px;font-weight:600;color:var(--mut)}.cg .h{color:#fff;align-items:flex-start;justify-content:flex-start;padding:4px 6px;font-weight:800;text-shadow:0 1px 4px #000,0 0 2px #000;box-shadow:inset 0 0 0 2.5px var(--y)}.cg .h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.cg .h span{position:relative;z-index:1}.cg .h::after{content:"";position:absolute;inset:0;border-radius:5px;box-shadow:inset 0 0 0 2.5px var(--y);z-index:1}.cg .h u{position:absolute;z-index:2;right:0;bottom:0;background:var(--y);color:var(--yk);font-size:13px;line-height:20px;padding:0 6px;text-decoration:none;text-shadow:none;border-radius:5px 0 5px 0}.cg .td{outline:2px solid var(--ink)}
+.ev{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;width:100%;height:auto;min-height:78px;padding:6px;margin-bottom:8px;background:var(--card);text-align:left;justify-content:stretch}.ev img{width:70px;height:66px;object-fit:cover;border-radius:4px;background:var(--c2)}.ev small{display:block;color:var(--mut);font-weight:600}
+/* лента */
+.feed{position:fixed;inset:0;background:#000;color:#fff;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;z-index:10}.feed::-webkit-scrollbar{display:none}
+.sl{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:grid;place-items:center}
+.sl .bl{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) brightness(.4)}
+.sl .md{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sl .cp{position:absolute;left:0;right:0;bottom:0;padding:70px 18px calc(22px + var(--b));background:linear-gradient(transparent,rgb(0 0 0/.85));pointer-events:none;font-size:19px;font-weight:600;overflow-wrap:anywhere}.sl.v .cp{bottom:calc(66px + var(--b));padding-bottom:12px}.sl .cp small{display:inline-block;background:var(--y);color:var(--yk);font-weight:700;font-size:14px;padding:2px 9px;border-radius:4px;margin-bottom:6px}
+.sl .lk{position:relative;text-align:center;padding:30px;display:grid;gap:16px;justify-items:center}.sl .lk h2{font-size:28px;overflow-wrap:anywhere}
+.top{position:fixed;z-index:20;left:0;right:0;top:0;padding:calc(10px + var(--t)) 10px 30px;display:flex;align-items:center;gap:7px;background:linear-gradient(rgb(0 0 0/.75),transparent);color:#fff;pointer-events:none}.top>*{pointer-events:auto}.top b{flex:1;font-size:15px;line-height:1.2;text-shadow:0 1px 5px #000}.top button,.top .btn{background:rgb(28 28 26/.85);color:#fff;width:46px;min-height:46px}.top .y{background:var(--y);color:var(--yk)}.top .sure{background:var(--r);width:auto;padding:0 12px}
+/* фразы */
+.q .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.q::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 22%,rgb(0 0 0/.55) 52%,rgb(0 0 0/.93))}
+.q.np{background:repeating-linear-gradient(135deg,#1c1c19 0 38px,#141412 38px 76px)}.q.np::after{display:none}
+.q figure{position:absolute;z-index:1;left:0;right:0;bottom:0;margin:0;padding:0 18px calc(34px + var(--b));max-height:74%;display:flex;flex-direction:column}.q.np figure{top:0;max-height:none;justify-content:center}
+.q figure::before{content:"«";font:92px/.62 var(--hd);color:var(--y);height:46px}
+.q blockquote{margin:0;font-family:var(--hd);line-height:1.2;overflow-y:auto;overflow-wrap:anywhere;white-space:pre-wrap;text-shadow:0 2px 12px #000}
+.q figcaption{align-self:flex-start;margin-top:16px;background:var(--y);color:var(--yk);font-weight:800;font-size:19px;padding:6px 14px;transform:rotate(-1.6deg);overflow-wrap:anywhere}
+/* окно */
+.dlg{position:fixed;inset:0;z-index:60;background:rgb(0 0 0/.7);display:flex;align-items:flex-end;justify-content:center}.box{background:var(--bg);width:100%;max-width:600px;max-height:93vh;max-height:93dvh;overflow:auto;border-radius:14px 14px 0 0;border-top:8px solid var(--y);padding:18px 16px 0;display:grid;gap:13px}.box h2{font-size:25px}.box label.l{display:block;font-weight:700;font-size:15px;margin-bottom:5px}.ba{display:flex;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(14px + var(--b))}.ba button{flex:1}
+.pv{display:flex;gap:10px;align-items:center}.pv img{width:84px;height:104px;object-fit:cover;border-radius:6px}.pv .btn{flex:1}.ks{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.ks button{flex:none;padding:4px 12px 4px 5px;min-height:46px}.ks img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.ls{display:grid;gap:8px}.ls>*{justify-content:flex-start;text-align:left;min-height:56px;background:var(--card);border-radius:8px}
+.load{position:fixed;inset:0;z-index:80;background:rgb(0 0 0/.85);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;font:24px/1.2 var(--hd)}.load p{font:600 16px "Golos Text",sans-serif;margin:0;color:#d8d5c9}.load i{width:min(70vw,300px);height:12px;background:#3a3a35;border-radius:9px;overflow:hidden}.load i b{display:block;height:100%;background:var(--y);width:0}
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--b));transform:translateX(-50%);z-index:90;background:#fff;color:#171715;font-weight:700;padding:12px 18px;border-radius:6px;width:max-content;max-width:90vw;box-shadow:0 8px 30px rgb(0 0 0/.5)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="view"></main>
+<div class="dlg" id="dlg" hidden><form class="box" id="form" novalidate></form></div>
+<div class="load" id="load" hidden><span id="ldT"></span><i><b id="ldB"></b></i><p>Не закрывай приложение</p></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+{
+const $=s=>document.getElementById(s),view=$('view');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>ymd(new Date());
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d||1)},fmt=s=>pd(s).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}),cap=s=>s.charAt(0).toUpperCase()+s.slice(1),mon=s=>cap(pd(s).toLocaleDateString('ru-RU',{month:'long'}))+' '+s.slice(0,4);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const pl=(n,a,b,c)=>n+' '+(n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c);
+function toast(t,ms=3200){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,ms)}
+
+/* ===== хранилище на телефоне ===== */
+const items=new Map();let db=null;
+const open=()=>new Promise((ok,no)=>{const q=indexedDB.open('sMestaSobytiy',1);q.onupgradeneeded=()=>{q.result.createObjectStore('items',{keyPath:'id'});q.result.createObjectStore('files')};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const tx=(st,mode,f)=>new Promise((ok,no)=>{const t=db.transaction(st,mode),r=f(t);t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)});
+async function put(it,blob){await tx(blob?['items','files']:['items'],'readwrite',t=>{if(blob)t.objectStore('files').put(blob,it.id);t.objectStore('items').put(it)});items.set(it.id,it)}
+async function del(id){await tx(['items','files'],'readwrite',t=>{t.objectStore('items').delete(id);t.objectStore('files').delete(id)});items.delete(id)}
+const file=id=>tx(['files'],'readonly',t=>t.objectStore('files').get(id));
+const all=()=>[...items.values()],one=id=>items.get(id);
+
+/* ===== разделы ===== */
+const IC={
+ bath:'<path d="M14 34h36l-4 22H18zM12 34h40M20 34c0-14 24-14 24 0M24 24c-4-5 4-7 0-12M32 21c-4-5 4-7 0-12M40 24c-4-5 4-7 0-12M17 43h30"/>',
+ quotes:'<path d="M8 12h48v32H32L20 55V44H8zM20 24h6v6c0 4-2 6-6 6M36 24h6v6c0 4-2 6-6 6"/>',
+ gym:'<path d="M4 32h56M12 20v24M18 15v34M46 15v34M52 20v24M8 26v12M56 26v12"/>',
+ gav:'<path d="M14 24h26v30H14zM40 30h7c5 0 5 16 0 16h-7M21 32v14M27 32v14M33 32v14M12 24c-4-8 6-12 9-8 3-7 14-6 15 1 7-2 9 5 5 7"/>'};
+const D={bath:{t:'Баня',d:'10 сезонов'},quotes:{t:'Крылатые фразы кентов',d:''},gym:{t:'Долбоёбы спортзала',d:''},gav:{t:'Гав-гав и другие пьянки',d:''}};
+const cfg=k=>one('cfg-'+k)||{},T=k=>cfg(k).t||D[k].t;
+const byNew=(a,b)=>(b.date||'')>(a.date||'')?1:(b.date||'')<(a.date||'')?-1:(b.ord||0)-(a.ord||0),byOrd=(a,b)=>(a.ord||0)-(b.ord||0);
+const L=(s,x)=>{const a=all().filter(i=>i.sec===s);if(s==='bath')return a.filter(i=>!x||i.season===+x).sort(byOrd);if(s==='gav')return x?a.filter(i=>i.date===x).sort(byOrd):a.sort(byNew);return a.sort((p,q)=>(q.ord||0)-(p.ord||0))};
+const SN=()=>Math.max(10,cfg('seasons').n||0);
+
+/* ===== фото, видео и дата съёмки ===== */
+async function jpg(f,max,q=.86){const u=URL.createObjectURL(f);try{const i=await new Promise((ok,no)=>{const x=new Image();x.onload=()=>ok(x);x.onerror=no;x.src=u}),s=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*s));c.height=Math.max(1,Math.round(i.naturalHeight*s));c.getContext('2d').drawImage(i,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),'image/jpeg',q))}finally{URL.revokeObjectURL(u)}}
+const durl=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+function vthumb(f){return new Promise(ok=>{const u=URL.createObjectURL(f),v=document.createElement('video');let e=false;const end=x=>{if(e)return;e=true;v.removeAttribute('src');v.load();URL.revokeObjectURL(u);ok(x||'')};
+ const draw=()=>{if(!v.videoWidth)return;try{const s=Math.min(1,440/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*s);c.height=Math.round(v.videoHeight*s);c.getContext('2d').drawImage(v,0,0,c.width,c.height);end(c.toDataURL('image/jpeg',.75))}catch(_){end()}};
+ setTimeout(()=>{draw();end()},8000);v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.onerror=()=>end();v.onloadedmetadata=()=>{v.currentTime=Math.min(1,(v.duration||2)/3)};v.onseeked=()=>setTimeout(draw,120);v.src=u;v.load()})}
+const okD=(y,m,d)=>{y=+y;m=+m;d=+d;const s=y+'-'+pad(m)+'-'+pad(d);return y>1994&&m>0&&m<13&&d>0&&d<32&&s<=ymd(new Date(Date.now()+864e5))?s:null};
+/* дата: сначала из самого снимка, потом из имени файла, потом из свойств файла */
+async function shotDate(f,vid){try{const rd=async b=>new Uint8Array(await b.arrayBuffer()),str=a=>{let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return s};
+  if(!vid){const s=str(await rd(f.slice(0,262144))),c=[...s.matchAll(/((?:19|20)\d\d):(\d\d):(\d\d) \d\d:\d\d:\d\d/g)].map(m=>okD(m[1],m[2],m[3])).filter(Boolean).sort();if(c.length)return{d:c[0],ok:1}}
+  else for(const b of[f.slice(0,1048576),f.slice(Math.max(0,f.size-3145728))]){const a=await rd(b),s=str(a),m=s.match(/(20\d\d)-(\d\d)-(\d\d)T\d\d:\d\d:\d\d[+\-Z]/);if(m&&okD(m[1],m[2],m[3]))return{d:okD(m[1],m[2],m[3]),ok:1};
+   const i=s.indexOf('mvhd');if(i>0){const v=new DataView(a.buffer,a.byteOffset),t=a[i+4]===1?Number(v.getBigUint64(i+8)):v.getUint32(i+8);if(t>2.9e9){const d=new Date((t-2082844800)*1000),x=okD(d.getFullYear(),d.getMonth()+1,d.getDate());if(x)return{d:x,ok:1}}}}}catch(_){}
+ const n=f.name.match(/(20[0-3]\d)[-_.]?([01]\d)[-_.]?([0-3]\d)/),x=n&&okD(n[1],n[2],n[3]);if(x)return{d:x,ok:1};
+ const l=f.lastModified?ymd(new Date(f.lastModified)):today();return{d:l,ok:l!==today()}}
+async function upload(files,o){const fs=[...files];if(!fs.length)return;const ld=$('load');ld.hidden=false;let n=0,bad=0,uns=0,last=null;const ok=[];
+ for(const f of fs){$('ldT').textContent='Загружаю '+(n+bad+1)+' из '+fs.length;$('ldB').style.width=(n+bad)/fs.length*100+'%';await new Promise(r=>setTimeout(r,20));
+  const vid=/^video\//.test(f.type)||/\.(mov|mp4|m4v|webm|3gp)$/i.test(f.name);try{const dt=await shotDate(f,vid),it={id:uid(),...o,t:vid?'vid':'img',date:o.date||dt.d,cap:'',ord:Date.now()+n,sz:f.size};if(!o.date&&!dt.ok)uns++;let b=f;
+   if(vid)it.th=await vthumb(f);else{b=await jpg(f,2200);it.th=await durl(await jpg(b,440,.76))}await put(it,b);last=it;ok.push(it);n++}catch(e){bad++;console.warn(e);if(e&&e.name==='QuotaExceededError'){toast('На телефоне кончилось место',6000);break}}}
+ ld.hidden=true;toast((n?'Добавлено: '+n:'')+(bad?(n?'. ':'')+'Не открылось: '+bad:'')+(uns&&o.sec==='gav'?'. Без даты съёмки: '+uns+', проверь день':''),uns||bad?6500:3200);return last}
+
+/* ===== окна ===== */
+let F=null;
+function dlg(title,html,save,btn='Сохранить'){F={save,ph:null};$('form').innerHTML=`<h2>${esc(title)}</h2>${html}<div class="ba"><button type="button" data-x="no">${save?'Отмена':'Закрыть'}</button>${save?`<button class="y">${btn}</button>`:''}</div>`;$('dlg').hidden=false;history.pushState({f:1},'')}
+function shut(){if(!F)return;F=null;$('dlg').hidden=true;if(history.state&&history.state.f)history.back()}
+addEventListener('popstate',()=>{if(F){F=null;$('dlg').hidden=true}});
+$('form').onsubmit=async e=>{e.preventDefault();if(!F||!F.save)return;const f=F;if(await f.save(f)!==false&&F===f)shut()};
+$('form').addEventListener('click',e=>{if(e.target.closest('[data-x=no]'))shut()});
+const phBox=(src,t)=>`<div class="pv" id="pvB">${src?`<img src="${esc(src)}" alt="">`:''}<label class="btn">${src?'Другое фото':t}<input type="file" accept="image/*" id="fP" hidden></label></div>`;
+$('form').addEventListener('change',async e=>{if(e.target.id!=='fP'||!e.target.files[0])return;const f=F;try{const b=await jpg(e.target.files[0],1800);if(F!==f)return;f.ph=b;f.th=await durl(await jpg(b,300,.76));$('pvB').outerHTML=phBox(f.th,'')}catch(_){toast('Это фото не открылось, попробуй другое')}});
+
+/* фразы */
+const kents=()=>{const m=new Map();L('quotes').forEach(q=>{if(q.who&&!m.has(q.who.toLowerCase()))m.set(q.who.toLowerCase(),q)});return[...m.values()]};
+function quote(id){const q=id?one(id):{},ks=kents();
+ dlg(id?'Изменить фразу':'Новая фраза',`${phBox(q.th,'+ Фото кента')}${!id&&ks.length?`<div><label class="l">Или выбери кента</label><div class="ks">${ks.map(k=>`<button type="button" data-k="${k.id}">${k.th?`<img src="${esc(k.th)}" alt="">`:''}${esc(k.who)}</button>`).join('')}</div></div>`:''}
+ <div><label class="l" for="fW">Кто сказал</label><input id="fW" autocomplete="off" value="${esc(q.who||'')}" placeholder="Имя или кличка"></div>
+ <div><label class="l" for="fQ">Фраза</label><textarea id="fQ" rows="5" placeholder="Напиши или вставь текст">${esc(q.text||'')}</textarea><button type="button" id="fPs" style="margin-top:8px;width:100%">Вставить скопированное</button></div>`,async f=>{
+  const text=$('fQ').value.trim().replace(/^[«"“]+|[»"”]+$/g,''),who=$('fW').value.trim();if(!text){toast('Напиши фразу');return false}
+  const it={ord:Date.now(),...q,id:id||uid(),sec:'quotes',text,who};let b=null;if(f.ph){b=f.ph;it.th=f.th;it.ph=1}else if(f.from){b=await file(f.from);const k=one(f.from);if(b){it.th=k.th;it.ph=1}}
+  await put(it,b);toast('Записано в историю');setTimeout(()=>render(it.id),60)});
+ $('fPs').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t)$('fQ').value=($('fQ').value?$('fQ').value+'\n':'')+t.trim();else toast('Буфер пустой')}catch(_){$('fQ').focus();toast('Зажми палец в поле и выбери «Вставить»')}};
+ $('form').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=one(b.dataset.k);$('fW').value=k.who;F.ph=null;F.from=k.ph?k.id:null;if(k.th)$('pvB').outerHTML=phBox(k.th,'')})}
+/* подпись, дата, сезон */
+function meta(id){const i=one(id);if(i.sec==='quotes')return quote(id);
+ dlg('Изменить',`<div><label class="l" for="fC">Подпись</label><textarea id="fC" rows="3" placeholder="Что тут происходит">${esc(i.cap||'')}</textarea></div>${i.sec==='bath'?`<div><label class="l" for="fS">Сезон</label><select id="fS">${Array.from({length:SN()},(_,n)=>`<option ${n+1===i.season?'selected':''}>${n+1}</option>`).join('')}</select></div>`:''}<div><label class="l" for="fD">Дата</label><input type="date" id="fD" value="${esc(i.date||'')}"></div>`,async()=>{const n={...i,cap:$('fC').value.trim(),date:$('fD').value||i.date};if($('fS'))n.season=+$('fS').value;await put(n);toast('Сохранено');setTimeout(()=>render(id),60)})}
+function link(){dlg('Видео по ссылке',`<div><label class="l" for="fL">Ссылка iCloud, YouTube, Telegram</label><input id="fL" type="url" inputmode="url" autocomplete="off" placeholder="https://"></div><div><label class="l" for="fC">Подпись</label><input id="fC" autocomplete="off"></div><p class="mut" style="font-size:15px">Видео по ссылке откроется на своём сайте. Чтобы оно играло прямо тут, сохрани его в «Фото» и добавь кнопкой «+ Видео».</p>`,async()=>{const m=$('fL').value.match(/https?:\/\/\S+/);let u;try{u=new URL(m[0])}catch(_){toast('Это не похоже на ссылку');return false}
+ await put({id:uid(),sec:'gym',t:'link',url:u.href,host:u.hostname.replace(/^www\./,''),cap:$('fC').value.trim(),date:today(),ord:Date.now()});setTimeout(()=>render(),60)},'Добавить')}
+function rename(k){dlg('Раздел',`<div><label class="l" for="fN">Название</label><input id="fN" value="${esc(T(k))}"></div>${phBox(cfg(k).th,'+ Заставка')}`,async f=>{const c={...cfg(k),id:'cfg-'+k,t:$('fN').value.trim()||D[k].t};if(f.ph)c.th=await durl(await jpg(f.ph,1000,.8));await put(c);setTimeout(()=>render(),60)})}
+function nameOf(key,title,ph,val){dlg(title,`<div><label class="l" for="fN">Название</label><input id="fN" value="${esc(val||'')}" placeholder="${esc(ph)}" autocomplete="off"></div>`,async()=>{await put({...(one(key)||{}),id:key,t:$('fN').value.trim()});setTimeout(()=>render(),60)})}
+
+/* ===== страницы ===== */
+let cur=[],cm=null,arm=null;
+const head=(t,b,x='')=>`<div class="hd"><button class="ic" data-go="${b}" aria-label="Назад">←</button><h1>${esc(t)}</h1>${x}</div>`;
+const addB=(t,o,extra='')=>`<div class="add"><label class="btn y">${t}<input type="file" accept="image/*,video/*" multiple hidden data-up='${JSON.stringify(o)}'></label>${extra}</div>`;
+const cell=(i,h)=>`<a href="#${h}/${i.id}" aria-label="${esc(i.cap||(i.t==='vid'?'Видео':'Фото'))}">${i.th?`<img src="${i.th}" alt="" loading="lazy">`:''}${i.t==='vid'?'<span class="pl">▶</span>':i.t==='link'?`<span class="ln">${esc(i.cap||i.host)} ↗</span>`:''}</a>`;
+function tile(k){const l=L(k),c=cfg(k).th||(l.find(i=>i.th)||{}).th,n=l.length,d=k==='bath'?SN()+' сезонов'+(n?', '+pl(n,'кадр','кадра','кадров'):''):k==='quotes'?(n?pl(n,'фраза','фразы','фраз'):'Слова, которые нельзя забыть'):k==='gym'?(n?pl(n,'ролик','ролика','роликов'):'Лучшее из зала'):(n?pl(new Set(l.map(i=>i.date)).size,'событие','события','событий')+', '+pl(n,'кадр','кадра','кадров'):'Всё по датам');
+ return`<a class="sec${c?' im':''}" href="#${k}">${c?`<img class="bg" src="${c}" alt="">`:`<svg class="dr" viewBox="0 0 64 64" aria-hidden="true">${IC[k]}</svg>`}<div><h2>${esc(T(k))}</h2><p>${d}</p></div></a>`}
+const V={
+home(){const md=today().slice(5),od=all().filter(i=>i.date&&i.date.slice(5)===md&&i.date<today()&&i.th&&i.sec!=='quotes').sort(byNew)[0];
+ return`<div class="pg"><div class="rec"><i></i>REC · ${fmt(today())}<button class="ic" data-go="set" aria-label="Настройки">⚙</button></div><h1 class="ti">С места событий</h1><div class="tw"><div class="tape" aria-hidden="true"></div></div>
+ ${od?`<button class="od" data-go="${od.sec==='bath'?'bath/'+od.season:od.sec==='gav'?'gav/'+od.date:'gym'}/${od.id}"><img src="${od.th}" alt=""><span><b>В этот день</b><br>${fmt(od.date)}</span></button>`:''}${['bath','quotes','gym','gav'].map(tile).join('')}<div class="ft">© PRUZHINA SPORT</div></div>`},
+bath(s){if(!s)return`<div class="pg">${head(T('bath'),'home')}${Array.from({length:SN()},(_,n)=>{const l=L('bath',n+1),c=one('sn-'+(n+1))||{},th=(l.find(i=>i.th)||{}).th;return`<a class="ss" href="#bath/${n+1}"><b>${n+1}</b><span>${esc(c.t||'Сезон '+(n+1))}<small>${l.length?pl(l.length,'кадр','кадра','кадров'):'Пока пусто'}</small></span>${th?`<img src="${th}" alt="" loading="lazy">`:'<em></em>'}</a>`}).join('')}<button data-a="sadd" style="width:100%">+ Ещё сезон</button></div>`;
+ const l=L('bath',s),c=one('sn-'+s)||{};return`<div class="pg">${head(c.t||'Сезон '+s,'bath',`<button class="ic" data-a="sname" data-s="${s}" aria-label="Переименовать сезон">✎</button>`)}${addB('+ Фото и видео',{sec:'bath',season:+s})}${l.length?`<div class="gr">${l.map(i=>cell(i,'bath/'+s)).join('')}</div>`:`<p class="mut emp">Сезон ${s} ещё не отснят.</p>`}<div class="add" style="margin-top:20px">${+s>1?`<button data-go="bath/${+s-1}" style="flex:1">← Сезон ${+s-1}</button>`:''}${+s<SN()?`<button data-go="bath/${+s+1}" style="flex:1">Сезон ${+s+1} →</button>`:''}</div></div>`},
+gym(){const l=L('gym');return`<div class="pg">${head(T('gym'),'home')}${addB('+ Видео',{sec:'gym'},'<button data-a="link">Ссылка</button>')}${l.length?`<div class="gr">${l.map(i=>cell(i,'gym')).join('')}</div>`:'<p class="mut emp">Пока никого не поймали. Видео из iCloud: нажми «+ Видео» и выбери его в медиатеке или в «Файлах».</p>'}</div>`},
+gav(){const l=L('gav'),by={};l.forEach(i=>(by[i.date]=by[i.date]||[]).push(i));if(!cm)cm=(l[0]?l[0].date:today()).slice(0,7);const y=cm.slice(0,4),ny=new Date().getFullYear(),mn=Math.min(ny-9,...l.map(i=>+i.date.slice(0,4)));
+ const d0=pd(cm),f=(d0.getDay()+6)%7,n=new Date(d0.getFullYear(),d0.getMonth()+1,0).getDate(),ev=Object.keys(by).filter(d=>d.startsWith(y)).sort().reverse();
+ return`<div class="pg">${head(T('gav'),'home')}${addB('+ Фото и видео',{sec:'gav'})}<p class="mut" style="font-size:15px;margin:-6px 0 14px">Сами встанут на день, когда сняты.</p>
+ <div class="ys">${Array.from({length:ny-mn+1},(_,k)=>String(ny-k)).map(q=>{const c=l.filter(i=>i.date.startsWith(q)).length;return`<button data-y="${q}" aria-pressed="${q===y}">${q}<small>${c||'пусто'}</small></button>`}).join('')}</div>
+ <div class="mh"><button class="ic" data-m="-1" aria-label="Прошлый месяц">‹</button><h2>${mon(cm)}</h2><button class="ic" data-m="1" aria-label="Следующий месяц">›</button></div>
+ <div class="cg">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<i>${d}</i>`).join('')}${'<span></span>'.repeat(f)}${Array.from({length:n},(_,k)=>{const d=cm+'-'+pad(k+1),q=by[d];return`<button data-d="${d}" class="${q?'h':''}${d===today()?' td':''}" aria-label="${fmt(d)}${q?', '+pl(q.length,'кадр','кадра','кадров'):''}">${q?`${q.find(i=>i.th)?`<img src="${q.find(i=>i.th).th}" alt="">`:''}<span>${k+1}</span><u>${q.length}</u>`:k+1}</button>`}).join('')}</div>
+ ${ev.length?`<h2 style="font-size:23px;margin-bottom:12px">Хроника ${y}</h2>${ev.map(d=>`<button class="ev" data-d="${d}"><img src="${(by[d].find(i=>i.th)||{}).th||'icon-192.png'}" alt="" loading="lazy"><span>${esc((one('day-'+d)||{}).t||fmt(d))}<small>${(one('day-'+d)||{}).t?fmt(d)+', ':''}${pl(by[d].length,'кадр','кадра','кадров')}</small></span></button>`).join('')}`:`<p class="mut emp">За ${y} год пока ничего нет.</p>`}</div>`},
+day(d){const l=L('gav',d),t=(one('day-'+d)||{}).t;return`<div class="pg">${head(t||fmt(d),'gav',`<button class="ic" data-a="dname" data-s="${d}" aria-label="Назвать событие">✎</button>`)}${t?`<p class="mut" style="margin:-8px 0 14px">${fmt(d)}</p>`:''}${addB('+ В этот день',{sec:'gav',date:d})}${l.length?`<div class="gr">${l.map(i=>cell(i,'gav/'+d)).join('')}</div>`:'<p class="mut emp">В этот день пока ничего нет.</p>'}</div>`},
+set(){const a=all().filter(i=>i.sz||i.t),z=a.reduce((s,i)=>s+(i.sz||0),0);return`<div class="pg">${head('Настройки','home')}<div class="ls"><button data-a="th">${th==='dark'?'Включить светлую тему':'Включить тёмную тему'}</button>${['bath','quotes','gym','gav'].map(k=>`<button data-a="ren" data-s="${k}">✎ ${esc(T(k))}</button>`).join('')}<button data-a="exp">Сохранить всё в один файл</button><label class="btn">Загрузить из файла<input type="file" id="imp" hidden></label>${inApp()?'':'<button class="y" data-a="inst" style="background:var(--y)">Поставить на экран телефона</button>'}</div>
+ <p class="mut" style="margin-top:14px;font-size:16px">Всё хранится только на этом телефоне${z?', занято около '+(z>1e9?(z/1e9).toFixed(1).replace('.',',')+' ГБ':Math.max(1,Math.round(z/1e6))+' МБ'):''}. Никто другой этого не видит. Файл с копией можно отправить кенту: он загрузит его у себя и увидит то же самое.</p><div class="ft">© PRUZHINA SPORT</div></div>`}};
+
+/* ===== лента на весь экран ===== */
+let io=null,urls=new Map();
+const freeAll=()=>{if(io)io.disconnect();io=null;urls.forEach(u=>URL.revokeObjectURL(u));urls.clear()};
+const qs=n=>n<40?'clamp(32px,9.6vw,48px)':n<90?'clamp(26px,7.6vw,38px)':n<180?'clamp(21px,6vw,30px)':'clamp(18px,4.9vw,24px)';
+function slide(i,n,len){const k=`${n+1} из ${len}`;
+ if(i.sec==='quotes')return`<section class="sl q${i.ph?'':' np'}" data-id="${i.id}">${i.ph?`<img class="ph" data-f alt="${esc(i.who||'')}" src="${i.th}">`:''}<figure><blockquote style="font-size:${qs(i.text.length)}">${esc(i.text)}</blockquote>${i.who?`<figcaption>${esc(i.who)}</figcaption>`:''}</figure></section>`;
+ if(i.t==='link')return`<section class="sl" data-id="${i.id}"><div class="lk"><h2>${esc(i.cap||i.host)}</h2><a class="btn y" href="${esc(i.url)}" target="_blank" rel="noopener">Открыть видео ↗</a></div></section>`;
+ return`<section class="sl${i.t==='vid'?' v':''}" data-id="${i.id}">${i.th?`<img class="bl" src="${i.th}" alt="">`:''}${i.t==='vid'?`<video class="md" data-f playsinline controls loop preload="metadata" ${i.th?`poster="${i.th}"`:''}></video>`:`<img class="md" data-f src="${i.th||''}" alt="${esc(i.cap||'')}">`}<div class="cp">${i.date?`<small>${fmt(i.date)}</small>`:''}${i.cap?`<div>${esc(i.cap)}</div>`:''}</div></section>`}
+function feed(l,at,back,title){view.innerHTML=`<div class="top"><button class="ic" data-go="${back}" aria-label="Назад">←</button><b><span id="fn"></span><br>${esc(title)}</b>${cur[0]==='quotes'?'<button class="ic y" data-a="qadd" aria-label="Добавить фразу">+</button>':'<button class="ic" data-a="shr" aria-label="Отправить">↗</button>'}<button class="ic" data-a="ed" aria-label="Изменить">✎</button><button class="${arm?'sure':'ic'}" data-a="rm" aria-label="Удалить">${arm?'Удалить?':'🗑'}</button></div><div class="feed" id="feed">${l.map((i,n)=>slide(i,n,l.length)).join('')}</div>`;
+ const f=$('feed'),n=Math.max(0,l.findIndex(i=>i.id===at));if(n)f.scrollTop=n*f.clientHeight;
+ const load=async s=>{const e=s.querySelector('[data-f]'),id=s.dataset.id;if(!e||urls.has(id))return;urls.set(id,'');const b=await file(id).catch(()=>null);if(!b||!s.isConnected){urls.delete(id);return}const u=URL.createObjectURL(b);urls.set(id,u);e.src=u;if(s._on&&e.play)start(e)};
+ const start=v=>{v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})};
+ io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target,v=s.querySelector('video');s._on=e.intersectionRatio>.6;if(e.isIntersecting||e.intersectionRatio)load(s);if(s._on){const all=[...f.children],k=all.indexOf(s);$('fn').textContent=(k+1)+' из '+all.length;[all[k-1],all[k+1]].forEach(x=>x&&load(x));if(v&&v.src)start(v);
+   all.forEach((x,q)=>{if(Math.abs(q-k)>3&&urls.get(x.dataset.id)){const m=x.querySelector('[data-f]');m.tagName==='VIDEO'?(m.removeAttribute('src'),m.load()):m.src=(one(x.dataset.id)||{}).th||'';URL.revokeObjectURL(urls.get(x.dataset.id));urls.delete(x.dataset.id)}})}else if(v)v.pause()}),{root:f,threshold:[0,.61]});[...f.children].forEach(s=>io.observe(s))}
+const now=()=>{const f=$('feed');return f&&f.children[Math.round(f.scrollTop/f.clientHeight)]?f.children[Math.round(f.scrollTop/f.clientHeight)].dataset.id:null};
+
+function render(at){const y=scrollY;freeAll();const[a,b,c]=cur;
+ if(a==='quotes'){const l=L('quotes');if(!l.length){view.innerHTML=`<div class="pg">${head(T('quotes'),'home')}<div class="add"><button class="y" data-a="qadd">+ Первая фраза</button></div><p class="mut emp">Вставь фото кента, его слова, и листай вверх-вниз.</p></div>`;return}return feed(l,at||b,'home',T('quotes'))}
+ if(a==='bath'&&c&&L('bath',b).length)return feed(L('bath',b),at||c,'bath/'+b,(one('sn-'+b)||{}).t||'Сезон '+b);
+ if(a==='gym'&&b&&L('gym').length)return feed(L('gym'),at||b,'gym',T('gym'));
+ if(a==='gav'&&c&&L('gav',b).length)return feed(L('gav',b),at||c,'gav/'+b,(one('day-'+b)||{}).t||T('gav'));
+ view.innerHTML=a==='gav'&&b?V.day(b):V[a]?V[a](a==='bath'?b:undefined):V.home();const s=view.querySelector('.ys [aria-pressed=true]');if(s)s.parentNode.scrollLeft=s.offsetLeft-120;scrollTo(0,y)}
+function route(){cur=location.hash.slice(1).split('/').map(decodeURIComponent);if(!cur[0]||cur[0]==='home')cur=['home'];if(cur[0]==='gav'&&cur[1])cm=cur[1].slice(0,7);arm=null;render();scrollTo(0,0)}
+const go=h=>{location.hash=h};addEventListener('hashchange',route);
+view.addEventListener('change',async e=>{const u=e.target.dataset.up;if(u&&e.target.files.length){const o=JSON.parse(u),last=await upload(e.target.files,o);if(last&&o.sec==='gav'&&!o.date)cm=last.date.slice(0,7);render();return}if(e.target.id==='imp'&&e.target.files[0])imp(e.target.files[0])});
+view.addEventListener('click',async e=>{const q=s=>e.target.closest(s);let b;if(q('label')||q('a[href]'))return;if(b=q('[data-go]'))return go(b.dataset.go);if(b=q('[data-d]'))return go('gav/'+b.dataset.d);
+ if(b=q('[data-y]')){const y=b.dataset.y,l=L('gav').find(i=>i.date.startsWith(y));cm=l?l.date.slice(0,7):y+cm.slice(4);return render()}if(b=q('[data-m]')){const d=pd(cm);d.setMonth(d.getMonth()+ +b.dataset.m);cm=ymd(d).slice(0,7);return render()}
+ if(!(b=q('[data-a]'))){if(arm){arm=null;render(now())}return}const s=b.dataset.s;switch(b.dataset.a){
+ case'sadd':await put({id:'cfg-seasons',n:SN()+1});return render();case'sname':return nameOf('sn-'+s,'Сезон '+s,'Например: Сезон '+s+', зима 2023',(one('sn-'+s)||{}).t);case'dname':return nameOf('day-'+s,fmt(s),'Например: Днюха у Серого',(one('day-'+s)||{}).t);
+ case'qadd':return quote();case'link':return link();case'ren':return rename(s);case'ed':return meta(now());case'shr':return share(now());
+ case'rm':{const id=now();if(arm!==id){arm=id;return render(id)}arm=null;const f=$('feed'),k=[...f.children].findIndex(x=>x.dataset.id===id),nx=f.children[k+1]||f.children[k-1];await del(id);toast('Удалено');if(!nx&&cur[0]!=='quotes')return history.back();return render(nx&&nx.dataset.id)}
+ case'th':th=th==='dark'?'light':'dark';try{localStorage.setItem('sms.th',th)}catch(_){}theme();return render();case'exp':return exp();case'inst':return inst()}});
+async function share(id){const i=one(id);try{if(i.t==='link')return await navigator.share({url:i.url});const b=await file(id),f=new File([b],'s-mesta-'+(i.date||'')+(i.t==='vid'?(/quicktime/.test(b.type)?'.mov':'.mp4'):'.jpg'),{type:b.type||'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else dl(f,f.name)}catch(e){if(e&&e.name!=='AbortError')toast('Не получилось отправить')}}
+function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},60000)}
+
+/* ===== всё в один файл: заголовок, список, потом сами фото и видео ===== */
+async function exp(){const a=all(),bl=[];const m=[];for(const i of a){const b=await file(i.id).catch(()=>null);m.push({i,s:b?b.size:0,t:b?b.type:''});if(b)bl.push(b)}const j=new TextEncoder().encode(JSON.stringify(m)),h=new Uint8Array(12);h.set(new TextEncoder().encode('SMESTA01'));new DataView(h.buffer).setUint32(8,j.length);
+ const f=new File([h,j,...bl],'s-mesta-sobytiy-'+today()+'.smesta',{type:'application/octet-stream'});
+ dlg('Файл готов',`<p class="mut">${pl(a.filter(i=>i.sec).length,'запись','записи','записей')}, ${Math.max(1,Math.round(f.size/1e6))} МБ. Сохрани его в «Файлы» или отправь кенту.</p>`,async()=>{if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return false}dl(f,f.name)},'Сохранить или отправить')}
+async function imp(f){try{const h=new Uint8Array(await f.slice(0,12).arrayBuffer());if(new TextDecoder().decode(h.slice(0,8))!=='SMESTA01')throw 0;const n=new DataView(h.buffer).getUint32(8),m=JSON.parse(await f.slice(12,12+n).text());let p=12+n,k=0;$('load').hidden=false;for(const x of m){$('ldT').textContent='Загружаю '+(++k)+' из '+m.length;$('ldB').style.width=k/m.length*100+'%';if(x.i&&typeof x.i.id==='string')await put(x.i,x.s?f.slice(p,p+x.s,x.t):null);p+=x.s}toast('Загружено: '+m.length)}catch(e){toast(e&&e.name==='QuotaExceededError'?'На телефоне не хватило места':'Это не файл из «С места событий»',5000)}$('load').hidden=true;go('home')}
+
+/* ===== установка, тема, запуск ===== */
+const inApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
+function inst(){if(bip){bip.prompt();bip=null;return}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);dlg('На экран телефона',`<ol style="margin:0;padding-left:22px;display:grid;gap:10px;font-size:18px">${(ios?['Открой эту страницу в Safari','Нажми «Поделиться» (квадрат со стрелкой)','Выбери «На экран „Домой“», потом «Добавить»']:['Открой страницу в Chrome','Нажми ⋮ справа вверху','Выбери «Установить приложение»']).map(x=>`<li>${x}</li>`).join('')}</ol>`)}
+let th='dark';try{th=localStorage.getItem('sms.th')||'dark'}catch(_){}function theme(){document.documentElement.dataset.theme=th;document.querySelector('meta[name=theme-color]').content=th==='dark'?'#111110':'#f1efe6'}theme();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+(async()=>{try{db=await open();(await tx(['items'],'readonly',t=>t.objectStore('items').getAll())).forEach(i=>items.set(i.id,i))}catch(_){toast('Браузер не даёт сохранять. Открой не в приватном режиме',7000)}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}route();
+ if(!inApp()&&/iphone|ipad|ipod/i.test(navigator.userAgent))try{if(!sessionStorage.getItem('sms.i')){sessionStorage.setItem('sms.i','1');inst()}}catch(_){}})();
+}
+</script>
+</body>
+</html>
