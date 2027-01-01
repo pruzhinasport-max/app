@@ -12,25 +12,25 @@
   "lang": "ru",
   "icons": [
     {
-      "src": "dream-icon-192.png",
+      "src": "dream-gold-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "dream-icon-512.png",
+      "src": "dream-gold-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "dream-maskable-192.png",
+      "src": "dream-gold-mask-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "dream-maskable-512.png",
+      "src": "dream-gold-mask-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
