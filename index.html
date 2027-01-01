@@ -4155,7 +4155,7 @@ function lpWall(){const n=LP.n||lpStep(),bar=`<ol class="lps">${['s1','s2','s3']
 function premWall(){
  const inApp=!!PREM.svc;
  return `<section class="card pz-prem"><div class="pz-lock">🔒</div><h2>${pt('title')}</h2><p class="mute">${pt('sub')}</p>
- <ul>${['f5','f6','f1','f2','f3','f4','f7'].map(k=>`<li>✓ ${pt(k)}</li>`).join('')}</ul>
+ <ul>${['f6','f1','f2','f3','f4','f7'].map(k=>`<li>✓ ${pt(k)}</li>`).join('')}</ul>
  ${PZLITE?`${lpWall()}${PZTWA?'':`<p style="text-align:center;margin:12px 0 0"><a href="${BASE}umovy.html#${S.lang==='ru'?'ru':'uk'}" target="_blank" rel="noopener" style="color:var(--mute,#999);font-size:14px;display:inline-block;padding:10px">${L(['Условия подписки и возврата денег','Умови підписки та повернення коштів','Subscription and refund terms'])}</a></p>`}</section>`:`<div class="pz-price"><b>${esc(PREM.price)}</b> <span>${pt('mo')}</span></div>
  ${inApp?`<button class="btn red wide" data-a="premBuy">${pt('buy')}</button><p class="mute" style="font-size:12px;text-align:center;margin:8px 0 0">${pt('cancel')}</p>`
   :`<p class="note">${pt('web')}</p><a class="btn red wide" href="https://play.google.com/store/apps/details?id=${PREM.pkg}" target="_blank" rel="noopener">${pt('open')}</a>`}
@@ -4182,9 +4182,8 @@ A.premManage=()=>{window.open(`https://play.google.com/store/account/subscriptio
 {const PS=A.progs;A.progs=()=>{PS();if(premLocked()){const h=$('#sh');if(h)h.insertAdjacentHTML('afterbegin',`<button class="btn red wide" data-a="premShow" style="margin:0 48px 10px 0;width:calc(100% - 48px)">🔒 ${pt('title')}${PZLITE?'':` · ${esc(PREM.price)} ${pt('mo')}`}</button>`)}}}
 A.premShow=()=>premModal();
 // рецепти: список видно, сам рецепт під замком; 3D-анатомія — і розділ, і в картці вправи
-for(const k of ['recipe','recipe2','addRecipe','addRecipe2','anat3d'])if(A[k]){const F0=A[k];A[k]=function(){return premLockN()?premModal():F0.apply(this,arguments)}}
-{const VR=V.recipes;V.recipes=()=>{const h=VR();if(S.recV==='menu'||!premLockN())return h;const j=h.indexOf('<div class="seg mn-sw">'),i=h.indexOf('</div>',j);
- return j<0?h:h.slice(0,i+6)+`<button class="btn red wide" data-a="premShow" style="margin:0 0 12px">🔒 ${L(['Открыть все рецепты','Відкрити всі рецепти','Unlock all recipes'])}</button>`+h.slice(i+6)}}
+for(const k of ['anat3d'])if(A[k]){const F0=A[k];A[k]=function(){return premLockN()?premModal():F0.apply(this,arguments)}}
+// ПП-рецепти з 02.01.2027 відкриті всім; PDF — у преміумі
 // завантаження в PDF для тих, у кого преміум відкритий: рецепт, усі рецепти, меню на тиждень / 4 тижні, програма
 const DLT={r1:['Скачать рецепт в PDF','Завантажити рецепт у PDF','Download recipe as PDF'],ra:['Скачать все рецепты в PDF','Завантажити всі рецепти в PDF','Download all recipes as PDF'],m:['Скачать меню в PDF','Завантажити меню в PDF','Download menu as PDF'],w:['Неделя','Тиждень','Week'],all:['Все 4 недели','Усі 4 тижні','All 4 weeks'],p:['Скачать программу в PDF','Завантажити програму в PDF','Download program as PDF'],
  long:['Порции рассчитаны под твою норму. Все 4 недели готовятся до минуты.','Порції розраховані під твою норму. Усі 4 тижні готуються до хвилини.','Portions match your target. All 4 weeks take up to a minute.'],kg:['Пример веса','Приклад ваги','Sample weight']};
