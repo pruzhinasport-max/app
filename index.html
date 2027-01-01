@@ -4042,7 +4042,10 @@ const PZLITE=!!window.PZ_LITE||!/\/app\/(tg|ios)\//.test(location.pathname);
 // застосунок з Google Play: посилань на оплату поза Google Play там не показуємо, лише поле для коду
 let PZTWA=(()=>{try{if(/^android-app:\/\/com\.pruzhinasport\.app/.test(document.referrer))sessionStorage.setItem('pz-twa','1');return sessionStorage.getItem('pz-twa')==='1'}catch(e){return false}})();
 // тестувальники (застосунок з Google Play): преміум під замком, навіть якщо встановили давно. Мітка 't' — щоб можна було повернути
-const pzTester=()=>{PZTWA=true;if(!PZOLD)return;PZOLD=false;try{sessionStorage.setItem('pz-twa','1');localStorage.setItem('pz-old','t')}catch(e){}};
+// подарунок активним тестувальникам: записи за 5+ різних днів з 15.12 по 01.01 — преміум відкритий до 1 лютого включно. Рахується один раз, лише в телефоні
+let PZGIFT=false;const GIFT_END=+new Date(2027,1,2);
+const pzGift=()=>{try{let f=localStorage.getItem('pz-gift');if(f===null){const n=Object.keys(S.days||{}).filter(d=>d>='2026-12-15'&&d<='2027-01-01'&&((S.days[d].food||[]).length||(S.days[d].wo||[]).length)).length;f=n>=5?'1':'0';localStorage.setItem('pz-gift',f)}PZGIFT=f==='1'&&Date.now()<GIFT_END}catch(e){}};
+const pzTester=()=>{PZTWA=true;pzGift();if(!PZOLD)return;PZOLD=false;try{sessionStorage.setItem('pz-twa','1');localStorage.setItem('pz-old','t')}catch(e){}};
 if(PZTWA)pzTester();
 const TRIB_PREM='https://t.me/tribute/app?startapp=s1efV',TG_FULL='https://t.me/Pruzhinasportbot/app',TG_CODE=TG_FULL+'?startapp=code';
 // Преміум за особистим кодом з бота: відкривається в тій самій іконці, записи лишаються. Підписку перевіряє pruzhina-app (той самий, що й у боті)
@@ -4058,7 +4061,7 @@ async function lpCheck(){if(!PZLITE||!LP.k||LP.busy||(LP.ok&&Date.now()-LP.at<86
  let a=await lpAsk(LP.k);if(a==='member'){await new Promise(z=>setTimeout(z,3000));a=await lpAsk(LP.k)}LP.busy=false;const was=LP.ok;
  if(a==='ok'){LP.ok=true;lpSave(Date.now()+7*864e5)}else if(a!=='net'){LP.ok=false;lpSave(0)}
  if(was!==LP.ok&&$('#ov').hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))render()}
-const premLocked=()=>PZLITE?!isPrem()&&!(PZOLD&&!window.PZ_LITE&&!/\/iphone\//.test(location.pathname)):(!PREM.ok&&((!!PREM.svc&&PREM_APP_LOCK)||PREM_WEB_LOCK));
+const premLocked=()=>PZLITE?!isPrem()&&!PZGIFT&&!(PZOLD&&!window.PZ_LITE&&!/\/iphone\//.test(location.pathname)):(!PREM.ok&&((!!PREM.svc&&PREM_APP_LOCK)||PREM_WEB_LOCK));
 const premLockN=()=>premLocked()&&!PZOLD; // рецепти й 3D-анатомія: на iPhone вони теж були відкриті
 const premT={
  title:['Pruzhina Premium','Pruzhina Premium','Pruzhina Premium'],
@@ -4101,6 +4104,7 @@ const premT={
  ltNet:['Не удалось проверить код. Проверьте интернет и попробуйте ещё раз','Не вдалося перевірити код. Перевірте інтернет і спробуйте ще раз','Could not check the code. Check your connection and try again'],
  ltWait:['Проверяю…','Перевіряю…','Checking…']};
 const pt=k=>L(premT[k]);
+premT.gift=['Спасибо за тест! Премиум открыт для вас до 1 февраля 💪','Дякуємо за тест! Преміум відкрито для вас до 1 лютого 💪','Thanks for testing! Premium is open for you until February 1 💪'];
 function premSave(until){PREM.ok=true;try{localStorage.setItem('pz-prem',JSON.stringify({until}))}catch(e){}}
 function premDrop(){PREM.ok=false;try{localStorage.removeItem('pz-prem')}catch(e){}}
 async function premService(){
@@ -4181,7 +4185,7 @@ for(const k of ['recipe','recipe2','addRecipe','addRecipe2','anat3d'])if(A[k]){c
 // статус у налаштуваннях
 {const ST=A.settings;A.settings=()=>{ST();const h=$('#sh');if(!h)return;
  h.insertAdjacentHTML('afterbegin',isPrem()?`<div class="pz-prem-row" style="margin-right:48px">⭐ <b>${pt('active')}</b>${PREM.svc?` <button class="link" data-a="premManage">${pt('manage')}</button>`:''}</div>`
-  :!premLocked()?'':`<button class="btn wide" data-a="premShow" style="margin:0 48px 10px 0;width:calc(100% - 48px)">⭐ ${pt('title')}</button>`)}}
+  :PZGIFT?`<div class="pz-prem-row" style="margin-right:48px">🎁 <b>${pt('gift')}</b></div>`:!premLocked()?'':`<button class="btn wide" data-a="premShow" style="margin:0 48px 10px 0;width:calc(100% - 48px)">⭐ ${pt('title')}</button>`)}}
 {const st=document.createElement('style');st.textContent=
  '.pz-prem{text-align:center;padding:22px 18px}.pz-prem h2{margin:6px 0 4px;color:var(--red)}.pz-lock{font-size:40px}'+
  '.pz-prem ul{list-style:none;padding:0;margin:14px 0;text-align:left;display:grid;gap:8px}.pz-prem li{font-size:15px}'+
@@ -4193,6 +4197,7 @@ for(const k of ['recipe','recipe2','addRecipe','addRecipe2','anat3d'])if(A[k]){c
 /* ---------- iPhone-версія: усе застосунок відкритий, преміум (меню на 4 тижні, готові програми) — під замком з посиланням на Telegram Premium ---------- */
 if(PZLITE)document.documentElement.classList.add('lite');
 premCheck(false);lpCheck();
+setTimeout(()=>{try{if(PZGIFT&&!isPrem()&&!localStorage.getItem('pz-giftm')&&$('#ov').hidden){localStorage.setItem('pz-giftm','1');modal(`<div style="text-align:center;padding:18px 6px"><div style="font-size:54px">🎁</div><h3 style="margin:10px 48px 0">${pt('gift')}</h3></div><button class="btn red wide" data-a="close">OK</button>`)}}catch(e){}},2500);
 // iPhone міг закрити застосунок, поки людина платила: показуємо крок, на якому вона зупинилась
 if(PZLITE&&!LP.ok)try{const c=JSON.parse(localStorage.getItem('pz-step')||'null');if(c&&c.n>1&&Date.now()-c.t<36e5){const tm=setInterval(()=>{if(LP.ok)clearInterval(tm);else if($('#ov').hidden){clearInterval(tm);premModal()}},600);setTimeout(()=>clearInterval(tm),9e4)}}catch(e){}
 PREM.last=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-PREM.last>36e5){PREM.last=Date.now();premCheck(false);lpCheck()}});
