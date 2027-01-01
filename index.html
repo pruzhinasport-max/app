@@ -4074,6 +4074,7 @@ const premT={
  f5:['ПП-рецепты с КБЖУ','ПП-рецепти з КБЖВ','Healthy recipes with calories and macros'],
  f6:['3D-анатомия упражнений','3D-анатомія вправ','3D exercise anatomy'],
  twa:['Вставьте личный код и откройте премиум. Все записи останутся на месте.','Вставте особистий код і відкрийте преміум. Усі записи залишаться на місці.','Paste your personal code to unlock premium. All your records stay in place.'],
+ f7:['Рецепты, меню и программы можно скачать в PDF','Рецепти, меню та програми можна завантажити в PDF','Recipes, menus and programs can be saved as PDF'],
  f4:['Меню из книги «Не будь ленивой задницей»','Меню з книги «Не будь лінивою дупою»','Menu from the book'],
  mo:['в месяц','на місяць','per month'],
  buy:['Оформить подписку','Оформити підписку','Subscribe'],
@@ -4154,7 +4155,7 @@ function lpWall(){const n=LP.n||lpStep(),bar=`<ol class="lps">${['s1','s2','s3']
 function premWall(){
  const inApp=!!PREM.svc;
  return `<section class="card pz-prem"><div class="pz-lock">🔒</div><h2>${pt('title')}</h2><p class="mute">${pt('sub')}</p>
- <ul>${['f5','f6','f1','f2','f3','f4'].map(k=>`<li>✓ ${pt(k)}</li>`).join('')}</ul>
+ <ul>${['f5','f6','f1','f2','f3','f4','f7'].map(k=>`<li>✓ ${pt(k)}</li>`).join('')}</ul>
  ${PZLITE?`${lpWall()}</section>`:`<div class="pz-price"><b>${esc(PREM.price)}</b> <span>${pt('mo')}</span></div>
  ${inApp?`<button class="btn red wide" data-a="premBuy">${pt('buy')}</button><p class="mute" style="font-size:12px;text-align:center;margin:8px 0 0">${pt('cancel')}</p>`
   :`<p class="note">${pt('web')}</p><a class="btn red wide" href="https://play.google.com/store/apps/details?id=${PREM.pkg}" target="_blank" rel="noopener">${pt('open')}</a>`}
@@ -4184,6 +4185,57 @@ A.premShow=()=>premModal();
 for(const k of ['recipe','recipe2','addRecipe','addRecipe2','anat3d'])if(A[k]){const F0=A[k];A[k]=function(){return premLockN()?premModal():F0.apply(this,arguments)}}
 {const VR=V.recipes;V.recipes=()=>{const h=VR();if(S.recV==='menu'||!premLockN())return h;const j=h.indexOf('<div class="seg mn-sw">'),i=h.indexOf('</div>',j);
  return j<0?h:h.slice(0,i+6)+`<button class="btn red wide" data-a="premShow" style="margin:0 0 12px">🔒 ${L(['Открыть все рецепты','Відкрити всі рецепти','Unlock all recipes'])}</button>`+h.slice(i+6)}}
+// завантаження в PDF для тих, у кого преміум відкритий: рецепт, усі рецепти, меню на тиждень / 4 тижні, програма
+const DLT={r1:['Скачать рецепт в PDF','Завантажити рецепт у PDF','Download recipe as PDF'],ra:['Скачать все рецепты в PDF','Завантажити всі рецепти в PDF','Download all recipes as PDF'],m:['Скачать меню в PDF','Завантажити меню в PDF','Download menu as PDF'],w:['Неделя','Тиждень','Week'],all:['Все 4 недели','Усі 4 тижні','All 4 weeks'],p:['Скачать программу в PDF','Завантажити програму в PDF','Download program as PDF'],
+ long:['Порции рассчитаны под твою норму. Все 4 недели готовятся до минуты.','Порції розраховані під твою норму. Усі 4 тижні готуються до хвилини.','Portions match your target. All 4 weeks take up to a minute.'],kg:['Пример веса','Приклад ваги','Sample weight']};
+const dlBtn=(a,k,x='')=>`<button class="btn wide" data-a="${a}"${x} style="margin:0 0 12px">${IC.pdf}${L(DLT[k])}</button>`;
+const dlImg=src=>new Promise(ok=>{if(!src)return ok(null);const im=new Image();im.crossOrigin='anonymous';im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=src;setTimeout(()=>ok(null),12000)});
+async function dlDoc(sub){
+ const W=1240,H=1754,M=80,urls=[],cv=document.createElement('canvas'),g=cv.getContext('2d');cv.width=W;cv.height=H;let y=0,n=0;const logo=await dlImg(BASE+'icon-192.png');
+ const F=(s,b)=>`${b?'700 ':''}${s}px -apple-system,Segoe UI,Roboto,Arial,sans-serif`;
+ const flush=()=>{if(!n)return;g.save();g.globalAlpha=.06;g.fillStyle='#000';g.font=F(54,1);g.textAlign='center';for(let a=0;a<4;a++){g.save();g.translate(W/2+(a%2?170:-170),380+a*390);g.rotate(-.48);g.fillText('© PRUZHINA SPORT',0,0);g.restore()}g.restore();urls.push(cv.toDataURL('image/jpeg',.82))};
+ const page=()=>{flush();n++;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#111';g.fillRect(0,0,W,150);g.fillStyle='#e1251b';g.fillRect(0,150,W,8);if(logo)g.drawImage(logo,M,25,100,100);
+  g.textAlign='left';g.fillStyle='#fff';g.font=F(46,1);g.fillText('PRUZHINA SPORT',M+125,88);g.fillStyle='#bbb';g.font=F(26);g.fillText(sub,M+125,124);g.fillStyle='#999';g.font=F(20);g.fillText('© PRUZHINA SPORT · Олексій Пружина',M,H-40);g.textAlign='right';g.fillText(String(n),W-M,H-40);g.textAlign='left';y=210};
+ const need=h=>{if(y+h>H-90)page()};
+ const wrap=(s,f,w)=>{g.font=f;const o=[];let l='';String(s).split(/\s+/).forEach(z=>{const q=l?l+' '+z:z;if(g.measureText(q).width>w&&l){o.push(l);l=z}else l=q});if(l)o.push(l);return o};
+ const text=(s,sz=26,o={})=>{const f=F(sz,o.b),x=M+(o.x||0),lh=Math.round(sz*1.36);wrap(s,f,o.w||W-M-x).forEach(l=>{need(lh);g.font=f;g.fillStyle=o.c||'#111';g.fillText(l,x,y+sz);y+=lh});y+=o.gap??8};
+ const bar=(a,b,c='#111',keep=160)=>{need(56+keep);g.fillStyle=c;g.fillRect(M,y,W-2*M,56);g.fillStyle='#fff';g.font=F(28,1);g.fillText(a,M+20,y+38);if(b){g.font=F(26,1);g.textAlign='right';g.fillText(b,W-M-20,y+38);g.textAlign='left'}y+=72};
+ const row=(a,b,small)=>{const ls=wrap(a,F(26),W-2*M-330),sl=small?wrap(small,F(21),W-2*M-330):[],h=ls.length*36+sl.length*29+16;need(h);const y0=y;g.font=F(26);g.fillStyle='#111';ls.forEach((l,i)=>g.fillText(l,M+20,y0+27+i*36));g.font=F(21);g.fillStyle='#777';sl.forEach((l,i)=>g.fillText(l,M+20,y0+ls.length*36+21+i*29));
+  let z=25;g.font=F(z,1);while(g.measureText(b).width>300&&z>15)g.font=F(--z,1);g.fillStyle='#111';g.textAlign='right';g.fillText(b,W-M-20,y0+27);g.textAlign='left';y+=h;g.fillStyle='#e6e6ea';g.fillRect(M+20,y-6,W-2*M-40,2)};
+ const pic=(im,w,h,x)=>{if(!im)return;const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),sw=w/s,sh=h/s;g.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,x,y,w,h)};
+ return {W,M,page,need,text,bar,row,pic,sp:v=>{y+=v},y:()=>y,set:v=>{y=v},n:()=>n,end:()=>{flush();return jpgPdf(urls,W,H)}}}
+const dlTick=()=>new Promise(z=>setTimeout(z,0));
+function dlDone(blob,name){PDFF=new File([blob],name,{type:'application/pdf'});pdfReady(PDFF)}
+let dlBusy=false;const dlRun=async f=>{if(premLocked()){premModal();return}if(dlBusy)return;dlBusy=true;toast(t('dv_making'));try{await dlTick();await f()}catch(e){console.error(e);toast(L(['Не получилось сделать PDF. Попробуй ещё раз','Не вдалося зробити PDF. Спробуй ще раз','Could not make the PDF. Try again']))}dlBusy=false};
+async function dlRecipe(d,r){const x=LD(r);d.page();const im=await dlImg(r.img);if(im){d.pic(im,d.W-2*d.M,330,d.M);d.sp(352)}
+ d.text(x.n,42,{b:1,gap:4});d.text([x.cat,...x.meta].join(' · '),24,{c:'#e1251b',b:1});if(x.d)d.text(x.d,25,{c:'#555',gap:14});
+ d.bar(`${x.kcal} ${t('kcal')}`,`${t('pS')} ${x.m[0]} · ${t('fS')} ${x.m[1]} · ${t('cS')} ${x.m[2]}`,'#e1251b');
+ x.note.forEach(z=>d.text(z,23,{c:'#555'}));d.sp(6);d.bar(x.h3[0]||t('ingredients'));x.ing.forEach(z=>d.row(z[0]+' · '+z[1],`${z[2]} · ${z[3]} ${t('kcal')}`));
+ d.sp(16);d.bar(x.h3[1]||t('cooking'));x.steps.forEach((z,i)=>d.text(`${i+1}. ${z}`,26,{x:20}));
+ x.extra.forEach(e=>{const[h,...b]=String(e).split('\n');d.sp(8);d.need(110);d.text(h,26,{b:1,c:'#e1251b',gap:2});d.text(b.join(' '),25)})}
+A.dlRec=ds=>dlRun(async()=>{const r=DATA.rec[+ds.i],d=await dlDoc(L(['Рецепт','Рецепт','Recipe']));await dlRecipe(d,r);dlDone(d.end(),`Pruzhina-Sport-recipe-${+ds.i+1}.pdf`)});
+A.dlRecs=()=>dlRun(async()=>{const d=await dlDoc(L(['ПП-рецепты','ПП-рецепти','Healthy recipes']));for(const r of DATA.rec){await dlRecipe(d,r);await dlTick()}dlDone(d.end(),'Pruzhina-Sport-recipes.pdf')});
+A.dlMenu=()=>{if(premLocked())return premModal();modal(`<h3>${L(DLT.m)}</h3><p class="mute">${L(DLT.long)}</p><div style="display:grid;gap:10px">${[0,1,2,3].map(w=>`<button class="btn wide" data-a="dlMn" data-w="${w}">${L(DLT.w)} ${w+1}</button>`).join('')}<button class="btn red wide" data-a="dlMn" data-w="all">${L(DLT.all)}</button></div>`)};
+A.dlMn=ds=>dlRun(async()=>{mnUse();if(!MN.d)throw 0;const tg=mnTarget(),d=await dlDoc(mt(MN.k==='fs'?'srcFs':'srcBook')),ic={},ws=ds.w==='all'?[0,1,2,3]:[+ds.w];
+ for(const w of ws)for(let k=0;k<7;k++){const ml=mnScale(w,k),tt=[0,0,0,0];ml.forEach(x=>x.tot.forEach((v,q)=>tt[q]+=v));d.page();
+  d.text(`${mt('week')} ${w+1} · ${mt('days')[k]}`,42,{b:1,gap:6});
+  d.text(`${mt('total')}: ${fmt(Math.round(tt[0]))} ${t('kcal')} · ${t('pS')} ${fmt(Math.round(tt[1]))} · ${t('fS')} ${fmt(Math.round(tt[2]))} · ${t('cS')} ${fmt(Math.round(tt[3]))} (${t('dv_target')}: ${fmt(tg.K)} ${t('kcal')})`,25,{c:'#555',gap:10});
+  if(k===0)d.text(MN.d.note?mnT(MN.d.note):mt('raw'),23,{c:'#b3140b',gap:14});
+  for(const x of ml){const im=x.m.img?(ic[x.m.img]=ic[x.m.img]||await dlImg(BASE+'menu/img/'+x.m.img+'.jpg')):null;
+   d.bar(mt('meals')[mnSl(x)],`${fmt(Math.round(x.tot[0]))} ${t('kcal')}`,'#111',im?200:120);const y0=d.y(),p0=d.n();if(im)d.pic(im,170,170,d.M);
+   d.text(mnT(x.m.n),29,{b:1,x:im?190:20,gap:2});d.text(`${t('pS')} ${fmt(Math.round(x.tot[1]))} · ${t('fS')} ${fmt(Math.round(x.tot[2]))} · ${t('cS')} ${fmt(Math.round(x.tot[3]))} ${t('g')}`,22,{c:'#777',x:im?190:20});
+   if(im&&d.n()===p0&&d.y()<y0+182)d.set(y0+182);
+   x.items.forEach(z=>{const u=mnUL(z.key,z.g).replace(/<[^>]+>/g,'');d.row(mnIngName(z.key),`${z.g} ${t('g')}${u}${z.key==='eggs'?` (${z.g/55})`:''}`)});
+   if(x.m.r){d.sp(6);mnT(x.m.r).forEach((z,i)=>d.text(`${i+1}. ${z}`,22,{c:'#444',x:20,gap:2}))}d.sp(18)}
+  await dlTick()}
+ dlDone(d.end(),`Pruzhina-Sport-menu-${ds.w==='all'?'4-weeks':'week-'+(+ds.w+1)}.pdf`)});
+A.dlProg=ds=>dlRun(async()=>{const p=pgBy(ds);if(!p)throw 0;const d=await dlDoc(L(['Программа тренировок','Програма тренувань','Workout program']));d.page();
+ d.text(PG2(p.title),40,{b:1,gap:4});if(p.sub[0])d.text(PG2(p.sub),26,{c:'#555',gap:12});p.notes.forEach(z=>d.text('• '+PG2(z),24,{c:'#444',gap:4}));d.sp(14);
+ p.days.forEach(k=>{d.bar(PG2(k.t)+(k.h[0]?' · '+PG2(k.h):''),'','#e1251b',200);k.rows.forEach(z=>d.row(PG2(z[0]),PG2(z[1])||'—',z[2][0]&&z[2][0]!=='—'?`${L(DLT.kg)}: ${PG2(z[2])}`:''));k.notes.forEach(z=>d.text('• '+PG2(z),22,{c:'#555',x:20,gap:4}));d.sp(22)});
+ dlDone(d.end(),`Pruzhina-Sport-program-${p.id}.pdf`)});
+{const VR=V.recipes;V.recipes=()=>{const h=VR();if(premLocked()||!(S.recV==='menu'?MN.d:DATA.rec))return h;const i=h.indexOf('</div>',h.indexOf('<div class="seg mn-sw">'));return h.slice(0,i+6)+(S.recV==='menu'?dlBtn('dlMenu','m'):dlBtn('dlRecs','ra'))+h.slice(i+6)}}
+{const R2=A.recipe2;A.recipe2=ds=>{R2(ds);const b=!premLocked()&&document.querySelector('#sh [data-a=addRecipe2]');if(b)b.insertAdjacentHTML('afterend',dlBtn('dlRec','r1',` data-i="${+ds.i}"`).replace('margin:0 0','margin:10px 0'))}}
+{const PO=A.progOpen;A.progOpen=ds=>{PO(ds);const b=!premLocked()&&document.querySelector('#sh section.card');if(b&&pgBy(ds))b.insertAdjacentHTML('beforebegin',dlBtn('dlProg','p',` data-id="${esc(ds.id)}"`).replace('margin:0 0 12px','margin:10px 0 0'))}}
 // статус у налаштуваннях
 {const ST=A.settings;A.settings=()=>{ST();const h=$('#sh');if(!h)return;
  h.insertAdjacentHTML('afterbegin',isPrem()?`<div class="pz-prem-row" style="margin-right:48px">⭐ <b>${pt('active')}</b>${PREM.svc?` <button class="link" data-a="premManage">${pt('manage')}</button>`:''}</div>`
