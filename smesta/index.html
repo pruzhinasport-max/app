@@ -183,7 +183,7 @@ const open=()=>new Promise((ok,no)=>{const q=indexedDB.open('sMestaSobytiy',1);q
 const tx=(st,mode,f)=>new Promise((ok,no)=>{const t=db.transaction(st,mode),r=f(t);t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)});
 async function put(it,blob){await tx(blob?['items','files']:['items'],'readwrite',t=>{if(blob)t.objectStore('files').put(blob,it.id);t.objectStore('items').put(it)});items.set(it.id,it)}
 /* встроенные песни: {id:'bi1',v:1,name:'Название',pl:'bath'} -> music/bi1.mp3 */
-const BI=[];
+const BI=[{id:'bi1',v:1,name:'Ходим в баню с пацанами',pl:'bath'}];
 async function biSync(){for(const b of BI){const o=items.get(b.id);if(o&&o.v===b.v)continue;try{const q=await fetch('music/'+b.id+'.mp3?v='+b.v);if(!q.ok)continue;await put({fav:0,...(o||{}),id:b.id,sec:'mus',t:'aud',bi:1,v:b.v,name:b.name,pl:o?o.pl:b.pl,ord:o?o.ord:-10+BI.indexOf(b),du:undefined,art:undefined},await q.blob())}catch(_){}}}
 async function del(id){const o=items.get(id)||{};if(o.bi||o.lk)return;await tx(['items','files'],'readwrite',t=>{t.objectStore('items').delete(id);t.objectStore('files').delete(id)});items.delete(id)}
 const file=id=>tx(['files'],'readonly',t=>t.objectStore('files').get(id));
