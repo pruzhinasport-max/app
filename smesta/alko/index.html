@@ -1057,7 +1057,7 @@ document.addEventListener('click',e=>{
  if(b.id==='tCopy'){tCopy();return}
  if(b.dataset.tcat!=null){tCat=+b.dataset.tcat;toastI=Math.floor(Math.random()*toastArr().length);renderTCats();showToast(0);return}
  if(b.dataset.sex){S.sex=b.dataset.sex;save();render();return}
- if(b.dataset.lang){lang=b.dataset.lang;S.lang=lang;save();applyLang();return}
+ if(b.dataset.lang){lang=b.dataset.lang;S.lang=lang;save();try{localStorage.setItem('sms.l',lang)}catch(e){}document.querySelector('.smb').textContent=lang==='uk'?'← З місця подій':'← С места событий';applyLang();return}
  if(b.dataset.t){showTab(b.dataset.t);return}
  if(b.dataset.cat){cat=b.dataset.cat;render();return}
  if(b.dataset.d){drink=DR.find(d=>d.id===b.dataset.d);render();drWin();return}
