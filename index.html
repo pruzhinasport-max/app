@@ -2194,7 +2194,8 @@ function exInfo(id,canAdd){const x=exById(id);if(!x)return;const tech=typeof x.t
    X3BAD — под этими упражнениями пока чужой ролик: показываем только 3D, а ролик остаётся запасным, если 3D не загрузилось. */
 const X3_ON=true,X3BAD={hack:1,french:1,row_wide:1,lat_close:1,bulgar:1,around:1,legpress_high:1},X3={around:'around',legpress_high:'leg_press_high',bulgar:'bulgar',lat_close:'lat_close',row_wide:'row_wide',ham_pulld:'ham_pulldown',smith_btn:'smith_btn',upr_db:'db_upright',kb_curl:'kb_curl',hamchest:'ham_chest',cross_low:'crossover_low',legcurl_s:'leg_curl_seat',bench:'bench',legraise:'leg_raise',pecdeck:'pecdeck',incdb:'incline_db',dips:'dips',pushup:'pushup',pullup:'pullup',latpd:'pulldown',bbrow:'bb_row',tbar:'tbar',dbrow:'db_row',cablerow:'cable_row',deadlift:'deadlift',squat:'squat',legpress:'leg_press',legext:'leg_ext',legcurl:'leg_curl',rdl:'rdl',lunge:'lunges',calf:'calf_press',hamshould:'machine_shoulder_press',dbpress:'db_press',lateral:'lat_raise',reardelt:'rear_fly',reardelt_m:'reverse_pecdeck',bridge:'bridge',step_squat:'step_squat',kickback:'cable_kickback',shrug:'shrug',curl:'bb_curl',hammer:'hammer',french:'skull',pushdown:'pushdown',hack:'hack',crossover:'crossover',incline_bench:'incline_bench',lever_row:'lever_row',db_rdl:'db_rdl',calf_seat:'calf_seat',upright_row:'upright_row',db_curl:'db_curl',incline_db_curl:'incline_db_curl',cable_overhead_ext:'cable_overhead_ext',burpee:'burpee'};
 EXL.forEach(x=>{if(VID[x.id])x.v=VID[x.id]});
-async function x3go(id){const w=$('#x3w');if(!X3_ON||!w||!X3[id])return;const v=w.querySelector('video'),bad=!!X3BAD[id];if(bad){w.className='dark';v.style.display='none'}
+async function x3go(id){const w=$('#x3w');if(!X3_ON||!w||!X3[id])return;const v=w.querySelector('video'),bad=!!X3BAD[id];
+ if(premLocked()){if(bad)v.remove();w.insertAdjacentHTML('afterend',`<button class="btn wide" data-a="premShow" style="margin:0 0 12px">🔒 ${L(['3D-анатомия упражнения','3D-анатомія вправи','3D exercise anatomy'])}</button>`);if(bad)w.remove();return}if(bad){w.className='dark';v.style.display='none'}
  let ok=false;try{ok=await (await import(new URL('anatomy/ex.js?v=15',/^https?:/.test(document.baseURI)?document.baseURI:'https://pruzhinasport-max.github.io/app/').href)).mount(w,{id:X3[id],lang:S.lang,keep:!bad})}catch(e){}
  if(!ok&&bad&&w.isConnected){w.remove();return}
  if(!ok&&w.isConnected){w.className='';if(v)v.style.display=''}}
@@ -4034,7 +4035,10 @@ const PREM_WEB_LOCK=false;
 // Поки false — замок вимкнено і в застосунку (йде тестування); увімкнути перед запуском
 const PREM_APP_LOCK=false;
 // iPhone-версія (папка iphone/): увесь застосунок, але меню на 4 тижні та готові програми під замком; замок веде в Telegram Premium (Tribute)
-const PZLITE=!!window.PZ_LITE||/\/iphone\//.test(location.pathname);
+// З 01.01.2027 замок діє всюди (сайт, Android, iPhone). Без замка — лише відкрите через бота: там підписку вже перевірено
+const PZLITE=!!window.PZ_LITE||!/\/app\/(tg|ios)\//.test(location.pathname);
+// застосунок з Google Play: посилань на оплату поза Google Play там не показуємо, лише поле для коду
+const PZTWA=(()=>{try{if(/^android-app:\/\/com\.pruzhinasport\.app/.test(document.referrer))sessionStorage.setItem('pz-twa','1');return sessionStorage.getItem('pz-twa')==='1'}catch(e){return false}})();
 const TRIB_PREM='https://t.me/tribute/app?startapp=s1efV',TG_FULL='https://t.me/Pruzhinasportbot/app',TG_CODE=TG_FULL+'?startapp=code';
 // Преміум за особистим кодом з бота: відкривається в тій самій іконці, записи лишаються. Підписку перевіряє pruzhina-app (той самий, що й у боті)
 const LP={ok:false,k:'',busy:false,gate:'https://pruzhina-app.pruzhinasport.workers.dev'};
@@ -4049,13 +4053,16 @@ async function lpCheck(){if(!PZLITE||!LP.k||LP.busy||(LP.ok&&Date.now()-LP.at<86
  let a=await lpAsk(LP.k);if(a==='member'){await new Promise(z=>setTimeout(z,3000));a=await lpAsk(LP.k)}LP.busy=false;const was=LP.ok;
  if(a==='ok'){LP.ok=true;lpSave(Date.now()+7*864e5)}else if(a!=='net'){LP.ok=false;lpSave(0)}
  if(was!==LP.ok&&$('#ov').hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))render()}
-const premLocked=()=>PZLITE?!LP.ok:(!PREM.ok&&((!!PREM.svc&&PREM_APP_LOCK)||PREM_WEB_LOCK));
+const premLocked=()=>PZLITE?!isPrem():(!PREM.ok&&((!!PREM.svc&&PREM_APP_LOCK)||PREM_WEB_LOCK));
 const premT={
  title:['Pruzhina Premium','Pruzhina Premium','Pruzhina Premium'],
  sub:['Авторские программы и меню тренера Pruzhina Sport','Авторські програми та меню тренера Pruzhina Sport','Coach-made programs and meal plans by Pruzhina Sport'],
  f1:['Готовые программы тренировок для девушек и парней','Готові програми тренувань для дівчат і хлопців','Ready-made workout programs for women and men'],
  f2:['Меню на 4 недели из ПП-рецептов — под твой вес и цель','Меню на 4 тижні з ПП-рецептів — під твою вагу та ціль','4-week meal plan from healthy recipes — for your weight and goal'],
  f3:['Меню в готовом виде на 28 дней','Меню в готовому вигляді на 28 днів','28-day ready-weight menu'],
+ f5:['ПП-рецепты с КБЖУ','ПП-рецепти з КБЖВ','Healthy recipes with calories and macros'],
+ f6:['3D-анатомия упражнений','3D-анатомія вправ','3D exercise anatomy'],
+ twa:['Вставьте личный код и откройте премиум. Все записи останутся на месте.','Вставте особистий код і відкрийте преміум. Усі записи залишаться на місці.','Paste your personal code to unlock premium. All your records stay in place.'],
  f4:['Меню из книги «Не будь ленивой задницей»','Меню з книги «Не будь лінивою дупою»','Menu from the book'],
  mo:['в месяц','на місяць','per month'],
  buy:['Оформить подписку','Оформити підписку','Subscribe'],
@@ -4125,16 +4132,16 @@ async function premBuy(){
  }catch(e){/* користувач закрив вікно оплати */}
  PREM.busy=false}
 // шлях покупки на iPhone: 1 оплата → 2 код у боті → 3 вставити код. Крок пам'ятається, доки людина ходить у Telegram
-const lpStep=()=>{try{const c=JSON.parse(localStorage.getItem('pz-step')||'null');if(c&&Date.now()-c.t<864e5)return c.n}catch(e){}return LP.k?3:1};
+const lpStep=()=>{if(PZTWA)return 3;try{const c=JSON.parse(localStorage.getItem('pz-step')||'null');if(c&&Date.now()-c.t<864e5)return c.n}catch(e){}return LP.k?3:1};
 const lpSet=n=>{try{localStorage.setItem('pz-step',JSON.stringify({n,t:Date.now()}))}catch(e){}LP.n=n;document.querySelectorAll('.lp').forEach(e=>{e.outerHTML=lpWall()})};
 function lpWall(){const n=LP.n||lpStep(),bar=`<ol class="lps">${['s1','s2','s3'].map((k,i)=>`<li class="${i+1<n?'dn':i+1===n?'on':''}"${i+1===n?' aria-current="step"':''}><b>${i+1<n?'✓':i+1}</b>${pt(k)}</li>`).join('')}</ol>`,go=(k,m)=>`<button class="link" data-a="lpStep" data-n="${m}">${pt(k)}</button>`;
- return `<div class="lp">${bar}${n===1?`<p>${pt('s1t')}</p><a class="btn red wide" data-lpn="2" href="${TRIB_PREM}" target="_blank" rel="noopener">${pt('ltBuy')}</a>${go('s1b',2)}`
+ return `<div class="lp">${PZTWA?'':bar}${n===1?`<p>${pt('s1t')}</p><a class="btn red wide" data-lpn="2" href="${TRIB_PREM}" target="_blank" rel="noopener">${pt('ltBuy')}</a>${go('s1b',2)}`
  :n===2?`<p>${pt('s2t')}</p><a class="btn red wide" data-lpn="3" href="${TG_CODE}" target="_blank" rel="noopener">${pt('ltGet')}</a>${go('s2b',1)}`
- :`<p>${pt('s3t')}</p><div class="lpr"><input id="lpK" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${pt('ltPh')}" aria-label="${pt('ltPh')}" value="${esc(LP.k)}">${navigator.clipboard&&navigator.clipboard.readText?`<button class="btn" data-a="lpPaste">${pt('ltPaste')}</button>`:''}</div><button class="btn red wide" id="lpGo" data-a="lpGo">${pt('ltOpen')}</button><p class="lpe" id="lpE" role="alert"></p>${go('s3b',2)}`}<button class="btn wide" data-a="lpVid">${IC.vid} ${pt('vid')}</button></div>`}
+ :`<p>${pt(PZTWA?'twa':'s3t')}</p><div class="lpr"><input id="lpK" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${pt('ltPh')}" aria-label="${pt('ltPh')}" value="${esc(LP.k)}">${navigator.clipboard&&navigator.clipboard.readText?`<button class="btn" data-a="lpPaste">${pt('ltPaste')}</button>`:''}</div><button class="btn red wide" id="lpGo" data-a="lpGo">${pt('ltOpen')}</button><p class="lpe" id="lpE" role="alert"></p>${PZTWA?'':go('s3b',2)}`}${/iP(hone|ad|od)/.test(navigator.userAgent)?`<button class="btn wide" data-a="lpVid">${IC.vid} ${pt('vid')}</button>`:''}</div>`}
 function premWall(){
  const inApp=!!PREM.svc;
  return `<section class="card pz-prem"><div class="pz-lock">🔒</div><h2>${pt('title')}</h2><p class="mute">${pt('sub')}</p>
- <ul>${['f1','f2','f3','f4'].map(k=>`<li>✓ ${pt(k)}</li>`).join('')}</ul>
+ <ul>${['f5','f6','f1','f2','f3','f4'].map(k=>`<li>✓ ${pt(k)}</li>`).join('')}</ul>
  ${PZLITE?`${lpWall()}</section>`:`<div class="pz-price"><b>${esc(PREM.price)}</b> <span>${pt('mo')}</span></div>
  ${inApp?`<button class="btn red wide" data-a="premBuy">${pt('buy')}</button><p class="mute" style="font-size:12px;text-align:center;margin:8px 0 0">${pt('cancel')}</p>`
   :`<p class="note">${pt('web')}</p><a class="btn red wide" href="https://play.google.com/store/apps/details?id=${PREM.pkg}" target="_blank" rel="noopener">${pt('open')}</a>`}
@@ -4160,6 +4167,10 @@ A.premManage=()=>{window.open(`https://play.google.com/store/account/subscriptio
 {const PO=A.progOpen;A.progOpen=ds=>premLocked()?premModal():PO(ds)}
 {const PS=A.progs;A.progs=()=>{PS();if(premLocked()){const h=$('#sh');if(h)h.insertAdjacentHTML('afterbegin',`<button class="btn red wide" data-a="premShow" style="margin:0 48px 10px 0;width:calc(100% - 48px)">🔒 ${pt('title')}${PZLITE?'':` · ${esc(PREM.price)} ${pt('mo')}`}</button>`)}}}
 A.premShow=()=>premModal();
+// рецепти: список видно, сам рецепт під замком; 3D-анатомія — і розділ, і в картці вправи
+for(const k of ['recipe','recipe2','addRecipe','addRecipe2','anat3d'])if(A[k]){const F0=A[k];A[k]=function(){return premLocked()?premModal():F0.apply(this,arguments)}}
+{const VR=V.recipes;V.recipes=()=>{const h=VR();if(S.recV==='menu'||!premLocked())return h;const j=h.indexOf('<div class="seg mn-sw">'),i=h.indexOf('</div>',j);
+ return j<0?h:h.slice(0,i+6)+`<button class="btn red wide" data-a="premShow" style="margin:0 0 12px">🔒 ${L(['Открыть все рецепты','Відкрити всі рецепти','Unlock all recipes'])}</button>`+h.slice(i+6)}}
 // статус у налаштуваннях
 {const ST=A.settings;A.settings=()=>{ST();const h=$('#sh');if(!h)return;
  h.insertAdjacentHTML('afterbegin',isPrem()?`<div class="pz-prem-row" style="margin-right:48px">⭐ <b>${pt('active')}</b>${PREM.svc?` <button class="link" data-a="premManage">${pt('manage')}</button>`:''}</div>`
