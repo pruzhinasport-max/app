@@ -75,6 +75,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--red);min
 .win{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgb(0 0 0/.72);color:#fff;font:700 34px/1.15 Oswald,sans-serif;text-align:center;padding:20px}.win svg{width:min(52vw,210px);height:min(52vw,210px);animation:pop .5s ease-out}.win path{stroke-dasharray:80;animation:dr .6s .15s ease-out backwards}@keyframes pop{from{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}}@keyframes dr{from{stroke-dashoffset:80}}
 .ac{display:flex;gap:8px;margin-top:16px}.ac button{background:rgb(20 20 22/.78);border-color:rgb(255 255 255/.3);color:#fff}.ac .go{background:linear-gradient(180deg,#f0352a,#c9190f);flex:1;max-width:340px;border:0}
 .ac .st{flex:1;max-width:340px;min-height:54px;font-size:18px;font-weight:800;border:0}.ac .no{background:#15803d}.ac .on{background:#e1251b;animation:gl 1.8s ease-in-out infinite alternate}@keyframes gl{from{box-shadow:0 0 8px 1px rgb(255 60 45/.55)}to{box-shadow:0 0 26px 7px rgb(255 60 45/.95)}}
+.pr{width:100%;margin-top:10px;min-height:56px;flex:none;justify-content:space-between;background:rgb(0 0 0/.62);border:1px solid rgb(255 255 255/.4);color:#fff}.pr span{font-size:15px;color:#e4e4e8}.pr b{font:700 24px Oswald,sans-serif;white-space:nowrap}
 .ins{align-self:center;margin-top:18px;min-height:54px;background:rgb(0 0 0/.55);border:2px dashed rgb(255 255 255/.75);color:#fff;padding:0 24px}
 .bar{position:fixed;z-index:20;left:0;right:0;top:0;padding:calc(10px + var(--t)) 12px 26px;display:flex;align-items:center;gap:10px;color:#fff;background:linear-gradient(rgb(0 0 0/.72),transparent);pointer-events:none}
 .bar>*{pointer-events:auto}.bar h1{flex:1;font-size:21px;text-shadow:0 1px 8px #000}.bar small{display:block;font:600 14px Manrope,sans-serif;color:#d9d9de}
@@ -161,6 +162,7 @@ function migrate(){if(items.has('mig-3'))return 0;let n=0;const ty=String(new Da
  for(const d of all('dream'))mk(d,{sec:'wg',text:d.text||'',photo:null,created:d.created||today()});
  put({id:'mig-3',kind:'meta',n});return n}
 
+function oldPrices(){for(const i of all('m')){if(i.price!==undefined||!i.id.startsWith('m-'))continue;const o=one(i.id.slice(2));if(o&&Number(o.target)>0)put({...i,price:Number(o.target),cur:'₴'})}}
 const key=i=>i.per||i.date||'9999';
 function listOf(s){const a=all('m');
  if(s==='wd')return a.filter(i=>i.done).sort((x,y)=>(y.doneAt||'')>(x.doneAt||'')?1:-1);
@@ -179,7 +181,7 @@ function openForm(title,o,onSave,x={}){F={photo:o.photo||null,fit:o.fit||'cover'
  $('form').innerHTML=`<h2>${esc(title)}</h2><div id="fp"></div>
  ${x.noText?'':`<div><label class="l" for="fT">Подпись</label><textarea id="fT" rows="3" placeholder="${esc(x.ph||'Первая строка будет крупной')}">${esc(o.text||'')}</textarea></div>`}
  ${x.extra||''}<div class="ba"><button type="button" data-x="cancel">Отмена</button><button class="go">Сохранить</button></div>`;
- drawPh();$('dlg').hidden=false;$('form').scrollTop=0;history.pushState({f:1},'')}
+ if(x.only)$('fp').remove();else drawPh();$('dlg').hidden=false;$('form').scrollTop=0;history.pushState({f:1},'')}
 function drawPh(){const u=src(F.photo);$('fp').innerHTML=(u?`<div class="pv"><img id="pvI" src="${u}" alt="Как будет на экране" class="${F.fit==='contain'?'in':''}" style="object-position:${F.pos}% ${F.pos}%"></div>
  <div class="sg" style="margin-top:10px"><button type="button" data-x="cover" aria-pressed="${F.fit!=='contain'}">На весь экран</button><button type="button" data-x="contain" aria-pressed="${F.fit==='contain'}">Фото целиком</button></div>
  ${F.fit==='contain'?'':`<label class="l" for="fP" style="margin-top:10px">Сдвинуть фото</label><input type="range" id="fP" min="0" max="100" value="${F.pos}">`}`:'')+
@@ -188,19 +190,24 @@ $('form').addEventListener('change',async e=>{if(e.target.id!=='fF'||!e.target.f
 $('form').addEventListener('input',e=>{if(e.target.id==='fP'){F.pos=+e.target.value;$('pvI').style.objectPosition=F.pos+'% '+F.pos+'%'}});
 $('form').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
  if(x==='cancel')closeForm();else if(x==='rm'){F.photo=null;drawPh()}else{F.fit=x;drawPh()}});
-$('form').onsubmit=e=>{e.preventDefault();const g=i=>$(i)?$(i).value.trim():undefined;const v={photo:F.photo,fit:F.fit,pos:F.pos,text:g('fT')||'',per:g('fY')||g('fM'),date:g('fD')};
- if(!F.x.noText&&!v.text&&!v.photo){toast('Добавь картинку или подпись');return}const cb=F.onSave;closeForm();cb(v)};
+$('form').onsubmit=e=>{e.preventDefault();const g=i=>$(i)?$(i).value.trim():undefined;const v={photo:F.photo,fit:F.fit,pos:F.pos,text:g('fT')||'',per:g('fY')||g('fM'),date:g('fD'),price:num(g('fS')),cur:g('fC')};
+ if(!F.x.noText&&!F.x.only&&!v.text&&!v.photo){toast('Добавь картинку или подпись');return}const cb=F.onSave;closeForm();cb(v)};
 function closeForm(){if(!F)return;F=null;$('dlg').hidden=true;if(history.state&&history.state.f)history.back()}
 addEventListener('popstate',()=>{if(F){F=null;$('dlg').hidden=true}});
 $('dlg').onclick=e=>{if(e.target.id==='dlg'&&!$('form').querySelector('textarea')?.value)closeForm()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});
 
+const num=s=>{const n=parseFloat(String(s||'').replace(/[\s\u00a0]/g,'').replace(',','.'));return n>0?n:null};
+const money=i=>i.price.toLocaleString('ru-RU')+' '+(i.cur||'₴');
+const priceF=i=>`<div><label class="l" for="fS">Цена желания</label><div style="display:grid;grid-template-columns:1fr 92px;gap:8px"><input id="fS" inputmode="decimal" autocomplete="off" placeholder="Например: 50 000" value="${i&&i.price?i.price.toLocaleString('ru-RU'):''}"><select id="fC" aria-label="Валюта">${['₴','$','€'].map(c=>`<option ${c===(i&&i.cur||'₴')?'selected':''}>${c}</option>`).join('')}</select></div></div>`;
+function editPrice(id){const it=one(id);openForm('Цена желания',it,v=>{put({...it,price:v.price,cur:v.cur});log('Цена: '+(first(it)||'желание'));toast(v.price?'Цена записана':'Цена убрана');render(id)},{only:1,noText:1,extra:priceF(it)});const f=$('fS');f.focus();f.select()}
 function edit(sec,id){const it=id?one(id):null,s=it?it.sec:sec,y=new Date().getFullYear();let extra='';
  if(s==='gy'){const ys=[...new Set([it&&it.per,...[0,1,2,3].map(n=>String(y+n))].filter(Boolean))].sort();extra=`<div><label class="l" for="fY">На какой год</label><select id="fY">${ys.map(v=>`<option ${v===(it&&it.per||String(y))?'selected':''}>${v}</option>`).join('')}</select></div>`}
  if(s==='gm')extra=`<div><label class="l" for="fM">На какой месяц</label><select id="fM">${[...new Set([it&&it.per,...Array.from({length:12},(_,n)=>ymd(new Date(y,new Date().getMonth()+n,1)).slice(0,7))].filter(Boolean))].sort().map(v=>`<option value="${v}" ${v===(it&&it.per||today().slice(0,7))?'selected':''}>${mon(v)}</option>`).join('')}</select></div>`;
  if(s==='wn')extra=`<div><label class="l" for="fD">Когда хочу, можно не заполнять</label><input type="date" id="fD" value="${esc(it&&it.date||'')}"></div>`;
+ if(s[0]==='w')extra+=priceF(it);
  openForm(it?'Изменить':S[s].one,it||{},v=>{const n=it?{...it}:{id:uid(),kind:'m',sec:s,created:today(),ord:Date.now(),done:false};
-  Object.assign(n,{photo:v.photo,fit:v.fit,pos:v.pos,text:v.text});if(v.per)n.per=v.per;if(s==='wn')n.date=v.date||null;put(n);
+  Object.assign(n,{photo:v.photo,fit:v.fit,pos:v.pos,text:v.text});if(v.per)n.per=v.per;if(s==='wn')n.date=v.date||null;if(s[0]==='w'){n.price=v.price;n.cur=v.cur}put(n);
   log((it?'Изменено: ':'Записано: ')+(first(n)||S[s].one));toast('Сохранено');render(n.id)},{extra})}
 const first=i=>String(i.text||'').split('\n')[0];
 function editAff(i){const a=affs()[i];openForm('Аффирмация '+(i+1),a,v=>{put({id:'aff-'+i,kind:'aff',text:v.text,photo:v.photo,fit:v.fit,pos:v.pos});log('Аффирмации: изменено');toast('Сохранено');render('aff-'+i)},{ph:'Напиши в настоящем времени: «Я…»'})}
@@ -236,7 +243,7 @@ function slide(i,s,n,len){const u=src(i.photo),L=String(i.text||'').split('\n'),
  const ac=s==='aff'?`<button class="go" data-a="say" data-i="${i.i}">${readSet().has(i.i)?'✓ Дальше':'Проговорил'}</button><button class="ic" data-af="${i.i}" aria-label="Изменить">✎</button>`:
  `<button class="st ${i.done?'on':'no'}" data-a="done" data-id="${i.id}">${i.done?(arm==='r'+i.id?'Вернуть в список?':i.sec[0]==='g'?'✓ Достигнуто':'✓ Исполнено'):i.sec[0]==='g'?'Пока не достигнуто':'Пока не исполнено'}</button><button class="ic" data-a="edit" data-id="${i.id}" aria-label="Изменить">✎</button><button class="${arm===i.id?'go':'ic'}" style="flex:none" data-a="del" data-id="${i.id}" aria-label="Удалить">${arm===i.id?'Удалить?':'🗑'}</button>`;
  return`<section class="sl${u?'':' big'}" data-id="${i.id}">${u?(i.fit==='contain'?`<img class="bl" src="${u}" alt=""><img class="p in" src="${u}" alt="${esc(first(i))}">`:`<img class="p" src="${u}" alt="${esc(first(i))}" ${ps}>`):`<img class="p np" src="${esc(cover(s))}" alt="">`}${i.done?CK:''}
- <div class="cpn"><div class="tg">${s==='aff'?`<span>${i.i+1} из 10</span>`:len>1?`<span>${n+1} из ${len}</span>`:''}${tg}</div><div class="tx">${L[0]?`<h2>${esc(L[0])}</h2>`:''}${rest?`<p>${esc(rest)}</p>`:''}</div>${u?'':`<label class="btn ins">+ Вставить картинку<input type="file" accept="image/*" data-pic="${i.id}" hidden></label>`}<div class="ac">${ac}</div></div></section>`}
+ <div class="cpn"><div class="tg">${s==='aff'?`<span>${i.i+1} из 10</span>`:len>1?`<span>${n+1} из ${len}</span>`:''}${tg}</div><div class="tx">${L[0]?`<h2>${esc(L[0])}</h2>`:''}${rest?`<p>${esc(rest)}</p>`:''}</div>${u?'':`<label class="btn ins">+ Вставить картинку<input type="file" accept="image/*" data-pic="${i.id}" hidden></label>`}<div class="ac">${ac}</div>${s!=='aff'&&i.sec[0]==='w'?`<button class="pr" data-a="price" data-id="${i.id}"><span>Цена желания</span><b>${i.price?money(i):'+ вписать сумму'}</b></button>`:''}</div></section>`}
 function feed(s,at){const af=s==='read',sec=af?'aff':s,l=af?affs():listOf(s);
  view.innerHTML=`<div class="bar"><button class="ic" data-go="${af?'aff':S[s].up}" aria-label="Назад">←</button><h1>${esc(S[sec].t)}${l.length>1&&!af?'<small>Листай вверх и вниз</small>':''}</h1>${af||s==='wd'?'':'<button class="ic go" data-a="add" aria-label="Добавить">+</button>'}</div>
  <div class="feed" id="feed" tabindex="0">${l.length?l.map((i,n)=>slide(i,sec,n,l.length)).join(''):`<section class="sl big"><img class="p np" src="${esc(cover(s))}" alt=""><div class="cpn"><div class="tx"><h2>${s==='wd'?'Здесь будет всё, что сбылось':'Пока пусто'}</h2><p>${s==='wd'?'Нажми зелёную кнопку на желании или цели, когда сбудется.':'Вставь картинку на весь экран и подпиши её.'}</p></div>${s==='wd'?'':'<div class="ac"><button class="go" data-a="add">+ Добавить</button></div>'}</div></section>`}</div>`;
@@ -257,6 +264,7 @@ view.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
   case'add':return edit(cur);case'edit':return edit(null,id);
   case'del':if(arm!==id){arm=id;render(id);return}{const l=listOf(cur),n=l.findIndex(i=>i.id===id);del(id);arm=null;toast('Удалено');render((l[n+1]||l[n-1]||{}).id)}return;
   case'done':{const d=!it.done;if(!d&&arm!=='r'+id){arm='r'+id;render(id);return}arm=null;put({...it,done:d,doneAt:d?today():null});if(d)log('Исполнено: '+(first(it)||'желание'));if(d)win(it.sec[0]==='w'?'Желание исполнилось!':'Цель достигнута!');else toast('Вернул в «'+S[it.sec].t+'»');render()}return;
+  case'price':return editPrice(id);
   case'say':{const i=+b.dataset.i,r=readSet();r.add(i);put({id:'read-'+today(),kind:'read',date:today(),n:[...r]});log('Аффирмации');b.textContent='✓ Дальше';const f=$('feed');if(i<9)f.scrollTo({top:(i+1)*f.clientHeight,behavior:'smooth'});else{toast(r.size>=10?'Все 10 на сегодня! День отмечен в календаре':'Готово');go('aff')}}return;
   case'exp':return exp();case'old':location.href='old.html';return;case'inst':return inst()}}
  if(q('label'))return;
@@ -275,7 +283,7 @@ let th='dark';try{th=localStorage.getItem('wishLife.theme')||'dark'}catch(_){}
 function theme(){document.documentElement.dataset.theme=th;document.querySelector('meta[name=theme-color]').content=th==='dark'?'#0e0e0f':'#f3f3f5'}theme();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{idb=await idbOpen();if(idb)for(const i of await idbAll())items.set(i.id,i);else toast('Браузер не даёт сохранять записи');
- const n=migrate();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}route();if(n)toast('Перенёс старые записи: '+n)})();
+ const n=migrate();oldPrices();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}route();if(n)toast('Перенёс старые записи: '+n)})();
 }
 </script>
 </body>
