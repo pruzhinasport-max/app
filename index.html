@@ -4238,6 +4238,7 @@ A.dlProg=ds=>dlRun(async()=>{const p=pgBy(ds);if(!p)throw 0;const d=await dlDoc(
 {const PO=A.progOpen;A.progOpen=ds=>{PO(ds);const b=!premLocked()&&document.querySelector('#sh section.card');if(b&&pgBy(ds))b.insertAdjacentHTML('beforebegin',dlBtn('dlProg','p',` data-id="${esc(ds.id)}"`).replace('margin:0 0 12px','margin:10px 0 0'))}}
 // статус у налаштуваннях
 {const ST=A.settings;A.settings=()=>{ST();const h=$('#sh');if(!h)return;
+ h.insertAdjacentHTML('beforeend',`<p style="text-align:center;margin:18px 0 4px"><a href="${BASE}privacy.html" target="_blank" rel="noopener" style="color:var(--mute,#999);font-size:14px;display:inline-block;padding:12px">${L(['Политика конфиденциальности','Політика конфіденційності','Privacy policy'])}</a></p>`);
  h.insertAdjacentHTML('afterbegin',isPrem()?`<div class="pz-prem-row" style="margin-right:48px">⭐ <b>${pt('active')}</b>${PREM.svc?` <button class="link" data-a="premManage">${pt('manage')}</button>`:''}</div>`
   :PZGIFT?`<div class="pz-prem-row" style="margin-right:48px">🎁 <b>${pt('gift')}</b></div>`:!premLocked()?'':`<button class="btn wide" data-a="premShow" style="margin:0 48px 10px 0;width:calc(100% - 48px)">⭐ ${pt('title')}</button>`)}}
 {const st=document.createElement('style');st.textContent=
