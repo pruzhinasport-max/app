@@ -1415,7 +1415,7 @@ function allItems(){return [...S.custom.map((x,i)=>({...x,_c:i})),...Object.valu
 const SYN_Q=[[/^блин|^млин|^нал[иыі]сн/,'блин'],[/^бутер/,'бутер'],[/^лосос/,'лосос'],[/^форел/,'форел'],[/^семг/,'семг'],[/^сьомг/,'сьомг'],[/^красн/,'красн'],[/^червон/,'червон'],[/^рыб(а|ы|у|е|ой|ою|кой|ка)?$/,'рыб'],[/^риб(а|и|у|і|ою|кою|ка)?$/,'риб'],[/^в[иі]н[иіе]г/,'винегрет'],[/^студ[еі]н|^х[оа]л[оа]д[еи]ц/,'холодец'],[/^картош|^картох|^бульб/,'картоф'],[/^курочк|^куриц/,'кури'],[/^макарош/,'макарон'],[/^яичниц/,'яичниц'],[/^шашлычок/,'шашлык'],[/^cranch|^кранч|^крanch/,'crunch'],[/^фитвин|^фітвін|^fitvin/,'fitwin'],[/^батончик|^батончі/,'батонч']];
 const qN=w=>w.toLowerCase().replace(/ё/g,'е').replace(/[’ʼ`‘]/g,"'");
 const qStem=w=>{w=qN(w);for(const [r,v] of SYN_Q)if(r.test(w))return v;return w.length>5?w.slice(0,w.length-2):w};
-function searchItems(q){const all=allItems();q=qN(q||'').trim();if(!q)return all.slice(0,40);const ws=q.split(/\s+/).filter(Boolean),st=ws.map(qStem);const nm=x=>qN(Array.isArray(x.n)?L(x.n):x.n);const full=x=>qN(Array.isArray(x.n)?x.n.join(' '):x.n);
+function searchItems(q){const all=allItems();q=qN(q||'').trim();if(!q)return all.slice(0,40);const w0=q.split(/\s+/).filter(Boolean),w1=w0.filter(w=>!/^(с|со|з|із|зі|и|і|й|та)$/.test(w)),ws=w1.length?w1:w0,st=ws.map(qStem);const nm=x=>qN(Array.isArray(x.n)?L(x.n):x.n);const full=x=>qN(Array.isArray(x.n)?x.n.join(' '):x.n);
  const hit=all.filter(x=>{const f=full(x);return st.every(w=>f.includes(w))});
  const sc=x=>{const n=nm(x);return (x._c!=null?-1:0)+(n.startsWith(q)?0:n.split(/[\s(,]+/).some(w=>w.startsWith(ws[0]))?1:2)};
  return hit.map((x,i)=>[sc(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,150).map(a=>a[2])}
