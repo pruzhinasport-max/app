@@ -139,6 +139,13 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .ft{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.ft>*{flex:1 1 140px}
 .cp{text-align:center;color:var(--mut);font:600 13px "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.05em;margin-top:22px}
 .note{color:var(--mut);font-size:15px;margin:0}
+.plg,.pln{display:inline-flex;align-items:center;gap:2px;font:800 15px/1 "Roboto Condensed","Arial Narrow",sans-serif;font-style:normal;border-radius:99px;padding:4px 8px}.plg{background:var(--au);color:#2e1d00;box-shadow:0 0 8px rgb(255 200 60/.6)}.pln{background:#15803d;color:#fff}.plg svg,.pln svg{stroke-width:4}
+.cg button{position:relative}.cg s{position:absolute;left:0;right:0;bottom:-3px;display:flex;justify-content:center;gap:1px;text-decoration:none}.cg s em{font-size:12px;padding:2px 4px;gap:1px}.cg button:has(s){display:flex;align-items:flex-start;justify-content:center;padding-top:5px;opacity:1}
+.big2{font-size:15px;color:var(--ink);font-weight:600}.big2 em{font-size:18px;padding:5px 11px}
+.dl{list-style:none;padding:0!important}.dl li{display:flex;gap:7px;align-items:center;font-weight:700}.dl svg{stroke-width:4;font-size:17px}.dl .g{color:#e0a81f}.dl .n{color:#22a552}
+.st2{margin-top:12px}.st2 h2{font-size:24px}.sg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.sg3 div{background:var(--bg2);border-radius:13px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.25}.sg3 b{display:block;font:800 30px/1.1 "Roboto Condensed","Arial Narrow",sans-serif}.sg3 .gd{background:var(--au);color:#2e1d00;font-weight:700}.sg3 .gn{background:#15803d;color:#fff;font-weight:600}
+.sr{margin:12px 0}.sr>div:first-child{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.sr span{display:flex;gap:6px}.sb{height:10px;border-radius:9px;background:#15803d;overflow:hidden}.sb i{display:block;height:100%;background:var(--au)}
+.yc{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;margin-top:16px}.yc div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--mut)}.yc b{color:var(--ink)}.yc i{width:100%;border-radius:5px 5px 2px 2px;background:var(--au)}.yc .z{background:var(--line)}
 /* лента на весь экран */
 .feed{position:fixed;inset:0;background:#000;color:#fff;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;z-index:10}
 .feed::-webkit-scrollbar{display:none}
@@ -309,12 +316,25 @@ function editAff(i){const a=affs()[i];openForm('Аффирмация '+(i+1),a,v
 /* ===== страницы ===== */
 let cur='home',cm=today().slice(0,7),cd=null,arm=null;
 const tile=(s,n,d)=>`<a class="tile nb" href="#${s}"><span class="ci"><img src="${esc(cover(s))}" alt=""${cst(s)}></span><span class="tb">${ic(S[s].ic)}<span><b>${esc(S[s].t)}</b><span class="d">${esc(d||S[s].d)}</span></span></span>${n?`<span class="bd">${n}</span>`:''}</a>`;
-function calendar(){const m=dayMap(),y=+cm.slice(0,4),mo=+cm.slice(5)-1,f=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate(),t=today();let yes=0,past=0;
- const cells=Array.from({length:n},(_,i)=>{const d=cm+'-'+pad(i+1),h=!!m[d];if(h)yes++;if(d<=t)past++;return`<button data-d="${d}" class="${h?'y':''}${d>t?' f':''}${d===t?' t':''}${d===cd?' s':''}" aria-label="${fmt(d)}: ${h?'записал':'нет записи'}">${i+1}</button>`}).join('');
+/* достигнутое и ещё не достигнутое за месяц '2027-01' или год '2027' */
+function period(P){const yr=P.length===4,a=all('m'),G=i=>i.sec[0]==='g',doneIn=i=>i.done&&(i.doneAt||'').startsWith(P),
+ open=i=>{if((i.created||'').slice(0,P.length)>P)return false;if(i.done&&(!i.doneAt||i.doneAt.slice(0,P.length)<=P))return false;
+  if(i.sec==='gm')return yr?(i.per||'').startsWith(P):i.per===P;if(i.sec==='gy')return yr&&i.per===P;if(i.sec==='gg')return yr;return true};
+ const c=(f,k)=>a.filter(i=>f(i)&&k(i)).length,W=i=>!G(i);return{g:[c(doneIn,G),c(open,G)],w:[c(doneIn,W),c(open,W)]}}
+const pill=(n,k)=>`<em class="pl${k}">${ic('tick')}${n}</em>`;
+let stP='m';
+function statBox(){const P=stP==='m'?cm:cm.slice(0,4),s=period(P),d=s.g[0]+s.w[0],o=s.g[1]+s.w[1],pc=d+o?Math.round(d/(d+o)*100):0;
+ const row=(n,x)=>{const q=x[0]+x[1]?x[0]/(x[0]+x[1])*100:0;return`<div class="sr"><div><b>${n}</b><span>${pill(x[0],'g')}${pill(x[1],'n')}</span></div><div class="sb"><i style="width:${q}%"></i></div></div>`};
+ let ch='';if(stP==='y'){const v=Array.from({length:12},(_,i)=>{const k=P+'-'+pad(i+1);return all('m').filter(x=>x.done&&(x.doneAt||'').startsWith(k)).length}),mx=Math.max(1,...v);ch=`<div class="yc" role="img" aria-label="Исполнено по месяцам: ${v.join(', ')}">${v.map((n,i)=>`<div><b>${n||''}</b><i style="height:${n?Math.max(8,n/mx*74):3}px"${n?'':' class="z"'}></i><span>${'ЯФМАМИИАСОНД'[i]}</span></div>`).join('')}</div>`}
+ return`<section class="cal st2"><h2>Статистика</h2><div class="fl" style="margin:10px 0 12px"><button data-a="stp" data-f="m" aria-pressed="${stP==='m'}">${mon(cm)}</button><button data-a="stp" data-f="y" aria-pressed="${stP==='y'}">${cm.slice(0,4)} год</button></div>
+ <div class="sg3"><div class="gd"><b>${d}</b>достигнуто</div><div class="gn"><b>${o}</b>ещё не достигнуто</div><div><b>${pc}%</b>результат</div></div>${row(stP==='m'?'Цели месяца':'Цели года',s.g)}${row('Желания',s.w)}${ch}</section>`}
+function calendar(){const M=all('m'),dn={},du={};M.forEach(i=>{if(i.done&&i.doneAt)(dn[i.doneAt]=dn[i.doneAt]||[]).push(i);else if(!i.done&&i.date)(du[i.date]=du[i.date]||[]).push(i)});const ps=period(cm),m=dayMap(),y=+cm.slice(0,4),mo=+cm.slice(5)-1,f=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate(),t=today();let yes=0,past=0;
+ const cells=Array.from({length:n},(_,i)=>{const d=cm+'-'+pad(i+1),h=!!m[d];if(h)yes++;if(d<=t)past++;return`<button data-d="${d}" class="${h?'y':''}${d>t?' f':''}${d===t?' t':''}${d===cd?' s':''}" aria-label="${fmt(d)}: ${h?'записал':'нет записи'}${dn[d]?', исполнено '+dn[d].length:''}${du[d]?', не исполнено '+du[d].length:''}">${i+1}${dn[d]||du[d]?`<s>${dn[d]?pill(dn[d].length,'g'):''}${du[d]?pill(du[d].length,'n'):''}</s>`:''}</button>`}).join('');
  return`<div class="mb"><button data-m="-1" aria-label="Прошлый месяц">‹</button><h2>${ic('cal')}${mon(cm)}</h2><button data-m="1" aria-label="Следующий месяц">›</button></div>
  <section class="cal"><div class="cg">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<i>${d}</i>`).join('')}${'<span></span>'.repeat(f)}${cells}</div>
  <div class="leg"><span><u class="y"></u>записал: ${yes}</span><span><u></u>не записал: ${past-yes}</span></div>
- ${cd?`<div class="dayb"><b>${fmt(cd)}</b>${m[cd]?`<ul>${[...m[cd]].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="note" style="margin-top:4px">${cd>t?'Этот день ещё впереди':'В этот день записей нет'}</p>`}</div>`:''}</section>`}
+ <div class="leg big2"><span>${pill(ps.g[0]+ps.w[0],'g')}достигнуто</span><span>${pill(ps.g[1]+ps.w[1],'n')}не достигнуто</span></div>
+ ${cd?`<div class="dayb"><b>${fmt(cd)}</b>${m[cd]||dn[cd]||du[cd]?`<ul class="dl">${(dn[cd]||[]).map(i=>`<li class="g">${ic('tick')}${esc(first(i)||'Без подписи')}</li>`).join('')}${(du[cd]||[]).map(i=>`<li class="n">${ic('tick')}${esc(first(i)||'Без подписи')}, срок в этот день</li>`).join('')}</ul><ul>${[...(m[cd]||[])].filter(x=>!x.startsWith('Исполнено: ')).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="note" style="margin-top:4px">${cd>t?'Этот день ещё впереди':'В этот день записей нет'}</p>`}</div>`:''}</section>${statBox()}`}
 const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const head=(t,p,img,h='home',s='')=>`<div class="hd">${img?`<img class="hi" src="${esc(img)}" alt=""${s?cst(s):''}>`:''}${s?pb(s):''}<button class="ic" data-go="${h}" aria-label="Назад">←</button><div><h1>${esc(t)}</h1>${p?`<p>${esc(p)}</p>`:''}</div><img class="lg" src="img/n-logo.png" alt="Pruzhina Sport"></div>`;
 const hs=s=>head(s==='aff'?'Аффирмации':S[s].t,S[s].p,one('cov-'+s)?cover(s):'img/'+S[s].hi+'.jpg','home',s);
@@ -385,6 +405,7 @@ view.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
   case'mnew':return addMedia();case'medit':return renMedia(id);case'mf':mf=b.dataset.f;return render();
   case'mplay':return play(id);
   case'mdel':if(arm!==id){arm=id;const y=scrollY;render();scrollTo(0,y);return}{arm=null;if(now===id)plStop();fdel(id);del(id);toast('Удалено');const y=scrollY;render();scrollTo(0,y)}return;
+  case'stp':{stP=b.dataset.f;const y=scrollY;$('cal').innerHTML=calendar();scrollTo(0,y)}return;
   case'up':case'dn':{const u=b.closest('.sw').querySelector('ul');u.scrollBy({top:(b.dataset.a==='up'?-1:1)*(u.clientHeight-44),behavior:'smooth'})}return;
   case'addto':return edit(b.dataset.s);
   case'open':goAt=id;return go(it.done?'wd':it.sec);
