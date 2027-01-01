@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-of
 </head>
 <body>
 <style>.smb{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;min-height:48px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;background:linear-gradient(135deg,#c17f1b,#ffdf8a 50%,#e0a02c);color:#1b1000;font-weight:800;text-decoration:none}</style>
-<a class="smb" href="../index.html#home">← С места событий</a>
+<a class="smb" href="../index.html#home">← С места событий</a><script>try{if(localStorage.getItem('sms.l')==='uk')document.querySelector('.smb').textContent='← З місця подій'}catch(e){}</script>
 <style>
 header .sndb{width:46px;height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -689,7 +689,7 @@ const TH=[100,200,250,300,350,400,500,600,700,800];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={cur:null,hist:[]};
-try{const raw=localStorage.getItem('smesta.alko');if(raw)S=JSON.parse(raw)}catch(e){}
+try{const raw=localStorage.getItem('smesta.alko');if(raw)S=JSON.parse(raw)}catch(e){}try{S.lang=localStorage.getItem('sms.l')||S.lang}catch(e){}
 const save=()=>{try{localStorage.setItem('smesta.alko',JSON.stringify(S))}catch(e){}};
 let lang=S.lang==='uk'?'uk':'ru',T=L[lang];
 let drink=DR.find(d=>d.id==='vodka');
