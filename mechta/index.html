@@ -474,7 +474,10 @@ $('pl').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)
 /* ===== установка, тема, запуск ===== */
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
 addEventListener('appinstalled',()=>{toast('Приложение установлено');if(cur==='home')render()});
-function inst(){if(bip){bip.prompt();bip=null;return}const h=$('ih');h.hidden=false;h.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'Открой страницу в Safari, нажми «Поделиться», затем «На экран „Домой“».':'Открой страницу в Chrome, нажми ⋮ справа вверху, затем «Установить приложение».'}
+async function inst(){if(bip){const b=bip;bip=null;try{await b.prompt();const c=await b.userChoice;if(c&&c.outcome==='accepted')toast('Устанавливаю, подожди минуту')}catch(_){instHelp()}return}instHelp()}
+function instHelp(){const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua),wv=/; wv\)|Telegram|FBAN|FBAV|Instagram/i.test(ua)||!!window.TelegramWebviewProxy;
+ const st=ios?['Открой эту страницу в Safari','Нажми «Поделиться» внизу','Выбери «На экран „Домой“» и «Добавить»']:[...(wv?['Сейчас страница открыта внутри другого приложения. Нажми ⋮ и «Открыть в Chrome»']:[]),'Нажми ⋮ справа вверху в Chrome','Выбери «Установить приложение» или «Добавить на главный экран»','Если в меню стоит «Открыть приложение Dream», телефон ещё не удалил старое. Удали Dream из списка всех приложений и перезапусти Chrome'];
+ F={x:{noText:1,only:1},onSave(){}};$('form').innerHTML=`<h2>Как установить</h2><ol style="margin:0;padding-left:22px;display:grid;gap:10px;font-size:17px">${st.map(x=>`<li>${x}</li>`).join('')}</ol>${wv&&!ios?`<a class="btn go" style="text-decoration:none" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">Открыть в Chrome</a>`:''}<div class="ba"><button type="button" data-x="cancel">Понятно</button></div>`;$('dlg').hidden=false;history.pushState({f:1},'')}
 let th='dark';try{th=localStorage.getItem('wishLife.theme')||'dark'}catch(_){}
 function theme(){document.documentElement.dataset.theme=th;document.querySelector('meta[name=theme-color]').content=th==='dark'?'#070708':'#f3f3f5'}theme();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
