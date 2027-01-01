@@ -1,7 +1,7 @@
 {
   "name": "Dream",
   "short_name": "Dream",
-  "description": "Dream — дневник желаний: желания, цели, карта желаний, благодарности и достижения",
+  "description": "Dream — цели, желания и аффирмации на день",
   "id": "/app/mechta/",
   "start_url": "/app/mechta/",
   "scope": "/app/mechta/",
