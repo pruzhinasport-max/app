@@ -1,7 +1,7 @@
 /* © PRUZHINA SPORT — раздел «3D Анатомия». Экран поверх приложения; движок и модель грузятся только здесь.
    Модель тела: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, доработано PRUZHINA SPORT.
    Женская модель: положить female.glb рядом и передать model:'female'. */
-import {create} from './anat3d.js?v=4';
+import {create} from './anat3d.js?v=5';
 const B=new URL('./',import.meta.url).href,SIZE={male:1779588};
 const T={
  t:['3D Анатомия','3D Анатомія','3D Anatomy'],s:['Поверхностные','Поверхневі','Surface'],d:['Глубокие','Глибокі','Deep'],
@@ -29,7 +29,17 @@ const CSS=`body:has(#a3d){overflow:hidden}#a3d{--b:#070707;--g:#2a0707;--c:#1511
 #a3d .e{display:flex;flex-wrap:wrap;gap:8px}#a3d .e button{border:1px solid var(--r);border-radius:10px;padding:8px 11px;min-height:42px;font-size:14px;text-align:left}#a3d .e.o button{background:var(--r);color:#fff;font-weight:600}
 #a3d .ac{display:flex;gap:8px;margin-top:10px}#a3d .ac button{flex:1;min-height:46px;border-radius:11px;border:1px solid var(--l);background:var(--c);font-weight:650}
 #a3d .cr{color:var(--m);font-size:12px;margin-top:14px!important}#a3d .cr a{color:inherit;text-decoration:underline}
-@media(min-width:820px){#a3d{display:grid;grid-template:auto auto 1fr auto auto/minmax(0,1fr) 380px}#a3d>*{grid-column:1}#a3d>.s{grid-column:2;grid-row:1/6;max-height:none;border:0;border-left:1px solid var(--l);border-radius:0}}`;
+@media(min-width:820px){#a3d{display:grid;grid-template:auto auto 1fr auto auto/minmax(0,1fr) 380px}#a3d>*{grid-column:1}#a3d>.s{grid-column:2;grid-row:1/6;max-height:none;border:0;border-left:1px solid var(--l);border-radius:0}}
+.fut #a3d{--b:#030914;--g:#0b3348;--c:#0c2231;--p:#071622;--i:#eefaff;--m:#8fb3c4;--l:#2b6f88;--r:#48d3ff;--n:#62dcff;font-family:Roboto,"Google Sans",system-ui,sans-serif;background:radial-gradient(70% 42% at 50% 52%,#0d4a66aa 0,transparent 72%),linear-gradient(#04101c,#02060d)}
+.fut #a3d h2.t{font-size:23px;text-shadow:0 0 14px #4fd8ff88}.fut #a3d header .x{background:url(${B}../img/ui/fx/x.webp) center/46px 45px no-repeat;font-size:0;width:54px}
+.fut #a3d .sg{background:none;border:1px solid transparent;border-image:url(${B}../img/ui/fx/seg.webp) 28 fill/15px/4px stretch;border-radius:0;padding:6px}.fut #a3d .sg button{border:1px solid transparent;border-radius:0;color:#8fb8c9}.fut #a3d .sg .on{background:none;color:#fff;border-image:url(${B}../img/ui/fx/segr.webp) 26 fill/14px/4px stretch}
+.fut #a3d .rs{background:none;border:1px solid transparent;border-image:url(${B}../img/ui/fx/tab.webp) 30 fill/16px/4px stretch;border-radius:0}.fut #a3d .rs svg{stroke:#62dcff}
+.fut #a3d .v::before{content:"";position:absolute;left:50%;bottom:-1%;width:min(94%,430px);aspect-ratio:285/157;transform:translateX(-50%);background:url(${B}../img/ui/fx/plat.webp) center/100% 100%;opacity:.9;pointer-events:none}.fut #a3d .v::after{content:"";position:absolute;z-index:1;left:12%;right:12%;top:0;height:30%;background:linear-gradient(transparent,#4fd8ff14 85%,#9cecff88 98%,transparent);animation:a3sc 5s linear infinite;pointer-events:none}
+@keyframes a3sc{0%{transform:translateY(-100%)}72%,100%{transform:translateY(340%)}}
+.fut #a3d .s{background:linear-gradient(#0d2536f5,#061019fa);border-top:1.5px solid #4fd8ff;border-radius:0;box-shadow:0 -6px 24px #19d3ff33}.fut #a3d .s h3{text-shadow:0 0 12px #4fd8ff77}
+.fut #a3d .e button,.fut #a3d .ac button{background:none;border:1px solid transparent;border-image:url(${B}../img/ui/fx/btn.webp) 24 fill/13px/3px stretch;border-radius:0;color:#eefaff}.fut #a3d .e.o button{background:none;border-image:url(${B}../img/ui/fx/chipr.webp) 26 fill/14px/4px stretch}.fut #a3d .un{background:none;border:1px solid transparent;border-image:url(${B}../img/ui/fx/chipr.webp) 26 fill/14px/4px stretch;border-radius:0}
+.pk #a3d{--b:#1c161b;--g:#2c222a;--c:#281f26;--p:#221a21;--i:#faf9f9;--m:#c5aeb8;--l:#7a4258;--r:#f5487f;--n:#f5487f}.pk #a3d .sg .on,.pk #a3d .e.o button,.pk #a3d .un,.pk #a3d .ld button{color:#ffffff}.ua #a3d{--b:#040f26;--g:#0f3a7a;--c:#12305f;--p:#0a1f44;--i:#f4f8ff;--m:#9db4d6;--l:#2f66a8;--r:#ffd500;--n:#ffd500}.ua #a3d .sg .on,.ua #a3d .e.o button,.ua #a3d .un,.ua #a3d .ld button{color:#0d2146}
+.fut #a3d .sg{border:0;border-image:none;padding:0;gap:8px}.fut #a3d .sg button{border-image:url(${B}../img/ui/fx/tab.webp) 30 fill/16px/4px stretch}.fut #a3d .sg .on{border-image:url(${B}../img/ui/fx/tabr.webp) 30 fill/16px/4px stretch}@media (prefers-reduced-motion:reduce){.fut #a3d .v::after{display:none}}`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let data=null;const glb={};
 async function load(model,prog){
