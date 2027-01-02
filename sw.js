@@ -1,6 +1,6 @@
 /* Pruzhina Sport service worker: офлайн-режим */
-const C='pruzhina-v239';
-const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./recipes.json','./sportpit.json','./recipes_en.json','./sportpit_en.json','./privacy.html','./menu4.json','./menu_fs.json'];
+const C='pruzhina-v240';
+const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./recipes.json','./sportpit.json','./recipes_en.json','./sportpit_en.json','./privacy.html','./menu4.json','./menu_fs.json','./fonts/pz-roboto.woff'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pruzhina-v')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
