@@ -492,6 +492,11 @@ html.lt .rhero{color:#fff;border-radius:14px;margin:0 0 10px;overflow:hidden;-we
 .mn-mb img{width:104px;height:104px;border-radius:16px;border:1.5px solid #ff3b43;box-shadow:0 0 12px rgba(225,37,27,.45)}
 html.lt .mn-days button{background:#fff}html.lt .mn-days button.on{background:linear-gradient(#ff3a42,#d0121b)}
 html.lt .mn-mh{background:linear-gradient(90deg,#e1251b,#b0121a)}html.lt .mn-meal{border-color:#f0c9cb;box-shadow:0 2px 12px rgba(225,37,27,.1)}
+/* фото прогресса: последнее фото и сравнение */
+.phl{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border-radius:12px;border:1.5px solid #e11d2a;background:#111 center/cover no-repeat;box-shadow:0 0 12px rgba(225,29,42,.5);overflow:hidden}.phl span{position:absolute;left:0;right:0;bottom:0;padding:16px 4px 5px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:11px;line-height:1.25}.phl b{display:block;font-size:12.5px}
+.phe{aspect-ratio:3/4;border-radius:12px;border:1px dashed var(--line);display:flex;padding:6px}.phpk{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px}.phpk.sm{flex-direction:row;margin-top:6px}.phpk.sm .pzcb{height:44px;min-width:0;flex:1;border-radius:12px}.phpk.sm .pzcb img{height:30px}
+.phc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;text-align:center}.phc img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;margin:6px 0;border:1.5px solid var(--line)}.phc>div:last-child img{border-color:#e11d2a;box-shadow:0 0 12px rgba(225,29,42,.5)}.phc select{width:100%;min-width:0;padding:0 8px;height:44px;font-size:14px}
+.phw{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:12px;text-align:center}.phw>div{border:1px solid var(--line);border-radius:12px;padding:8px 4px}.phw span{display:block;font-size:12px;opacity:.75}.phw b{display:block;font-size:14px}.phw em{font-style:normal;font-weight:800;font-size:15px}
 /* замеры с фото */
 .mzh{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:19px}.mzh svg{width:30px;height:30px;stroke:var(--red2);fill:none;stroke-width:2;flex:none}
 .mzg{display:flex;gap:10px;align-items:flex-start}
@@ -2358,16 +2363,22 @@ const phTx=(mode,fn)=>phDb().then(db=>new Promise((ok,no)=>{const tx=db.transact
 const phIdx=()=>S.ph||(S.ph={});
 const phHas=(d,k)=>(phIdx()[d]||[]).includes(k);
 const phDates=()=>Object.keys(phIdx()).filter(d=>(S.ph[d]||[]).length).sort();
-function phLoad(d){(phIdx()[d]||[]).forEach(k=>{const id=d+'|'+k;if(PHC[id]!==undefined)return;PHC[id]=null;phTx('readonly',st=>st.get(id)).then(v=>{PHC[id]=v||'';if(v&&S.tab==='train'&&S.tsub==='meas')render()}).catch(()=>{PHC[id]=''})})}
-function phSec(){phLoad(cur);const n=phDates().length;
+/* последнее фото ракурса на выбранный день: висит, пока не сфоткаешься заново */
+const phLast=(k,d=cur)=>phDates().filter(x=>x<=d&&phHas(x,k)).pop();
+const phD=d=>d.split('-').reverse().join('.');
+const phPose=k=>phDates().filter(d=>phHas(d,k)),phCan=()=>PHP.filter(([k])=>phPose(k).length>1);
+const phDays=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5),phAgo=d=>{const n=phDays(d,cur);return n<1?L(['сегодня','сьогодні','today']):n===1?L(['вчера','вчора','yesterday']):L([n+' дн. назад',n+' дн. тому',n+' days ago'])};
+function phLoad(d){PHP.map(([k])=>[phLast(k,d),k]).filter(x=>x[0]).forEach(([d,k])=>{const id=d+'|'+k;if(PHC[id]!==undefined)return;PHC[id]=null;phTx('readonly',st=>st.get(id)).then(v=>{PHC[id]=v||'';if(v&&S.tab==='train'&&S.tsub==='meas')render()}).catch(()=>{PHC[id]=''})})}
+function phSec(){phLoad(cur);const any=PHP.some(([k])=>phLast(k)),can=phCan().length;
+ const pick=(k,sm)=>`<div class="phpk${sm?' sm':''}"><label class="pzcb" aria-label="${L(['Камера','Камера','Camera'])}"><img src="https://pruzhinasport-max.github.io/app/img/ui/cam3.svg" alt=""><input type="file" accept="image/*" capture="user" data-c="phFile" data-p="${k}" hidden></label><label class="pzcb" aria-label="${L(['Галерея','Галерея','Gallery'])}"><img src="https://pruzhinasport-max.github.io/app/img/ui/gal3.svg" alt=""><input type="file" accept="image/*" data-c="phFile" data-p="${k}" hidden></label></div>`;
  return `<section class="card"><h3>📸 ${L(['Фото прогресса','Фото прогресу','Progress photos'])} · ${fmtDate(cur)}</h3>
- <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">${PHP.map(([k,l])=>{const id=cur+'|'+k,src=PHC[id];
-  return `<div style="text-align:center"><div class="mute" style="font-size:12px;margin-bottom:4px">${L(l)}</div>${phHas(cur,k)?
-   `<button data-a="phView" data-d="${cur}" data-p="${k}" style="display:block;width:100%;aspect-ratio:3/4;border-radius:12px;border:1px solid var(--line);background:#111 center/cover no-repeat${src?` url('${src}')`:''};padding:0"></button>`:
-   `<div style="aspect-ratio:3/4;border-radius:12px;border:1px dashed var(--line);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:6px">
-    <label class="pzcb" aria-label="${L(['Камера','Камера','Camera'])}"><img src="https://pruzhinasport-max.github.io/app/img/ui/cam3.svg" alt=""><input type="file" accept="image/*" capture="user" data-c="phFile" data-p="${k}" hidden></label>
-    <label class="pzcb" aria-label="${L(['Галерея','Галерея','Gallery'])}"><img src="https://pruzhinasport-max.github.io/app/img/ui/gal3.svg" alt=""><input type="file" accept="image/*" data-c="phFile" data-p="${k}" hidden></label></div>`}</div>`}).join('')}</div>
- <button class="btn red wide" style="margin-top:10px" data-a="shareProg">📤 ${L(['Поделиться замерами и фото','Поділитися замірами та фото','Share measurements & photos'])}</button>${n>=2?`<button class="btn wide" style="margin-top:10px" data-a="phCmp">↔️ ${L(['Сравнить: было / стало','Порівняти: було / стало','Compare: before / after'])}</button>`:''}
+ <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px">${PHP.map(([k,l])=>{const d=phLast(k),src=d&&PHC[d+'|'+k];
+  return `<div style="text-align:center"><div class="mute" style="font-size:12px;margin-bottom:4px">${L(l)}</div>${d?
+   `<button class="phl" data-a="phView" data-d="${d}" data-p="${k}" aria-label="${L(l)}, ${fmtDate(d)}"${src?` style="background-image:url('${src}')"`:''}><span><b>${phD(d)}</b>${phAgo(d)}</span></button>${d!==cur?pick(k,1):''}`:
+   `<div class="phe">${pick(k)}</div>`}</div>`}).join('')}</div>
+ ${any&&!PHP.some(([k])=>phHas(cur,k))?`<p class="mute" style="font-size:13px;margin:10px 0 0">${L(['Это твои последние фото. Сфоткайся заново, и здесь появятся новые, а старые останутся для сравнения.','Це твої останні фото. Сфотографуйся знову, і тут з’являться нові, а старі залишаться для порівняння.','These are your latest photos. Take new ones and they will appear here; the old ones stay for comparison.'])}</p>`:''}
+ ${can?`<button class="btn red wide" style="margin-top:10px" data-a="phCmp">↔️ ${L(['Сравнить: было / стало','Порівняти: було / стало','Compare: before / after'])}</button>`:any?`<p class="mute" style="font-size:13px;margin:8px 0 0">↔️ ${L(['Сравнение «было / стало» появится после второго фото того же ракурса в другой день.','Порівняння «було / стало» з’явиться після другого фото того ж ракурсу в інший день.','Before / after appears once you have a second photo of the same pose on another day.'])}</p>`:''}
+ <button class="btn${can?'':' red'} wide" style="margin-top:10px" data-a="shareProg">📤 ${L(['Поделиться замерами и фото','Поділитися замірами та фото','Share measurements & photos'])}</button>
  <p class="mute" style="font-size:12px;margin:8px 0 0">${L(['Фото хранятся только на твоём телефоне и никуда не отправляются.','Фото зберігаються лише на твоєму телефоні й нікуди не надсилаються.','Photos are stored only on your phone and are never uploaded.'])}</p></section>`}
 function phShrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1000,sc=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};im.src=u})}
 /* ---------- кардио: фото показателей с тренажёра, хранятся только в телефоне ---------- */
@@ -2387,14 +2398,22 @@ C.phFile=(ds,el)=>{const f=el.files&&el.files[0];if(!f)return;const d=cur,k=ds.p
  .catch(()=>toast(L(['Не удалось сохранить фото','Не вдалося зберегти фото','Could not save the photo'])))};
 A.phView=ds=>{const d=ds.d,k=ds.p,id=d+'|'+k,l=(PHP.find(x=>x[0]===k)||[])[1];
  const show=src=>modal(`<h3>${L(l)} · ${fmtDate(d)}</h3><img src="${src}" style="width:100%;border-radius:12px;display:block" alt="">
-  <div class="two" style="margin-top:10px"><label class="btn" style="cursor:pointer;text-align:center">🔄 ${L(['Переснять','Перезняти','Retake'])}<input type="file" accept="image/*" data-c="phFile" data-p="${k}" hidden></label><button class="btn" data-a="phDel" data-d="${d}" data-p="${k}">🗑 ${L(['Удалить','Видалити','Delete'])}</button></div>`);
+  <div class="two" style="margin-top:10px"><label class="btn" style="cursor:pointer;text-align:center">🔄 ${d===cur?L(['Переснять','Перезняти','Retake']):L(['Новое фото','Нове фото','New photo'])}<input type="file" accept="image/*" data-c="phFile" data-p="${k}" hidden></label><button class="btn" data-a="phDel" data-d="${d}" data-p="${k}">🗑 ${L(['Удалить','Видалити','Delete'])}</button></div>`);
  if(PHC[id])show(PHC[id]);else phTx('readonly',st=>st.get(id)).then(v=>{PHC[id]=v||'';if(v)show(v)})};
 A.phDel=ds=>{const d=ds.d,k=ds.p,id=d+'|'+k;phTx('readwrite',st=>st.delete(id)).then(()=>{delete PHC[id];S.ph[d]=(S.ph[d]||[]).filter(x=>x!==k);if(!S.ph[d].length)delete S.ph[d];save();close();render()})};
-A.phCmp=()=>{const ds=phDates();if(ds.length<2)return;const a=ds[0],b=ds[ds.length-1];
- const get=id=>PHC[id]?Promise.resolve(PHC[id]):phTx('readonly',st=>st.get(id)).then(v=>(PHC[id]=v||''));
- const rows=PHP.map(([k,l])=>{const da=ds.find(d=>phHas(d,k)),db=[...ds].reverse().find(d=>phHas(d,k));return da&&db&&da!==db?{k,l,da,db}:null}).filter(Boolean);
- if(!rows.length){toast(L(['Нужны фото одного ракурса за разные дни','Потрібні фото одного ракурсу за різні дні','Need photos of the same pose on different days']));return}
- Promise.all(rows.flatMap(r=>[get(r.da+'|'+r.k),get(r.db+'|'+r.k)])).then(()=>modal(`<h3>↔️ ${L(['Было / стало','Було / стало','Before / after'])}</h3>${rows.map(r=>`<div style="margin-top:12px"><b>${L(r.l)}</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">${[r.da,r.db].map(d=>`<div><img src="${PHC[d+'|'+r.k]}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block" alt=""><div class="mute" style="font-size:12px;text-align:center;margin-top:4px">${fmtDate(d)}</div></div>`).join('')}</div></div>`).join('')}`))};
+let CM={};
+/* вес и талия на дату фото: ближайший замер не дальше 7 дней */
+const phMv=(d,k)=>{const l=mDates().filter(x=>mv(x,k)!=null&&Math.abs(phDays(x,d))<=7).sort((a,b)=>Math.abs(phDays(a,d))-Math.abs(phDays(b,d)));return l.length?+mv(l[0],k):null};
+function phCmpD(){const k=CM.k,ds=phPose(k),a=CM.a,b=CM.b;
+ Promise.all([phGet(a+'|'+k),phGet(b+'|'+k)]).then(()=>{const n=phDays(a,b),W=['w','waist'].map(m=>{const x=phMv(a,m),y=phMv(b,m);if(x==null||y==null)return'';const z=Math.round((y-x)*10)/10;return`<div><span>${esc(mLbl(m).split(',')[0])}</span><b>${r1(x)} → ${r1(y)}</b><em>${z>0?'+':z<0?'−':''}${r1(Math.abs(z))}</em></div>`}).join('');
+ modal(`<h3>↔️ ${L(['Было / стало','Було / стало','Before / after'])}</h3><div class="seg" style="margin-top:10px">${phCan().map(([p,l])=>`<button data-a="phCk" data-p="${p}" class="${p===k?'on':''}">${L(l)}</button>`).join('')}</div>
+ <div class="phc">${[['a',a,L(['Было','Було','Before'])],['b',b,L(['Стало','Стало','After'])]].map(([s,d,x])=>`<div><b>${x}</b><img src="${PHC[d+'|'+k]}" alt="${x}, ${fmtDate(d)}"><select data-c="phCd" data-s="${s}" aria-label="${x}">${ds.filter(z=>s==='a'?z<b:z>a).map(z=>`<option value="${z}" ${z===d?'selected':''}>${phD(z)}</option>`).join('')}</select></div>`).join('')}</div>
+ <div class="phw"><div><span>${L(['Прошло','Минуло','Time'])}</span><b>${n} ${L(['дн.','дн.','days'])}</b></div>${W}</div>
+ <p class="mute" style="font-size:12px;margin:10px 0 0">${L(['Чтобы разница была честной, фоткайся в одном месте, при том же свете и в той же позе.','Щоб різниця була чесною, фотографуйся в одному місці, за того ж світла й у тій самій позі.','For a fair comparison use the same place, light and pose.'])}</p>`)})}
+const phSet=k=>{const d=phPose(k);CM={k,a:d[0],b:d[d.length-1]}};
+A.phCmp=()=>{const c=phCan();if(!c.length)return;phSet(c[0][0]);phCmpD()};
+A.phCk=ds=>{phSet(ds.p);phCmpD()};
+C.phCd=(ds,el)=>{CM[ds.s]=el.value;phCmpD()};
 
 
 /* ---------- поделиться замерами и фото — только с согласия человека ---------- */
